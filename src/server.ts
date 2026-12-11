@@ -1,6 +1,7 @@
 import http from "http";
 import { createApp } from "./app";
 import { connectDatabase, disconnectDatabase } from "./config/database";
+import { closeSmtpTransporter } from "./config/email";
 import { env } from "./config/env";
 import { runMigrations } from "./database/migrations";
 import { seedBootstrapSuperAdmin, seedRoles } from "./database/seeds/seedCore";
@@ -29,6 +30,7 @@ async function shutdown(signal: string): Promise<void> {
 
   try {
     stopJobWorker();
+    closeSmtpTransporter();
     await closeHttp();
     await disconnectDatabase();
     logger.info("Graceful shutdown completed");

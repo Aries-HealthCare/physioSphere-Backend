@@ -42,9 +42,15 @@ const envSchema = z.object({
   EMAIL_VERIFICATION_TOKEN_EXPIRY: z.coerce.number().int().min(60).default(3600),
   PASSWORD_RESET_TOKEN_EXPIRY: z.coerce.number().int().min(60).default(1800),
 
-  EMAIL_PROVIDER: z.enum(["console", "memory", "resend"]).default("console"),
+  EMAIL_PROVIDER: z.enum(["console", "memory", "resend", "smtp"]).default("console"),
   EMAIL_API_KEY: z.string().optional().default(""),
   EMAIL_FROM: z.string().email().default("noreply@physiosphere.in"),
+  SMTP_HOST: z.string().trim().optional().default("smtp.hostinger.com"),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(465),
+  SMTP_SECURE: z.enum(["true", "false"]).optional(),
+  SMTP_USER: z.string().trim().optional().default(""),
+  SMTP_PASS: z.string().optional().default(""),
+  SMTP_FROM_NAME: z.string().trim().optional().default("PhysioSphere"),
 
   RAZORPAY_KEY_ID: z.string().optional().default(""),
   RAZORPAY_KEY_SECRET: z.string().optional().default(""),
@@ -67,6 +73,7 @@ const envSchema = z.object({
 
 export type EnvConfig = z.infer<typeof envSchema> & {
   corsAllowedOriginsList: string[];
+  smtpSecure: boolean;
 };
 
 export function validateStrictEnvironment(parsed: z.infer<typeof envSchema>): string[] {
@@ -100,6 +107,17 @@ export function validateStrictEnvironment(parsed: z.infer<typeof envSchema>): st
     if (parsed.QUEUE_PROVIDER === "redis" && !parsed.REDIS_URL) {
       errors.push("REDIS_URL is required when QUEUE_PROVIDER is set to 'redis'.");
     }
+    if (parsed.EMAIL_PROVIDER === "smtp") {
+      if (!parsed.SMTP_HOST) {
+        errors.push("SMTP_HOST is required when EMAIL_PROVIDER is set to 'smtp'.");
+      }
+      if (!parsed.SMTP_USER) {
+        errors.push("SMTP_USER is required when EMAIL_PROVIDER is set to 'smtp'.");
+      }
+      if (!parsed.SMTP_PASS) {
+        errors.push("SMTP_PASS is required when EMAIL_PROVIDER is set to 'smtp'.");
+      }
+    }
   }
 
   return errors;
@@ -116,9 +134,15 @@ export function parseEnv(rawEnv: Record<string, string | undefined>): EnvConfig 
     .map((o) => o.trim())
     .filter(Boolean);
 
+  const smtpSecure =
+    parsed.SMTP_SECURE !== undefined
+      ? parsed.SMTP_SECURE === "true"
+      : parsed.SMTP_PORT === 465;
+
   return {
     ...parsed,
     corsAllowedOriginsList,
+    smtpSecure,
   };
 }
 

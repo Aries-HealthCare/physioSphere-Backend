@@ -1,6 +1,7 @@
 import request from "supertest";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createApp } from "../../src/app";
+import { env } from "../../src/config/env";
 import { resetTestDatabase, startTestDatabase, stopTestDatabase } from "../helpers/testDb";
 
 describe("M5: Security Hardening, CORS, OpenAPI & Concurrent ID Allocation", () => {
@@ -36,11 +37,12 @@ describe("M5: Security Hardening, CORS, OpenAPI & Concurrent ID Allocation", () 
     expect(evilCors.headers["x-powered-by"]).toBeUndefined();
     expect(evilCors.headers["x-content-type-options"]).toBe("nosniff");
 
-    // 3. Allowed origin receives exact origin + credentials header
+    // 3. Allowed configured origin receives exact origin + credentials header
+    const allowedOrigin = env.corsAllowedOriginsList[0] || "http://localhost:3000";
     const okCors = await request(app)
       .get("/health/live")
-      .set("Origin", "http://localhost:3000");
-    expect(okCors.headers["access-control-allow-origin"]).toBe("http://localhost:3000");
+      .set("Origin", allowedOrigin);
+    expect(okCors.headers["access-control-allow-origin"]).toBe(allowedOrigin);
     expect(okCors.headers["access-control-allow-credentials"]).toBe("true");
 
     // 4. Health readiness reveals only status without secrets

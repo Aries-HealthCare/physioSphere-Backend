@@ -1,4 +1,5 @@
-import { env } from "./env";
+import nodemailer, { type Transporter } from "nodemailer";
+import { env, type EnvConfig } from "./env";
 import { logger } from "../utils/logger";
 
 export type EmailTemplateKey =
@@ -33,9 +34,79 @@ export function clearSentEmails(): void {
   memoryOutbox.length = 0;
 }
 
+let smtpTransporter: Transporter | null = null;
+
+export function getSmtpTransporter(config: EnvConfig = env): Transporter {
+  if (smtpTransporter) {
+    return smtpTransporter;
+  }
+
+  smtpTransporter = nodemailer.createTransport({
+    host: config.SMTP_HOST || "smtp.hostinger.com",
+    port: config.SMTP_PORT,
+    secure: config.smtpSecure,
+    pool: true,
+    maxConnections: 5,
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    auth: {
+      user: config.SMTP_USER,
+      pass: config.SMTP_PASS,
+    },
+  });
+
+  return smtpTransporter;
+}
+
+export function closeSmtpTransporter(): void {
+  if (smtpTransporter) {
+    smtpTransporter.close();
+    smtpTransporter = null;
+  }
+}
+
+export async function sendSmtpEmail(
+  email: OutgoingEmail,
+  config: EnvConfig = env,
+  transporterOverride?: Pick<Transporter, "sendMail">
+): Promise<string | undefined> {
+  if (!config.SMTP_USER || !config.SMTP_PASS) {
+    throw new Error("Hostinger SMTP credentials (SMTP_USER / SMTP_PASS) are not configured.");
+  }
+
+  const transporter = transporterOverride ?? getSmtpTransporter(config);
+  const fromAddress = config.EMAIL_FROM || config.SMTP_USER;
+  const fromName = (config.SMTP_FROM_NAME || "PhysioSphere").replace(/"/g, "");
+
+  const info = await transporter.sendMail({
+    from: `"${fromName}" <${fromAddress}>`,
+    to: email.to,
+    subject: email.subject,
+    text: email.text,
+    html: email.html,
+  });
+
+  logger.info(
+    {
+      to: email.to,
+      subject: email.subject,
+      template: email.template,
+      messageId: info.messageId,
+    },
+    "Transactional email delivered via Hostinger SMTP"
+  );
+
+  return info.messageId;
+}
+
 export async function sendTransactionalEmail(email: OutgoingEmail): Promise<void> {
   if (env.NODE_ENV === "test" || env.EMAIL_PROVIDER === "memory") {
     memoryOutbox.push(email);
+    return;
+  }
+
+  if (env.EMAIL_PROVIDER === "smtp") {
+    await sendSmtpEmail(email, env);
     return;
   }
 
