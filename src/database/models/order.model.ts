@@ -1,0 +1,101 @@
+import mongoose, { Schema, type Document, type Types } from "mongoose";
+
+export interface IOrderLineSnapshot {
+  itemType: "package" | "service";
+  itemCode: string;
+  itemName: string;
+  quantity: number;
+  unitAmountMinorUnits: number;
+  taxRateBps: number;
+  examCategory: string | null;
+  mockCredits: number;
+  validityDays: number;
+}
+
+export interface IOrder extends Document {
+  orderNumber: string;
+  idempotencyKey: string | null;
+  studentUserId: Types.ObjectId;
+  studentId: string;
+  currency: "INR" | "USD";
+  items: IOrderLineSnapshot[];
+  subtotalMinorUnits: number;
+  discountMinorUnits: number;
+  taxMinorUnits: number;
+  totalMinorUnits: number;
+  couponCode: string | null;
+  gatewayProvider: "razorpay";
+  gatewayOrderId: string | null;
+  status:
+    | "created"
+    | "payment_pending"
+    | "paid"
+    | "failed"
+    | "cancelled"
+    | "partially_refunded"
+    | "refunded";
+  paidAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const orderLineSchema = new Schema<IOrderLineSnapshot>(
+  {
+    itemType: { type: String, enum: ["package", "service"], required: true },
+    itemCode: { type: String, required: true },
+    itemName: { type: String, required: true },
+    quantity: { type: Number, required: true, default: 1, min: 1 },
+    unitAmountMinorUnits: { type: Number, required: true, min: 0 },
+    taxRateBps: { type: Number, required: true, default: 0 },
+    examCategory: { type: String, default: null },
+    mockCredits: { type: Number, default: 0 },
+    validityDays: { type: Number, default: 30 },
+  },
+  { _id: false }
+);
+
+const orderSchema = new Schema<IOrder>(
+  {
+    orderNumber: { type: String, required: true, unique: true, trim: true },
+    idempotencyKey: { type: String, default: null },
+    studentUserId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
+    studentId: { type: String, required: true, trim: true, index: true },
+    currency: { type: String, enum: ["INR", "USD"], required: true },
+    items: { type: [orderLineSchema], required: true },
+    subtotalMinorUnits: { type: Number, required: true, min: 0 },
+    discountMinorUnits: { type: Number, required: true, default: 0, min: 0 },
+    taxMinorUnits: { type: Number, required: true, default: 0, min: 0 },
+    totalMinorUnits: { type: Number, required: true, min: 0 },
+    couponCode: { type: String, default: null },
+    gatewayProvider: { type: String, enum: ["razorpay"], default: "razorpay" },
+    gatewayOrderId: { type: String, default: null },
+    status: {
+      type: String,
+      enum: [
+        "created",
+        "payment_pending",
+        "paid",
+        "failed",
+        "cancelled",
+        "partially_refunded",
+        "refunded",
+      ],
+      required: true,
+      default: "created",
+      index: true,
+    },
+    paidAt: { type: Date, default: null },
+  },
+  {
+    collection: "orders",
+    timestamps: true,
+  }
+);
+
+orderSchema.index({ idempotencyKey: 1 }, { unique: true, sparse: true });
+orderSchema.index({ gatewayOrderId: 1 }, { unique: true, sparse: true });
+orderSchema.index({ status: 1, paidAt: -1 });
+
+export const OrderModel =
+  (mongoose.models.Order as mongoose.Model<IOrder>) ||
+  mongoose.model<IOrder>("Order", orderSchema);

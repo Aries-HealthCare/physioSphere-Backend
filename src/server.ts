@@ -5,6 +5,7 @@ import { env } from "./config/env";
 import { runMigrations } from "./database/migrations";
 import { seedBootstrapSuperAdmin, seedRoles } from "./database/seeds/seedCore";
 import { seedM2Data } from "./database/seeds/seedPathways";
+import { seedM3Data } from "./database/seeds/seedExams";
 import { logger } from "./utils/logger";
 
 let server: http.Server | null = null;
@@ -43,6 +44,7 @@ async function bootstrap(): Promise<void> {
   await runMigrations();
   await seedRoles();
   await seedM2Data();
+  await seedM3Data();
   await seedBootstrapSuperAdmin();
 
   const app = createApp();

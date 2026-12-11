@@ -22,6 +22,7 @@ function getS3Client(): S3Client | null {
     s3Client = new S3Client({
       region: storageConfig.region || "auto",
       endpoint: storageConfig.endpoint || undefined,
+      forcePathStyle: true,
       credentials: {
         accessKeyId: storageConfig.accessKeyId,
         secretAccessKey: storageConfig.secretAccessKey,

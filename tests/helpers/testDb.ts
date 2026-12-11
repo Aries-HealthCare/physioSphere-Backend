@@ -5,6 +5,7 @@ import { clearSentEmails } from "../../src/config/email";
 import { runMigrations } from "../../src/database/migrations";
 import { seedRoles } from "../../src/database/seeds/seedCore";
 import { seedM2Data } from "../../src/database/seeds/seedPathways";
+import { seedM3Data } from "../../src/database/seeds/seedExams";
 
 let replSet: MongoMemoryReplSet | null = null;
 
@@ -23,6 +24,7 @@ export async function startTestDatabase(): Promise<void> {
   await runMigrations();
   await seedRoles();
   await seedM2Data();
+  await seedM3Data();
 }
 
 const PRESERVED_SEED_COLLECTIONS = new Set([
@@ -33,6 +35,11 @@ const PRESERVED_SEED_COLLECTIONS = new Set([
   "pathway_templates",
   "sop_standards",
   "system_settings",
+  "packages",
+  "examination_profiles",
+  "clinical_cases",
+  "questions",
+  "examinations",
 ]);
 
 export async function resetTestDatabase(): Promise<void> {
