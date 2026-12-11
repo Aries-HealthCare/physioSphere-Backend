@@ -76,6 +76,9 @@ export function createApp() {
   });
 
   if (env.NODE_ENV !== "production" || env.ENABLE_SWAGGER_IN_PROD) {
+    app.get("/api/docs.json", (_req, res) => {
+      res.status(200).json(openApiSpec);
+    });
     app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(openApiSpec));
   }
 

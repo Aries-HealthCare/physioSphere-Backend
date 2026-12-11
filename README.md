@@ -1,39 +1,29 @@
 # PhysioSphere-Backend
 
-Independently deployable Node.js + TypeScript + Express + MongoDB Atlas backend powering the PhysioSphere international physiotherapy licensing, student management, examination, and commercial platform.
+Independently deployable Node.js + Express + TypeScript backend powering **PhysioSphere International Physiotherapy Licensing, Student Management, Payments, and CBT Examination Engine**, backed by **MongoDB Atlas** and **Backblaze B2** private object storage.
 
-## Architecture Highlights
-- **Runtime:** Node.js LTS (>=20), Express 4, TypeScript (`strict: true`)
-- **Database:** MongoDB Atlas via Mongoose (`physiosphere_development`, `physiosphere_staging`, `physiosphere_production`)
-- **Security:** Helmet, strict origin CORS with credentials, MongoDB operator sanitization, Zod request validation, bcrypt password hashing, JWT access tokens + HttpOnly refresh token rotation with reuse detection, AES-256-GCM encrypted TOTP MFA for privileged admins, 13-role granular RBAC, and audit logging.
-- **Health Checks:** `GET /health/live` and `GET /health/ready`
-- **API Docs:** `/api/docs` (OpenAPI 3.1 / Swagger UI; disabled in production unless `ENABLE_SWAGGER_IN_PROD=true`)
-
-## Local Setup
+## Quick Commands
 
 ```bash
-cp .env.example .env
-# Populate MONGODB_URI and secrets in .env
-npm ci
-npm run migrate
-npm run seed
-npm run dev
+npm ci --include=dev
+cp .env.example .env   # Fill secrets locally; never commit .env
+npm run typecheck      # tsc --noEmit
+npm run build          # tsc -p tsconfig.json -> dist/
+npm start              # node dist/server.js (binds 0.0.0.0:$PORT)
+npm test               # Vitest unit, integration & security suites (MongoMemoryReplSet)
+npm run migrate        # Run non-destructive schema index migrations 001–004
+npm run import:catalogue -- /path/to/Physiosphere\ assistance\ at\ various\ levels.xlsx
 ```
 
-## Scripts
-- `npm run dev` — Run with `tsx watch src/server.ts`
-- `npm run build` — Compile TypeScript to `dist/`
-- `npm start` — Run compiled production server `node dist/server.js`
-- `npm run typecheck` — Run `tsc --noEmit`
-- `npm test` — Run Vitest unit, integration, and security suites (`mongodb-memory-server`)
-- `npm run migrate` — Apply non-destructive versioned database index/schema migrations
-- `npm run seed` — Idempotently upsert all 13 RBAC roles (and optional bootstrap Super Admin)
-- `npm run import:catalogue -- --file ../Physiosphere\ assistance\ at\ various\ levels.xlsx` — Parse & validate the official service catalogue workbook
+## Documentation Suite
 
-## Render Deployment
-- **Build Command:** `npm ci --include=dev && npm run build`
-- **Start Command:** `npm start`
-- **Health Check Path:** `/health/ready`
-- If deploying directly from this standalone repository, use `render.yaml` at the repo root.
-- If deploying from a monorepo containing `PhysioSphere-Backend/` as a subfolder, set **Root Directory** to `PhysioSphere-Backend`.
-- Configure all secret environment variables (`MONGODB_URI`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `MFA_ENCRYPTION_KEY`, `CORS_ALLOWED_ORIGINS`, `EMAIL_API_KEY`, `RAZORPAY_*`, `STORAGE_*`) in the Render Dashboard.
+- [Deployment, Hosting Evaluation, Render, Vercel & Cloudflare Guide](./docs/DEPLOYMENT_AND_HOSTING.md)
+- [MongoDB Atlas Schema, Index & Backup Runbook](./docs/DATABASE_SCHEMA_AND_BACKUP.md)
+- [Official Examination Reference Verification Matrix](./docs/EXAMINATION_VERIFICATION_MATRIX.md)
+- [Security Audit, Production Checklist & Certification Matrix](./docs/SECURITY_AUDIT_AND_CERTIFICATION.md)
+
+## Health & API Docs Endpoints
+
+- `GET /health/live` — Liveness probe
+- `GET /health/ready` — Readiness probe verifying MongoDB connectivity
+- `GET /api/docs` & `GET /api/docs.json` — Swagger UI & OpenAPI 3.1 specification (disabled in production unless `ENABLE_SWAGGER_IN_PROD=true`)
