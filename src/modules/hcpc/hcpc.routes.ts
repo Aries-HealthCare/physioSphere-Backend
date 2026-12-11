@@ -303,6 +303,23 @@ hcpcRouter.get(
   }
 );
 
+hcpcRouter.get(
+  "/admin/list",
+  requireAuth,
+  requirePermissions("hcpc:review"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const mappings = await HcpcSopMappingModel.find()
+        .sort({ updatedAt: -1 })
+        .limit(100)
+        .lean();
+      sendSuccess(req, res, { mappings }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 hcpcRouter.patch(
   "/admin/:studentId/entries/:standardCode/review",
   requireAuth,

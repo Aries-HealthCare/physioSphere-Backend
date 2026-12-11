@@ -179,6 +179,36 @@ servicesRouter.get("/", async (req: Request, res: Response, next: NextFunction) 
   }
 });
 
+servicesRouter.get(
+  "/admin/all",
+  requireAuth,
+  requirePermissions("pricing:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const services = await ServiceItemModel.find()
+        .sort({ countryCode: 1, name: 1 })
+        .lean();
+      sendSuccess(req, res, { services }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+couponsRouter.get(
+  "/",
+  requireAuth,
+  requirePermissions("pricing:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const coupons = await CouponModel.find().sort({ createdAt: -1 }).lean();
+      sendSuccess(req, res, { coupons }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 couponsRouter.post(
   "/",
   requireAuth,

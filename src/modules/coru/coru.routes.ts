@@ -154,6 +154,19 @@ coruRouter.patch(
   }
 );
 
+coruRouter.get(
+  "/admin/list",
+  requirePermissions("documents:review"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const cases = await CoruCaseModel.find().sort({ updatedAt: -1 }).limit(100).lean();
+      sendSuccess(req, res, { cases }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 coruRouter.patch(
   "/admin/:studentId",
   requirePermissions("documents:review"),

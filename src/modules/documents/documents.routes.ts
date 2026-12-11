@@ -221,6 +221,24 @@ documentsRouter.get(
 );
 
 documentsRouter.get(
+  "/admin/all",
+  requirePermissions("documents:review"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const status = typeof req.query.status === "string" ? req.query.status : undefined;
+      const filter = status ? { status } : {};
+      const documents = await StudentDocumentModel.find(filter)
+        .sort({ updatedAt: -1 })
+        .limit(100)
+        .lean();
+      sendSuccess(req, res, { documents }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+documentsRouter.get(
   "/student/:studentId",
   requireSelfOrPermission("studentId", "documents:read_sensitive"),
   async (req: Request, res: Response, next: NextFunction) => {

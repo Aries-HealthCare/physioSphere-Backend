@@ -3,6 +3,7 @@ import { z } from "zod";
 import { EntitlementModel } from "../../database/models/entitlement.model";
 import { InvoiceModel } from "../../database/models/invoice.model";
 import { OrderModel } from "../../database/models/order.model";
+import { RefundModel } from "../../database/models/refund.model";
 import { requireAccountType, requireAuth } from "../../middleware/auth";
 import { requirePermissions } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
@@ -48,6 +49,19 @@ export const entitlementsRouter = Router();
 
 ordersRouter.use(requireAuth);
 
+ordersRouter.get(
+  "/admin/all",
+  requirePermissions("finance:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const orders = await OrderModel.find().sort({ createdAt: -1 }).limit(100).lean();
+      sendSuccess(req, res, { orders }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 ordersRouter.post(
   "/",
   requireAccountType("student"),
@@ -73,6 +87,19 @@ ordersRouter.get(
       const orders = await OrderModel.find({ studentUserId: req.auth!.userId })
         .sort({ createdAt: -1 })
         .lean();
+      sendSuccess(req, res, { orders }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+ordersRouter.get(
+  "/admin/all",
+  requirePermissions("finance:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const orders = await OrderModel.find().sort({ createdAt: -1 }).limit(100).lean();
       sendSuccess(req, res, { orders }, 200);
     } catch (err) {
       next(err);
@@ -138,6 +165,20 @@ paymentsRouter.post(
   }
 );
 
+refundsRouter.get(
+  "/admin/all",
+  requireAuth,
+  requirePermissions("finance:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const refunds = await RefundModel.find().sort({ processedAt: -1 }).limit(100).lean();
+      sendSuccess(req, res, { refunds }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 refundsRouter.post(
   "/",
   requireAuth,
@@ -150,6 +191,20 @@ refundsRouter.post(
         actorUserId: req.auth!.userId,
       });
       sendSuccess(req, res, { refund }, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+invoicesRouter.get(
+  "/admin/all",
+  requireAuth,
+  requirePermissions("finance:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const invoices = await InvoiceModel.find().sort({ issuedAt: -1 }).limit(100).lean();
+      sendSuccess(req, res, { invoices }, 200);
     } catch (err) {
       next(err);
     }
