@@ -240,5 +240,36 @@ describe("M4: Notifications, Support Isolation, CSV Reports & Durable MongoDB Jo
       .set("Authorization", `Bearer ${superAdminToken}`);
     expect(csvRes.status).toBe(200);
     expect(csvRes.text).toContain(`"'=SUM(1+1)"`);
+
+    // Email diagnostics & test-email endpoint (RBAC + execution)
+    const studentEmailStatus = await request(app)
+      .get("/api/v1/settings/email-status")
+      .set("Authorization", `Bearer ${student.token}`);
+    expect(studentEmailStatus.status).toBe(403);
+
+    const studentTestEmail = await request(app)
+      .post("/api/v1/settings/test-email")
+      .set("Authorization", `Bearer ${student.token}`)
+      .send({ to: "blocked@example.com" });
+    expect(studentTestEmail.status).toBe(403);
+
+    const adminEmailStatus = await request(app)
+      .get("/api/v1/settings/email-status")
+      .set("Authorization", `Bearer ${superAdminToken}`);
+    expect(adminEmailStatus.status).toBe(200);
+    expect(adminEmailStatus.body.data.email).toHaveProperty("provider");
+    expect(adminEmailStatus.body.data.email).toHaveProperty("smtpHost");
+
+    const beforeEmailsCount = getSentEmails().length;
+    const adminTestEmail = await request(app)
+      .post("/api/v1/settings/test-email")
+      .set("Authorization", `Bearer ${superAdminToken}`)
+      .send({ to: "diag@example.com" });
+    expect(adminTestEmail.status).toBe(200);
+    expect(adminTestEmail.body.data.delivered).toBe(true);
+    expect(adminTestEmail.body.data.to).toBe("diag@example.com");
+    const afterEmails = getSentEmails();
+    expect(afterEmails.length).toBe(beforeEmailsCount + 1);
+    expect(afterEmails[afterEmails.length - 1].to).toBe("diag@example.com");
   });
 });

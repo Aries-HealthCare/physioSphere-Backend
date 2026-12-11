@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { buildVerificationEmail, sendSmtpEmail } from "../../src/config/email";
+import {
+  buildVerificationEmail,
+  getEmailDiagnostics,
+  sendSmtpEmail,
+} from "../../src/config/email";
 import { parseEnv } from "../../src/config/env";
 
 describe("Hostinger SMTP email delivery", () => {
@@ -58,5 +62,44 @@ describe("Hostinger SMTP email delivery", () => {
         { sendMail: vi.fn() }
       )
     ).rejects.toThrow(/SMTP_USER/);
+  });
+
+  it("reports diagnostics without exposing secrets and flags provider/sender mismatches", () => {
+    const consoleDiag = getEmailDiagnostics(
+      parseEnv({
+        NODE_ENV: "development",
+        EMAIL_PROVIDER: "console",
+        SMTP_PASS: "super-secret-password",
+      })
+    );
+    expect(consoleDiag.provider).toBe("console");
+    expect(consoleDiag.warnings.some((w) => w.includes("console"))).toBe(true);
+    expect(JSON.stringify(consoleDiag)).not.toContain("super-secret-password");
+
+    const mismatchDiag = getEmailDiagnostics(
+      parseEnv({
+        NODE_ENV: "development",
+        EMAIL_PROVIDER: "smtp",
+        EMAIL_FROM: "noreply@physiosphere.in",
+        SMTP_USER: "support@physiosphere.in",
+        SMTP_PASS: "hostinger-pass",
+      })
+    );
+    expect(mismatchDiag.fromMatchesSmtpUser).toBe(false);
+    expect(mismatchDiag.warnings.some((w) => w.includes("EMAIL_FROM does not match SMTP_USER"))).toBe(
+      true
+    );
+
+    const healthyDiag = getEmailDiagnostics(
+      parseEnv({
+        NODE_ENV: "development",
+        EMAIL_PROVIDER: "smtp",
+        EMAIL_FROM: "support@physiosphere.in",
+        SMTP_USER: "support@physiosphere.in",
+        SMTP_PASS: "hostinger-pass",
+      })
+    );
+    expect(healthyDiag.fromMatchesSmtpUser).toBe(true);
+    expect(healthyDiag.warnings).toEqual([]);
   });
 });

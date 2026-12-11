@@ -99,15 +99,69 @@ export async function sendSmtpEmail(
   return info.messageId;
 }
 
-export async function sendTransactionalEmail(email: OutgoingEmail): Promise<void> {
+export interface EmailDeliveryResult {
+  provider: string;
+  messageId?: string;
+}
+
+export interface EmailDiagnostics {
+  provider: string;
+  smtpHost: string;
+  smtpPort: number;
+  smtpSecure: boolean;
+  smtpUserConfigured: boolean;
+  smtpPassConfigured: boolean;
+  emailFrom: string;
+  fromMatchesSmtpUser: boolean;
+  frontendUrl: string;
+  warnings: string[];
+}
+
+export function getEmailDiagnostics(config: EnvConfig = env): EmailDiagnostics {
+  const smtpUserConfigured = Boolean(config.SMTP_USER);
+  const smtpPassConfigured = Boolean(config.SMTP_PASS);
+  const fromMatchesSmtpUser =
+    Boolean(config.SMTP_USER) &&
+    config.EMAIL_FROM.trim().toLowerCase() === config.SMTP_USER.trim().toLowerCase();
+
+  const warnings: string[] = [];
+  if (config.EMAIL_PROVIDER === "console") {
+    warnings.push(
+      "EMAIL_PROVIDER is set to 'console'. Emails are logged to server stdout instead of being delivered."
+    );
+  }
+  if (config.EMAIL_PROVIDER === "smtp" && (!config.SMTP_USER || !config.SMTP_PASS)) {
+    warnings.push("SMTP_USER or SMTP_PASS is missing.");
+  }
+  if (config.EMAIL_PROVIDER === "smtp" && config.SMTP_USER && !fromMatchesSmtpUser) {
+    warnings.push(
+      "EMAIL_FROM does not match SMTP_USER. Hostinger SMTP requires EMAIL_FROM to match the authenticated SMTP_USER mailbox."
+    );
+  }
+
+  return {
+    provider: config.EMAIL_PROVIDER,
+    smtpHost: config.SMTP_HOST || "smtp.hostinger.com",
+    smtpPort: config.SMTP_PORT,
+    smtpSecure: config.smtpSecure,
+    smtpUserConfigured,
+    smtpPassConfigured,
+    emailFrom: config.EMAIL_FROM,
+    fromMatchesSmtpUser,
+    frontendUrl: config.FRONTEND_URL,
+    warnings,
+  };
+}
+
+export async function sendTransactionalEmail(email: OutgoingEmail): Promise<EmailDeliveryResult> {
   if (env.NODE_ENV === "test" || env.EMAIL_PROVIDER === "memory") {
     memoryOutbox.push(email);
-    return;
+    return { provider: "memory" };
   }
 
   if (env.EMAIL_PROVIDER === "smtp") {
-    await sendSmtpEmail(email, env);
-    return;
+    const messageId = await sendSmtpEmail(email, env);
+    return { provider: "smtp", messageId };
   }
 
   if (env.EMAIL_PROVIDER === "resend" && env.EMAIL_API_KEY) {
@@ -131,7 +185,7 @@ export async function sendTransactionalEmail(email: OutgoingEmail): Promise<void
       logger.error({ status: response.status, errorText }, "Resend email delivery failed");
       throw new Error("Failed to send transactional email via Resend.");
     }
-    return;
+    return { provider: "resend" };
   }
 
   logger.info(
@@ -142,6 +196,7 @@ export async function sendTransactionalEmail(email: OutgoingEmail): Promise<void
     },
     "Transactional email logged (console provider)"
   );
+  return { provider: "console" };
 }
 
 export function buildVerificationEmail(params: {
