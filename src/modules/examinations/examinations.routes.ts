@@ -18,6 +18,20 @@ import { validate } from "../../middleware/validate";
 import { BadRequestError, NotFoundError, ValidationAppError } from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
 
+const topicPracticeSetSchema = z.object({
+  examCategory: z.enum(EXAM_CATEGORIES).optional(),
+  subject: z.string().trim().optional(),
+  topic: z.string().trim().optional(),
+  clinicalSystem: z.string().trim().optional(),
+  difficulty: z.enum(["easy", "moderate", "hard"]).optional(),
+  limit: z.coerce.number().int().min(1).max(30).default(10),
+});
+
+const topicPracticeCheckSchema = z.object({
+  questionCode: z.string().trim().min(2).max(60),
+  selectedOptionKey: z.string().trim().min(1).max(5),
+});
+
 const createExamSchema = z.object({
   examCode: z.string().trim().min(3).max(60),
   title: z.string().trim().min(3).max(200),
@@ -130,6 +144,131 @@ examinationsRouter.get(
         .sort({ examCategory: 1 })
         .lean();
       sendSuccess(req, res, { profiles }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+examinationsRouter.get(
+  "/topics/summary",
+  requireAuth,
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const matchFilter: Record<string, unknown> = { approvalStatus: "approved" };
+      if (typeof req.query.examCategory === "string" && req.query.examCategory.trim()) {
+        matchFilter.examCategories = req.query.examCategory.trim().toUpperCase();
+      }
+
+      const aggregated = await QuestionModel.aggregate([
+        { $match: matchFilter },
+        {
+          $group: {
+            _id: {
+              subject: "$subject",
+              topic: "$topic",
+              clinicalSystem: "$clinicalSystem",
+            },
+            questionCount: { $sum: 1 },
+            easyCount: { $sum: { $cond: [{ $eq: ["$difficulty", "easy"] }, 1, 0] } },
+            moderateCount: { $sum: { $cond: [{ $eq: ["$difficulty", "moderate"] }, 1, 0] } },
+            hardCount: { $sum: { $cond: [{ $eq: ["$difficulty", "hard"] }, 1, 0] } },
+            examCategories: { $addToSet: "$examCategories" },
+          },
+        },
+        { $sort: { "_id.subject": 1, "_id.topic": 1 } },
+      ]);
+
+      const topics = aggregated.map((row) => ({
+        subject: row._id.subject,
+        topic: row._id.topic,
+        clinicalSystem: row._id.clinicalSystem,
+        questionCount: row.questionCount,
+        difficulties: {
+          easy: row.easyCount,
+          moderate: row.moderateCount,
+          hard: row.hardCount,
+        },
+        examCategories: Array.from(
+          new Set((row.examCategories as string[][]).flat())
+        ),
+      }));
+
+      sendSuccess(req, res, { topics }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+examinationsRouter.post(
+  "/topics/practice-set",
+  requireAuth,
+  validate({ body: topicPracticeSetSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { examCategory, subject, topic, clinicalSystem, difficulty, limit } =
+        req.body as z.infer<typeof topicPracticeSetSchema>;
+
+      const filter: Record<string, unknown> = { approvalStatus: "approved" };
+      if (examCategory) filter.examCategories = examCategory;
+      if (subject) filter.subject = subject;
+      if (topic) filter.topic = topic;
+      if (clinicalSystem) filter.clinicalSystem = clinicalSystem;
+      if (difficulty) filter.difficulty = difficulty;
+
+      const totalAvailable = await QuestionModel.countDocuments(filter);
+      const questions = await QuestionModel.find(filter)
+        .select(
+          "questionCode examCategories countryCode subject topic subtopic clinicalSystem competency difficulty cognitiveLevel questionType clinicalCaseId questionText options mediaUrls blueprintTag"
+        )
+        .limit(limit)
+        .lean();
+
+      sendSuccess(req, res, { questions, totalAvailable }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+examinationsRouter.post(
+  "/topics/practice-check",
+  requireAuth,
+  validate({ body: topicPracticeCheckSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { questionCode, selectedOptionKey } = req.body as z.infer<
+        typeof topicPracticeCheckSchema
+      >;
+
+      const question = await QuestionModel.findOne({
+        questionCode: questionCode.toUpperCase(),
+        approvalStatus: "approved",
+      }).lean();
+
+      if (!question) {
+        next(NotFoundError("QUESTION_NOT_FOUND", "Approved practice question not found."));
+        return;
+      }
+
+      const isCorrect =
+        question.correctOptionKey.trim().toUpperCase() === selectedOptionKey.trim().toUpperCase();
+
+      sendSuccess(
+        req,
+        res,
+        {
+          questionCode: question.questionCode,
+          selectedOptionKey,
+          isCorrect,
+          correctOptionKey: question.correctOptionKey,
+          correctRationale: question.correctRationale,
+          distractorExplanations: question.distractorExplanations || {},
+          clinicalReferences: question.clinicalReferences || [],
+        },
+        200
+      );
     } catch (err) {
       next(err);
     }

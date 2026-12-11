@@ -52,6 +52,9 @@ export interface IStudentProfile extends Document {
   academicVerificationStatus: VerificationStatusValue;
   registrationVerificationStatus: VerificationStatusValue;
   academicProfile: IStudentAcademicProfile | null;
+  shortlistedCountries: DestinationCountryCode[];
+  bookmarkedQuestionCodes: string[];
+  targetExamDate: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -220,6 +223,19 @@ const studentProfileSchema = new Schema<IStudentProfile>(
         englishTest: { type: String, default: null },
         englishScore: { type: String, default: null },
       },
+      default: null,
+    },
+    shortlistedCountries: {
+      type: [String],
+      enum: [...DESTINATION_COUNTRIES],
+      default: [],
+    },
+    bookmarkedQuestionCodes: {
+      type: [String],
+      default: [],
+    },
+    targetExamDate: {
+      type: Date,
       default: null,
     },
   },

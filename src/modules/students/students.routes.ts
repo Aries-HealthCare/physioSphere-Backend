@@ -10,6 +10,7 @@ import {
   type DestinationCountryCode,
 } from "../../constants/destinations";
 import { recordAuditLog } from "../../database/models/auditLog.model";
+import { QuestionModel } from "../../database/models/question.model";
 import { StudentDocumentModel } from "../../database/models/studentDocument.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
 import { requireAccountType, requireAuth } from "../../middleware/auth";
@@ -19,6 +20,7 @@ import { NotFoundError, ValidationAppError } from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
 import { generateOpaqueToken } from "../../utils/tokens";
 import { instantiateStudentPathway } from "../pathways/pathways.service";
+import { getStudentDashboardSummary } from "./studentDashboard.service";
 
 const updateProfileSchema = z.object({
   fullName: z.string().trim().min(2).max(120).optional(),
@@ -40,11 +42,36 @@ const updateProfileSchema = z.object({
     .optional()
     .nullable(),
   marketingConsent: z.boolean().optional(),
+  targetState: z.string().trim().max(80).optional().nullable(),
+  targetExamDate: z.union([z.coerce.date(), z.null()]).optional(),
+  academicProfile: z
+    .object({
+      qualification: z.string().trim().max(150).nullable().optional(),
+      university: z.string().trim().max(200).nullable().optional(),
+      college: z.string().trim().max(200).nullable().optional(),
+      graduationYear: z.coerce.number().int().min(1970).max(2035).nullable().optional(),
+      internshipStatus: z.string().trim().max(120).nullable().optional(),
+      experienceYears: z.string().trim().max(80).nullable().optional(),
+      registrationNumber: z.string().trim().max(120).nullable().optional(),
+      englishTest: z.string().trim().max(80).nullable().optional(),
+      englishScore: z.string().trim().max(60).nullable().optional(),
+    })
+    .optional(),
 });
 
 const selectDestinationSchema = z.object({
   targetCountryCode: z.enum(DESTINATION_COUNTRIES),
   targetAuthorityCode: z.enum(UAE_AUTHORITIES).optional().nullable(),
+  targetState: z.string().trim().max(80).optional().nullable(),
+});
+
+const updateShortlistSchema = z.object({
+  countryCodes: z.array(z.enum(DESTINATION_COUNTRIES)).max(6),
+});
+
+const toggleBookmarkSchema = z.object({
+  questionCode: z.string().trim().min(2).max(60),
+  action: z.enum(["add", "remove", "toggle"]).default("toggle"),
 });
 
 export const studentsRouter = Router();
@@ -190,13 +217,153 @@ studentsRouter.post(
   }
 );
 
+studentsRouter.get(
+  "/me/dashboard-summary",
+  requireAccountType("student"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const summary = await getStudentDashboardSummary(req.auth!.userId);
+      sendSuccess(req, res, { summary }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+studentsRouter.patch(
+  "/me/shortlist",
+  requireAccountType("student"),
+  validate({ body: updateShortlistSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { countryCodes } = req.body as z.infer<typeof updateShortlistSchema>;
+      const uniqueCodes = Array.from(new Set(countryCodes));
+      const updated = await StudentProfileModel.findOneAndUpdate(
+        { userId: req.auth!.userId },
+        { $set: { shortlistedCountries: uniqueCodes } },
+        { new: true }
+      ).lean();
+
+      if (!updated) {
+        next(NotFoundError("STUDENT_PROFILE_NOT_FOUND", "Student profile not found."));
+        return;
+      }
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "student",
+        action: "SHORTLIST_UPDATED",
+        resourceType: "student",
+        resourceId: updated.studentId,
+        requestId: req.requestId,
+        metadata: { shortlistedCountries: uniqueCodes },
+      });
+
+      sendSuccess(req, res, { shortlistedCountries: updated.shortlistedCountries }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+studentsRouter.get(
+  "/me/bookmarks",
+  requireAccountType("student"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const profile = await StudentProfileModel.findOne({ userId: req.auth!.userId })
+        .select("bookmarkedQuestionCodes studentId")
+        .lean();
+      if (!profile) {
+        next(NotFoundError("STUDENT_PROFILE_NOT_FOUND", "Student profile not found."));
+        return;
+      }
+
+      const codes = profile.bookmarkedQuestionCodes || [];
+      const questions =
+        codes.length > 0
+          ? await QuestionModel.find({
+              questionCode: { $in: codes },
+              approvalStatus: "approved",
+            })
+              .select("questionCode examCategories countryCode subject topic clinicalSystem difficulty questionText options")
+              .lean()
+          : [];
+
+      sendSuccess(
+        req,
+        res,
+        {
+          bookmarkedQuestionCodes: codes,
+          questions,
+        },
+        200
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+studentsRouter.post(
+  "/me/bookmarks",
+  requireAccountType("student"),
+  validate({ body: toggleBookmarkSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { questionCode, action } = req.body as z.infer<typeof toggleBookmarkSchema>;
+      const normalizedCode = questionCode.toUpperCase();
+
+      const profile = await StudentProfileModel.findOne({ userId: req.auth!.userId });
+      if (!profile) {
+        next(NotFoundError("STUDENT_PROFILE_NOT_FOUND", "Student profile not found."));
+        return;
+      }
+
+      const current = new Set(profile.bookmarkedQuestionCodes || []);
+      let bookmarked: boolean;
+      if (action === "add") {
+        current.add(normalizedCode);
+        bookmarked = true;
+      } else if (action === "remove") {
+        current.delete(normalizedCode);
+        bookmarked = false;
+      } else {
+        if (current.has(normalizedCode)) {
+          current.delete(normalizedCode);
+          bookmarked = false;
+        } else {
+          current.add(normalizedCode);
+          bookmarked = true;
+        }
+      }
+
+      profile.bookmarkedQuestionCodes = Array.from(current);
+      await profile.save();
+
+      sendSuccess(
+        req,
+        res,
+        {
+          bookmarkedQuestionCodes: profile.bookmarkedQuestionCodes,
+          bookmarked,
+          questionCode: normalizedCode,
+        },
+        200
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 studentsRouter.post(
   "/me/destination",
   requireAccountType("student"),
   validate({ body: selectDestinationSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { targetCountryCode, targetAuthorityCode } = req.body as z.infer<
+      const { targetCountryCode, targetAuthorityCode, targetState } = req.body as z.infer<
         typeof selectDestinationSchema
       >;
 
@@ -231,6 +398,7 @@ studentsRouter.post(
             targetCountryCode,
             targetAuthorityCode: resolvedAuthority,
             targetExamCode: resolvedExam,
+            targetState: targetCountryCode === "US" ? targetState || null : null,
           },
         },
         { new: true }

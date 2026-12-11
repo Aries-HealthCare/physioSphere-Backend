@@ -10,6 +10,7 @@ import { requirePermissions } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
 import { ConflictError, NotFoundError } from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
+import { parseMoodleGift, parseMoodleXml } from "./moodleImport";
 
 const createClinicalCaseSchema = z.object({
   caseCode: z.string().trim().min(3).max(60),
@@ -64,6 +65,19 @@ const approveQuestionSchema = z.object({
 
 const bulkImportSchema = z.object({
   questions: z.array(createQuestionSchema).min(1).max(200),
+});
+
+const moodleImportSchema = z.object({
+  format: z.enum(["moodle_xml", "moodle_gift"]),
+  content: z.string().trim().min(10).max(1_500_000),
+  examCategories: z.array(z.enum(EXAM_CATEGORIES)).min(1),
+  countryCode: z.string().trim().min(2).max(5).default("US"),
+  subject: z.string().trim().min(2).max(120).default("Physiotherapy"),
+  topic: z.string().trim().min(2).max(160).default("General Clinical Practice"),
+  clinicalSystem: z.string().trim().min(2).max(120).default("Musculoskeletal"),
+  difficulty: z.enum(["easy", "moderate", "hard"]).optional(),
+  codePrefix: z.string().trim().min(2).max(20).optional(),
+  dryRun: z.boolean().default(false),
 });
 
 function computeContentHash(questionText: string, options: { key: string; text: string }[]): string {
@@ -238,6 +252,156 @@ questionBankRouter.post(
       }
 
       sendSuccess(req, res, { imported, skippedDuplicates }, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+questionBankRouter.post(
+  "/import/moodle",
+  requirePermissions("questions:write"),
+  validate({ body: moodleImportSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const {
+        format,
+        content,
+        examCategories,
+        countryCode,
+        subject,
+        topic,
+        clinicalSystem,
+        difficulty,
+        codePrefix,
+        dryRun,
+      } = req.body as z.infer<typeof moodleImportSchema>;
+
+      const parsed =
+        format === "moodle_xml"
+          ? parseMoodleXml(content, {
+              examCategories,
+              countryCode,
+              subject,
+              topic,
+              clinicalSystem,
+              difficulty,
+              codePrefix,
+            })
+          : parseMoodleGift(content, {
+              examCategories,
+              countryCode,
+              subject,
+              topic,
+              clinicalSystem,
+              difficulty,
+              codePrefix,
+            });
+
+      const imported: {
+        questionCode: string;
+        subject: string;
+        topic: string;
+        approvalStatus: string;
+        warnings: string[];
+      }[] = [];
+      const skippedDuplicates: { questionCode: string; existingCode: string }[] = [];
+
+      for (const item of parsed.questions) {
+        const contentHash = computeContentHash(item.questionText, item.options);
+        const dup = await QuestionModel.findOne({ contentHash })
+          .select("questionCode")
+          .lean();
+        if (dup) {
+          skippedDuplicates.push({
+            questionCode: item.questionCode,
+            existingCode: dup.questionCode,
+          });
+          continue;
+        }
+
+        let finalCode = item.questionCode.toUpperCase();
+        const codeTaken = await QuestionModel.exists({ questionCode: finalCode });
+        if (codeTaken) {
+          finalCode = `${finalCode.slice(0, 48)}-${crypto
+            .randomBytes(2)
+            .toString("hex")
+            .toUpperCase()}`;
+        }
+
+        if (!dryRun) {
+          await QuestionModel.create({
+            questionCode: finalCode,
+            examCategories: item.examCategories,
+            countryCode: item.countryCode,
+            subject: item.subject,
+            topic: item.topic,
+            subtopic: item.subtopic,
+            clinicalSystem: item.clinicalSystem,
+            competency: item.competency,
+            difficulty: item.difficulty,
+            cognitiveLevel: item.cognitiveLevel,
+            questionType: item.questionType,
+            questionText: item.questionText,
+            options: item.options,
+            correctOptionKey: item.correctOptionKey,
+            correctRationale: item.correctRationale,
+            distractorExplanations: item.distractorExplanations,
+            clinicalReferences: item.clinicalReferences,
+            mediaUrls: item.mediaUrls,
+            isAiDraft: false,
+            blueprintTag: item.blueprintTag,
+            authorId: req.auth!.userId,
+            approvalStatus: "draft",
+            contentHash,
+          });
+        }
+
+        imported.push({
+          questionCode: finalCode,
+          subject: item.subject,
+          topic: item.topic,
+          approvalStatus: "draft",
+          warnings: item.warnings,
+        });
+      }
+
+      if (!dryRun && imported.length > 0) {
+        await recordAuditLog({
+          actorUserId: req.auth!.userId,
+          actorAccountType: "admin",
+          action: "MOODLE_QUESTIONS_IMPORTED",
+          resourceType: "question_bank",
+          resourceId: format,
+          requestId: req.requestId,
+          metadata: {
+            format,
+            importedCount: imported.length,
+            duplicateCount: skippedDuplicates.length,
+            errorCount: parsed.errors.length,
+            importedCodes: imported.map((i) => i.questionCode),
+          },
+        });
+      }
+
+      sendSuccess(
+        req,
+        res,
+        {
+          dryRun,
+          format,
+          summary: {
+            totalParsed: parsed.questions.length,
+            importedCount: imported.length,
+            duplicateCount: skippedDuplicates.length,
+            errorCount: parsed.errors.length,
+          },
+          imported,
+          skippedDuplicates,
+          errors: parsed.errors,
+        },
+        dryRun ? 200 : 201
+      );
     } catch (err) {
       next(err);
     }
