@@ -1,4 +1,5 @@
 import { CoachingProgrammeModel } from "../models/coachingProgramme.model";
+import { StudentTagModel } from "../models/studentTag.model";
 import { SystemSettingModel } from "../models/systemSetting.model";
 import { logger } from "../../utils/logger";
 
@@ -83,5 +84,30 @@ export async function seedM4Data(): Promise<void> {
     );
   }
 
-  logger.info("M4 operational settings and coaching programmes verified");
+  const defaultTags = [
+    { name: "New Registration", slug: "new-registration", color: "#38BDF8", description: "Recently registered student awaiting initial onboarding." },
+    { name: "Destination Undecided", slug: "destination-undecided", color: "#D97706", description: "Student has not finalised target licensing country." },
+    { name: "NPTE Aspirant", slug: "npte-aspirant", color: "#163D73", description: "Preparing for US FSBPT NPTE physiotherapy licensure." },
+    { name: "CPTE Aspirant", slug: "cpte-aspirant", color: "#163D73", description: "Preparing for Canada CAPR CPTE written assessment." },
+    { name: "APC Aspirant", slug: "apc-aspirant", color: "#163D73", description: "Preparing for Australian Physiotherapy Council written exam." },
+    { name: "DHA Aspirant", slug: "dha-aspirant", color: "#0B1C35", description: "Targeting Dubai Health Authority licensing." },
+    { name: "DOH Aspirant", slug: "doh-aspirant", color: "#0B1C35", description: "Targeting Abu Dhabi Department of Health licensing." },
+    { name: "MOHAP Aspirant", slug: "mohap-aspirant", color: "#0B1C35", description: "Targeting UAE Ministry of Health & Prevention." },
+    { name: "HCPC Applicant", slug: "hcpc-applicant", color: "#059669", description: "UK HCPC Standards of Proficiency international applicant." },
+    { name: "CORU Applicant", slug: "coru-applicant", color: "#059669", description: "Ireland CORU recognition and registration applicant." },
+    { name: "Documentation Pending", slug: "documentation-pending", color: "#D97706", description: "Required licensing documents pending upload or review." },
+    { name: "Consultation Required", slug: "consultation-required", color: "#0284C7", description: "Counsellor consultation needed for eligibility guidance." },
+    { name: "Exam Approaching", slug: "exam-approaching", color: "#DC2626", description: "Upcoming scheduled mock or licensing examination." },
+    { name: "Premium Member", slug: "premium-member", color: "#D4AF37", description: "Active paid package or comprehensive journey client." },
+  ];
+
+  for (const tag of defaultTags) {
+    await StudentTagModel.updateOne(
+      { slug: tag.slug },
+      { $setOnInsert: tag },
+      { upsert: true }
+    );
+  }
+
+  logger.info("M4 operational settings, tags, and coaching programmes verified");
 }

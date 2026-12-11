@@ -1,10 +1,12 @@
 import mongoose from "mongoose";
 import { AppointmentModel } from "../../database/models/appointment.model";
+import { BackgroundJobModel } from "../../database/models/backgroundJob.model";
 import { ConsultationRequestModel } from "../../database/models/consultationRequest.model";
 import { EntitlementModel } from "../../database/models/entitlement.model";
 import { ExaminationAttemptModel } from "../../database/models/examinationAttempt.model";
 import { ExaminationResultModel } from "../../database/models/examinationResult.model";
 import { InternalNoteModel } from "../../database/models/internalNote.model";
+import { InterventionTaskModel } from "../../database/models/interventionTask.model";
 import { MentorAssignmentModel } from "../../database/models/mentorAssignment.model";
 import { NotificationModel } from "../../database/models/notification.model";
 import { OrderModel } from "../../database/models/order.model";
@@ -54,21 +56,168 @@ function getMonthBoundsUtc(monthStr?: string): {
   return { year, monthIndex, start, end, monthKey };
 }
 
-export async function getAdminOverviewKpis(permissions: string[]) {
+export type OverviewDateRange =
+  | "today"
+  | "yesterday"
+  | "7d"
+  | "30d"
+  | "this_month"
+  | "prev_month"
+  | "this_quarter"
+  | "this_year"
+  | "all"
+  | "custom";
+
+function resolveDateWindow(params?: {
+  range?: OverviewDateRange;
+  from?: string;
+  to?: string;
+}): { range: OverviewDateRange; fromDate: Date | null; toDate: Date | null } {
+  const range = params?.range ?? "30d";
+  const now = new Date();
+  const startOfToday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+
+  switch (range) {
+    case "today":
+      return { range, fromDate: startOfToday, toDate: now };
+    case "yesterday": {
+      const yStart = new Date(startOfToday.getTime() - 86_400_000);
+      return { range, fromDate: yStart, toDate: startOfToday };
+    }
+    case "7d":
+      return { range, fromDate: new Date(now.getTime() - 7 * 86_400_000), toDate: now };
+    case "30d":
+      return { range, fromDate: new Date(now.getTime() - 30 * 86_400_000), toDate: now };
+    case "this_month":
+      return {
+        range,
+        fromDate: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)),
+        toDate: now,
+      };
+    case "prev_month":
+      return {
+        range,
+        fromDate: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)),
+        toDate: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)),
+      };
+    case "this_quarter": {
+      const qMonth = Math.floor(now.getUTCMonth() / 3) * 3;
+      return {
+        range,
+        fromDate: new Date(Date.UTC(now.getUTCFullYear(), qMonth, 1)),
+        toDate: now,
+      };
+    }
+    case "this_year":
+      return {
+        range,
+        fromDate: new Date(Date.UTC(now.getUTCFullYear(), 0, 1)),
+        toDate: now,
+      };
+    case "custom": {
+      const parsedFrom = params?.from ? new Date(params.from) : null;
+      const parsedTo = params?.to ? new Date(params.to) : null;
+      return {
+        range,
+        fromDate: parsedFrom && !Number.isNaN(parsedFrom.getTime()) ? parsedFrom : null,
+        toDate: parsedTo && !Number.isNaN(parsedTo.getTime()) ? parsedTo : now,
+      };
+    }
+    default:
+      return { range: "all", fromDate: null, toDate: null };
+  }
+}
+
+export async function getAdminCounters() {
+  const [
+    unverifiedStudents,
+    pendingDocuments,
+    openTickets,
+    pendingConsultations,
+    activeInterventions,
+    deadLetterJobs,
+  ] = await Promise.all([
+    UserModel.countDocuments({ accountType: "student", emailVerified: false }),
+    StudentDocumentModel.countDocuments({
+      status: { $in: ["uploaded", "pending_scan", "under_review"] },
+    }),
+    SupportTicketModel.countDocuments({
+      status: { $in: ["open", "in_progress", "waiting_on_student"] },
+    }),
+    ConsultationRequestModel.countDocuments({
+      status: { $in: ["submitted", "assigned", "scheduled"] },
+    }),
+    InterventionTaskModel.countDocuments({ status: { $in: ["open", "in_progress"] } }),
+    BackgroundJobModel.countDocuments({ status: "dead_letter" }),
+  ]);
+
+  return {
+    unverifiedStudents,
+    pendingDocuments,
+    openTickets,
+    pendingConsultations,
+    activeInterventions,
+    deadLetterJobs,
+  };
+}
+
+export async function getAdminOverviewKpis(
+  permissions: string[],
+  filters?: {
+    range?: OverviewDateRange;
+    from?: string;
+    to?: string;
+    countryCode?: string;
+    examCategory?: string;
+  }
+) {
+  const { range, fromDate, toDate } = resolveDateWindow(filters);
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
   const canReadFinance =
     hasPermission(permissions, "*") ||
     hasPermission(permissions, "analytics:revenue") ||
     hasPermission(permissions, "finance:read");
 
+  const profileFilter: Record<string, unknown> = {};
+  if (filters?.countryCode) {
+    profileFilter.targetCountryCode =
+      filters.countryCode === "UNDECIDED" ? null : filters.countryCode;
+  }
+  const matchedProfileUsers =
+    filters?.countryCode
+      ? await StudentProfileModel.find(profileFilter).select("userId").lean()
+      : null;
+  const scopedUserIds = matchedProfileUsers ? matchedProfileUsers.map((p) => p.userId) : null;
+
+  const userDateFilter: Record<string, unknown> = { accountType: "student" };
+  if (scopedUserIds) userDateFilter._id = { $in: scopedUserIds };
+  const rangeUserFilter = { ...userDateFilter };
+  if (fromDate || toDate) {
+    rangeUserFilter.createdAt = {
+      ...(fromDate ? { $gte: fromDate } : {}),
+      ...(toDate ? { $lte: toDate } : {}),
+    };
+  }
+
+  const attemptFilter: Record<string, unknown> = {};
+  if (filters?.examCategory) attemptFilter.examCategory = filters.examCategory;
+  if (scopedUserIds) attemptFilter.studentUserId = { $in: scopedUserIds };
+
+  const resultFilter: Record<string, unknown> = {};
+  if (filters?.examCategory) resultFilter.examCategory = filters.examCategory;
+  if (scopedUserIds) resultFilter.studentUserId = { $in: scopedUserIds };
+
   const [
     totalStudents,
-    newRegistrations7d,
+    newRegistrationsInRange,
     verifiedStudents,
     decidedStudents,
     undecidedStudents,
     countryDistribution,
     pendingDocuments,
+    correctionDocuments,
+    pendingProfileVerifications,
+    pendingAcademicVerifications,
     attemptsStarted,
     attemptsCompleted,
     attemptsExpired,
@@ -76,23 +225,43 @@ export async function getAdminOverviewKpis(permissions: string[]) {
     readinessDistribution,
     openTickets,
     pendingConsultations,
+    activeInterventions,
+    deadLetterJobs,
     paidOrdersCount,
+    activePathwaysCount,
+    pathwayStagesAgg,
+    registrationTrendAgg,
   ] = await Promise.all([
-    UserModel.countDocuments({ accountType: "student" }),
-    UserModel.countDocuments({ accountType: "student", createdAt: { $gte: sevenDaysAgo } }),
-    UserModel.countDocuments({ accountType: "student", emailVerified: true }),
-    StudentProfileModel.countDocuments({ destinationDecision: "decided" }),
-    StudentProfileModel.countDocuments({ destinationDecision: "not_decided" }),
+    UserModel.countDocuments(userDateFilter),
+    UserModel.countDocuments(
+      fromDate || toDate
+        ? rangeUserFilter
+        : { ...userDateFilter, createdAt: { $gte: sevenDaysAgo } }
+    ),
+    UserModel.countDocuments({ ...userDateFilter, emailVerified: true }),
+    StudentProfileModel.countDocuments({ ...profileFilter, destinationDecision: "decided" }),
+    StudentProfileModel.countDocuments({ ...profileFilter, destinationDecision: "not_decided" }),
     StudentProfileModel.aggregate<{ _id: string | null; count: number }>([
+      { $match: profileFilter },
       { $group: { _id: "$targetCountryCode", count: { $sum: 1 } } },
     ]),
     StudentDocumentModel.countDocuments({
       status: { $in: ["uploaded", "pending_scan", "under_review"] },
     }),
-    ExaminationAttemptModel.countDocuments(),
-    ExaminationAttemptModel.countDocuments({ status: "submitted" }),
-    ExaminationAttemptModel.countDocuments({ status: "timed_out" }),
+    StudentDocumentModel.countDocuments({ status: "correction_required" }),
+    StudentProfileModel.countDocuments({
+      ...profileFilter,
+      profileVerificationStatus: "pending",
+    }),
+    StudentProfileModel.countDocuments({
+      ...profileFilter,
+      academicVerificationStatus: "pending",
+    }),
+    ExaminationAttemptModel.countDocuments(attemptFilter),
+    ExaminationAttemptModel.countDocuments({ ...attemptFilter, status: "submitted" }),
+    ExaminationAttemptModel.countDocuments({ ...attemptFilter, status: "timed_out" }),
     ExaminationResultModel.aggregate<{ avgPercent: number; avgDurationSec: number }>([
+      { $match: resultFilter },
       {
         $group: {
           _id: null,
@@ -110,12 +279,45 @@ export async function getAdminOverviewKpis(permissions: string[]) {
     ConsultationRequestModel.countDocuments({
       status: { $in: ["submitted", "assigned", "scheduled"] },
     }),
+    InterventionTaskModel.countDocuments({ status: { $in: ["open", "in_progress"] } }),
+    BackgroundJobModel.countDocuments({ status: "dead_letter" }),
     OrderModel.distinct("studentUserId", { status: { $in: ["paid", "partially_refunded"] } }),
+    StudentPathwayModel.countDocuments({ status: "active" }),
+    StudentPathwayModel.aggregate<{ _id: string; count: number }>([
+      { $unwind: "$stages" },
+      { $group: { _id: "$stages.status", count: { $sum: 1 } } },
+    ]),
+    UserModel.aggregate<{ _id: string; count: number }>([
+      {
+        $match: {
+          accountType: "student",
+          createdAt: { $gte: new Date(Date.now() - 30 * 86_400_000) },
+        },
+      },
+      {
+        $group: {
+          _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } },
+          count: { $sum: 1 },
+        },
+      },
+      { $sort: { _id: 1 } },
+    ]),
   ]);
 
   let financialSummary: Record<string, unknown> | null = null;
+  let revenueTrend: { month: string; grossInrMinorUnits: number }[] = [];
+  let servicePerformance: { itemCode: string; inrMinorUnits: number }[] = [];
+  let recentPayments: unknown[] = [];
+
   if (canReadFinance) {
-    const rev = await getRevenueCommandCentreData();
+    const [rev, latestPays] = await Promise.all([
+      getRevenueCommandCentreData(),
+      PaymentModel.find()
+        .sort({ createdAt: -1 })
+        .limit(8)
+        .select("orderId studentId amountMinorUnits currency gatewayPaymentId status capturedAt createdAt")
+        .lean(),
+    ]);
     financialSummary = {
       monthlyTargetInrMinorUnits: rev.monthlyTargetInrMinorUnits,
       actualGrossCollectionsInrMinorUnits: rev.actualGrossCollectionsInrMinorUnits,
@@ -124,19 +326,34 @@ export async function getAdminOverviewKpis(permissions: string[]) {
       netCollectionsInrMinorUnits: rev.netCollectionsInrMinorUnits,
       refundsInrMinorUnits: rev.refundsInrMinorUnits,
       targetAchievementPercent: rev.targetAchievementPercent,
+      averageOrderValueMinorUnits: rev.averageOrderValueMinorUnits,
+      registrationToPurchaseConversionPercent: rev.registrationToPurchaseConversionPercent,
     };
+    revenueTrend = rev.historicalMonthlyTrend;
+    servicePerformance = rev.revenueByPackage;
+    recentPayments = latestPays;
   }
 
   return {
     generatedAt: new Date().toISOString(),
+    filters: {
+      range,
+      from: fromDate ? fromDate.toISOString() : null,
+      to: toDate ? toDate.toISOString() : null,
+      countryCode: filters?.countryCode ?? null,
+      examCategory: filters?.examCategory ?? null,
+    },
     students: {
       totalRegistrations: totalStudents,
-      newRegistrationsLast7Days: newRegistrations7d,
+      newRegistrationsLast7Days: newRegistrationsInRange,
       verifiedStudents,
       unverifiedStudents: Math.max(0, totalStudents - verifiedStudents),
       decidedStudents,
       undecidedStudents,
       payingStudents: paidOrdersCount.length,
+      nonPayingStudents: Math.max(0, totalStudents - paidOrdersCount.length),
+      activePathways: activePathwaysCount,
+      interventionRequired: activeInterventions,
       countryDistribution: countryDistribution.map((c) => ({
         countryCode: c._id ?? "UNDECIDED",
         count: c.count,
@@ -162,10 +379,31 @@ export async function getAdminOverviewKpis(permissions: string[]) {
     },
     operations: {
       pendingDocumentReviews: pendingDocuments,
+      correctionRequests: correctionDocuments,
+      pendingProfileVerifications,
+      pendingAcademicVerifications,
       openSupportTickets: openTickets,
       activeConsultationRequests: pendingConsultations,
+      activeInterventions,
+      deadLetterJobs,
     },
     financial: financialSummary,
+    recentPayments,
+    charts: {
+      registrationTrend: registrationTrendAgg.map((r) => ({ date: r._id, count: r.count })),
+      revenueTrend,
+      conversionFunnel: [
+        { stage: "Registered", count: totalStudents },
+        { stage: "Email Verified", count: verifiedStudents },
+        { stage: "Destination Decided", count: decidedStudents },
+        { stage: "Paid Customers", count: paidOrdersCount.length },
+      ],
+      pathwayProgressDistribution: pathwayStagesAgg.map((s) => ({
+        status: s._id,
+        count: s.count,
+      })),
+      servicePerformance,
+    },
   };
 }
 
@@ -365,19 +603,61 @@ export async function getRevenueCommandCentreData(monthStr?: string) {
   };
 }
 
+export async function getRevenueTargetsConfig() {
+  const [monthlySetting, configSetting] = await Promise.all([
+    SystemSettingModel.findOne({ key: "monthly_revenue_target_inr_minor" }).lean(),
+    SystemSettingModel.findOne({ key: "revenue_targets_config" }).lean(),
+  ]);
+
+  const monthlyTargetInr =
+    typeof monthlySetting?.value === "number" && monthlySetting.value > 0
+      ? Math.round(monthlySetting.value / 100)
+      : 1_000_000;
+
+  const extra =
+    typeof configSetting?.value === "object" && configSetting.value !== null
+      ? (configSetting.value as Record<string, unknown>)
+      : {};
+
+  return {
+    monthlyTargetInr,
+    quarterlyTargetInr:
+      typeof extra.quarterlyTargetInr === "number" ? extra.quarterlyTargetInr : monthlyTargetInr * 3,
+    annualTargetInr:
+      typeof extra.annualTargetInr === "number" ? extra.annualTargetInr : monthlyTargetInr * 12,
+    countryTargetsInr:
+      typeof extra.countryTargetsInr === "object" && extra.countryTargetsInr !== null
+        ? (extra.countryTargetsInr as Record<string, number>)
+        : {},
+    examTargetsInr:
+      typeof extra.examTargetsInr === "object" && extra.examTargetsInr !== null
+        ? (extra.examTargetsInr as Record<string, number>)
+        : {},
+  };
+}
+
 export async function getCrmStudentList(params: {
   callerUserId: string;
   permissions: string[];
   search?: string;
   page: number;
   limit: number;
+  tab?: string;
+  countryCode?: string;
+  authorityCode?: string;
+  examCategory?: string;
+  verificationStatus?: string;
+  tag?: string;
+  mentorId?: string;
+  sortBy?: string;
+  sortOrder?: "asc" | "desc";
 }) {
   const canReadAll =
     hasPermission(params.permissions, "*") ||
     hasPermission(params.permissions, "students:read") ||
     hasPermission(params.permissions, "finance:read");
 
-  const filter: Record<string, unknown> = {};
+  let allowedUserIds: mongoose.Types.ObjectId[] | null = null;
   if (!canReadAll) {
     const activeAssigns = await MentorAssignmentModel.find({
       mentorUserId: new mongoose.Types.ObjectId(params.callerUserId),
@@ -385,7 +665,12 @@ export async function getCrmStudentList(params: {
     })
       .select("studentUserId")
       .lean();
-    filter.userId = { $in: activeAssigns.map((a) => a.studentUserId) };
+    allowedUserIds = activeAssigns.map((a) => a.studentUserId);
+  }
+
+  const filter: Record<string, unknown> = {};
+  if (allowedUserIds) {
+    filter.userId = { $in: allowedUserIds };
   }
 
   if (params.search?.trim()) {
@@ -393,40 +678,174 @@ export async function getCrmStudentList(params: {
     filter.$or = [{ fullName: rx }, { studentId: rx }, { targetCountryCode: rx }];
   }
 
+  if (params.countryCode) {
+    filter.targetCountryCode = params.countryCode === "UNDECIDED" ? null : params.countryCode;
+  }
+  if (params.authorityCode) {
+    filter.targetAuthorityCode = params.authorityCode;
+  }
+  if (params.examCategory) {
+    filter.targetExamCode = new RegExp(escapeRegex(params.examCategory), "i");
+  }
+  if (params.tag) {
+    filter.tags = params.tag;
+  }
+  if (params.mentorId && mongoose.Types.ObjectId.isValid(params.mentorId)) {
+    filter.assignedMentorId = new mongoose.Types.ObjectId(params.mentorId);
+  }
+  if (params.verificationStatus) {
+    filter.profileVerificationStatus = params.verificationStatus;
+  }
+
+  if (params.tab && params.tab !== "all") {
+    if (params.tab === "decided") filter.destinationDecision = "decided";
+    else if (params.tab === "not_decided") filter.destinationDecision = "not_decided";
+    else if (params.tab === "archived") filter.archivedAt = { $ne: null };
+    else if (params.tab === "verified") {
+      const verifiedUsers = await UserModel.find({ accountType: "student", emailVerified: true })
+        .select("_id")
+        .lean();
+      filter.userId = { $in: verifiedUsers.map((u) => u._id) };
+    } else if (params.tab === "unverified") {
+      const unverifiedUsers = await UserModel.find({ accountType: "student", emailVerified: false })
+        .select("_id")
+        .lean();
+      filter.userId = { $in: unverifiedUsers.map((u) => u._id) };
+    } else if (params.tab === "suspended") {
+      const suspendedUsers = await UserModel.find({ accountType: "student", status: "suspended" })
+        .select("_id")
+        .lean();
+      filter.userId = { $in: suspendedUsers.map((u) => u._id) };
+    } else if (params.tab === "active_pathways") {
+      const pathwayUsers = await StudentPathwayModel.distinct("studentUserId", { status: "active" });
+      filter.userId = { $in: pathwayUsers };
+    } else if (params.tab === "intervention") {
+      const intUsers = await InterventionTaskModel.distinct("studentUserId", {
+        status: { $in: ["open", "in_progress"] },
+      });
+      filter.userId = { $in: intUsers };
+    }
+  } else if (params.tab !== "archived") {
+    // Keep non-archived default unless explicitly requesting archived
+  }
+
+  const sortField =
+    params.sortBy === "fullName"
+      ? "fullName"
+      : params.sortBy === "studentId"
+      ? "studentId"
+      : "createdAt";
+  const sortDir = params.sortOrder === "asc" ? 1 : -1;
+
   const skip = (params.page - 1) * params.limit;
-  const [profiles, total] = await Promise.all([
+  const [
+    profiles,
+    total,
+    totalAll,
+    verifiedCount,
+    decidedCount,
+    notDecidedCount,
+    activePathwayStudentIds,
+    paidStudentIds,
+  ] = await Promise.all([
     StudentProfileModel.find(filter)
-      .sort({ createdAt: -1 })
+      .sort({ [sortField]: sortDir })
       .skip(skip)
       .limit(params.limit)
       .lean(),
     StudentProfileModel.countDocuments(filter),
+    StudentProfileModel.countDocuments(),
+    UserModel.countDocuments({ accountType: "student", emailVerified: true }),
+    StudentProfileModel.countDocuments({ destinationDecision: "decided" }),
+    StudentProfileModel.countDocuments({ destinationDecision: "not_decided" }),
+    StudentPathwayModel.distinct("studentUserId", { status: "active" }),
+    OrderModel.distinct("studentUserId", { status: { $in: ["paid", "partially_refunded"] } }),
   ]);
 
   const userIds = profiles.map((p) => p.userId);
-  const users = await UserModel.find({ _id: { $in: userIds } })
-    .select("email emailVerified status lastLoginAt")
-    .lean();
+  const [users, pathways, orders, readinessDocs] = await Promise.all([
+    UserModel.find({ _id: { $in: userIds } })
+      .select("email emailVerified status lastLoginAt")
+      .lean(),
+    StudentPathwayModel.find({ studentUserId: { $in: userIds }, status: "active" })
+      .select("studentUserId completionPercent stages")
+      .lean(),
+    OrderModel.find({
+      studentUserId: { $in: userIds },
+      status: { $in: ["paid", "partially_refunded"] },
+    })
+      .select("studentUserId")
+      .lean(),
+    ReadinessAssessmentModel.find({ studentUserId: { $in: userIds } })
+      .sort({ updatedAt: -1 })
+      .select("studentUserId classification")
+      .lean(),
+  ]);
+
   const userById = new Map(users.map((u) => [String(u._id), u]));
+  const pathwayByUserId = new Map(pathways.map((pw) => [String(pw.studentUserId), pw]));
+  const paidSet = new Set(orders.map((o) => String(o.studentUserId)));
+  const readinessByUserId = new Map<string, string>();
+  for (const r of readinessDocs) {
+    if (!readinessByUserId.has(String(r.studentUserId))) {
+      readinessByUserId.set(String(r.studentUserId), r.classification);
+    }
+  }
 
   const students = profiles.map((p) => {
-    const u = userById.get(String(p.userId));
+    const uid = String(p.userId);
+    const u = userById.get(uid);
+    const pw = pathwayByUserId.get(uid) as
+      | { completionPercent?: number; stages?: { name: string; status: string }[] }
+      | undefined;
+    const currentStage =
+      pw?.stages?.find((s) => s.status !== "completed" && s.status !== "verified")?.name ?? null;
+
     return {
-      studentUserId: String(p.userId),
+      studentUserId: uid,
       studentId: p.studentId,
       fullName: p.fullName,
       email: u?.email ?? "",
+      phoneCountryCode: p.phoneCountryCode,
+      phoneNumber: p.phoneNumber,
+      avatarDataUrl: p.avatarDataUrl,
       emailVerified: u?.emailVerified ?? false,
       accountStatus: u?.status ?? "active",
+      lastLoginAt: u?.lastLoginAt ?? null,
       destinationDecision: p.destinationDecision,
       targetCountryCode: p.targetCountryCode,
       targetAuthorityCode: p.targetAuthorityCode,
+      targetExamCode: p.targetExamCode,
+      targetState: p.targetState ?? null,
       assignedMentorId: p.assignedMentorId ? String(p.assignedMentorId) : null,
+      assignedCounsellorId: p.assignedCounsellorId ? String(p.assignedCounsellorId) : null,
+      tags: p.tags ?? [],
+      archivedAt: p.archivedAt ?? null,
+      profileVerificationStatus: p.profileVerificationStatus ?? "pending",
+      academicVerificationStatus: p.academicVerificationStatus ?? "pending",
+      registrationVerificationStatus: p.registrationVerificationStatus ?? "pending",
+      academicProfile: p.academicProfile ?? null,
+      pathwayProgressPercent: pw?.completionPercent ?? 0,
+      currentMilestone: currentStage,
+      isPaid: paidSet.has(uid),
+      readinessClassification: readinessByUserId.get(uid) ?? "Insufficient Data",
       createdAt: p.createdAt,
     };
   });
 
-  return { students, total };
+  return {
+    students,
+    total,
+    kpis: {
+      total: totalAll,
+      verified: verifiedCount,
+      unverified: Math.max(0, totalAll - verifiedCount),
+      decided: decidedCount,
+      notDecided: notDecidedCount,
+      activePathways: activePathwayStudentIds.length,
+      paying: paidStudentIds.length,
+    },
+  };
 }
 
 export async function getStudent360CrmProfile(params: {

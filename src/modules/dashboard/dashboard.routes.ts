@@ -9,10 +9,13 @@ import { ForbiddenError } from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
 import { assertStaffCanAccessStudent } from "../../utils/studentAccess";
 import {
+  getAdminCounters,
   getAdminOverviewKpis,
   getCrmStudentList,
   getRevenueCommandCentreData,
+  getRevenueTargetsConfig,
   getStudent360CrmProfile,
+  type OverviewDateRange,
 } from "./dashboard.service";
 
 const monthQuerySchema = z.object({
@@ -37,16 +40,59 @@ const updateTargetSchema = z.object({
   monthlyTargetInr: z.number().min(10_000).max(1_000_000_000),
 });
 
+const revenueTargetsConfigSchema = z.object({
+  monthlyTargetInr: z.number().min(10_000).max(1_000_000_000),
+  quarterlyTargetInr: z.number().min(10_000).max(5_000_000_000).optional(),
+  annualTargetInr: z.number().min(10_000).max(20_000_000_000).optional(),
+  countryTargetsInr: z.record(z.string(), z.number().min(0)).optional(),
+  examTargetsInr: z.record(z.string(), z.number().min(0)).optional(),
+});
+
 const crmSearchSchema = z.object({
   search: z.string().trim().max(100).optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
+  tab: z.string().trim().max(40).optional(),
+  countryCode: z.string().trim().max(20).optional(),
+  authorityCode: z.string().trim().max(20).optional(),
+  examCategory: z.string().trim().max(40).optional(),
+  verificationStatus: z.string().trim().max(40).optional(),
+  tag: z.string().trim().max(80).optional(),
+  mentorId: z.string().trim().max(60).optional(),
+  sortBy: z.enum(["createdAt", "fullName", "studentId"]).optional(),
+  sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
 export const dashboardRouter = Router();
 dashboardRouter.use(requireAuth);
 
-dashboardRouter.get("/overview", async (req: Request, res: Response, next: NextFunction) => {
+dashboardRouter.get("/admin/counters", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    if (req.auth!.accountType !== "admin") {
+      next(ForbiddenError("ADMIN_ACCESS_REQUIRED", "Administrator access is required."));
+      return;
+    }
+    const counters = await getAdminCounters();
+    sendSuccess(req, res, counters, 200);
+  } catch (err) {
+    next(err);
+  }
+});
+
+dashboardRouter.get("/counters", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    if (req.auth!.accountType !== "admin") {
+      next(ForbiddenError("ADMIN_ACCESS_REQUIRED", "Administrator access is required."));
+      return;
+    }
+    const counters = await getAdminCounters();
+    sendSuccess(req, res, counters, 200);
+  } catch (err) {
+    next(err);
+  }
+});
+
+const overviewHandler = async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (req.auth!.accountType !== "admin") {
       next(ForbiddenError("ADMIN_ACCESS_REQUIRED", "Administrator access is required."));
@@ -65,12 +111,26 @@ dashboardRouter.get("/overview", async (req: Request, res: Response, next: NextF
       return;
     }
 
-    const overview = await getAdminOverviewKpis(perms);
+    const overview = await getAdminOverviewKpis(perms, {
+      range:
+        typeof req.query.range === "string"
+          ? (req.query.range as OverviewDateRange)
+          : undefined,
+      from: typeof req.query.from === "string" ? req.query.from : undefined,
+      to: typeof req.query.to === "string" ? req.query.to : undefined,
+      countryCode:
+        typeof req.query.countryCode === "string" ? req.query.countryCode : undefined,
+      examCategory:
+        typeof req.query.examCategory === "string" ? req.query.examCategory : undefined,
+    });
     sendSuccess(req, res, overview, 200);
   } catch (err) {
     next(err);
   }
-});
+};
+
+dashboardRouter.get("/overview", overviewHandler);
+dashboardRouter.get("/admin/overview", overviewHandler);
 
 dashboardRouter.get(
   "/revenue-command-centre",
@@ -221,45 +281,149 @@ dashboardRouter.patch(
   }
 );
 
-dashboardRouter.get(
-  "/crm/students",
-  validate({ query: crmSearchSchema }),
+dashboardRouter.get("/admin/revenue/targets", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    if (req.auth!.accountType !== "admin") {
+      next(ForbiddenError("ADMIN_ACCESS_REQUIRED", "Administrator access is required."));
+      return;
+    }
+    if (
+      !hasPermission(req.auth!.permissions, "*") &&
+      !hasPermission(req.auth!.permissions, "analytics:revenue") &&
+      !hasPermission(req.auth!.permissions, "finance:read")
+    ) {
+      next(ForbiddenError("INSUFFICIENT_PERMISSIONS", "Revenue permission required."));
+      return;
+    }
+    const config = await getRevenueTargetsConfig();
+    sendSuccess(req, res, config, 200);
+  } catch (err) {
+    next(err);
+  }
+});
+
+dashboardRouter.put(
+  "/admin/revenue/targets",
+  validate({ body: revenueTargetsConfigSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      if (req.auth!.accountType !== "admin") {
-        next(ForbiddenError("ADMIN_ACCESS_REQUIRED", "Administrator or mentor access required."));
-        return;
-      }
-      const perms = req.auth!.permissions;
       if (
-        !hasPermission(perms, "*") &&
-        !hasPermission(perms, "students:read") &&
-        !hasPermission(perms, "students:read_assigned") &&
-        !hasPermission(perms, "finance:read")
+        req.auth!.accountType !== "admin" ||
+        !req.auth!.roleKeys.includes("super_admin")
       ) {
-        next(ForbiddenError("INSUFFICIENT_PERMISSIONS", "Insufficient permissions to browse CRM."));
+        next(
+          ForbiddenError(
+            "SUPER_ADMIN_REQUIRED",
+            "Only Super Admin can configure multi-horizon revenue targets."
+          )
+        );
         return;
       }
 
-      const { search, page, limit } = req.query as unknown as z.infer<typeof crmSearchSchema>;
-      const { students, total } = await getCrmStudentList({
-        callerUserId: req.auth!.userId,
-        permissions: perms,
-        search,
-        page,
-        limit,
+      const body = req.body as z.infer<typeof revenueTargetsConfigSchema>;
+      const minorUnits = Math.round(body.monthlyTargetInr * 100);
+      const targetsConfig = {
+        monthlyTargetInr: body.monthlyTargetInr,
+        quarterlyTargetInr: body.quarterlyTargetInr ?? body.monthlyTargetInr * 3,
+        annualTargetInr: body.annualTargetInr ?? body.monthlyTargetInr * 12,
+        countryTargetsInr: body.countryTargetsInr ?? {},
+        examTargetsInr: body.examTargetsInr ?? {},
+      };
+
+      await Promise.all([
+        SystemSettingModel.findOneAndUpdate(
+          { key: "monthly_revenue_target_inr_minor" },
+          {
+            $set: {
+              value: minorUnits,
+              description: "Monthly gross revenue target in INR minor currency units (paise).",
+              updatedBy: req.auth!.userId,
+            },
+          },
+          { upsert: true, new: true }
+        ),
+        SystemSettingModel.findOneAndUpdate(
+          { key: "revenue_targets_config" },
+          {
+            $set: {
+              value: targetsConfig,
+              description: "Configured monthly, quarterly, annual, country, and exam revenue targets.",
+              updatedBy: req.auth!.userId,
+            },
+          },
+          { upsert: true, new: true }
+        ),
+      ]);
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "REVENUE_TARGETS_CONFIG_UPDATED",
+        resourceType: "system_setting",
+        resourceId: "revenue_targets_config",
+        requestId: req.requestId,
+        ipAddress: req.ip,
+        metadata: targetsConfig,
       });
 
-      sendSuccess(req, res, { students }, 200, {
-        page,
-        limit,
-        total,
-        totalPages: Math.ceil(total / limit),
-      });
+      sendSuccess(req, res, targetsConfig, 200);
     } catch (err) {
       next(err);
     }
   }
+);
+
+const crmStudentsHandler = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    if (req.auth!.accountType !== "admin") {
+      next(ForbiddenError("ADMIN_ACCESS_REQUIRED", "Administrator or mentor access required."));
+      return;
+    }
+    const perms = req.auth!.permissions;
+    if (
+      !hasPermission(perms, "*") &&
+      !hasPermission(perms, "students:read") &&
+      !hasPermission(perms, "students:read_assigned") &&
+      !hasPermission(perms, "finance:read")
+    ) {
+      next(ForbiddenError("INSUFFICIENT_PERMISSIONS", "Insufficient permissions to browse CRM."));
+      return;
+    }
+
+    const q = req.query as unknown as z.infer<typeof crmSearchSchema>;
+    const { students, total, kpis } = await getCrmStudentList({
+      callerUserId: req.auth!.userId,
+      permissions: perms,
+      search: q.search,
+      page: q.page,
+      limit: q.limit,
+      tab: q.tab,
+      countryCode: q.countryCode,
+      authorityCode: q.authorityCode,
+      examCategory: q.examCategory,
+      verificationStatus: q.verificationStatus,
+      tag: q.tag,
+      mentorId: q.mentorId,
+      sortBy: q.sortBy,
+      sortOrder: q.sortOrder,
+    });
+
+    sendSuccess(req, res, { students, kpis }, 200, {
+      page: q.page,
+      limit: q.limit,
+      total,
+      totalPages: Math.ceil(total / q.limit),
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+dashboardRouter.get("/crm/students", validate({ query: crmSearchSchema }), crmStudentsHandler);
+dashboardRouter.get(
+  "/admin/crm/students",
+  validate({ query: crmSearchSchema }),
+  crmStudentsHandler
 );
 
 dashboardRouter.get(

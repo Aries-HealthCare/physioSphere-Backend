@@ -1,14 +1,38 @@
 import { Router, type NextFunction, type Request, type Response } from "express";
+import mongoose from "mongoose";
 import { z } from "zod";
+import { ALL_AUTHORITY_CODES, DESTINATION_COUNTRIES } from "../../constants/destinations";
+import { AdminProfileModel } from "../../database/models/adminProfile.model";
 import { AuditLogModel, recordAuditLog } from "../../database/models/auditLog.model";
+import { InterventionTaskModel } from "../../database/models/interventionTask.model";
 import { RoleModel } from "../../database/models/role.model";
 import { SessionModel } from "../../database/models/session.model";
+import { StudentProfileModel } from "../../database/models/studentProfile.model";
+import { StudentSegmentModel } from "../../database/models/studentSegment.model";
 import { UserModel } from "../../database/models/user.model";
 import { requireAuth } from "../../middleware/auth";
-import { requirePermissions } from "../../middleware/rbac";
+import { hasPermission, requirePermissions } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
-import { NotFoundError } from "../../utils/appError";
+import { ForbiddenError, NotFoundError } from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
+import {
+  assertNotLastActiveSuperAdmin,
+  authorisedGlobalSearch,
+  createAdminAccount,
+  createStudentByAdmin,
+  createTag,
+  deleteTagById,
+  evaluateSegmentRules,
+  executeBulkAction,
+  getLiveSystemHealth,
+  listInterventions,
+  listTagsWithCounts,
+  previewBulkAction,
+  scanAndCreateInterventions,
+  updateAdminUserRoles,
+  updateStudentByAdmin,
+  updateStudentVerificationsByAdmin,
+} from "./adminCrm.service";
 
 const paginationQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
@@ -22,6 +46,21 @@ const updateUserStatusSchema = z.object({
   reason: z.string().trim().min(3).max(300).optional(),
 });
 
+const createAdminUserSchema = z.object({
+  email: z.string().trim().email(),
+  password: z.string().min(10).max(128),
+  fullName: z.string().trim().min(2).max(120),
+  department: z.string().trim().min(2).max(80).default("Operations"),
+  designation: z.string().trim().min(2).max(80).default("Administrator"),
+  roleKeys: z.array(z.string().trim().min(2)).min(1),
+  assignedCountryCodes: z.array(z.string().trim().max(10)).optional(),
+});
+
+const updateUserRolesSchema = z.object({
+  roleKeys: z.array(z.string().trim().min(2)).min(1),
+  reason: z.string().trim().min(3).max(300).optional(),
+});
+
 const auditQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(25),
@@ -29,8 +68,127 @@ const auditQuerySchema = z.object({
   resourceType: z.string().trim().optional(),
 });
 
-export const adminRouter = Router();
+const createStudentSchema = z.object({
+  fullName: z.string().trim().min(2).max(120),
+  email: z.string().trim().email(),
+  age: z.coerce.number().int().min(17).max(100),
+  gender: z.enum(["female", "male", "non_binary", "prefer_not_to_say"]),
+  residentialAddress: z.string().trim().min(3).max(300),
+  residentialCountry: z.string().trim().min(2).max(80),
+  phoneCountryCode: z.string().trim().min(1).max(10),
+  phoneNumber: z.string().trim().min(5).max(25),
+  avatarDataUrl: z.string().max(350000).nullable().optional(),
+  destinationDecision: z.enum(["decided", "not_decided"]),
+  targetCountryCode: z.enum(DESTINATION_COUNTRIES).nullable().optional(),
+  targetAuthorityCode: z.enum(ALL_AUTHORITY_CODES).nullable().optional(),
+  targetState: z.string().trim().max(80).nullable().optional(),
+  academicProfile: z
+    .object({
+      qualification: z.string().trim().max(120).nullable().optional(),
+      university: z.string().trim().max(160).nullable().optional(),
+      college: z.string().trim().max(160).nullable().optional(),
+      graduationYear: z.coerce.number().int().min(1960).max(2040).nullable().optional(),
+      internshipStatus: z.string().trim().max(80).nullable().optional(),
+      experienceYears: z.string().trim().max(40).nullable().optional(),
+      registrationNumber: z.string().trim().max(80).nullable().optional(),
+      englishTest: z.string().trim().max(60).nullable().optional(),
+      englishScore: z.string().trim().max(40).nullable().optional(),
+    })
+    .nullable()
+    .optional(),
+  assignedMentorId: z.string().trim().nullable().optional(),
+  assignedCounsellorId: z.string().trim().nullable().optional(),
+  tags: z.array(z.string().trim().max(60)).max(20).optional(),
+  onboardingNote: z.string().trim().max(2000).optional(),
+  sendInviteEmail: z.boolean().optional(),
+});
 
+const updateStudentSchema = z.object({
+  fullName: z.string().trim().min(2).max(120).optional(),
+  residentialAddress: z.string().trim().min(3).max(300).optional(),
+  residentialCountry: z.string().trim().min(2).max(80).optional(),
+  phoneCountryCode: z.string().trim().min(1).max(10).optional(),
+  phoneNumber: z.string().trim().min(5).max(25).optional(),
+  targetState: z.string().trim().max(80).nullable().optional(),
+  assignedMentorId: z.string().trim().nullable().optional(),
+  assignedCounsellorId: z.string().trim().nullable().optional(),
+  tags: z.array(z.string().trim().max(60)).max(20).optional(),
+  archived: z.boolean().optional(),
+  academicProfile: createStudentSchema.shape.academicProfile.optional(),
+  reason: z.string().trim().max(300).optional(),
+});
+
+const updateVerificationsSchema = z.object({
+  profileVerificationStatus: z
+    .enum(["pending", "verified", "correction_required", "rejected"])
+    .optional(),
+  academicVerificationStatus: z
+    .enum(["pending", "verified", "correction_required", "rejected"])
+    .optional(),
+  registrationVerificationStatus: z
+    .enum(["pending", "verified", "correction_required", "rejected"])
+    .optional(),
+  reason: z.string().trim().min(3).max(400),
+});
+
+const bulkPreviewSchema = z.object({
+  action: z.enum([
+    "assign_mentor",
+    "assign_counsellor",
+    "add_tags",
+    "remove_tags",
+    "send_verification_reminder",
+    "archive_accounts",
+  ]),
+  studentUserIds: z.array(z.string().trim()).min(1).max(200),
+});
+
+const bulkExecuteSchema = bulkPreviewSchema.extend({
+  mentorUserId: z.string().trim().optional(),
+  counsellorUserId: z.string().trim().optional(),
+  tags: z.array(z.string().trim().min(1).max(60)).max(20).optional(),
+  reason: z.string().trim().min(3).max(400),
+});
+
+const createTagSchema = z.object({
+  name: z.string().trim().min(2).max(60),
+  color: z.string().trim().regex(/^#[0-9a-fA-F]{3,8}$/).default("#163D73"),
+  description: z.string().trim().max(250).optional(),
+});
+
+const segmentRuleSchema = z.object({
+  field: z.string().trim().min(2).max(60),
+  operator: z.string().trim().min(2).max(30).default("equals"),
+  value: z.union([z.string(), z.number(), z.boolean()]),
+});
+
+const evaluateSegmentSchema = z.object({
+  matchMode: z.enum(["all", "any"]).default("all"),
+  rules: z.array(segmentRuleSchema).max(20),
+});
+
+const createSegmentSchema = evaluateSegmentSchema.extend({
+  name: z.string().trim().min(2).max(100),
+  description: z.string().trim().max(300).optional(),
+});
+
+const createInterventionSchema = z.object({
+  studentUserId: z.string().trim(),
+  reason: z.string().trim().min(5).max(500),
+  priority: z.enum(["low", "medium", "high", "urgent"]).default("medium"),
+  assignedMentorId: z.string().trim().nullable().optional(),
+  dueDate: z.string().datetime().nullable().optional(),
+  recommendedAction: z.string().trim().min(5).max(500),
+});
+
+const updateInterventionSchema = z.object({
+  status: z.enum(["open", "in_progress", "resolved", "dismissed"]).optional(),
+  priority: z.enum(["low", "medium", "high", "urgent"]).optional(),
+  assignedMentorId: z.string().trim().nullable().optional(),
+  followUpNote: z.string().trim().min(2).max(1000).optional(),
+});
+
+export const adminRouter = Router();
 adminRouter.use(requireAuth);
 
 adminRouter.get(
@@ -82,6 +240,50 @@ adminRouter.get(
   }
 );
 
+adminRouter.post(
+  "/users",
+  requirePermissions("users:manage"),
+  validate({ body: createAdminUserSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof createAdminUserSchema>;
+      const created = await createAdminAccount({
+        actorUserId: req.auth!.userId,
+        actorRoleKeys: req.auth!.roleKeys,
+        ...body,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+      });
+      sendSuccess(req, res, { user: created }, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.patch(
+  "/users/:userId/roles",
+  requirePermissions("users:manage"),
+  validate({ body: updateUserRolesSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof updateUserRolesSchema>;
+      const result = await updateAdminUserRoles({
+        actorUserId: req.auth!.userId,
+        actorRoleKeys: req.auth!.roleKeys,
+        targetUserId: String(req.params.userId),
+        roleKeys: body.roleKeys,
+        reason: body.reason,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+      });
+      sendSuccess(req, res, result, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 adminRouter.patch(
   "/users/:userId/status",
   requirePermissions("users:manage"),
@@ -89,6 +291,20 @@ adminRouter.patch(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { status, reason } = req.body as z.infer<typeof updateUserStatusSchema>;
+      const existingUser = await UserModel.findById(req.params.userId).lean();
+      if (!existingUser) {
+        next(NotFoundError("USER_NOT_FOUND", "User account not found."));
+        return;
+      }
+
+      if (
+        status === "suspended" &&
+        existingUser.accountType === "admin" &&
+        existingUser.roleKeys.includes("super_admin")
+      ) {
+        await assertNotLastActiveSuperAdmin(String(existingUser._id));
+      }
+
       const user = await UserModel.findByIdAndUpdate(
         req.params.userId,
         {
@@ -100,12 +316,7 @@ adminRouter.patch(
         { new: true }
       ).lean();
 
-      if (!user) {
-        next(NotFoundError("USER_NOT_FOUND", "User account not found."));
-        return;
-      }
-
-      if (status === "suspended") {
+      if (status === "suspended" && user) {
         await SessionModel.updateMany(
           { userId: user._id, revokedAt: null },
           { $set: { revokedAt: new Date(), revokedReason: "account_suspended" } }
@@ -117,7 +328,7 @@ adminRouter.patch(
         actorAccountType: "admin",
         action: status === "suspended" ? "USER_SUSPENDED" : "USER_REACTIVATED",
         resourceType: "user",
-        resourceId: String(user._id),
+        resourceId: String(existingUser._id),
         requestId: req.requestId,
         ipAddress: req.ip,
         metadata: { reason: reason ?? null },
@@ -127,9 +338,9 @@ adminRouter.patch(
         req,
         res,
         {
-          userId: String(user._id),
-          status: user.status,
-          suspensionReason: user.suspensionReason,
+          userId: String(existingUser._id),
+          status: user?.status ?? status,
+          suspensionReason: user?.suspensionReason ?? null,
         },
         200
       );
@@ -164,6 +375,410 @@ adminRouter.get(
         total,
         totalPages: Math.ceil(total / limit),
       });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.get("/search", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    if (req.auth!.accountType !== "admin") {
+      next(ForbiddenError("ADMIN_ACCESS_REQUIRED", "Administrator access required."));
+      return;
+    }
+
+    const q = typeof req.query.q === "string" ? req.query.q : "";
+    const results = await authorisedGlobalSearch({
+      query: q,
+      permissions: req.auth!.permissions,
+    });
+    sendSuccess(req, res, results, 200);
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminRouter.get("/system-health", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    if (
+      req.auth!.accountType !== "admin" ||
+      (!hasPermission(req.auth!.permissions, "*") &&
+        !hasPermission(req.auth!.permissions, "audit:read") &&
+        !hasPermission(req.auth!.permissions, "users:manage"))
+    ) {
+      next(ForbiddenError("INSUFFICIENT_PERMISSIONS", "Insufficient permissions to view system health."));
+      return;
+    }
+
+    const health = await getLiveSystemHealth();
+    sendSuccess(req, res, health, 200);
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminRouter.post(
+  "/students",
+  requirePermissions("students:write"),
+  validate({ body: createStudentSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof createStudentSchema>;
+      const adminProfile = await AdminProfileModel.findOne({
+        userId: new mongoose.Types.ObjectId(req.auth!.userId),
+      })
+        .select("fullName")
+        .lean();
+
+      const created = await createStudentByAdmin({
+        actorUserId: req.auth!.userId,
+        actorName: adminProfile?.fullName ?? req.auth!.email,
+        ...body,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+      });
+      sendSuccess(req, res, { student: created }, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.patch(
+  "/students/:userId",
+  requirePermissions("students:write"),
+  validate({ body: updateStudentSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { reason, ...updates } = req.body as z.infer<typeof updateStudentSchema>;
+      const profile = await updateStudentByAdmin({
+        actorUserId: req.auth!.userId,
+        studentUserId: String(req.params.userId),
+        updates,
+        reason,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+      });
+      sendSuccess(req, res, { studentProfile: profile }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.patch(
+  "/students/:userId/verifications",
+  requirePermissions("documents:review"),
+  validate({ body: updateVerificationsSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof updateVerificationsSchema>;
+      const updated = await updateStudentVerificationsByAdmin({
+        actorUserId: req.auth!.userId,
+        studentUserId: String(req.params.userId),
+        ...body,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+      });
+      sendSuccess(req, res, updated, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.post(
+  "/students/bulk/preview",
+  requirePermissions("students:write"),
+  validate({ body: bulkPreviewSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof bulkPreviewSchema>;
+      const preview = await previewBulkAction(body);
+      sendSuccess(req, res, preview, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.post(
+  "/students/bulk/execute",
+  requirePermissions("students:write"),
+  validate({ body: bulkExecuteSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof bulkExecuteSchema>;
+      const result = await executeBulkAction({
+        actorUserId: req.auth!.userId,
+        ...body,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+      });
+      sendSuccess(req, res, result, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.get(
+  "/tags",
+  requirePermissions("students:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const tags = await listTagsWithCounts();
+      sendSuccess(req, res, { tags }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.post(
+  "/tags",
+  requirePermissions("students:write"),
+  validate({ body: createTagSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof createTagSchema>;
+      const tag = await createTag({
+        actorUserId: req.auth!.userId,
+        ...body,
+      });
+      sendSuccess(req, res, { tag }, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.delete(
+  "/tags/:tagId",
+  requirePermissions("students:write"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      await deleteTagById(String(req.params.tagId));
+      sendSuccess(req, res, { deleted: true }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.get(
+  "/segments",
+  requirePermissions("students:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const segments = await StudentSegmentModel.find().sort({ createdAt: -1 }).lean();
+      sendSuccess(req, res, { segments }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.post(
+  "/segments",
+  requirePermissions("students:write"),
+  validate({ body: createSegmentSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof createSegmentSchema>;
+      const segment = await StudentSegmentModel.create({
+        name: body.name,
+        description: body.description ?? "",
+        matchMode: body.matchMode,
+        rules: body.rules,
+        createdBy: new mongoose.Types.ObjectId(req.auth!.userId),
+      });
+      sendSuccess(req, res, { segment }, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.delete(
+  "/segments/:segmentId",
+  requirePermissions("students:write"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const seg = await StudentSegmentModel.findByIdAndDelete(req.params.segmentId).lean();
+      if (!seg) {
+        next(NotFoundError("SEGMENT_NOT_FOUND", "Student segment not found."));
+        return;
+      }
+      sendSuccess(req, res, { deleted: true }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.post(
+  "/segments/evaluate",
+  requirePermissions("students:read"),
+  validate({ body: evaluateSegmentSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof evaluateSegmentSchema>;
+      const evaluation = await evaluateSegmentRules(body);
+      sendSuccess(req, res, evaluation, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.get("/interventions", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    if (
+      req.auth!.accountType !== "admin" ||
+      (!hasPermission(req.auth!.permissions, "*") &&
+        !hasPermission(req.auth!.permissions, "analytics:read") &&
+        !hasPermission(req.auth!.permissions, "students:read") &&
+        !hasPermission(req.auth!.permissions, "students:read_assigned"))
+    ) {
+      next(ForbiddenError("INSUFFICIENT_PERMISSIONS", "Insufficient permissions."));
+      return;
+    }
+
+    const status =
+      typeof req.query.status === "string"
+        ? (req.query.status as "open" | "in_progress" | "resolved" | "dismissed")
+        : undefined;
+    const priority =
+      typeof req.query.priority === "string"
+        ? (req.query.priority as "low" | "medium" | "high" | "urgent")
+        : undefined;
+    const assignedMentorId =
+      typeof req.query.assignedMentorId === "string" ? req.query.assignedMentorId : undefined;
+
+    const tasks = await listInterventions({ status, priority, assignedMentorId });
+    sendSuccess(req, res, { interventions: tasks }, 200);
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminRouter.post("/interventions/scan", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    if (
+      req.auth!.accountType !== "admin" ||
+      (!hasPermission(req.auth!.permissions, "*") &&
+        !hasPermission(req.auth!.permissions, "students:write") &&
+        !hasPermission(req.auth!.permissions, "interventions:write") &&
+        !hasPermission(req.auth!.permissions, "analytics:read"))
+    ) {
+      next(ForbiddenError("INSUFFICIENT_PERMISSIONS", "Insufficient permissions to scan interventions."));
+      return;
+    }
+
+    const result = await scanAndCreateInterventions();
+    sendSuccess(req, res, result, 200);
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminRouter.post(
+  "/interventions",
+  validate({ body: createInterventionSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (
+        req.auth!.accountType !== "admin" ||
+        (!hasPermission(req.auth!.permissions, "*") &&
+          !hasPermission(req.auth!.permissions, "students:write") &&
+          !hasPermission(req.auth!.permissions, "guidance:write"))
+      ) {
+        next(ForbiddenError("INSUFFICIENT_PERMISSIONS", "Insufficient permissions."));
+        return;
+      }
+
+      const body = req.body as z.infer<typeof createInterventionSchema>;
+      const profile = await StudentProfileModel.findOne({
+        userId: new mongoose.Types.ObjectId(body.studentUserId),
+      }).lean();
+      if (!profile) {
+        next(NotFoundError("STUDENT_NOT_FOUND", "Student profile not found."));
+        return;
+      }
+
+      const task = await InterventionTaskModel.create({
+        studentUserId: profile.userId,
+        studentId: profile.studentId,
+        studentName: profile.fullName,
+        reason: body.reason,
+        category: "manual",
+        classification: "Additional Preparation Recommended",
+        priority: body.priority,
+        assignedMentorId: body.assignedMentorId
+          ? new mongoose.Types.ObjectId(body.assignedMentorId)
+          : profile.assignedMentorId ?? null,
+        dueDate: body.dueDate ? new Date(body.dueDate) : null,
+        recommendedAction: body.recommendedAction,
+        status: "open",
+      });
+
+      sendSuccess(req, res, { intervention: task }, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.patch(
+  "/interventions/:id",
+  validate({ body: updateInterventionSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (
+        req.auth!.accountType !== "admin" ||
+        (!hasPermission(req.auth!.permissions, "*") &&
+          !hasPermission(req.auth!.permissions, "students:write") &&
+          !hasPermission(req.auth!.permissions, "guidance:write"))
+      ) {
+        next(ForbiddenError("INSUFFICIENT_PERMISSIONS", "Insufficient permissions."));
+        return;
+      }
+
+      const body = req.body as z.infer<typeof updateInterventionSchema>;
+      const task = await InterventionTaskModel.findById(req.params.id);
+      if (!task) {
+        next(NotFoundError("INTERVENTION_NOT_FOUND", "Intervention task not found."));
+        return;
+      }
+
+      if (body.status) {
+        task.status = body.status;
+        if (body.status === "resolved") task.resolvedAt = new Date();
+      }
+      if (body.priority) task.priority = body.priority;
+      if (body.assignedMentorId !== undefined) {
+        task.assignedMentorId = body.assignedMentorId
+          ? new mongoose.Types.ObjectId(body.assignedMentorId)
+          : null;
+      }
+      if (body.followUpNote) {
+        const adminProfile = await AdminProfileModel.findOne({
+          userId: new mongoose.Types.ObjectId(req.auth!.userId),
+        })
+          .select("fullName")
+          .lean();
+        task.followUps.push({
+          authorUserId: new mongoose.Types.ObjectId(req.auth!.userId),
+          authorName: adminProfile?.fullName ?? req.auth!.email,
+          note: body.followUpNote,
+          createdAt: new Date(),
+        });
+      }
+
+      await task.save();
+      sendSuccess(req, res, { intervention: task }, 200);
     } catch (err) {
       next(err);
     }

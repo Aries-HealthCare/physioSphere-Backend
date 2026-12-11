@@ -9,6 +9,20 @@ import {
 export type GenderOption = "female" | "male" | "non_binary" | "prefer_not_to_say";
 export type DestinationDecision = "decided" | "not_decided";
 
+export type VerificationStatusValue = "pending" | "verified" | "correction_required" | "rejected";
+
+export interface IStudentAcademicProfile {
+  qualification: string | null;
+  university: string | null;
+  college: string | null;
+  graduationYear: number | null;
+  internshipStatus: string | null;
+  experienceYears: string | null;
+  registrationNumber: string | null;
+  englishTest: string | null;
+  englishScore: string | null;
+}
+
 export interface IStudentProfile extends Document {
   userId: Types.ObjectId;
   studentId: string;
@@ -24,12 +38,20 @@ export interface IStudentProfile extends Document {
   targetCountryCode: DestinationCountryCode | null;
   targetAuthorityCode: AuthorityCode | null;
   targetExamCode: string | null;
+  targetState: string | null;
   qrVerificationCode: string;
   termsAcceptedAt: Date;
   privacyAcceptedAt: Date;
   marketingConsent: boolean;
   firstLoginCompleted: boolean;
   assignedMentorId: Types.ObjectId | null;
+  assignedCounsellorId: Types.ObjectId | null;
+  tags: string[];
+  archivedAt: Date | null;
+  profileVerificationStatus: VerificationStatusValue;
+  academicVerificationStatus: VerificationStatusValue;
+  registrationVerificationStatus: VerificationStatusValue;
+  academicProfile: IStudentAcademicProfile | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -117,6 +139,12 @@ const studentProfileSchema = new Schema<IStudentProfile>(
       default: null,
       trim: true,
     },
+    targetState: {
+      type: String,
+      default: null,
+      trim: true,
+      maxlength: 80,
+    },
     qrVerificationCode: {
       type: String,
       required: true,
@@ -145,6 +173,54 @@ const studentProfileSchema = new Schema<IStudentProfile>(
       ref: "User",
       default: null,
       index: true,
+    },
+    assignedCounsellorId: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+      index: true,
+    },
+    tags: {
+      type: [String],
+      default: [],
+      index: true,
+    },
+    archivedAt: {
+      type: Date,
+      default: null,
+      index: true,
+    },
+    profileVerificationStatus: {
+      type: String,
+      enum: ["pending", "verified", "correction_required", "rejected"],
+      default: "pending",
+      index: true,
+    },
+    academicVerificationStatus: {
+      type: String,
+      enum: ["pending", "verified", "correction_required", "rejected"],
+      default: "pending",
+      index: true,
+    },
+    registrationVerificationStatus: {
+      type: String,
+      enum: ["pending", "verified", "correction_required", "rejected"],
+      default: "pending",
+      index: true,
+    },
+    academicProfile: {
+      type: {
+        qualification: { type: String, default: null },
+        university: { type: String, default: null },
+        college: { type: String, default: null },
+        graduationYear: { type: Number, default: null },
+        internshipStatus: { type: String, default: null },
+        experienceYears: { type: String, default: null },
+        registrationNumber: { type: String, default: null },
+        englishTest: { type: String, default: null },
+        englishScore: { type: String, default: null },
+      },
+      default: null,
     },
   },
   {
