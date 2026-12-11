@@ -1,6 +1,8 @@
 import { Router } from "express";
 import { adminRouter } from "../modules/admin/admin.routes";
+import { analyticsRouter, readinessRouter } from "../modules/analytics/analytics.routes";
 import { authRouter } from "../modules/auth/auth.routes";
+import { appointmentsRouter, coachingRouter } from "../modules/coaching/coaching.routes";
 import {
   couponsRouter,
   packagesRouter,
@@ -9,6 +11,7 @@ import {
 import { consultationsRouter } from "../modules/consultations/consultations.routes";
 import { coruRouter } from "../modules/coru/coru.routes";
 import { countriesRouter } from "../modules/countries/countries.routes";
+import { dashboardRouter } from "../modules/dashboard/dashboard.routes";
 import { documentsRouter } from "../modules/documents/documents.routes";
 import {
   examAttemptsRouter,
@@ -17,6 +20,8 @@ import {
 import { examinationsRouter } from "../modules/examinations/examinations.routes";
 import { hcpcRouter } from "../modules/hcpc/hcpc.routes";
 import { leadsRouter } from "../modules/leads/leads.routes";
+import { mentorsRouter } from "../modules/mentors/mentors.routes";
+import { notificationsRouter } from "../modules/notifications/notifications.routes";
 import { pathwaysRouter } from "../modules/pathways/pathways.routes";
 import {
   entitlementsRouter,
@@ -30,7 +35,11 @@ import {
   clinicalCasesRouter,
   questionBankRouter,
 } from "../modules/question-bank/questionBank.routes";
+import { reportsRouter } from "../modules/reports/reports.routes";
+import { settingsRouter } from "../modules/settings/settings.routes";
 import { studentsRouter } from "../modules/students/students.routes";
+import { studyPlannerRouter } from "../modules/study-planner/studyPlanner.routes";
+import { supportRouter } from "../modules/support/support.routes";
 
 export const apiV1Router = Router();
 
@@ -58,3 +67,14 @@ apiV1Router.use("/clinical-cases", clinicalCasesRouter);
 apiV1Router.use("/examinations", examinationsRouter);
 apiV1Router.use("/exam-attempts", examAttemptsRouter);
 apiV1Router.use("/exam-results", examResultsRouter);
+apiV1Router.use("/analytics", analyticsRouter);
+apiV1Router.use("/readiness", readinessRouter);
+apiV1Router.use("/study-planner", studyPlannerRouter);
+apiV1Router.use("/mentors", mentorsRouter);
+apiV1Router.use("/coaching", coachingRouter);
+apiV1Router.use("/appointments", appointmentsRouter);
+apiV1Router.use("/dashboard", dashboardRouter);
+apiV1Router.use("/notifications", notificationsRouter);
+apiV1Router.use("/support", supportRouter);
+apiV1Router.use("/reports", reportsRouter);
+apiV1Router.use("/settings", settingsRouter);

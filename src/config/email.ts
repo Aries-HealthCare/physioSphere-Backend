@@ -1,12 +1,25 @@
 import { env } from "./env";
 import { logger } from "../utils/logger";
 
+export type EmailTemplateKey =
+  | "email_verification"
+  | "student_id_activated"
+  | "password_reset"
+  | "payment_confirmed"
+  | "document_review"
+  | "exam_result"
+  | "mentor_guidance"
+  | "support_update"
+  | "package_expiry"
+  | "study_reminder"
+  | "general_transactional";
+
 export interface OutgoingEmail {
   to: string;
   subject: string;
   text: string;
   html: string;
-  template: "email_verification" | "student_id_activated" | "password_reset";
+  template: EmailTemplateKey;
   metadata?: Record<string, string>;
 }
 
@@ -156,6 +169,30 @@ export function buildPasswordResetEmail(params: {
         <p style="margin:0 0 20px;">Use the secure link below to set a new password for your PhysioSphere account (expires in 30 minutes):</p>
         <p style="margin:0 0 20px;"><a href="${params.resetUrl}" style="display:inline-block;background:#38BDF8;color:#071426;font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;">Reset Password</a></p>
         <p style="font-size:12px;color:#E5E7EB;">If you did not request a password reset, no changes have been made.</p>
+      </div>
+    `,
+  };
+}
+
+export function buildGenericTransactionalEmail(params: {
+  to: string;
+  subject: string;
+  body: string;
+  template?: EmailTemplateKey;
+}): OutgoingEmail {
+  const safeBody = params.body.replace(/[<>]/g, "");
+  return {
+    to: params.to,
+    subject: params.subject,
+    template: params.template ?? "general_transactional",
+    text: `${params.subject}\n\n${safeBody}\n\nPhysioSphere International Licensure`,
+    html: `
+      <div style="font-family:Inter,Arial,sans-serif;background:#071426;color:#FAFAFC;padding:28px;border-radius:14px;max-width:600px;margin:0 auto;">
+        <h2 style="color:#D4AF37;margin:0 0 12px;">${params.subject.replace(/[<>]/g, "")}</h2>
+        <p style="margin:0 0 16px;line-height:1.6;">${safeBody}</p>
+        <p style="font-size:12px;color:#E5E7EB;border-top:1px solid rgba(255,255,255,0.12);padding-top:12px;">
+          PhysioSphere International Physiotherapy Licensing &amp; Exam Prep
+        </p>
       </div>
     `,
   };

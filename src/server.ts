@@ -6,6 +6,8 @@ import { runMigrations } from "./database/migrations";
 import { seedBootstrapSuperAdmin, seedRoles } from "./database/seeds/seedCore";
 import { seedM2Data } from "./database/seeds/seedPathways";
 import { seedM3Data } from "./database/seeds/seedExams";
+import { seedM4Data } from "./database/seeds/seedOperations";
+import { startJobWorker, stopJobWorker } from "./jobs/jobQueue.service";
 import { logger } from "./utils/logger";
 
 let server: http.Server | null = null;
@@ -26,6 +28,7 @@ async function shutdown(signal: string): Promise<void> {
     });
 
   try {
+    stopJobWorker();
     await closeHttp();
     await disconnectDatabase();
     logger.info("Graceful shutdown completed");
@@ -45,7 +48,9 @@ async function bootstrap(): Promise<void> {
   await seedRoles();
   await seedM2Data();
   await seedM3Data();
+  await seedM4Data();
   await seedBootstrapSuperAdmin();
+  startJobWorker();
 
   const app = createApp();
   server = app.listen(env.PORT, "0.0.0.0", () => {

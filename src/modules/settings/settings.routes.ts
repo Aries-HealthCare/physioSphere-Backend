@@ -1,0 +1,187 @@
+import { Router, type NextFunction, type Request, type Response } from "express";
+import { z } from "zod";
+import { recordAuditLog } from "../../database/models/auditLog.model";
+import { BackgroundJobModel } from "../../database/models/backgroundJob.model";
+import { SystemSettingModel } from "../../database/models/systemSetting.model";
+import { processDueJobs } from "../../jobs/jobQueue.service";
+import { requireAuth } from "../../middleware/auth";
+import { hasPermission } from "../../middleware/rbac";
+import { validate } from "../../middleware/validate";
+import { ForbiddenError, NotFoundError } from "../../utils/appError";
+import { sendSuccess } from "../../utils/response";
+
+const upsertSettingSchema = z.object({
+  value: z.union([z.string(), z.number(), z.boolean()]),
+  description: z.string().trim().min(3).max(300).optional(),
+});
+
+export const settingsRouter = Router();
+settingsRouter.use(requireAuth);
+
+settingsRouter.get("/", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    if (req.auth!.accountType !== "admin") {
+      next(ForbiddenError("ADMIN_ACCESS_REQUIRED", "Administrator access required."));
+      return;
+    }
+
+    const settings = await SystemSettingModel.find().sort({ key: 1 }).lean();
+    sendSuccess(req, res, { settings }, 200);
+  } catch (err) {
+    next(err);
+  }
+});
+
+settingsRouter.put(
+  "/:key",
+  validate({ body: upsertSettingSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (req.auth!.accountType !== "admin" || !req.auth!.roleKeys.includes("super_admin")) {
+        next(
+          ForbiddenError(
+            "SUPER_ADMIN_REQUIRED",
+            "Only Super Admin may modify platform system settings."
+          )
+        );
+        return;
+      }
+
+      const settingKey = String(req.params.key);
+      const body = req.body as z.infer<typeof upsertSettingSchema>;
+      const updated = await SystemSettingModel.findOneAndUpdate(
+        { key: settingKey },
+        {
+          $set: {
+            value: body.value,
+            description: body.description ?? `Configured setting ${settingKey}`,
+            updatedBy: req.auth!.userId,
+          },
+        },
+        { upsert: true, new: true }
+      ).lean();
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "SYSTEM_SETTING_UPDATED",
+        resourceType: "system_setting",
+        resourceId: settingKey,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+        metadata: { value: body.value },
+      });
+
+      sendSuccess(req, res, { setting: updated }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+settingsRouter.get("/jobs", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    if (
+      req.auth!.accountType !== "admin" ||
+      (!hasPermission(req.auth!.permissions, "*") &&
+        !hasPermission(req.auth!.permissions, "audit:read") &&
+        !hasPermission(req.auth!.permissions, "users:manage"))
+    ) {
+      next(ForbiddenError("INSUFFICIENT_PERMISSIONS", "Insufficient permissions to view jobs."));
+      return;
+    }
+
+    const [jobs, counts] = await Promise.all([
+      BackgroundJobModel.find().sort({ createdAt: -1 }).limit(100).lean(),
+      BackgroundJobModel.aggregate<{ _id: string; count: number }>([
+        { $group: { _id: "$status", count: { $sum: 1 } } },
+      ]),
+    ]);
+
+    sendSuccess(
+      req,
+      res,
+      {
+        jobs,
+        countsByStatus: Object.fromEntries(counts.map((c) => [c._id, c.count])),
+      },
+      200
+    );
+  } catch (err) {
+    next(err);
+  }
+});
+
+settingsRouter.post("/jobs/run-now", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    if (
+      req.auth!.accountType !== "admin" ||
+      (!hasPermission(req.auth!.permissions, "*") &&
+        !hasPermission(req.auth!.permissions, "users:manage"))
+    ) {
+      next(
+        ForbiddenError(
+          "INSUFFICIENT_PERMISSIONS",
+          "Operations Admin or Super Admin required to trigger worker execution."
+        )
+      );
+      return;
+    }
+
+    const summary = await processDueJobs(`manual-${req.auth!.userId}`, 30);
+    await recordAuditLog({
+      actorUserId: req.auth!.userId,
+      actorAccountType: "admin",
+      action: "BACKGROUND_JOBS_MANUAL_RUN",
+      resourceType: "background_job",
+      resourceId: null,
+      requestId: req.requestId,
+      ipAddress: req.ip,
+      metadata: summary,
+    });
+
+    sendSuccess(req, res, { summary }, 200);
+  } catch (err) {
+    next(err);
+  }
+});
+
+settingsRouter.post(
+  "/jobs/:id/retry",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (
+        req.auth!.accountType !== "admin" ||
+        (!hasPermission(req.auth!.permissions, "*") &&
+          !hasPermission(req.auth!.permissions, "users:manage"))
+      ) {
+        next(ForbiddenError("INSUFFICIENT_PERMISSIONS", "Operations permission required."));
+        return;
+      }
+
+      const job = await BackgroundJobModel.findByIdAndUpdate(
+        req.params.id,
+        {
+          $set: {
+            status: "pending",
+            attempts: 0,
+            runAt: new Date(),
+            leaseOwner: null,
+            leaseExpiresAt: null,
+            lastError: null,
+          },
+        },
+        { new: true }
+      ).lean();
+
+      if (!job) {
+        next(NotFoundError("JOB_NOT_FOUND", "Background job not found."));
+        return;
+      }
+
+      sendSuccess(req, res, { job }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);

@@ -21,13 +21,9 @@ export const CounterModel =
   mongoose.model<ICounter>("Counter", counterSchema);
 
 /**
- * Atomically reserves the next unique Student ID (`PS-YYYY-XXXXXX`).
- * Uses an independent atomic `findOneAndUpdate` with upsert retry protection
- * to avoid WriteConflicts under concurrent registrations.
+ * Atomically allocates the next integer sequence for any named counter key.
  */
-export async function getNextStudentId(year = new Date().getFullYear()): Promise<string> {
-  const key = `student_id_${year}`;
-
+export async function getNextSequence(key: string): Promise<number> {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
       const updated = await CounterModel.findOneAndUpdate(
@@ -36,9 +32,7 @@ export async function getNextStudentId(year = new Date().getFullYear()): Promise
         { upsert: true, new: true, setDefaultsOnInsert: true }
       ).lean();
 
-      const seqNumber = updated?.seq ?? 1;
-      const padded = String(seqNumber).padStart(6, "0");
-      return `PS-${year}-${padded}`;
+      return updated?.seq ?? 1;
     } catch (err) {
       const isDuplicateUpsert =
         typeof err === "object" &&
@@ -51,5 +45,21 @@ export async function getNextStudentId(year = new Date().getFullYear()): Promise
     }
   }
 
-  throw new Error("Unable to allocate unique Student ID");
+  throw new Error(`Unable to allocate sequence for key ${key}`);
+}
+
+/**
+ * Atomically reserves the next unique Student ID (`PS-YYYY-XXXXXX`).
+ */
+export async function getNextStudentId(year = new Date().getFullYear()): Promise<string> {
+  const seqNumber = await getNextSequence(`student_id_${year}`);
+  return `PS-${year}-${String(seqNumber).padStart(6, "0")}`;
+}
+
+/**
+ * Atomically reserves the next unique Support Ticket number (`TKT-YYYY-XXXXXX`).
+ */
+export async function getNextTicketNumber(year = new Date().getFullYear()): Promise<string> {
+  const seqNumber = await getNextSequence(`support_ticket_${year}`);
+  return `TKT-${year}-${String(seqNumber).padStart(6, "0")}`;
 }
