@@ -1,0 +1,392 @@
+import type { Types } from "mongoose";
+import { recordAuditLog } from "../../database/models/auditLog.model";
+import {
+  PathwayTemplateModel,
+  type IPathwayDependency,
+  type IPathwayStageDef,
+  type IPathwayTemplate,
+} from "../../database/models/pathwayTemplate.model";
+import {
+  StudentPathwayModel,
+  type IStudentStageRecord,
+  type StageStatus,
+} from "../../database/models/studentPathway.model";
+import { StudentProfileModel } from "../../database/models/studentProfile.model";
+import { BadRequestError, NotFoundError } from "../../utils/appError";
+import {
+  computeSeparateProgress,
+  stripConfidentialNotesForStudent,
+  validatePathwayDag,
+} from "./pathwayDag";
+
+function toStudentStageRecords(stages: IPathwayStageDef[]): IStudentStageRecord[] {
+  return stages.map((st, idx) => ({
+    stageKey: st.stageKey,
+    name: st.name,
+    order: st.order,
+    description: st.description,
+    category: st.category,
+    isOptional: st.isOptional,
+    isConditional: st.isConditional,
+    parallelGroup: st.parallelGroup,
+    requiredDocuments: [...st.requiredDocuments],
+    optionalDocuments: [...st.optionalDocuments],
+    servicePriceMinorUnits: st.servicePriceMinorUnits,
+    regulatorFeeDisplay: st.regulatorFeeDisplay,
+    currency: st.currency,
+    estimatedDuration: st.estimatedDuration,
+    assignedDepartment: st.assignedDepartment,
+    assignedMentorId: null,
+    approvalRequired: st.approvalRequired,
+    completionCriteria: st.completionCriteria,
+    studentInstructions: st.studentInstructions,
+    supportingResources: [...st.supportingResources],
+    position: { ...st.position },
+    stageStatus: idx === 0 ? "Available" : "Not Started",
+    paymentStatus: st.servicePriceMinorUnits > 0 ? "pending" : "not_required",
+    serviceStatus: "not_started",
+    regulatoryOutcomeStatus:
+      st.category === "regulatory_outcome" ? "pending" : "not_applicable",
+    studentVisibleNotes: "",
+    confidentialInternalNotes: "",
+    deadlineAt: null,
+    internalCompetencyScore: null,
+    changeLog: [],
+  }));
+}
+
+export async function instantiateStudentPathway(params: {
+  studentUserId: string | Types.ObjectId;
+  studentId: string;
+  countryCode: string;
+  authorityCode: string;
+}) {
+  const template = await PathwayTemplateModel.findOne({
+    countryCode: params.countryCode.toUpperCase(),
+    authorityCode: params.authorityCode.toUpperCase(),
+    status: "published",
+  })
+    .sort({ version: -1 })
+    .lean();
+
+  if (!template) {
+    return null;
+  }
+
+  // Archive any prior active pathway for this student
+  await StudentPathwayModel.updateMany(
+    { studentUserId: params.studentUserId, status: "active" },
+    { $set: { status: "archived" } }
+  );
+
+  const created = await StudentPathwayModel.create({
+    studentUserId: params.studentUserId,
+    studentId: params.studentId,
+    templateId: template._id,
+    templateKey: template.templateKey,
+    templateVersion: template.version,
+    countryCode: template.countryCode,
+    authorityCode: template.authorityCode,
+    name: template.name,
+    scopeLimitationNote: template.scopeLimitationNote,
+    status: "active",
+    stages: toStudentStageRecords(template.stages),
+    dependencies: template.dependencies,
+  });
+
+  return created.toObject();
+}
+
+export async function getStudentActivePathway(studentUserId: string) {
+  const existing = await StudentPathwayModel.findOne({
+    studentUserId,
+    status: "active",
+  }).lean();
+
+  if (existing) {
+    return {
+      pathway: stripConfidentialNotesForStudent(existing),
+      progressByDomain: computeSeparateProgress(existing.stages),
+    };
+  }
+
+  const profile = await StudentProfileModel.findOne({ userId: studentUserId }).lean();
+  if (
+    profile &&
+    profile.destinationDecision === "decided" &&
+    profile.targetCountryCode &&
+    profile.targetAuthorityCode
+  ) {
+    const created = await instantiateStudentPathway({
+      studentUserId,
+      studentId: profile.studentId,
+      countryCode: profile.targetCountryCode,
+      authorityCode: profile.targetAuthorityCode,
+    });
+    if (created) {
+      return {
+        pathway: stripConfidentialNotesForStudent(created),
+        progressByDomain: computeSeparateProgress(created.stages),
+      };
+    }
+  }
+
+  return null;
+}
+
+export async function listPathwayTemplates(includeAllVersions: boolean) {
+  const filter = includeAllVersions ? {} : { status: "published" };
+  return PathwayTemplateModel.find(filter)
+    .sort({ countryCode: 1, authorityCode: 1, version: -1 })
+    .lean();
+}
+
+export async function createPathwayTemplate(input: {
+  templateKey: string;
+  countryCode: string;
+  authorityCode: string;
+  name: string;
+  officialReferenceUrl: string;
+  scopeLimitationNote?: string;
+  stages: IPathwayStageDef[];
+  dependencies: IPathwayDependency[];
+}) {
+  validatePathwayDag(input.stages, input.dependencies);
+
+  const latest = await PathwayTemplateModel.findOne({
+    templateKey: input.templateKey.toLowerCase(),
+  })
+    .sort({ version: -1 })
+    .lean();
+
+  const nextVersion = latest ? latest.version + 1 : 1;
+
+  const created = await PathwayTemplateModel.create({
+    ...input,
+    templateKey: input.templateKey.toLowerCase(),
+    version: nextVersion,
+    status: "draft",
+  });
+  return created.toObject();
+}
+
+export async function updatePathwayTemplate(
+  templateId: string,
+  updates: {
+    name?: string;
+    officialReferenceUrl?: string;
+    scopeLimitationNote?: string;
+    stages?: IPathwayStageDef[];
+    dependencies?: IPathwayDependency[];
+  }
+): Promise<{ template: IPathwayTemplate; forkedNewVersion: boolean }> {
+  const existing = await PathwayTemplateModel.findById(templateId);
+  if (!existing) {
+    throw NotFoundError("TEMPLATE_NOT_FOUND", "Pathway template not found.");
+  }
+
+  const nextStages = updates.stages ?? existing.stages;
+  const nextDeps = updates.dependencies ?? existing.dependencies;
+  validatePathwayDag(nextStages, nextDeps);
+
+  // Never silently overwrite published templates or active student pathways; fork a new draft version instead
+  if (existing.status === "published") {
+    const latest = await PathwayTemplateModel.findOne({ templateKey: existing.templateKey })
+      .sort({ version: -1 })
+      .lean();
+    const nextVersion = (latest?.version ?? existing.version) + 1;
+
+    const forked = await PathwayTemplateModel.create({
+      templateKey: existing.templateKey,
+      countryCode: existing.countryCode,
+      authorityCode: existing.authorityCode,
+      name: updates.name ?? existing.name,
+      version: nextVersion,
+      status: "draft",
+      officialReferenceUrl: updates.officialReferenceUrl ?? existing.officialReferenceUrl,
+      scopeLimitationNote: updates.scopeLimitationNote ?? existing.scopeLimitationNote,
+      stages: nextStages,
+      dependencies: nextDeps,
+    });
+    return { template: forked.toObject(), forkedNewVersion: true };
+  }
+
+  if (updates.name !== undefined) existing.name = updates.name;
+  if (updates.officialReferenceUrl !== undefined) {
+    existing.officialReferenceUrl = updates.officialReferenceUrl;
+  }
+  if (updates.scopeLimitationNote !== undefined) {
+    existing.scopeLimitationNote = updates.scopeLimitationNote;
+  }
+  if (updates.stages !== undefined) existing.stages = updates.stages;
+  if (updates.dependencies !== undefined) existing.dependencies = updates.dependencies;
+
+  await existing.save();
+  return { template: existing.toObject(), forkedNewVersion: false };
+}
+
+export async function publishPathwayTemplate(templateId: string) {
+  const template = await PathwayTemplateModel.findById(templateId);
+  if (!template) {
+    throw NotFoundError("TEMPLATE_NOT_FOUND", "Pathway template not found.");
+  }
+  validatePathwayDag(template.stages, template.dependencies);
+
+  template.status = "published";
+  template.effectiveDate = new Date();
+  await template.save();
+  return template.toObject();
+}
+
+export async function archivePathwayTemplate(templateId: string) {
+  const template = await PathwayTemplateModel.findByIdAndUpdate(
+    templateId,
+    { $set: { status: "archived" } },
+    { new: true }
+  ).lean();
+  if (!template) {
+    throw NotFoundError("TEMPLATE_NOT_FOUND", "Pathway template not found.");
+  }
+  return template;
+}
+
+export async function getStudentPathwayForAdmin(studentId: string) {
+  const pathway = await StudentPathwayModel.findOne({
+    studentId,
+    status: "active",
+  }).lean();
+  if (!pathway) {
+    throw NotFoundError("STUDENT_PATHWAY_NOT_FOUND", "Active pathway not found for student.");
+  }
+  return {
+    pathway,
+    progressByDomain: computeSeparateProgress(pathway.stages),
+  };
+}
+
+export async function addCustomStageToStudentPathway(params: {
+  studentId: string;
+  stage: IPathwayStageDef;
+  afterStageKey?: string;
+  actorUserId: string;
+  reason: string;
+}) {
+  const pathway = await StudentPathwayModel.findOne({
+    studentId: params.studentId,
+    status: "active",
+  });
+  if (!pathway) {
+    throw NotFoundError("STUDENT_PATHWAY_NOT_FOUND", "Active pathway not found for student.");
+  }
+
+  const newStage = toStudentStageRecords([params.stage])[0];
+  newStage.changeLog = [
+    {
+      actorUserId: null,
+      changedAt: new Date(),
+      reason: params.reason,
+      evidenceRef: null,
+      changes: { action: "STAGE_ADDED", stageKey: params.stage.stageKey },
+    },
+  ];
+
+  pathway.stages.push(newStage);
+  if (params.afterStageKey) {
+    pathway.dependencies.push({
+      fromStageKey: params.afterStageKey,
+      toStageKey: params.stage.stageKey,
+    });
+  }
+
+  validatePathwayDag(pathway.stages, pathway.dependencies);
+  await pathway.save();
+
+  await recordAuditLog({
+    actorUserId: params.actorUserId,
+    actorAccountType: "admin",
+    action: "STUDENT_PATHWAY_STAGE_ADDED",
+    resourceType: "student_pathway",
+    resourceId: params.studentId,
+    metadata: { stageKey: params.stage.stageKey, reason: params.reason },
+  });
+
+  return pathway.toObject();
+}
+
+export async function updateStudentPathwayStage(params: {
+  studentId: string;
+  stageKey: string;
+  actorUserId: string;
+  reason: string;
+  evidenceRef?: string | null;
+  updates: {
+    stageStatus?: StageStatus;
+    paymentStatus?: "not_required" | "pending" | "paid" | "refunded";
+    serviceStatus?: "not_started" | "in_progress" | "completed";
+    regulatoryOutcomeStatus?: "not_applicable" | "pending" | "approved" | "rejected" | "appeal";
+    studentVisibleNotes?: string;
+    confidentialInternalNotes?: string;
+    deadlineAt?: Date | null;
+    internalCompetencyScore?: number | null;
+  };
+}) {
+  if (!params.reason || params.reason.trim().length < 3) {
+    throw BadRequestError("REASON_REQUIRED", "A change reason is required for pathway modifications.");
+  }
+
+  const pathway = await StudentPathwayModel.findOne({
+    studentId: params.studentId,
+    status: "active",
+  });
+  if (!pathway) {
+    throw NotFoundError("STUDENT_PATHWAY_NOT_FOUND", "Active pathway not found for student.");
+  }
+
+  const stage = pathway.stages.find((s) => s.stageKey === params.stageKey);
+  if (!stage) {
+    throw NotFoundError("STAGE_NOT_FOUND", `Stage '${params.stageKey}' not found in pathway.`);
+  }
+
+  // Payment status is kept strictly independent: updating paymentStatus NEVER marks serviceStatus or regulatoryOutcomeStatus completed
+  if (params.updates.stageStatus !== undefined) stage.stageStatus = params.updates.stageStatus;
+  if (params.updates.paymentStatus !== undefined) stage.paymentStatus = params.updates.paymentStatus;
+  if (params.updates.serviceStatus !== undefined) stage.serviceStatus = params.updates.serviceStatus;
+  if (params.updates.regulatoryOutcomeStatus !== undefined) {
+    stage.regulatoryOutcomeStatus = params.updates.regulatoryOutcomeStatus;
+  }
+  if (params.updates.studentVisibleNotes !== undefined) {
+    stage.studentVisibleNotes = params.updates.studentVisibleNotes;
+  }
+  if (params.updates.confidentialInternalNotes !== undefined) {
+    stage.confidentialInternalNotes = params.updates.confidentialInternalNotes;
+  }
+  if (params.updates.deadlineAt !== undefined) stage.deadlineAt = params.updates.deadlineAt;
+  if (params.updates.internalCompetencyScore !== undefined) {
+    stage.internalCompetencyScore = params.updates.internalCompetencyScore;
+  }
+
+  const profile = await StudentProfileModel.findOne({ studentId: params.studentId })
+    .select("userId")
+    .lean();
+
+  stage.changeLog.push({
+    actorUserId: (profile?.userId as Types.ObjectId | undefined) ?? null,
+    changedAt: new Date(),
+    reason: params.reason.trim(),
+    evidenceRef: params.evidenceRef ?? null,
+    changes: params.updates as Record<string, unknown>,
+  });
+
+  await pathway.save();
+
+  await recordAuditLog({
+    actorUserId: params.actorUserId,
+    actorAccountType: "admin",
+    action: "STUDENT_PATHWAY_STAGE_UPDATED",
+    resourceType: "student_pathway",
+    resourceId: `${params.studentId}:${params.stageKey}`,
+    metadata: { reason: params.reason, updates: params.updates },
+  });
+
+  return pathway.toObject();
+}

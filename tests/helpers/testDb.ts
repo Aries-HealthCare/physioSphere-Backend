@@ -4,6 +4,7 @@ import { connectDatabase, disconnectDatabase } from "../../src/config/database";
 import { clearSentEmails } from "../../src/config/email";
 import { runMigrations } from "../../src/database/migrations";
 import { seedRoles } from "../../src/database/seeds/seedCore";
+import { seedM2Data } from "../../src/database/seeds/seedPathways";
 
 let replSet: MongoMemoryReplSet | null = null;
 
@@ -21,14 +22,25 @@ export async function startTestDatabase(): Promise<void> {
   await connectDatabase(uri, "physiosphere_test");
   await runMigrations();
   await seedRoles();
+  await seedM2Data();
 }
+
+const PRESERVED_SEED_COLLECTIONS = new Set([
+  "roles",
+  "schema_migrations",
+  "countries",
+  "licensing_authorities",
+  "pathway_templates",
+  "sop_standards",
+  "system_settings",
+]);
 
 export async function resetTestDatabase(): Promise<void> {
   clearSentEmails();
   if (mongoose.connection.readyState !== 1) return;
   const collections = mongoose.connection.collections;
   for (const [name, collection] of Object.entries(collections)) {
-    if (name === "roles" || name === "schema_migrations") continue;
+    if (PRESERVED_SEED_COLLECTIONS.has(name)) continue;
     await collection.deleteMany({});
   }
 }

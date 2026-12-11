@@ -4,6 +4,7 @@ import { connectDatabase, disconnectDatabase } from "./config/database";
 import { env } from "./config/env";
 import { runMigrations } from "./database/migrations";
 import { seedBootstrapSuperAdmin, seedRoles } from "./database/seeds/seedCore";
+import { seedM2Data } from "./database/seeds/seedPathways";
 import { logger } from "./utils/logger";
 
 let server: http.Server | null = null;
@@ -41,6 +42,7 @@ async function bootstrap(): Promise<void> {
   await connectDatabase();
   await runMigrations();
   await seedRoles();
+  await seedM2Data();
   await seedBootstrapSuperAdmin();
 
   const app = createApp();

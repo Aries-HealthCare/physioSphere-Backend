@@ -6,6 +6,7 @@ import { connectDatabase, disconnectDatabase } from "../../config/database";
 import { env } from "../../config/env";
 import { hashPassword } from "../../utils/password";
 import { logger } from "../../utils/logger";
+import { seedM2Data } from "./seedPathways";
 
 export async function seedRoles(): Promise<void> {
   for (const roleDef of ROLE_DEFINITIONS) {
@@ -68,8 +69,9 @@ if (require.main === module) {
   (async () => {
     await connectDatabase();
     await seedRoles();
+    await seedM2Data();
     await seedBootstrapSuperAdmin();
-    logger.info("Core RBAC roles seed completed");
+    logger.info("Core RBAC roles & M2 catalog seed completed");
     await disconnectDatabase();
   })().catch(async (err) => {
     logger.error({ err: err instanceof Error ? err.message : String(err) }, "Seed failed");
