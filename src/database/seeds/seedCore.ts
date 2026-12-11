@@ -1,0 +1,79 @@
+import { ROLE_DEFINITIONS } from "../../constants/roles";
+import { RoleModel } from "../models/role.model";
+import { UserModel } from "../models/user.model";
+import { AdminProfileModel } from "../models/adminProfile.model";
+import { connectDatabase, disconnectDatabase } from "../../config/database";
+import { env } from "../../config/env";
+import { hashPassword } from "../../utils/password";
+import { logger } from "../../utils/logger";
+
+export async function seedRoles(): Promise<void> {
+  for (const roleDef of ROLE_DEFINITIONS) {
+    await RoleModel.updateOne(
+      { key: roleDef.key },
+      {
+        $set: {
+          name: roleDef.name,
+          description: roleDef.description,
+          permissions: [...roleDef.permissions],
+          requiresMfa: roleDef.requiresMfa,
+          isSystem: roleDef.isSystem,
+        },
+      },
+      { upsert: true }
+    );
+  }
+}
+
+export async function seedBootstrapSuperAdmin(): Promise<boolean> {
+  const email = env.BOOTSTRAP_SUPER_ADMIN_EMAIL.trim().toLowerCase();
+  const password = env.BOOTSTRAP_SUPER_ADMIN_PASSWORD.trim();
+
+  if (!email || !password) {
+    return false;
+  }
+
+  const existing = await UserModel.findOne({ email }).lean();
+  if (existing) {
+    return false;
+  }
+
+  const passwordHash = await hashPassword(password);
+  const user = await UserModel.create({
+    email,
+    passwordHash,
+    accountType: "admin",
+    roleKeys: ["super_admin"],
+    emailVerified: true,
+    emailVerifiedAt: new Date(),
+    status: "active",
+    mfaRequired: true,
+    mfaEnabled: false,
+  });
+
+  await AdminProfileModel.create({
+    userId: user._id,
+    fullName: "PhysioSphere Super Admin",
+    department: "Executive",
+    designation: "Super Administrator",
+    assignedCountryCodes: ["UK", "US", "CA", "AU", "IE", "AE"],
+    isActive: true,
+  });
+
+  logger.info({ email }, "Bootstrapped Super Admin account (MFA enrollment required on first login)");
+  return true;
+}
+
+if (require.main === module) {
+  (async () => {
+    await connectDatabase();
+    await seedRoles();
+    await seedBootstrapSuperAdmin();
+    logger.info("Core RBAC roles seed completed");
+    await disconnectDatabase();
+  })().catch(async (err) => {
+    logger.error({ err: err instanceof Error ? err.message : String(err) }, "Seed failed");
+    await disconnectDatabase();
+    process.exit(1);
+  });
+}

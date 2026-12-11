@@ -1,0 +1,162 @@
+import { env } from "./env";
+import { logger } from "../utils/logger";
+
+export interface OutgoingEmail {
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+  template: "email_verification" | "student_id_activated" | "password_reset";
+  metadata?: Record<string, string>;
+}
+
+const memoryOutbox: OutgoingEmail[] = [];
+
+export function getSentEmails(): OutgoingEmail[] {
+  return [...memoryOutbox];
+}
+
+export function clearSentEmails(): void {
+  memoryOutbox.length = 0;
+}
+
+export async function sendTransactionalEmail(email: OutgoingEmail): Promise<void> {
+  if (env.NODE_ENV === "test" || env.EMAIL_PROVIDER === "memory") {
+    memoryOutbox.push(email);
+    return;
+  }
+
+  if (env.EMAIL_PROVIDER === "resend" && env.EMAIL_API_KEY) {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.EMAIL_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: env.EMAIL_FROM,
+        to: [email.to],
+        subject: email.subject,
+        html: email.html,
+        text: email.text,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      logger.error({ status: response.status, errorText }, "Resend email delivery failed");
+      throw new Error("Failed to send transactional email via Resend.");
+    }
+    return;
+  }
+
+  logger.info(
+    {
+      to: email.to,
+      subject: email.subject,
+      template: email.template,
+    },
+    "Transactional email logged (console provider)"
+  );
+}
+
+export function buildVerificationEmail(params: {
+  to: string;
+  fullName: string;
+  studentId: string;
+  verificationUrl: string;
+  token: string;
+}): OutgoingEmail {
+  const safeName = params.fullName.replace(/[<>]/g, "");
+  return {
+    to: params.to,
+    subject: "Verify your PhysioSphere email address to activate your Student ID",
+    template: "email_verification",
+    metadata: {
+      studentId: params.studentId,
+      verificationUrl: params.verificationUrl,
+      token: params.token,
+    },
+    text: [
+      `Dear ${safeName},`,
+      "",
+      `Welcome to PhysioSphere. Your assigned Student ID is ${params.studentId}.`,
+      "Please verify your email address to activate your Student ID and access your Student Portal:",
+      params.verificationUrl,
+      "",
+      "Note: Email verification activates your PhysioSphere educational membership account and does not represent academic or professional qualification verification.",
+      "",
+      "If you did not create this account, you can safely ignore this message.",
+    ].join("\n"),
+    html: `
+      <div style="font-family:Inter,Arial,sans-serif;background:#071426;color:#FAFAFC;padding:32px;border-radius:16px;max-width:600px;margin:0 auto;">
+        <h2 style="color:#D4AF37;margin:0 0 12px;">PhysioSphere International Licensure</h2>
+        <p style="margin:0 0 16px;">Dear <strong>${safeName}</strong>,</p>
+        <p style="margin:0 0 16px;">Thank you for registering with PhysioSphere. Your reserved Student ID is <strong style="color:#38BDF8;">${params.studentId}</strong>.</p>
+        <p style="margin:0 0 24px;">Click the button below to verify your email address and activate your Student ID:</p>
+        <p style="margin:0 0 24px;">
+          <a href="${params.verificationUrl}" style="display:inline-block;background:#D4AF37;color:#071426;font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;">Verify Email &amp; Activate Student ID</a>
+        </p>
+        <p style="font-size:12px;color:#E5E7EB;border-top:1px solid rgba(255,255,255,0.12);padding-top:16px;">
+          Email verification activates your educational account only and does not constitute academic or professional qualification verification.
+        </p>
+      </div>
+    `,
+  };
+}
+
+export function buildActivationConfirmationEmail(params: {
+  to: string;
+  fullName: string;
+  studentId: string;
+  loginUrl: string;
+}): OutgoingEmail {
+  const safeName = params.fullName.replace(/[<>]/g, "");
+  return {
+    to: params.to,
+    subject: `Your PhysioSphere Student ID (${params.studentId}) is now active`,
+    template: "student_id_activated",
+    metadata: { studentId: params.studentId },
+    text: [
+      `Congratulations ${safeName}!`,
+      "",
+      "Your email address has been verified and your PhysioSphere Student ID is now active.",
+      `Student ID: ${params.studentId}`,
+      `Login here: ${params.loginUrl}`,
+    ].join("\n"),
+    html: `
+      <div style="font-family:Inter,Arial,sans-serif;background:#071426;color:#FAFAFC;padding:32px;border-radius:16px;max-width:600px;margin:0 auto;">
+        <h2 style="color:#D4AF37;margin:0 0 12px;">Student ID Activated</h2>
+        <p style="margin:0 0 16px;">Congratulations! Your email address has been verified and your PhysioSphere Student ID is now active.</p>
+        <p style="margin:0 0 20px;font-size:18px;color:#38BDF8;"><strong>${params.studentId}</strong></p>
+        <p style="margin:0;"><a href="${params.loginUrl}" style="display:inline-block;background:#D4AF37;color:#071426;font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;">Sign In to Student Portal</a></p>
+      </div>
+    `,
+  };
+}
+
+export function buildPasswordResetEmail(params: {
+  to: string;
+  resetUrl: string;
+  token: string;
+}): OutgoingEmail {
+  return {
+    to: params.to,
+    subject: "Reset your PhysioSphere account password",
+    template: "password_reset",
+    metadata: { resetUrl: params.resetUrl, token: params.token },
+    text: [
+      "We received a request to reset your PhysioSphere password.",
+      `Reset link (valid for 30 minutes): ${params.resetUrl}`,
+      "If you did not request this, ignore this message; your password will remain unchanged.",
+    ].join("\n"),
+    html: `
+      <div style="font-family:Inter,Arial,sans-serif;background:#071426;color:#FAFAFC;padding:32px;border-radius:16px;max-width:600px;margin:0 auto;">
+        <h2 style="color:#D4AF37;margin:0 0 12px;">Password Reset Request</h2>
+        <p style="margin:0 0 20px;">Use the secure link below to set a new password for your PhysioSphere account (expires in 30 minutes):</p>
+        <p style="margin:0 0 20px;"><a href="${params.resetUrl}" style="display:inline-block;background:#38BDF8;color:#071426;font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;">Reset Password</a></p>
+        <p style="font-size:12px;color:#E5E7EB;">If you did not request a password reset, no changes have been made.</p>
+      </div>
+    `,
+  };
+}

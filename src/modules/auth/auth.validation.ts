@@ -1,0 +1,135 @@
+import { z } from "zod";
+import {
+  DESTINATION_COUNTRIES,
+  UAE_AUTHORITIES,
+} from "../../constants/destinations";
+import { strongPasswordSchema } from "../../utils/password";
+
+export const registerStudentBodySchema = z
+  .object({
+    fullName: z.string().trim().min(2, "Full name is required.").max(120),
+    age: z.coerce
+      .number()
+      .int("Age must be a whole number.")
+      .min(17, "Applicant must be at least 17 years old.")
+      .max(100, "Please enter a valid age."),
+    gender: z.enum(["female", "male", "non_binary", "prefer_not_to_say"]),
+    residentialAddress: z
+      .string()
+      .trim()
+      .min(5, "Residential address is required.")
+      .max(300),
+    residentialCountry: z
+      .string()
+      .trim()
+      .min(2, "Residential country is required.")
+      .max(80),
+    phoneCountryCode: z
+      .string()
+      .trim()
+      .regex(/^\+\d{1,4}$/, "Country code must start with '+' followed by 1–4 digits."),
+    phoneNumber: z
+      .string()
+      .trim()
+      .regex(/^[0-9\s-]{6,20}$/, "Enter a valid mobile number."),
+    email: z.string().trim().toLowerCase().email("Enter a valid email address.").max(160),
+    avatarDataUrl: z
+      .string()
+      .trim()
+      .refine(
+        (val) =>
+          val === "" ||
+          /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(val),
+        "Profile photograph must be a valid JPEG, PNG, or WebP image."
+      )
+      .refine((val) => val.length <= 350000, "Profile photograph exceeds maximum size.")
+      .optional()
+      .nullable(),
+    destinationDecision: z.enum(["decided", "not_decided"]),
+    targetCountryCode: z.enum(DESTINATION_COUNTRIES).optional().nullable(),
+    targetAuthorityCode: z.enum(UAE_AUTHORITIES).optional().nullable(),
+    password: strongPasswordSchema,
+    confirmPassword: z.string(),
+    termsAccepted: z.literal(true, {
+      errorMap: () => ({ message: "You must accept the Terms and Conditions." }),
+    }),
+    privacyAccepted: z.literal(true, {
+      errorMap: () => ({ message: "You must accept the Privacy Policy." }),
+    }),
+    marketingConsent: z.boolean().optional().default(false),
+  })
+  .superRefine((data, ctx) => {
+    if (data.password !== data.confirmPassword) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["confirmPassword"],
+        message: "Passwords do not match.",
+      });
+    }
+
+    if (data.destinationDecision === "decided") {
+      if (!data.targetCountryCode) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["targetCountryCode"],
+          message: "Please select your target destination country.",
+        });
+      }
+      if (data.targetCountryCode === "AE" && !data.targetAuthorityCode) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["targetAuthorityCode"],
+          message: "Please select DHA, DOH, or MOHAP for United Arab Emirates.",
+        });
+      }
+    }
+  });
+
+export const verifyEmailBodySchema = z.object({
+  token: z.string().trim().min(16, "Verification token is invalid."),
+});
+
+export const resendVerificationBodySchema = z.object({
+  email: z.string().trim().toLowerCase().email("Enter a valid email address."),
+});
+
+export const loginBodySchema = z.object({
+  email: z.string().trim().toLowerCase().email("Enter a valid email address."),
+  password: z.string().min(1, "Password is required.").max(128),
+});
+
+export const mfaSetupBodySchema = z.object({
+  mfaToken: z.string().trim().min(10).optional(),
+});
+
+export const mfaVerifySetupBodySchema = z.object({
+  mfaToken: z.string().trim().min(10).optional(),
+  code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit authenticator code."),
+});
+
+export const mfaVerifyLoginBodySchema = z.object({
+  mfaToken: z.string().trim().min(10, "MFA challenge token is required."),
+  code: z.string().trim().min(6, "Enter your 6-digit code or recovery code.").max(20),
+});
+
+export const forgotPasswordBodySchema = z.object({
+  email: z.string().trim().toLowerCase().email("Enter a valid email address."),
+});
+
+export const resetPasswordBodySchema = z
+  .object({
+    token: z.string().trim().min(16, "Reset token is invalid."),
+    password: strongPasswordSchema,
+    confirmPassword: z.string(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.password !== data.confirmPassword) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["confirmPassword"],
+        message: "Passwords do not match.",
+      });
+    }
+  });
+
+export type RegisterStudentInput = z.infer<typeof registerStudentBodySchema>;

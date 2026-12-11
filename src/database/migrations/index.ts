@@ -1,0 +1,27 @@
+import { MigrationModel } from "../models/migration.model";
+import { migration001 } from "./001_initial_indexes";
+import { logger } from "../../utils/logger";
+
+const MIGRATIONS = [migration001];
+
+export async function runMigrations(): Promise<string[]> {
+  const newlyApplied: string[] = [];
+
+  for (const migration of MIGRATIONS) {
+    const existing = await MigrationModel.findOne({ version: migration.version }).lean();
+    if (existing) {
+      continue;
+    }
+
+    await migration.up();
+    await MigrationModel.create({
+      version: migration.version,
+      description: migration.description,
+      appliedAt: new Date(),
+    });
+    newlyApplied.push(migration.version);
+    logger.info({ version: migration.version }, "Applied database migration");
+  }
+
+  return newlyApplied;
+}

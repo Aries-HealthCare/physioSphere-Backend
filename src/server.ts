@@ -1,0 +1,69 @@
+import http from "http";
+import { createApp } from "./app";
+import { connectDatabase, disconnectDatabase } from "./config/database";
+import { env } from "./config/env";
+import { runMigrations } from "./database/migrations";
+import { seedBootstrapSuperAdmin, seedRoles } from "./database/seeds/seedCore";
+import { logger } from "./utils/logger";
+
+let server: http.Server | null = null;
+let shuttingDown = false;
+
+async function shutdown(signal: string): Promise<void> {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  logger.info({ signal }, "Graceful shutdown initiated");
+
+  const closeHttp = () =>
+    new Promise<void>((resolve) => {
+      if (!server) {
+        resolve();
+        return;
+      }
+      server.close(() => resolve());
+    });
+
+  try {
+    await closeHttp();
+    await disconnectDatabase();
+    logger.info("Graceful shutdown completed");
+    process.exit(0);
+  } catch (err) {
+    logger.error(
+      { err: err instanceof Error ? err.message : String(err) },
+      "Error during graceful shutdown"
+    );
+    process.exit(1);
+  }
+}
+
+async function bootstrap(): Promise<void> {
+  await connectDatabase();
+  await runMigrations();
+  await seedRoles();
+  await seedBootstrapSuperAdmin();
+
+  const app = createApp();
+  server = app.listen(env.PORT, "0.0.0.0", () => {
+    logger.info(
+      {
+        port: env.PORT,
+        env: env.NODE_ENV,
+        dbName: env.MONGODB_DB_NAME,
+      },
+      "PhysioSphere-Backend server listening"
+    );
+  });
+
+  process.on("SIGTERM", () => void shutdown("SIGTERM"));
+  process.on("SIGINT", () => void shutdown("SIGINT"));
+}
+
+bootstrap().catch(async (err) => {
+  logger.error(
+    { err: err instanceof Error ? err.message : String(err) },
+    "Failed to start PhysioSphere-Backend"
+  );
+  await disconnectDatabase();
+  process.exit(1);
+});
