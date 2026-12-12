@@ -29,8 +29,10 @@ import {
   ConflictError,
   ForbiddenError,
   NotFoundError,
+  ServiceUnavailableError,
   UnauthorizedError,
 } from "../../utils/appError";
+import { logger } from "../../utils/logger";
 import { decryptText, encryptText } from "../../utils/crypto";
 import { hashPassword, verifyPassword } from "../../utils/password";
 import {
@@ -409,14 +411,21 @@ export async function verifyStudentEmail(rawToken: string, meta: RequestMeta) {
 
   if (profile) {
     const loginUrl = `${env.FRONTEND_URL.replace(/\/$/, "")}/login/`;
-    await sendTransactionalEmail(
-      buildActivationConfirmationEmail({
-        to: user.email,
-        fullName: profile.fullName,
-        studentId: profile.studentId,
-        loginUrl,
-      })
-    );
+    try {
+      await sendTransactionalEmail(
+        buildActivationConfirmationEmail({
+          to: user.email,
+          fullName: profile.fullName,
+          studentId: profile.studentId,
+          loginUrl,
+        })
+      );
+    } catch (err) {
+      logger.warn(
+        { err, userId: String(user._id), provider: env.EMAIL_PROVIDER },
+        "Failed to deliver activation confirmation email after verification"
+      );
+    }
   }
 
   return {
@@ -452,15 +461,26 @@ export async function resendVerificationEmail(email: string, meta: RequestMeta) 
   const rawToken = await createVerificationTokenForUser(String(user._id));
   const verificationUrl = `${env.FRONTEND_URL.replace(/\/$/, "")}/verify-email/?token=${encodeURIComponent(rawToken)}`;
 
-  await sendTransactionalEmail(
-    buildVerificationEmail({
-      to: user.email,
-      fullName: profile.fullName,
-      studentId: profile.studentId,
-      verificationUrl,
-      token: rawToken,
-    })
-  );
+  try {
+    await sendTransactionalEmail(
+      buildVerificationEmail({
+        to: user.email,
+        fullName: profile.fullName,
+        studentId: profile.studentId,
+        verificationUrl,
+        token: rawToken,
+      })
+    );
+  } catch (err) {
+    logger.error(
+      { err, userId: String(user._id), provider: env.EMAIL_PROVIDER },
+      "Failed to deliver verification email"
+    );
+    throw ServiceUnavailableError(
+      "EMAIL_DELIVERY_FAILED",
+      "We could not deliver the verification email right now. Please try again in a few minutes or contact PhysioSphere support."
+    );
+  }
 
   await recordAuditLog({
     actorUserId: user._id,
@@ -946,13 +966,24 @@ export async function requestPasswordReset(email: string, meta: RequestMeta) {
   });
 
   const resetUrl = `${env.FRONTEND_URL.replace(/\/$/, "")}/reset-password/?token=${encodeURIComponent(rawToken)}`;
-  await sendTransactionalEmail(
-    buildPasswordResetEmail({
-      to: user.email,
-      resetUrl,
-      token: rawToken,
-    })
-  );
+  try {
+    await sendTransactionalEmail(
+      buildPasswordResetEmail({
+        to: user.email,
+        resetUrl,
+        token: rawToken,
+      })
+    );
+  } catch (err) {
+    logger.error(
+      { err, userId: String(user._id), provider: env.EMAIL_PROVIDER },
+      "Failed to deliver password reset email"
+    );
+    throw ServiceUnavailableError(
+      "EMAIL_DELIVERY_FAILED",
+      "We could not deliver the password reset email right now. Please try again in a few minutes or contact PhysioSphere support."
+    );
+  }
 
   await recordAuditLog({
     actorUserId: user._id,

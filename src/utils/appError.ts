@@ -41,3 +41,6 @@ export const ValidationAppError = (message: string, details?: unknown) =>
 
 export const TooManyRequestsError = (message: string) =>
   new AppError(429, "RATE_LIMITED", message);
+
+export const ServiceUnavailableError = (code: string, message: string, details?: unknown) =>
+  new AppError(503, code, message, details);

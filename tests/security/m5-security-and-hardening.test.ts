@@ -1,7 +1,11 @@
 import request from "supertest";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "../../src/app";
+import { isAllowedOrigin } from "../../src/config/cors";
+import * as emailConfig from "../../src/config/email";
 import { env } from "../../src/config/env";
+import { UserModel } from "../../src/database/models/user.model";
+import { hashPassword } from "../../src/utils/password";
 import { resetTestDatabase, startTestDatabase, stopTestDatabase } from "../helpers/testDb";
 
 describe("M5: Security Hardening, CORS, OpenAPI & Concurrent ID Allocation", () => {
@@ -91,5 +95,51 @@ describe("M5: Security Hardening, CORS, OpenAPI & Concurrent ID Allocation", () 
       ids.add(res.body.data.studentId);
     }
     expect(ids.size).toBe(8);
+  });
+
+  it("allows scoped PhysioSphere Vercel preview URLs when preview allowlist is configured and rejects unrelated Vercel apps", () => {
+    const withPreview = [
+      "https://www.physiosphere.in",
+      "https://physio-sphere-git-feat-enterprise-platform-ariesxperts-projects.vercel.app",
+    ];
+    expect(isAllowedOrigin("https://physio-sphere-dtneqpml5-physiosphere.vercel.app", withPreview)).toBe(true);
+    expect(isAllowedOrigin("https://physio-sphere-abc123-ariesxperts-projects.vercel.app", withPreview)).toBe(true);
+    expect(isAllowedOrigin("https://other-app.vercel.app", withPreview)).toBe(false);
+    expect(isAllowedOrigin("https://malicious-site.example", withPreview)).toBe(false);
+
+    const prodOnly = ["https://www.physiosphere.in", "https://physiosphere.in"];
+    expect(isAllowedOrigin("https://physio-sphere-dtneqpml5-physiosphere.vercel.app", prodOnly)).toBe(false);
+    expect(isAllowedOrigin("https://www.physiosphere.in", prodOnly)).toBe(true);
+  });
+
+  it("handles forgot-password success and returns clean 503 EMAIL_DELIVERY_FAILED when email transport fails", async () => {
+    const passwordHash = await hashPassword("Aries@7860");
+    await UserModel.create({
+      email: "resetcheck@example.com",
+      accountType: "admin",
+      roleKeys: ["super_admin"],
+      passwordHash,
+      status: "active",
+      emailVerified: true,
+    });
+
+    const okRes = await request(app)
+      .post("/api/v1/auth/forgot-password")
+      .send({ email: "resetcheck@example.com" });
+    expect(okRes.status).toBe(200);
+    expect(okRes.body.success).toBe(true);
+
+    const spy = vi
+      .spyOn(emailConfig, "sendTransactionalEmail")
+      .mockRejectedValueOnce(new Error("ETIMEDOUT"));
+
+    const failRes = await request(app)
+      .post("/api/v1/auth/forgot-password")
+      .send({ email: "resetcheck@example.com" });
+    spy.mockRestore();
+
+    expect(failRes.status).toBe(503);
+    expect(failRes.body.success).toBe(false);
+    expect(failRes.body.error.code).toBe("EMAIL_DELIVERY_FAILED");
   });
 });
