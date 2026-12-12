@@ -23,6 +23,7 @@ import {
   NotFoundError,
 } from "../../utils/appError";
 import { generateOpaqueToken } from "../../utils/tokens";
+import { reconcileExpiredEntitlements } from "../payments/payments.service";
 
 function sanitizeSnapshotForActiveAttempt(
   snapshots: IFrozenQuestionSnapshot[],
@@ -320,6 +321,8 @@ export async function startExaminationAttempt(params: {
 
   let consumedEntitlementId = null;
 
+  await reconcileExpiredEntitlements(params.studentUserId);
+
   if (!exam.isFreeDiagnostic) {
     const now = new Date();
     const entitlement = await EntitlementModel.findOneAndUpdate(
@@ -335,6 +338,13 @@ export async function startExaminationAttempt(params: {
       },
       { sort: { validUntil: 1 }, new: true }
     );
+
+    if (entitlement && entitlement.activatedAt === null) {
+      await EntitlementModel.updateOne(
+        { _id: entitlement._id, activatedAt: null },
+        { $set: { activatedAt: now } }
+      );
+    }
 
     if (!entitlement) {
       throw ForbiddenError(

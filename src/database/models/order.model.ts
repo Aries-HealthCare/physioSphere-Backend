@@ -10,6 +10,14 @@ export interface IOrderLineSnapshot {
   examCategory: string | null;
   mockCredits: number;
   validityDays: number;
+  serviceVersion?: number;
+  sourcePackageCode?: string | null;
+  deliveryDurationDays?: number;
+  validityModel?: string;
+  validityStartTrigger?: string;
+  usageLimit?: number;
+  portalFeatures?: string[];
+  deliveryWorkflowType?: string | null;
 }
 
 export interface IOrder extends Document {
@@ -18,6 +26,8 @@ export interface IOrder extends Document {
   studentUserId: Types.ObjectId;
   studentId: string;
   currency: "INR" | "USD";
+  purchaseModel: "individual_service" | "predefined_package" | "custom_package" | "mixed";
+  customPackageId: Types.ObjectId | null;
   items: IOrderLineSnapshot[];
   subtotalMinorUnits: number;
   discountMinorUnits: number;
@@ -50,6 +60,14 @@ const orderLineSchema = new Schema<IOrderLineSnapshot>(
     examCategory: { type: String, default: null },
     mockCredits: { type: Number, default: 0 },
     validityDays: { type: Number, default: 30 },
+    serviceVersion: { type: Number, default: 1 },
+    sourcePackageCode: { type: String, default: null },
+    deliveryDurationDays: { type: Number, default: 30 },
+    validityModel: { type: String, default: "fixed_period" },
+    validityStartTrigger: { type: String, default: "confirmed_payment" },
+    usageLimit: { type: Number, default: 1 },
+    portalFeatures: { type: [String], default: [] },
+    deliveryWorkflowType: { type: String, default: null },
   },
   { _id: false }
 );
@@ -57,10 +75,16 @@ const orderLineSchema = new Schema<IOrderLineSnapshot>(
 const orderSchema = new Schema<IOrder>(
   {
     orderNumber: { type: String, required: true, unique: true, trim: true },
-    idempotencyKey: { type: String, default: null },
+    idempotencyKey: { type: String, default: undefined },
     studentUserId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
     studentId: { type: String, required: true, trim: true, index: true },
     currency: { type: String, enum: ["INR", "USD"], required: true },
+    purchaseModel: {
+      type: String,
+      enum: ["individual_service", "predefined_package", "custom_package", "mixed"],
+      default: "predefined_package",
+    },
+    customPackageId: { type: Schema.Types.ObjectId, ref: "CustomPackage", default: null },
     items: { type: [orderLineSchema], required: true },
     subtotalMinorUnits: { type: Number, required: true, min: 0 },
     discountMinorUnits: { type: Number, required: true, default: 0, min: 0 },
@@ -68,7 +92,7 @@ const orderSchema = new Schema<IOrder>(
     totalMinorUnits: { type: Number, required: true, min: 0 },
     couponCode: { type: String, default: null },
     gatewayProvider: { type: String, enum: ["razorpay"], default: "razorpay" },
-    gatewayOrderId: { type: String, default: null },
+    gatewayOrderId: { type: String, default: undefined },
     status: {
       type: String,
       enum: [
@@ -92,8 +116,14 @@ const orderSchema = new Schema<IOrder>(
   }
 );
 
-orderSchema.index({ idempotencyKey: 1 }, { unique: true, sparse: true });
-orderSchema.index({ gatewayOrderId: 1 }, { unique: true, sparse: true });
+orderSchema.index(
+  { idempotencyKey: 1 },
+  { unique: true, partialFilterExpression: { idempotencyKey: { $type: "string" } } }
+);
+orderSchema.index(
+  { gatewayOrderId: 1 },
+  { unique: true, partialFilterExpression: { gatewayOrderId: { $type: "string" } } }
+);
 orderSchema.index({ status: 1, paidAt: -1 });
 
 export const OrderModel =

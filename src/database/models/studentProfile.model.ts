@@ -5,6 +5,7 @@ import {
   type AuthorityCode,
   type DestinationCountryCode,
 } from "../../constants/destinations";
+import { STUDENT_GOALS, type StudentGoal } from "../../constants/personalisation";
 
 export type GenderOption = "female" | "male" | "non_binary" | "prefer_not_to_say";
 export type DestinationDecision = "decided" | "not_decided";
@@ -55,6 +56,9 @@ export interface IStudentProfile extends Document {
   shortlistedCountries: DestinationCountryCode[];
   bookmarkedQuestionCodes: string[];
   targetExamDate: Date | null;
+  primaryGoal: StudentGoal | null;
+  secondaryGoals: StudentGoal[];
+  completedRequirements: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -237,6 +241,21 @@ const studentProfileSchema = new Schema<IStudentProfile>(
     targetExamDate: {
       type: Date,
       default: null,
+    },
+    primaryGoal: {
+      type: String,
+      enum: [...STUDENT_GOALS, null],
+      default: null,
+      index: true,
+    },
+    secondaryGoals: {
+      type: [String],
+      enum: STUDENT_GOALS,
+      default: [],
+    },
+    completedRequirements: {
+      type: [String],
+      default: [],
     },
   },
   {

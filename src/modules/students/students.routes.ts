@@ -9,6 +9,7 @@ import {
   type AuthorityCode,
   type DestinationCountryCode,
 } from "../../constants/destinations";
+import { STUDENT_GOALS } from "../../constants/personalisation";
 import { recordAuditLog } from "../../database/models/auditLog.model";
 import { QuestionModel } from "../../database/models/question.model";
 import { StudentDocumentModel } from "../../database/models/studentDocument.model";
@@ -20,6 +21,7 @@ import { NotFoundError, ValidationAppError } from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
 import { generateOpaqueToken } from "../../utils/tokens";
 import { instantiateStudentPathway } from "../pathways/pathways.service";
+import { getStudentPersonalisedExperience } from "./personalisation.service";
 import { getStudentDashboardSummary } from "./studentDashboard.service";
 
 const updateProfileSchema = z.object({
@@ -44,6 +46,8 @@ const updateProfileSchema = z.object({
   marketingConsent: z.boolean().optional(),
   targetState: z.string().trim().max(80).optional().nullable(),
   targetExamDate: z.union([z.coerce.date(), z.null()]).optional(),
+  primaryGoal: z.enum(STUDENT_GOALS).optional().nullable(),
+  secondaryGoals: z.array(z.enum(STUDENT_GOALS)).max(5).optional(),
   academicProfile: z
     .object({
       qualification: z.string().trim().max(150).nullable().optional(),
@@ -63,6 +67,14 @@ const selectDestinationSchema = z.object({
   targetCountryCode: z.enum(DESTINATION_COUNTRIES),
   targetAuthorityCode: z.enum(UAE_AUTHORITIES).optional().nullable(),
   targetState: z.string().trim().max(80).optional().nullable(),
+  primaryGoal: z.enum(STUDENT_GOALS).optional().nullable(),
+  secondaryGoals: z.array(z.enum(STUDENT_GOALS)).max(5).optional(),
+});
+
+const updateGoalsSchema = z.object({
+  primaryGoal: z.enum(STUDENT_GOALS),
+  secondaryGoals: z.array(z.enum(STUDENT_GOALS)).max(5).optional(),
+  completedRequirements: z.array(z.string().trim().min(1)).optional(),
 });
 
 const updateShortlistSchema = z.object({
@@ -218,6 +230,65 @@ studentsRouter.post(
 );
 
 studentsRouter.get(
+  "/me/navigation",
+  requireAccountType("student"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const personalisation = await getStudentPersonalisedExperience(req.auth!.userId);
+      sendSuccess(req, res, { personalisation }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+studentsRouter.patch(
+  "/me/goals",
+  requireAccountType("student"),
+  validate({ body: updateGoalsSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { primaryGoal, secondaryGoals, completedRequirements } = req.body as z.infer<
+        typeof updateGoalsSchema
+      >;
+
+      const updates: Record<string, unknown> = {
+        primaryGoal,
+        ...(secondaryGoals ? { secondaryGoals: Array.from(new Set(secondaryGoals)) } : {}),
+        ...(completedRequirements ? { completedRequirements } : {}),
+      };
+
+      const profile = await StudentProfileModel.findOneAndUpdate(
+        { userId: req.auth!.userId },
+        { $set: updates },
+        { new: true }
+      ).lean();
+
+      if (!profile) {
+        next(NotFoundError("STUDENT_PROFILE_NOT_FOUND", "Student profile not found."));
+        return;
+      }
+
+      const personalisation = await getStudentPersonalisedExperience(req.auth!.userId);
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "student",
+        action: "STUDENT_GOALS_UPDATED",
+        resourceType: "student",
+        resourceId: profile.studentId,
+        requestId: req.requestId,
+        metadata: { primaryGoal, secondaryGoals: profile.secondaryGoals },
+      });
+
+      sendSuccess(req, res, { profile, personalisation }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+studentsRouter.get(
   "/me/dashboard-summary",
   requireAccountType("student"),
   async (req: Request, res: Response, next: NextFunction) => {
@@ -363,9 +434,8 @@ studentsRouter.post(
   validate({ body: selectDestinationSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { targetCountryCode, targetAuthorityCode, targetState } = req.body as z.infer<
-        typeof selectDestinationSchema
-      >;
+      const { targetCountryCode, targetAuthorityCode, targetState, primaryGoal, secondaryGoals } =
+        req.body as z.infer<typeof selectDestinationSchema>;
 
       if (targetCountryCode === "AE" && !targetAuthorityCode) {
         next(
@@ -399,6 +469,8 @@ studentsRouter.post(
             targetAuthorityCode: resolvedAuthority,
             targetExamCode: resolvedExam,
             targetState: targetCountryCode === "US" ? targetState || null : null,
+            ...(primaryGoal ? { primaryGoal } : {}),
+            ...(secondaryGoals ? { secondaryGoals } : {}),
           },
         },
         { new: true }

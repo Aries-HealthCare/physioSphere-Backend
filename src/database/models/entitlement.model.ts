@@ -1,18 +1,50 @@
 import mongoose, { Schema, type Document, type Types } from "mongoose";
+import {
+  PORTAL_FEATURE_KEYS,
+  VALIDITY_MODELS,
+  VALIDITY_START_TRIGGERS,
+  type PortalFeatureKey,
+  type ValidityModel,
+  type ValidityStartTrigger,
+} from "../../constants/personalisation";
 
 export interface IEntitlement extends Document {
   studentUserId: Types.ObjectId;
   studentId: string;
   sourceOrderId: Types.ObjectId | null;
   sourceItemCode: string;
+  serviceCode: string | null;
+  serviceName: string | null;
+  serviceVersion: number;
+  sourcePackageCode: string | null;
+  sourceCustomPackageId: Types.ObjectId | null;
+  purchasePriceMinorUnits: number;
+  purchaseCurrency: "INR" | "USD" | null;
   entitlementType: "mock_exam" | "service" | "diagnostic";
   examCategory: string | null;
   totalCredits: number;
   usedCredits: number;
   remainingCredits: number;
+  purchasedQuantity: number;
+  reservedQuantity: number;
+  validityModel: ValidityModel;
+  validityStartTrigger: ValidityStartTrigger;
+  validityDays: number;
+  activatedAt: Date | null;
   validFrom: Date;
   validUntil: Date;
-  status: "active" | "exhausted" | "expired" | "revoked";
+  deliveryDeadlineAt: Date | null;
+  portalFeatures: PortalFeatureKey[];
+  deliveryWorkflowType: string | null;
+  deliveryStatus:
+    | "pending_setup"
+    | "in_progress"
+    | "awaiting_student"
+    | "under_review"
+    | "completed"
+    | "cancelled";
+  assignedEmployeeId: Types.ObjectId | null;
+  status: "pending_activation" | "active" | "exhausted" | "expired" | "revoked";
   createdAt: Date;
   updatedAt: Date;
 }
@@ -23,6 +55,17 @@ const entitlementSchema = new Schema<IEntitlement>(
     studentId: { type: String, required: true, index: true },
     sourceOrderId: { type: Schema.Types.ObjectId, ref: "Order", default: null },
     sourceItemCode: { type: String, required: true, uppercase: true, trim: true },
+    serviceCode: { type: String, default: null, uppercase: true, trim: true },
+    serviceName: { type: String, default: null, trim: true },
+    serviceVersion: { type: Number, required: true, default: 1, min: 1 },
+    sourcePackageCode: { type: String, default: null, uppercase: true, trim: true },
+    sourceCustomPackageId: {
+      type: Schema.Types.ObjectId,
+      ref: "CustomPackage",
+      default: null,
+    },
+    purchasePriceMinorUnits: { type: Number, default: 0, min: 0 },
+    purchaseCurrency: { type: String, enum: ["INR", "USD", null], default: null },
     entitlementType: {
       type: String,
       enum: ["mock_exam", "service", "diagnostic"],
@@ -32,11 +75,41 @@ const entitlementSchema = new Schema<IEntitlement>(
     totalCredits: { type: Number, required: true, default: 1, min: 0 },
     usedCredits: { type: Number, required: true, default: 0, min: 0 },
     remainingCredits: { type: Number, required: true, default: 1, min: 0 },
+    purchasedQuantity: { type: Number, required: true, default: 1, min: 1 },
+    reservedQuantity: { type: Number, required: true, default: 0, min: 0 },
+    validityModel: {
+      type: String,
+      enum: VALIDITY_MODELS,
+      default: "fixed_period",
+    },
+    validityStartTrigger: {
+      type: String,
+      enum: VALIDITY_START_TRIGGERS,
+      default: "confirmed_payment",
+    },
+    validityDays: { type: Number, default: 90, min: 1 },
+    activatedAt: { type: Date, default: null },
     validFrom: { type: Date, required: true, default: () => new Date() },
     validUntil: { type: Date, required: true },
+    deliveryDeadlineAt: { type: Date, default: null },
+    portalFeatures: { type: [String], enum: PORTAL_FEATURE_KEYS, default: [] },
+    deliveryWorkflowType: { type: String, default: null },
+    deliveryStatus: {
+      type: String,
+      enum: [
+        "pending_setup",
+        "in_progress",
+        "awaiting_student",
+        "under_review",
+        "completed",
+        "cancelled",
+      ],
+      default: "in_progress",
+    },
+    assignedEmployeeId: { type: Schema.Types.ObjectId, ref: "User", default: null },
     status: {
       type: String,
-      enum: ["active", "exhausted", "expired", "revoked"],
+      enum: ["pending_activation", "active", "exhausted", "expired", "revoked"],
       required: true,
       default: "active",
       index: true,

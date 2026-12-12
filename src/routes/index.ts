@@ -8,6 +8,7 @@ import {
   packagesRouter,
   servicesRouter,
 } from "../modules/commerce/commerce.routes";
+import { customPackagesRouter } from "../modules/commerce/customPackage.routes";
 import { consultationsRouter } from "../modules/consultations/consultations.routes";
 import { coruRouter } from "../modules/coru/coru.routes";
 import { countriesRouter } from "../modules/countries/countries.routes";
@@ -56,6 +57,7 @@ apiV1Router.use("/hcpc", hcpcRouter);
 apiV1Router.use("/coru", coruRouter);
 apiV1Router.use("/services", servicesRouter);
 apiV1Router.use("/packages", packagesRouter);
+apiV1Router.use("/custom-packages", customPackagesRouter);
 apiV1Router.use("/coupons", couponsRouter);
 apiV1Router.use("/orders", ordersRouter);
 apiV1Router.use("/payments", paymentsRouter);

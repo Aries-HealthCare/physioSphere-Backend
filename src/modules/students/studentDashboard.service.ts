@@ -16,6 +16,7 @@ import { StudyPlanModel } from "../../database/models/studyPlan.model";
 import { SupportTicketModel } from "../../database/models/supportTicket.model";
 import { UserModel } from "../../database/models/user.model";
 import { NotFoundError } from "../../utils/appError";
+import { getStudentPersonalisedExperience } from "./personalisation.service";
 
 export interface RecommendedAction {
   type:
@@ -102,6 +103,7 @@ export async function getStudentDashboardSummary(studentUserId: string) {
     openTicketsCount,
     assignedMentor,
     coachingProgrammes,
+    personalisation,
   ] = await Promise.all([
     StudentPathwayModel.findOne({ studentUserId, status: "active" }).lean(),
     StudentDocumentModel.find({ studentUserId }).sort({ updatedAt: -1 }).lean(),
@@ -145,6 +147,7 @@ export async function getStudentDashboardSummary(studentUserId: string) {
     })
       .select("code title examCategory scheduleSummary sessions")
       .lean(),
+    getStudentPersonalisedExperience(studentUserId),
   ]);
 
   // Pathway breakdown (never include confidentialInternalNotes)
@@ -297,7 +300,7 @@ export async function getStudentDashboardSummary(studentUserId: string) {
       ctaHref: "/student/countries/",
       priority: "high",
     };
-  } else if (missingDocCategories.length > 0) {
+  } else if (personalisation.showDocumentationChecklist && missingDocCategories.length > 0) {
     nextRecommendedAction = {
       type: "upload_documents",
       title: `Upload Required Licensing Documents (${missingDocCategories.length} remaining)`,
@@ -306,7 +309,7 @@ export async function getStudentDashboardSummary(studentUserId: string) {
       ctaHref: "/student/documents/",
       priority: "high",
     };
-  } else if (remainingMockCredits > 0) {
+  } else if (remainingMockCredits > 0 && personalisation.activeFeatures.includes("exam_centre")) {
     nextRecommendedAction = {
       type: "attempt_mock_exam",
       title: `Attempt Your Available Mock Examination (${remainingMockCredits} credits)`,
@@ -315,7 +318,11 @@ export async function getStudentDashboardSummary(studentUserId: string) {
       ctaHref: "/student/exams/",
       priority: "normal",
     };
-  } else if (readiness?.factors?.weakTopics && readiness.factors.weakTopics.length > 0) {
+  } else if (
+    personalisation.showExamStats &&
+    readiness?.factors?.weakTopics &&
+    readiness.factors.weakTopics.length > 0
+  ) {
     nextRecommendedAction = {
       type: "revise_weak_topics",
       title: `Revise Focus Area: ${readiness.factors.weakTopics[0]}`,
@@ -450,6 +457,7 @@ export async function getStudentDashboardSummary(studentUserId: string) {
       unreadNotificationsCount: unreadNotifications,
       openSupportTicketsCount: openTicketsCount,
     },
+    personalisation,
     nextRecommendedAction,
   };
 }

@@ -5,8 +5,9 @@ import { InvoiceModel } from "../../database/models/invoice.model";
 import { OrderModel } from "../../database/models/order.model";
 import { RefundModel } from "../../database/models/refund.model";
 import { requireAccountType, requireAuth } from "../../middleware/auth";
-import { requirePermissions } from "../../middleware/rbac";
+import { hasPermission, requirePermissions } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
+import { ForbiddenError } from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
 import * as paymentsService from "./payments.service";
 
@@ -39,6 +40,29 @@ const createRefundSchema = z.object({
 
 const claimDiagnosticSchema = z.object({
   packageCode: z.string().trim().min(2),
+});
+
+const renewEntitlementSchema = z.object({
+  currency: z.enum(["INR", "USD"]).optional(),
+});
+
+const extendEntitlementSchema = z.object({
+  additionalDays: z.coerce.number().int().min(1).max(365),
+  reason: z.string().trim().min(3).max(500),
+});
+
+const deliveryUpdateSchema = z.object({
+  deliveryStatus: z
+    .enum([
+      "pending_setup",
+      "in_progress",
+      "awaiting_student",
+      "under_review",
+      "completed",
+      "cancelled",
+    ])
+    .optional(),
+  assignedEmployeeId: z.string().trim().nullable().optional(),
 });
 
 export const ordersRouter = Router();
@@ -233,12 +257,136 @@ entitlementsRouter.get(
   requireAccountType("student"),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
+      await paymentsService.reconcileExpiredEntitlements(req.auth!.userId);
       const entitlements = await EntitlementModel.find({
         studentUserId: req.auth!.userId,
       })
         .sort({ createdAt: -1 })
         .lean();
+
+      const active = entitlements.filter((e) => e.status === "active");
+      const pendingActivation = entitlements.filter(
+        (e) => e.status === "pending_activation"
+      );
+      const expired = entitlements.filter(
+        (e) => e.status === "expired" || e.status === "exhausted" || e.status === "revoked"
+      );
+
+      sendSuccess(
+        req,
+        res,
+        { entitlements, active, pendingActivation, expired },
+        200
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+entitlementsRouter.post(
+  "/me/:id/renew",
+  requireAuth,
+  requireAccountType("student"),
+  validate({ body: renewEntitlementSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const result = await paymentsService.renewEntitlementForStudent({
+        studentUserId: req.auth!.userId,
+        entitlementId: String(req.params.id),
+        currency: req.body.currency,
+      });
+      sendSuccess(req, res, result, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+entitlementsRouter.get(
+  "/admin/all",
+  requireAuth,
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (
+        req.auth!.accountType !== "admin" ||
+        (!hasPermission(req.auth!.permissions, "finance:read") &&
+          !hasPermission(req.auth!.permissions, "students:read"))
+      ) {
+        next(ForbiddenError("INSUFFICIENT_PERMISSIONS", "Permission required to list entitlements."));
+        return;
+      }
+
+      const filter: Record<string, unknown> = {};
+      if (typeof req.query.studentId === "string" && req.query.studentId.trim()) {
+        filter.studentId = req.query.studentId.trim().toUpperCase();
+      }
+      if (typeof req.query.status === "string" && req.query.status.trim()) {
+        filter.status = req.query.status.trim();
+      }
+
+      const entitlements = await EntitlementModel.find(filter)
+        .sort({ createdAt: -1 })
+        .limit(200)
+        .lean();
       sendSuccess(req, res, { entitlements }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+entitlementsRouter.post(
+  "/admin/:id/activate",
+  requireAuth,
+  requirePermissions("students:write"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const entitlement = await paymentsService.activatePendingEntitlement(
+        String(req.params.id),
+        req.auth!.userId
+      );
+      sendSuccess(req, res, { entitlement }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+entitlementsRouter.patch(
+  "/admin/:id/extend",
+  requireAuth,
+  requirePermissions("finance:write"),
+  validate({ body: extendEntitlementSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const entitlement = await paymentsService.extendEntitlementValidity({
+        entitlementId: String(req.params.id),
+        additionalDays: req.body.additionalDays,
+        reason: req.body.reason,
+        actorUserId: req.auth!.userId,
+      });
+      sendSuccess(req, res, { entitlement }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+entitlementsRouter.patch(
+  "/admin/:id/delivery",
+  requireAuth,
+  requirePermissions("students:write"),
+  validate({ body: deliveryUpdateSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const entitlement = await paymentsService.updateEntitlementDelivery({
+        entitlementId: String(req.params.id),
+        deliveryStatus: req.body.deliveryStatus,
+        assignedEmployeeId: req.body.assignedEmployeeId,
+        actorUserId: req.auth!.userId,
+      });
+      sendSuccess(req, res, { entitlement }, 200);
     } catch (err) {
       next(err);
     }

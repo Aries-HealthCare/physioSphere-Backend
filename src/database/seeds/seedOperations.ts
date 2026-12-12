@@ -2,6 +2,7 @@ import { CoachingProgrammeModel } from "../models/coachingProgramme.model";
 import { StudentTagModel } from "../models/studentTag.model";
 import { SystemSettingModel } from "../models/systemSetting.model";
 import { logger } from "../../utils/logger";
+import { seedMasterCatalogue } from "./seedCatalogue";
 
 export async function seedM4Data(): Promise<void> {
   await SystemSettingModel.updateOne(
@@ -109,5 +110,6 @@ export async function seedM4Data(): Promise<void> {
     );
   }
 
-  logger.info("M4 operational settings, tags, and coaching programmes verified");
+  await seedMasterCatalogue();
+  logger.info("M4 operational settings, tags, coaching programmes & master catalogue verified");
 }

@@ -1,10 +1,13 @@
 import crypto from "crypto";
-import type { ClientSession } from "mongoose";
+import mongoose, { type ClientSession } from "mongoose";
+import type { PortalFeatureKey } from "../../constants/personalisation";
 import { withTransaction } from "../../config/database";
 import { paymentConfig } from "../../config/payment";
 import { recordAuditLog } from "../../database/models/auditLog.model";
+import { CoachingProgrammeModel } from "../../database/models/coachingProgramme.model";
 import { CouponModel } from "../../database/models/coupon.model";
 import { CounterModel } from "../../database/models/counter.model";
+import { CustomPackageModel } from "../../database/models/customPackage.model";
 import { EntitlementModel } from "../../database/models/entitlement.model";
 import { InvoiceModel } from "../../database/models/invoice.model";
 import { OrderModel, type IOrderLineSnapshot } from "../../database/models/order.model";
@@ -16,11 +19,13 @@ import { StudentProfileModel } from "../../database/models/studentProfile.model"
 import {
   BadRequestError,
   ConflictError,
+  ForbiddenError,
   NotFoundError,
   UnauthorizedError,
 } from "../../utils/appError";
+import { createNotification } from "../notifications/notification.service";
 
-async function nextSequence(prefix: string): Promise<string> {
+export async function nextSequence(prefix: string): Promise<string> {
   const year = new Date().getFullYear();
   const key = `${prefix.toLowerCase()}_${year}`;
   for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -74,6 +79,52 @@ async function createGatewayOrder(params: {
   return `order_rzp_${crypto.randomBytes(8).toString("hex")}`;
 }
 
+function inferPortalFeaturesFromOrderLine(item: IOrderLineSnapshot): PortalFeatureKey[] {
+  if (item.portalFeatures && item.portalFeatures.length > 0) {
+    return item.portalFeatures as PortalFeatureKey[];
+  }
+  if (item.mockCredits > 0 || item.itemType === "package") {
+    return ["exam_centre", "performance_analytics"];
+  }
+  return [];
+}
+
+async function applyCouponIfProvided(
+  couponCode: string | undefined,
+  subtotalMinorUnits: number,
+  currency: "INR" | "USD"
+) {
+  if (!couponCode) {
+    return { discountMinorUnits: 0, appliedCoupon: null as string | null };
+  }
+  const cleanCode = couponCode.trim().toUpperCase();
+  const coupon = await CouponModel.findOne({
+    code: cleanCode,
+    isActive: true,
+    validFrom: { $lte: new Date() },
+    validUntil: { $gte: new Date() },
+  });
+  if (!coupon) {
+    throw BadRequestError("COUPON_INVALID", "Coupon code is invalid or expired.");
+  }
+  if (coupon.redemptionCount >= coupon.maxRedemptions) {
+    throw BadRequestError("COUPON_EXHAUSTED", "Coupon redemption limit reached.");
+  }
+  if (coupon.currency !== "ALL" && coupon.currency !== currency) {
+    throw BadRequestError(
+      "COUPON_CURRENCY_MISMATCH",
+      `Coupon '${cleanCode}' is valid only for ${coupon.currency}.`
+    );
+  }
+
+  const discountMinorUnits =
+    coupon.discountType === "percentage"
+      ? Math.round((subtotalMinorUnits * coupon.discountValue) / 100)
+      : Math.min(subtotalMinorUnits, coupon.discountValue);
+
+  return { discountMinorUnits, appliedCoupon: coupon.code };
+}
+
 export async function createOrderForStudent(params: {
   studentUserId: string;
   currency: "INR" | "USD";
@@ -101,10 +152,13 @@ export async function createOrderForStudent(params: {
   const lineSnapshots: IOrderLineSnapshot[] = [];
   let subtotalMinorUnits = 0;
   let weightedTaxSum = 0;
+  let hasPackage = false;
+  let hasService = false;
 
   for (const item of params.items) {
     const code = item.code.trim().toUpperCase();
     if (item.itemType === "package") {
+      hasPackage = true;
       const pkg = await PackageItemModel.findOne({ code, status: "published" }).lean();
       if (!pkg) {
         throw BadRequestError(
@@ -130,11 +184,19 @@ export async function createOrderForStudent(params: {
         quantity: item.quantity,
         unitAmountMinorUnits: price.amountMinorUnits,
         taxRateBps: price.taxRateBps,
-        examCategory: pkg.examCategory,
+        examCategory: pkg.examCategory ?? "MULTI",
         mockCredits: pkg.mockCredits * item.quantity,
         validityDays: pkg.validityDays,
+        sourcePackageCode: pkg.code,
+        portalFeatures:
+          pkg.portalFeatures && pkg.portalFeatures.length > 0
+            ? pkg.portalFeatures
+            : pkg.mockCredits > 0
+            ? ["exam_centre", "performance_analytics"]
+            : [],
       });
     } else {
+      hasService = true;
       const svc = await ServiceItemModel.findOne({ code, status: "published" }).lean();
       if (!svc) {
         throw BadRequestError(
@@ -142,6 +204,21 @@ export async function createOrderForStudent(params: {
           `Service '${code}' is unavailable or not yet published.`
         );
       }
+      if (svc.eligibleForIndividualPurchase === false) {
+        throw BadRequestError(
+          "SERVICE_NOT_INDIVIDUALLY_PURCHASABLE",
+          `Service '${code}' can only be obtained inside an approved package.`
+        );
+      }
+      const minQty = svc.minQuantity ?? 1;
+      const maxQty = svc.maxQuantity ?? 10;
+      if (item.quantity < minQty || item.quantity > maxQty) {
+        throw BadRequestError(
+          "QUANTITY_OUT_OF_RANGE",
+          `Quantity for '${svc.name}' must be between ${minQty} and ${maxQty}.`
+        );
+      }
+
       const price = svc.prices.find((p) => p.currency === params.currency);
       if (!price) {
         throw BadRequestError(
@@ -161,46 +238,39 @@ export async function createOrderForStudent(params: {
         unitAmountMinorUnits: price.amountMinorUnits,
         taxRateBps: price.taxRateBps,
         examCategory: svc.examCategory,
-        mockCredits: 0,
+        mockCredits:
+          svc.deliveryWorkflowType === "mock_exam"
+            ? (svc.usageLimit || 1) * item.quantity
+            : 0,
         validityDays: svc.validityDays,
+        serviceVersion: svc.version || 1,
+        deliveryDurationDays: svc.serviceDeliveryDurationDays || 30,
+        validityModel: svc.validityModel || "fixed_period",
+        validityStartTrigger: svc.validityStartTrigger || "confirmed_payment",
+        usageLimit: (svc.usageLimit ?? 1) * item.quantity,
+        portalFeatures: svc.portalFeatures || [],
+        deliveryWorkflowType: svc.deliveryWorkflowType || "general",
       });
     }
   }
 
-  let discountMinorUnits = 0;
-  let appliedCoupon: string | null = null;
-  if (params.couponCode) {
-    const cleanCode = params.couponCode.trim().toUpperCase();
-    const coupon = await CouponModel.findOne({
-      code: cleanCode,
-      isActive: true,
-      validFrom: { $lte: new Date() },
-      validUntil: { $gte: new Date() },
-    });
-    if (!coupon) {
-      throw BadRequestError("COUPON_INVALID", "Coupon code is invalid or expired.");
-    }
-    if (coupon.redemptionCount >= coupon.maxRedemptions) {
-      throw BadRequestError("COUPON_EXHAUSTED", "Coupon redemption limit reached.");
-    }
-    if (coupon.currency !== "ALL" && coupon.currency !== params.currency) {
-      throw BadRequestError(
-        "COUPON_CURRENCY_MISMATCH",
-        `Coupon '${cleanCode}' is valid only for ${coupon.currency}.`
-      );
-    }
-
-    discountMinorUnits =
-      coupon.discountType === "percentage"
-        ? Math.round((subtotalMinorUnits * coupon.discountValue) / 100)
-        : Math.min(subtotalMinorUnits, coupon.discountValue);
-    appliedCoupon = coupon.code;
-  }
+  const { discountMinorUnits, appliedCoupon } = await applyCouponIfProvided(
+    params.couponCode,
+    subtotalMinorUnits,
+    params.currency
+  );
 
   const discountedBase = Math.max(0, subtotalMinorUnits - discountMinorUnits);
   const taxRatio = subtotalMinorUnits > 0 ? discountedBase / subtotalMinorUnits : 0;
   const taxMinorUnits = Math.round(weightedTaxSum * taxRatio);
   const totalMinorUnits = discountedBase + taxMinorUnits;
+
+  const purchaseModel =
+    hasPackage && hasService
+      ? "mixed"
+      : hasService
+      ? "individual_service"
+      : "predefined_package";
 
   const orderNumber = await nextSequence("ORD");
   const gatewayOrderId =
@@ -214,10 +284,12 @@ export async function createOrderForStudent(params: {
 
   const order = await OrderModel.create({
     orderNumber,
-    idempotencyKey: params.idempotencyKey ?? null,
+    ...(params.idempotencyKey ? { idempotencyKey: params.idempotencyKey } : {}),
     studentUserId: params.studentUserId,
     studentId: profile.studentId,
     currency: params.currency,
+    purchaseModel,
+    customPackageId: null,
     items: lineSnapshots,
     subtotalMinorUnits,
     discountMinorUnits,
@@ -225,7 +297,7 @@ export async function createOrderForStudent(params: {
     totalMinorUnits,
     couponCode: appliedCoupon,
     gatewayProvider: "razorpay",
-    gatewayOrderId,
+    ...(gatewayOrderId ? { gatewayOrderId } : {}),
     status: totalMinorUnits === 0 ? "paid" : "payment_pending",
     paidAt: totalMinorUnits === 0 ? new Date() : null,
   });
@@ -247,6 +319,163 @@ export async function createOrderForStudent(params: {
   };
 }
 
+export async function createOrderForCustomPackage(params: {
+  studentUserId: string;
+  customPackageId: string;
+  couponCode?: string;
+  idempotencyKey?: string;
+}) {
+  if (params.idempotencyKey) {
+    const existing = await OrderModel.findOne({
+      idempotencyKey: params.idempotencyKey,
+      studentUserId: params.studentUserId,
+    }).lean();
+    if (existing) {
+      return { order: existing, deduplicated: true };
+    }
+  }
+
+  const [profile, customPkg] = await Promise.all([
+    StudentProfileModel.findOne({ userId: params.studentUserId }).lean(),
+    CustomPackageModel.findById(params.customPackageId).lean(),
+  ]);
+
+  if (!profile) {
+    throw NotFoundError("STUDENT_PROFILE_NOT_FOUND", "Student profile not found.");
+  }
+  if (!customPkg || String(customPkg.studentUserId) !== params.studentUserId) {
+    throw NotFoundError("CUSTOM_PACKAGE_NOT_FOUND", "Custom package draft not found.");
+  }
+  if (customPkg.status === "purchased") {
+    throw ConflictError("CUSTOM_PACKAGE_ALREADY_PURCHASED", "This custom package is already paid.");
+  }
+
+  const lineSnapshots: IOrderLineSnapshot[] = customPkg.items.map((item) => ({
+    itemType: "service",
+    itemCode: item.serviceCode,
+    itemName: item.serviceName,
+    quantity: item.quantity,
+    unitAmountMinorUnits: item.unitAmountMinorUnits,
+    taxRateBps: item.taxRateBps,
+    examCategory: item.examCategory,
+    mockCredits:
+      item.deliveryWorkflowType === "mock_exam"
+        ? (item.usageLimit || 1) * item.quantity
+        : 0,
+    validityDays: item.validityDays,
+    serviceVersion: item.serviceVersion,
+    sourcePackageCode: customPkg.packageCode,
+    deliveryDurationDays: item.deliveryDurationDays,
+    validityModel: item.validityModel,
+    validityStartTrigger: item.validityStartTrigger,
+    usageLimit: (item.usageLimit || 1) * item.quantity,
+    portalFeatures: item.portalFeatures || [],
+    deliveryWorkflowType: item.deliveryWorkflowType || "general",
+  }));
+
+  const weightedTaxSum = customPkg.items.reduce(
+    (sum, item) =>
+      sum + Math.round((item.unitAmountMinorUnits * item.quantity * item.taxRateBps) / 10000),
+    0
+  );
+
+  const { discountMinorUnits: couponDiscount, appliedCoupon } = await applyCouponIfProvided(
+    params.couponCode,
+    customPkg.subtotalMinorUnits,
+    customPkg.currency
+  );
+
+  const totalDiscountMinorUnits = Math.min(
+    customPkg.subtotalMinorUnits,
+    customPkg.bundleDiscountMinorUnits + couponDiscount
+  );
+  const discountedBase = Math.max(0, customPkg.subtotalMinorUnits - totalDiscountMinorUnits);
+  const taxRatio =
+    customPkg.subtotalMinorUnits > 0 ? discountedBase / customPkg.subtotalMinorUnits : 0;
+  const taxMinorUnits = Math.round(weightedTaxSum * taxRatio);
+  const totalMinorUnits = discountedBase + taxMinorUnits;
+
+  const orderNumber = await nextSequence("ORD");
+  const gatewayOrderId =
+    totalMinorUnits > 0
+      ? await createGatewayOrder({
+          amountMinorUnits: totalMinorUnits,
+          currency: customPkg.currency,
+          receipt: orderNumber,
+        })
+      : null;
+
+  const order = await OrderModel.create({
+    orderNumber,
+    ...(params.idempotencyKey ? { idempotencyKey: params.idempotencyKey } : {}),
+    studentUserId: params.studentUserId,
+    studentId: profile.studentId,
+    currency: customPkg.currency,
+    purchaseModel: "custom_package",
+    customPackageId: customPkg._id,
+    items: lineSnapshots,
+    subtotalMinorUnits: customPkg.subtotalMinorUnits,
+    discountMinorUnits: totalDiscountMinorUnits,
+    taxMinorUnits,
+    totalMinorUnits,
+    couponCode: appliedCoupon,
+    gatewayProvider: "razorpay",
+    ...(gatewayOrderId ? { gatewayOrderId } : {}),
+    status: totalMinorUnits === 0 ? "paid" : "payment_pending",
+    paidAt: totalMinorUnits === 0 ? new Date() : null,
+  });
+
+  if (totalMinorUnits === 0) {
+    await fulfillPaidOrder(String(order._id), profile.fullName);
+  }
+
+  return {
+    order: order.toObject(),
+    deduplicated: false,
+    checkoutConfig: {
+      provider: "razorpay",
+      keyId: paymentConfig.keyId || null,
+      gatewayOrderId,
+      amountMinorUnits: totalMinorUnits,
+      currency: customPkg.currency,
+    },
+  };
+}
+
+async function triggerServiceDeliveryWorkflows(params: {
+  studentUserId: string;
+  orderNumber: string;
+  entitlementsCreated: {
+    deliveryWorkflowType: string | null;
+    examCategory: string | null;
+    serviceName: string | null;
+  }[];
+}) {
+  const userObjId = new mongoose.Types.ObjectId(params.studentUserId);
+
+  for (const ent of params.entitlementsCreated) {
+    const wf = ent.deliveryWorkflowType;
+    if (wf === "coaching" && ent.examCategory) {
+      await CoachingProgrammeModel.updateMany(
+        { examCategory: ent.examCategory, status: "active" },
+        { $addToSet: { enrolledStudentUserIds: userObjId } }
+      );
+    }
+  }
+
+  await createNotification({
+    recipientUserId: params.studentUserId,
+    category: "transactional",
+    eventType: "entitlements_activated",
+    title: `Order ${params.orderNumber} Activated`,
+    body: `Your purchased services and portal features (${params.entitlementsCreated
+      .map((e) => e.serviceName || "Service")
+      .join(", ")}) are now provisioned in your Student Portal.`,
+    actionUrl: "/student/my-services/",
+    dedupeKey: `order_fulfilled_${params.orderNumber}`,
+  });
+}
+
 async function fulfillPaidOrder(
   orderId: string,
   studentName: string,
@@ -257,30 +486,198 @@ async function fulfillPaidOrder(
     throw NotFoundError("ORDER_NOT_FOUND", "Order not found.");
   }
 
-  // Idempotent fulfillment: create entitlements with unique (sourceOrderId, sourceItemCode)
-  const now = new Date();
-  for (const item of order.items) {
-    const validUntil = new Date(now.getTime() + item.validityDays * 86400000);
-    await EntitlementModel.updateOne(
-      { sourceOrderId: order._id, sourceItemCode: item.itemCode },
-      {
-        $setOnInsert: {
-          studentUserId: order.studentUserId,
-          studentId: order.studentId,
-          sourceOrderId: order._id,
-          sourceItemCode: item.itemCode,
-          entitlementType: item.itemType === "package" ? "mock_exam" : "service",
-          examCategory: item.examCategory,
-          totalCredits: item.mockCredits || 1,
-          usedCredits: 0,
-          remainingCredits: item.mockCredits || 1,
-          validFrom: now,
-          validUntil,
-          status: "active",
-        },
-      },
-      { upsert: true, ...(session ? { session } : {}) }
+  if (order.customPackageId) {
+    await CustomPackageModel.updateOne(
+      { _id: order.customPackageId },
+      { $set: { status: "purchased", orderId: order._id, orderNumber: order.orderNumber } },
+      session ? { session } : undefined
     );
+  }
+
+  const now = new Date();
+  const createdSummaries: {
+    deliveryWorkflowType: string | null;
+    examCategory: string | null;
+    serviceName: string | null;
+  }[] = [];
+
+  for (const item of order.items) {
+    let expandedPackage = false;
+
+    if (item.itemType === "package") {
+      const pkg = await PackageItemModel.findOne({ code: item.itemCode })
+        .session(session ?? null)
+        .lean();
+
+      if (pkg && pkg.includedServices && pkg.includedServices.length > 0) {
+        expandedPackage = true;
+        const incCodes = pkg.includedServices.map((s) => s.serviceCode.toUpperCase());
+        const svcs = await ServiceItemModel.find({ code: { $in: incCodes } })
+          .session(session ?? null)
+          .lean();
+        const svcMap = new Map(svcs.map((s) => [s.code, s]));
+
+        for (const inc of pkg.includedServices) {
+          const svc = svcMap.get(inc.serviceCode.toUpperCase());
+          const validityDays = inc.validityDaysOverride ?? svc?.validityDays ?? item.validityDays;
+          const validUntil = new Date(now.getTime() + validityDays * 86400000);
+          const deliveryDays = svc?.serviceDeliveryDurationDays ?? 30;
+          const deliveryDeadlineAt = new Date(now.getTime() + deliveryDays * 86400000);
+          const trigger = svc?.validityStartTrigger ?? "confirmed_payment";
+          const isPendingActivation =
+            trigger === "admin_activation" || trigger === "scheduled_start";
+          const qty = (inc.quantity || 1) * item.quantity;
+          const totalCredits = Math.max(1, (svc?.usageLimit || 1) * qty);
+          const entSourceItemCode = `${pkg.code}::${inc.serviceCode.toUpperCase()}`;
+
+          await EntitlementModel.updateOne(
+            { sourceOrderId: order._id, sourceItemCode: entSourceItemCode },
+            {
+              $setOnInsert: {
+                studentUserId: order.studentUserId,
+                studentId: order.studentId,
+                sourceOrderId: order._id,
+                sourceItemCode: entSourceItemCode,
+                serviceCode: svc?.code ?? inc.serviceCode.toUpperCase(),
+                serviceName: svc?.name ?? inc.serviceCode,
+                serviceVersion: svc?.version ?? 1,
+                sourcePackageCode: pkg.code,
+                sourceCustomPackageId: order.customPackageId ?? null,
+                purchasePriceMinorUnits: Math.round(
+                  (item.unitAmountMinorUnits * item.quantity) / pkg.includedServices.length
+                ),
+                purchaseCurrency: order.currency,
+                entitlementType: svc?.deliveryWorkflowType === "mock_exam" ? "mock_exam" : "service",
+                examCategory: svc?.examCategory ?? (pkg.examCategory === "MULTI" ? null : pkg.examCategory),
+                totalCredits,
+                usedCredits: 0,
+                remainingCredits: totalCredits,
+                purchasedQuantity: qty,
+                reservedQuantity: 0,
+                validityModel: svc?.validityModel ?? "fixed_period",
+                validityStartTrigger: trigger,
+                validityDays,
+                activatedAt: isPendingActivation ? null : now,
+                validFrom: now,
+                validUntil,
+                deliveryDeadlineAt,
+                portalFeatures: svc?.portalFeatures ?? [],
+                deliveryWorkflowType: svc?.deliveryWorkflowType ?? "general",
+                deliveryStatus: "in_progress",
+                status: isPendingActivation ? "pending_activation" : "active",
+              },
+            },
+            { upsert: true, ...(session ? { session } : {}) }
+          );
+
+          createdSummaries.push({
+            deliveryWorkflowType: svc?.deliveryWorkflowType ?? "general",
+            examCategory: svc?.examCategory ?? null,
+            serviceName: svc?.name ?? inc.serviceCode,
+          });
+        }
+
+        const hasMockSvc = svcs.some((s) => s.deliveryWorkflowType === "mock_exam");
+        if (pkg.mockCredits > 0 && !hasMockSvc) {
+          const validUntil = new Date(now.getTime() + item.validityDays * 86400000);
+          await EntitlementModel.updateOne(
+            { sourceOrderId: order._id, sourceItemCode: `${pkg.code}::MOCK_CREDITS` },
+            {
+              $setOnInsert: {
+                studentUserId: order.studentUserId,
+                studentId: order.studentId,
+                sourceOrderId: order._id,
+                sourceItemCode: `${pkg.code}::MOCK_CREDITS`,
+                serviceCode: null,
+                serviceName: `${pkg.name} (Mock Exam Credits)`,
+                serviceVersion: 1,
+                sourcePackageCode: pkg.code,
+                purchasePriceMinorUnits: item.unitAmountMinorUnits * item.quantity,
+                purchaseCurrency: order.currency,
+                entitlementType: "mock_exam",
+                examCategory: pkg.examCategory,
+                totalCredits: item.mockCredits,
+                usedCredits: 0,
+                remainingCredits: item.mockCredits,
+                purchasedQuantity: item.quantity,
+                validityModel: "attempt_based",
+                validityStartTrigger: "confirmed_payment",
+                validityDays: item.validityDays,
+                activatedAt: now,
+                validFrom: now,
+                validUntil,
+                portalFeatures: ["exam_centre", "performance_analytics"],
+                deliveryWorkflowType: "mock_exam",
+                deliveryStatus: "in_progress",
+                status: "active",
+              },
+            },
+            { upsert: true, ...(session ? { session } : {}) }
+          );
+        }
+      }
+    }
+
+    if (!expandedPackage) {
+      const validUntil = new Date(now.getTime() + item.validityDays * 86400000);
+      const deliveryDeadlineAt = new Date(
+        now.getTime() + (item.deliveryDurationDays || 30) * 86400000
+      );
+      const trigger =
+        (item.validityStartTrigger as "confirmed_payment" | "admin_activation" | "first_use" | "scheduled_start") ||
+        "confirmed_payment";
+      const isPendingActivation =
+        trigger === "admin_activation" || trigger === "scheduled_start";
+      const credits =
+        item.itemType === "package"
+          ? Math.max(1, item.mockCredits || 1)
+          : Math.max(1, item.usageLimit || item.mockCredits || item.quantity || 1);
+      const features = inferPortalFeaturesFromOrderLine(item);
+
+      await EntitlementModel.updateOne(
+        { sourceOrderId: order._id, sourceItemCode: item.itemCode },
+        {
+          $setOnInsert: {
+            studentUserId: order.studentUserId,
+            studentId: order.studentId,
+            sourceOrderId: order._id,
+            sourceItemCode: item.itemCode,
+            serviceCode: item.itemType === "service" ? item.itemCode : null,
+            serviceName: item.itemName,
+            serviceVersion: item.serviceVersion || 1,
+            sourcePackageCode: item.sourcePackageCode ?? null,
+            sourceCustomPackageId: order.customPackageId ?? null,
+            purchasePriceMinorUnits: item.unitAmountMinorUnits * item.quantity,
+            purchaseCurrency: order.currency,
+            entitlementType: item.itemType === "package" ? "mock_exam" : "service",
+            examCategory: item.examCategory,
+            totalCredits: credits,
+            usedCredits: 0,
+            remainingCredits: credits,
+            purchasedQuantity: item.quantity,
+            reservedQuantity: 0,
+            validityModel: (item.validityModel as "fixed_period") || "fixed_period",
+            validityStartTrigger: trigger,
+            validityDays: item.validityDays,
+            activatedAt: isPendingActivation ? null : now,
+            validFrom: now,
+            validUntil,
+            deliveryDeadlineAt,
+            portalFeatures: features,
+            deliveryWorkflowType: item.deliveryWorkflowType ?? null,
+            deliveryStatus: "in_progress",
+            status: isPendingActivation ? "pending_activation" : "active",
+          },
+        },
+        { upsert: true, ...(session ? { session } : {}) }
+      );
+
+      createdSummaries.push({
+        deliveryWorkflowType: item.deliveryWorkflowType ?? null,
+        examCategory: item.examCategory,
+        serviceName: item.itemName,
+      });
+    }
   }
 
   const existingInvoice = await InvoiceModel.findOne({ orderId: order._id })
@@ -322,6 +719,27 @@ async function fulfillPaidOrder(
       session ? { session } : undefined
     );
   }
+
+  if (createdSummaries.length > 0 && !session) {
+    await triggerServiceDeliveryWorkflows({
+      studentUserId: String(order.studentUserId),
+      orderNumber: order.orderNumber,
+      entitlementsCreated: createdSummaries,
+    });
+  }
+}
+
+export async function reconcileExpiredEntitlements(studentUserId?: string): Promise<number> {
+  const now = new Date();
+  const res = await EntitlementModel.updateMany(
+    {
+      ...(studentUserId ? { studentUserId } : {}),
+      status: "active",
+      validUntil: { $lte: now },
+    },
+    { $set: { status: "expired" } }
+  );
+  return res.modifiedCount ?? 0;
 }
 
 export function verifyRazorpaySignature(
@@ -484,6 +902,16 @@ export async function processRazorpayWebhook(params: {
       await fulfillPaidOrder(String(order._id), studentName, session);
     });
 
+    await triggerServiceDeliveryWorkflows({
+      studentUserId: String(order.studentUserId),
+      orderNumber: order.orderNumber,
+      entitlementsCreated: order.items.map((i) => ({
+        deliveryWorkflowType: i.deliveryWorkflowType ?? null,
+        examCategory: i.examCategory,
+        serviceName: i.itemName,
+      })),
+    });
+
     await recordAuditLog({
       actorUserId: order.studentUserId,
       actorAccountType: "system",
@@ -543,6 +971,16 @@ export async function reconcileOrderPayment(params: {
     );
 
     await fulfillPaidOrder(String(order._id), studentName, session);
+  });
+
+  await triggerServiceDeliveryWorkflows({
+    studentUserId: String(order.studentUserId),
+    orderNumber: order.orderNumber,
+    entitlementsCreated: order.items.map((i) => ({
+      deliveryWorkflowType: i.deliveryWorkflowType ?? null,
+      examCategory: i.examCategory,
+      serviceName: i.itemName,
+    })),
   });
 
   await recordAuditLog({
@@ -620,8 +1058,8 @@ export async function issueRefundForOrder(params: {
         session ? { session } : undefined
       );
       await EntitlementModel.updateMany(
-        { sourceOrderId: order._id, status: "active" },
-        { $set: { status: "revoked", remainingCredits: 0 } },
+        { sourceOrderId: order._id, status: { $in: ["active", "pending_activation"] } },
+        { $set: { status: "revoked", remainingCredits: 0, deliveryStatus: "cancelled" } },
         session ? { session } : undefined
       );
     }
@@ -643,6 +1081,163 @@ export async function issueRefundForOrder(params: {
   });
 
   return refund.toObject();
+}
+
+export async function renewEntitlementForStudent(params: {
+  studentUserId: string;
+  entitlementId: string;
+  currency?: "INR" | "USD";
+}) {
+  const ent = await EntitlementModel.findById(params.entitlementId).lean();
+  if (!ent) {
+    throw NotFoundError("ENTITLEMENT_NOT_FOUND", "Entitlement record not found.");
+  }
+  if (String(ent.studentUserId) !== params.studentUserId) {
+    throw ForbiddenError("ENTITLEMENT_ACCESS_DENIED", "You can only renew your own entitlements.");
+  }
+
+  const currency = params.currency || ent.purchaseCurrency || "INR";
+
+  if (ent.serviceCode) {
+    const svc = await ServiceItemModel.findOne({
+      code: ent.serviceCode,
+      status: "published",
+    }).lean();
+    if (!svc) {
+      throw BadRequestError("RENEWAL_UNAVAILABLE", "This service is no longer available for renewal.");
+    }
+    if (svc.allowRenewal === false) {
+      throw BadRequestError("RENEWAL_NOT_PERMITTED", "This service is not eligible for renewal.");
+    }
+    return createOrderForStudent({
+      studentUserId: params.studentUserId,
+      currency,
+      items: [{ itemType: "service", code: svc.code, quantity: 1 }],
+    });
+  }
+
+  const pkgCode = ent.sourcePackageCode || ent.sourceItemCode.split("::")[0];
+  const pkg = await PackageItemModel.findOne({ code: pkgCode, status: "published" }).lean();
+  if (!pkg) {
+    throw BadRequestError("RENEWAL_UNAVAILABLE", "Original package is no longer published.");
+  }
+  if (pkg.renewalEligible === false) {
+    throw BadRequestError("RENEWAL_NOT_PERMITTED", "Package does not permit direct renewal.");
+  }
+
+  return createOrderForStudent({
+    studentUserId: params.studentUserId,
+    currency,
+    items: [{ itemType: "package", code: pkg.code, quantity: 1 }],
+  });
+}
+
+export async function activatePendingEntitlement(entitlementId: string, actorUserId: string) {
+  const ent = await EntitlementModel.findById(entitlementId);
+  if (!ent) {
+    throw NotFoundError("ENTITLEMENT_NOT_FOUND", "Entitlement not found.");
+  }
+  if (ent.status !== "pending_activation") {
+    throw BadRequestError(
+      "INVALID_ENTITLEMENT_STATE",
+      `Entitlement is currently '${ent.status}', not pending activation.`
+    );
+  }
+  const now = new Date();
+  ent.activatedAt = now;
+  ent.validFrom = now;
+  ent.validUntil = new Date(now.getTime() + (ent.validityDays || 90) * 86400000);
+  ent.status = "active";
+  await ent.save();
+
+  await recordAuditLog({
+    actorUserId,
+    actorAccountType: "admin",
+    action: "ENTITLEMENT_ACTIVATED",
+    resourceType: "entitlement",
+    resourceId: String(ent._id),
+    metadata: { validUntil: ent.validUntil.toISOString() },
+  });
+
+  return ent.toObject();
+}
+
+export async function extendEntitlementValidity(params: {
+  entitlementId: string;
+  additionalDays: number;
+  reason: string;
+  actorUserId: string;
+}) {
+  const ent = await EntitlementModel.findById(params.entitlementId);
+  if (!ent) {
+    throw NotFoundError("ENTITLEMENT_NOT_FOUND", "Entitlement not found.");
+  }
+  if (ent.status === "revoked") {
+    throw BadRequestError("ENTITLEMENT_REVOKED", "Revoked entitlements cannot be extended.");
+  }
+
+  const baseDate = ent.validUntil > new Date() ? ent.validUntil : new Date();
+  ent.validUntil = new Date(baseDate.getTime() + params.additionalDays * 86400000);
+  if (ent.status === "expired" && ent.remainingCredits > 0) {
+    ent.status = "active";
+  }
+  await ent.save();
+
+  await recordAuditLog({
+    actorUserId: params.actorUserId,
+    actorAccountType: "admin",
+    action: "ENTITLEMENT_EXTENDED",
+    resourceType: "entitlement",
+    resourceId: String(ent._id),
+    metadata: {
+      additionalDays: params.additionalDays,
+      reason: params.reason,
+      newValidUntil: ent.validUntil.toISOString(),
+    },
+  });
+
+  return ent.toObject();
+}
+
+export async function updateEntitlementDelivery(params: {
+  entitlementId: string;
+  deliveryStatus?:
+    | "pending_setup"
+    | "in_progress"
+    | "awaiting_student"
+    | "under_review"
+    | "completed"
+    | "cancelled";
+  assignedEmployeeId?: string | null;
+  actorUserId: string;
+}) {
+  const ent = await EntitlementModel.findById(params.entitlementId);
+  if (!ent) {
+    throw NotFoundError("ENTITLEMENT_NOT_FOUND", "Entitlement not found.");
+  }
+  if (params.deliveryStatus) {
+    ent.deliveryStatus = params.deliveryStatus;
+  }
+  if (params.assignedEmployeeId !== undefined) {
+    ent.assignedEmployeeId = params.assignedEmployeeId
+      ? new mongoose.Types.ObjectId(params.assignedEmployeeId)
+      : null;
+  }
+  await ent.save();
+
+  await recordAuditLog({
+    actorUserId: params.actorUserId,
+    actorAccountType: "admin",
+    action: "ENTITLEMENT_DELIVERY_UPDATED",
+    resourceType: "entitlement",
+    resourceId: String(ent._id),
+    metadata: {
+      deliveryStatus: ent.deliveryStatus,
+      assignedEmployeeId: params.assignedEmployeeId ?? null,
+    },
+  });
+
+  return ent.toObject();
 }
 
 export async function claimFreeDiagnosticEntitlement(params: {
@@ -675,19 +1270,30 @@ export async function claimFreeDiagnosticEntitlement(params: {
     return { entitlement: existing, alreadyActive: true };
   }
 
-  const validUntil = new Date(Date.now() + pkg.validityDays * 86400000);
+  const now = new Date();
+  const validUntil = new Date(now.getTime() + pkg.validityDays * 86400000);
   const created = await EntitlementModel.create({
     studentUserId: params.studentUserId,
     studentId: profile.studentId,
     sourceOrderId: null,
     sourceItemCode: pkg.code,
+    serviceName: pkg.name,
+    sourcePackageCode: pkg.code,
     entitlementType: "diagnostic",
     examCategory: pkg.examCategory,
     totalCredits: pkg.mockCredits || 1,
     usedCredits: 0,
     remainingCredits: pkg.mockCredits || 1,
-    validFrom: new Date(),
+    purchasedQuantity: 1,
+    validityModel: "attempt_based",
+    validityStartTrigger: "confirmed_payment",
+    validityDays: pkg.validityDays,
+    activatedAt: now,
+    validFrom: now,
     validUntil,
+    portalFeatures: ["exam_centre", "performance_analytics"],
+    deliveryWorkflowType: "mock_exam",
+    deliveryStatus: "in_progress",
     status: "active",
   });
 
