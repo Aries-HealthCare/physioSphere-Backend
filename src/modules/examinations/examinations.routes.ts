@@ -3,6 +3,7 @@ import { z } from "zod";
 import { recordAuditLog } from "../../database/models/auditLog.model";
 import { ClinicalCaseModel } from "../../database/models/clinicalCase.model";
 import {
+  EXAM_CATEGORY_TO_COUNTRY,
   ExaminationModel,
   type IFrozenQuestionSnapshot,
 } from "../../database/models/examination.model";
@@ -36,6 +37,20 @@ const createExamSchema = z.object({
   examCode: z.string().trim().min(3).max(60),
   title: z.string().trim().min(3).max(200),
   examCategory: z.enum(EXAM_CATEGORIES),
+  countryCode: z.string().trim().min(2).max(5).optional(),
+  bucket: z.coerce.number().int().min(1).max(10).default(1),
+  difficultyTier: z.enum(["easy", "moderate", "hard", "hardest"]).default("moderate"),
+  validityDays: z.coerce.number().int().min(1).max(730).default(90),
+  prices: z
+    .array(
+      z.object({
+        currency: z.enum(["INR", "USD"]),
+        amountMinorUnits: z.coerce.number().int().min(100),
+        taxRateBps: z.coerce.number().int().min(0).max(5000).default(1800),
+      })
+    )
+    .min(1)
+    .default([{ currency: "INR", amountMinorUnits: 99900, taxRateBps: 1800 }]),
   layoutProfile: z.enum(LAYOUT_PROFILES),
   mode: z.enum(["authentic", "training"]).default("authentic"),
   isFreeDiagnostic: z.boolean().default(false),
@@ -280,10 +295,15 @@ examinationsRouter.get("/", async (req: Request, res: Response, next: NextFuncti
     const includeAll =
       req.query.includeAll === "true" &&
       Boolean(req.auth && hasPermission(req.auth.permissions, "exams:read"));
-    const filter: Record<string, unknown> = includeAll ? {} : { status: "published" };
+    const filter: Record<string, unknown> = includeAll
+      ? {}
+      : { status: "published", isFreeDiagnostic: false };
 
     if (typeof req.query.examCategory === "string" && req.query.examCategory) {
       filter.examCategory = req.query.examCategory.toUpperCase();
+    }
+    if (typeof req.query.countryCode === "string" && req.query.countryCode) {
+      filter.countryCode = req.query.countryCode.toUpperCase();
     }
 
     const exams = await ExaminationModel.find(filter)
@@ -315,6 +335,22 @@ examinationsRouter.post(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const body = req.body as z.infer<typeof createExamSchema>;
+      if (body.isFreeDiagnostic) {
+        next(
+          BadRequestError(
+            "FREE_MOCK_TESTS_DISABLED",
+            "All mock tests must be paid with positive pricing, validity, and country tag."
+          )
+        );
+        return;
+      }
+
+      const resolvedCountry = (
+        body.countryCode ||
+        EXAM_CATEGORY_TO_COUNTRY[body.examCategory] ||
+        "US"
+      ).toUpperCase();
+
       const totalDurationSeconds = body.sections.reduce(
         (acc, s) => acc + s.durationSeconds,
         0
@@ -322,6 +358,8 @@ examinationsRouter.post(
 
       const created = await ExaminationModel.create({
         ...body,
+        countryCode: resolvedCountry,
+        isFreeDiagnostic: false,
         examCode: body.examCode.toUpperCase(),
         totalDurationSeconds,
         status: "draft",

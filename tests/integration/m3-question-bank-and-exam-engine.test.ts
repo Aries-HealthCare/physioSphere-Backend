@@ -188,8 +188,23 @@ describe("M3 Question Bank Approval Gate & Server-Authoritative Exam Engine", ()
 
   it("enforces timer persistence on refresh, autosave, section locking, single active tab, idempotent double submission, and timeout reconciliation", async () => {
     const student = await createStudent(app, "npte.candidate@example.com");
+    const stuUser = await UserModel.findOne({ email: "npte.candidate@example.com" }).lean();
+    for (const cat of ["NPTE", "DHA", "CPTE_WRITTEN"] as const) {
+      await EntitlementModel.create({
+        studentUserId: stuUser!._id,
+        studentId: student.studentId,
+        sourceItemCode: `${cat}-PAID-TEST`,
+        entitlementType: "mock_exam",
+        examCategory: cat,
+        totalCredits: 2,
+        usedCredits: 0,
+        remainingCredits: 2,
+        validUntil: new Date(Date.now() + 90 * 86400000),
+        status: "active",
+      });
+    }
 
-    // Start NPTE 2-section free diagnostic
+    // Start NPTE 2-section paid diagnostic
     const startRes = await request(app)
       .post("/api/v1/exam-attempts/start")
       .set("Authorization", `Bearer ${student.accessToken}`)

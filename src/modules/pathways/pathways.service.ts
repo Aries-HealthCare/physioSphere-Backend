@@ -11,8 +11,9 @@ import {
   type IStudentStageRecord,
   type StageStatus,
 } from "../../database/models/studentPathway.model";
+import { EntitlementModel } from "../../database/models/entitlement.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
-import { BadRequestError, NotFoundError } from "../../utils/appError";
+import { BadRequestError, ConflictError, ForbiddenError, NotFoundError } from "../../utils/appError";
 import {
   computeSeparateProgress,
   stripConfidentialNotesForStudent,
@@ -73,9 +74,13 @@ export async function instantiateStudentPathway(params: {
     return null;
   }
 
-  // Archive any prior active pathway for this student
+  // Archive only prior primary pathways for this student; keep isolated additional_paid pathways untouched
   await StudentPathwayModel.updateMany(
-    { studentUserId: params.studentUserId, status: "active" },
+    {
+      studentUserId: params.studentUserId,
+      status: "active",
+      pathwayRole: { $ne: "additional_paid" },
+    },
     { $set: { status: "archived" } }
   );
 
@@ -89,6 +94,8 @@ export async function instantiateStudentPathway(params: {
     authorityCode: template.authorityCode,
     name: template.name,
     scopeLimitationNote: template.scopeLimitationNote,
+    pathwayRole: "primary",
+    isPaidAddon: false,
     status: "active",
     stages: toStudentStageRecords(template.stages),
     dependencies: template.dependencies,
@@ -101,6 +108,7 @@ export async function getStudentActivePathway(studentUserId: string) {
   const existing = await StudentPathwayModel.findOne({
     studentUserId,
     status: "active",
+    pathwayRole: { $ne: "additional_paid" },
   }).lean();
 
   if (existing) {
@@ -389,4 +397,119 @@ export async function updateStudentPathwayStage(params: {
   });
 
   return pathway.toObject();
+}
+
+export async function listStudentIsolatedPathways(studentUserId: string) {
+  const primary = await getStudentActivePathway(studentUserId);
+  const addons = await StudentPathwayModel.find({
+    studentUserId,
+    status: "active",
+    pathwayRole: "additional_paid",
+  })
+    .sort({ createdAt: -1 })
+    .lean();
+
+  const now = Date.now();
+  return {
+    primaryPathway: primary,
+    additionalPaidPathways: addons.map((p) => ({
+      pathway: stripConfidentialNotesForStudent(p),
+      progressByDomain: computeSeparateProgress(p.stages),
+      isExpired: Boolean(p.validUntil && new Date(p.validUntil).getTime() <= now),
+    })),
+  };
+}
+
+export async function activateAdditionalPaidPathway(params: {
+  studentUserId: string;
+  countryCode: string;
+  authorityCode: string;
+  sourceEntitlementId: string;
+  actorUserId: string;
+  reason: string;
+}) {
+  const country = params.countryCode.trim().toUpperCase();
+  const authority = params.authorityCode.trim().toUpperCase();
+
+  const profile = await StudentProfileModel.findOne({
+    userId: params.studentUserId,
+  }).lean();
+  if (!profile) {
+    throw NotFoundError("STUDENT_PROFILE_NOT_FOUND", "Student profile not found.");
+  }
+
+  const entitlement = await EntitlementModel.findOne({
+    _id: params.sourceEntitlementId,
+    studentUserId: params.studentUserId,
+    status: "active",
+  }).lean();
+
+  if (!entitlement || new Date(entitlement.validUntil).getTime() <= Date.now()) {
+    throw ForbiddenError(
+      "PAID_PATHWAY_REQUIRED",
+      "Additional country pathways require an active, paid, unexpired service entitlement."
+    );
+  }
+
+  const existingSame = await StudentPathwayModel.findOne({
+    studentUserId: params.studentUserId,
+    countryCode: country,
+    authorityCode: authority,
+    status: "active",
+  }).lean();
+
+  if (existingSame) {
+    throw ConflictError(
+      "PATHWAY_ALREADY_ACTIVE",
+      `Pathway for ${country} (${authority}) is already active for this student.`
+    );
+  }
+
+  const template = await PathwayTemplateModel.findOne({
+    countryCode: country,
+    authorityCode: authority,
+    status: "published",
+  })
+    .sort({ version: -1 })
+    .lean();
+  if (!template) {
+    throw NotFoundError(
+      "TEMPLATE_NOT_FOUND",
+      `No published pathway template found for ${country} (${authority}).`
+    );
+  }
+
+  const created = await StudentPathwayModel.create({
+    studentUserId: profile.userId,
+    studentId: profile.studentId,
+    templateId: template._id,
+    templateKey: template.templateKey,
+    templateVersion: template.version,
+    countryCode: template.countryCode,
+    authorityCode: template.authorityCode,
+    name: `${template.name} (Additional Paid Pathway)`,
+    scopeLimitationNote: template.scopeLimitationNote,
+    pathwayRole: "additional_paid",
+    isPaidAddon: true,
+    sourceOrderId: entitlement.sourceOrderId ?? null,
+    sourceEntitlementId: entitlement._id,
+    validUntil: entitlement.validUntil,
+    status: "active",
+    stages: toStudentStageRecords(template.stages),
+    dependencies: template.dependencies,
+  });
+
+  await recordAuditLog({
+    actorUserId: params.actorUserId,
+    actorAccountType: "admin",
+    action: "ADDITIONAL_PAID_PATHWAY_ACTIVATED",
+    resourceType: "student_pathway",
+    resourceId: `${profile.studentId}:${country}:${authority}`,
+    metadata: {
+      sourceEntitlementId: String(entitlement._id),
+      reason: params.reason,
+    },
+  });
+
+  return created.toObject();
 }

@@ -3,7 +3,9 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createApp } from "../../src/app";
 import { getSentEmails } from "../../src/config/email";
 import { AdminProfileModel } from "../../src/database/models/adminProfile.model";
+import { EntitlementModel } from "../../src/database/models/entitlement.model";
 import { ExaminationResultModel } from "../../src/database/models/examinationResult.model";
+import { StudentProfileModel } from "../../src/database/models/studentProfile.model";
 import { UserModel } from "../../src/database/models/user.model";
 import { hashPassword } from "../../src/utils/password";
 import { signAccessToken } from "../../src/utils/tokens";
@@ -92,7 +94,22 @@ describe("M4: Performance Analytics, Explainable Readiness & Intelligent Study P
       "not an official pass probability"
     );
 
-    // 2. Start free NPTE diagnostic, autosave answer, submit
+    // 2. Grant paid NPTE diagnostic credit, start NPTE simulation, autosave answer, submit
+    const stuUser = await UserModel.findOne({ email: "readiness-student@example.com" }).lean();
+    const stuProfile = await StudentProfileModel.findOne({ userId: stuUser!._id }).lean();
+    await EntitlementModel.create({
+      studentUserId: stuUser!._id,
+      studentId: stuProfile!.studentId,
+      sourceItemCode: "DIAG-NPTE",
+      entitlementType: "mock_exam",
+      examCategory: "NPTE",
+      totalCredits: 1,
+      usedCredits: 0,
+      remainingCredits: 1,
+      validUntil: new Date(Date.now() + 90 * 86400000),
+      status: "active",
+    });
+
     const startRes = await request(app)
       .post("/api/v1/exam-attempts/start")
       .set("Authorization", `Bearer ${student.token}`)

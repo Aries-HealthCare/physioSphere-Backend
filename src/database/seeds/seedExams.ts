@@ -208,19 +208,19 @@ export async function seedM3Data(): Promise<void> {
       {
         $setOnInsert: {
           code: diagCode,
-          name: `${info.label} – Free Diagnostic Assessment`,
+          name: `${info.label} – Baseline Diagnostic Assessment`,
           tier: "Diagnostic",
           examCategory: cat,
           mockCredits: 1,
-          validityDays: 365,
+          validityDays: 90,
           prices: [
-            { currency: "INR", amountMinorUnits: 0, taxRateBps: 0 },
-            { currency: "USD", amountMinorUnits: 0, taxRateBps: 0 },
+            { currency: "INR", amountMinorUnits: 49900, taxRateBps: 1800 },
+            { currency: "USD", amountMinorUnits: 900, taxRateBps: 0 },
           ],
           includedServiceCodes: [],
-          deliverables: [`1 free ${info.label} diagnostic practice assessment`, "Instant post-exam analytics"],
+          deliverables: [`1 paid ${info.label} diagnostic practice assessment`, "Instant post-exam analytics"],
           exclusions: [info.scopeNote],
-          isFreeDiagnostic: true,
+          isFreeDiagnostic: false,
           clinicallyVerified: true,
           status: "published",
         },
@@ -409,11 +409,11 @@ export async function seedM3Data(): Promise<void> {
     questionIdsByCode.set(q.questionCode, saved._id);
   }
 
-  // 4. Seed 6 Published Free Diagnostic Simulations
+  // 4. Seed 6 Published Paid Diagnostic Simulations (no free mock tests)
   const diagnosticExams = [
     {
       examCode: "NPTE-DIAG-01",
-      title: "NPTE-PT Free Diagnostic Simulation (2-Section Sample)",
+      title: "NPTE-PT Baseline Diagnostic Simulation (2-Section Sample)",
       examCategory: "NPTE" as const,
       layoutProfile: "npte_fsbpt" as const,
       sections: [
@@ -438,7 +438,7 @@ export async function seedM3Data(): Promise<void> {
     },
     {
       examCode: "DHA-DIAG-01",
-      title: "DHA Prometric Free Diagnostic Simulation",
+      title: "DHA Prometric Baseline Diagnostic Simulation",
       examCategory: "DHA" as const,
       layoutProfile: "dha_prometric" as const,
       sections: [
@@ -455,7 +455,7 @@ export async function seedM3Data(): Promise<void> {
     },
     {
       examCode: "DOH-DIAG-01",
-      title: "DOH Abu Dhabi Pearson VUE Free Diagnostic Simulation",
+      title: "DOH Abu Dhabi Pearson VUE Baseline Diagnostic Simulation",
       examCategory: "DOH" as const,
       layoutProfile: "doh_pearson_vue" as const,
       sections: [
@@ -472,7 +472,7 @@ export async function seedM3Data(): Promise<void> {
     },
     {
       examCode: "CPTE-DIAG-01",
-      title: "CPTE Written Free Diagnostic Simulation (3-Panel Vignette)",
+      title: "CPTE Written Baseline Diagnostic Simulation (3-Panel Vignette)",
       examCategory: "CPTE_WRITTEN" as const,
       layoutProfile: "cpte_risr" as const,
       sections: [
@@ -489,7 +489,7 @@ export async function seedM3Data(): Promise<void> {
     },
     {
       examCode: "APC-DIAG-01",
-      title: "APC Written Free Diagnostic Simulation (2-Paper Case Format)",
+      title: "APC Written Baseline Diagnostic Simulation (2-Paper Case Format)",
       examCategory: "APC_WRITTEN" as const,
       layoutProfile: "apc_case_papers" as const,
       sections: [
@@ -514,7 +514,7 @@ export async function seedM3Data(): Promise<void> {
     },
     {
       examCode: "MOHAP-DIAG-01",
-      title: "MOHAP UAE Prometric Free Diagnostic Simulation",
+      title: "MOHAP UAE Prometric Baseline Diagnostic Simulation",
       examCategory: "MOHAP" as const,
       layoutProfile: "mohap_prometric" as const,
       sections: [
@@ -531,6 +531,15 @@ export async function seedM3Data(): Promise<void> {
     },
   ];
 
+  const COUNTRY_MAP: Record<string, string> = {
+    NPTE: "US",
+    DHA: "AE",
+    DOH: "AE",
+    MOHAP: "AE",
+    CPTE_WRITTEN: "CA",
+    APC_WRITTEN: "AU",
+  };
+
   for (const d of diagnosticExams) {
     const existing = await ExaminationModel.findOne({ examCode: d.examCode }).lean();
     if (existing) continue;
@@ -542,9 +551,17 @@ export async function seedM3Data(): Promise<void> {
       examCode: d.examCode,
       title: d.title,
       examCategory: d.examCategory,
+      countryCode: COUNTRY_MAP[d.examCategory] || "US",
+      bucket: 1,
+      difficultyTier: "moderate",
+      validityDays: 90,
+      prices: [
+        { currency: "INR", amountMinorUnits: 49900, taxRateBps: 1800 },
+        { currency: "USD", amountMinorUnits: 900, taxRateBps: 0 },
+      ],
       layoutProfile: d.layoutProfile,
       mode: "authentic",
-      isFreeDiagnostic: true,
+      isFreeDiagnostic: false,
       version: 1,
       status: "published",
       sections: d.sections,

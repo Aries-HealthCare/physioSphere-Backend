@@ -1,0 +1,1654 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="category"><category><text>$course$/top/BUCKET 1 EASY DHA_TEST_1_filled</text></category></question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q001</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 34-year-old recreational runner complains of anterior hip tightness after prolonged sitting. The physiotherapist performs the Thomas test. Which muscle&#x27;s tightness does this test primarily assess?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Iliopsoas</text></answer>
+<answer fraction="0" format="html"><text>Hamstrings</text></answer>
+<answer fraction="0" format="html"><text>Quadriceps</text></answer>
+<answer fraction="0" format="html"><text>Piriformis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q002</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 22-year-old footballer has anterior thigh tightness on assessment, and the therapist performs Ely’s test with the patient prone. Which muscle&#x27;s tightness does this test primarily assess?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Quadriceps</text></answer>
+<answer fraction="0" format="html"><text>Hamstrings</text></answer>
+<answer fraction="0" format="html"><text>Iliopsoas</text></answer>
+<answer fraction="0" format="html"><text>Gluteus medius</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q003</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 45-year-old man is asked to hold a sheet of paper between his thumb and index finger, and the physiotherapist records a positive Froment’s sign. Weakness of which muscle does this sign indicate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Opponens pollicis</text></answer>
+<answer fraction="0" format="html"><text>Abductor pollicis brevis</text></answer>
+<answer fraction="0" format="html"><text>Flexor pollicis longus</text></answer>
+<answer fraction="100" format="html"><text>Adductor pollicis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q004</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 58-year-old woman is referred with hip pain, and the physiotherapist performs the hip grind test. For detecting which problem is this test MOST useful?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Hip joint degeneration</text></answer>
+<answer fraction="0" format="html"><text>Muscle tightness</text></answer>
+<answer fraction="0" format="html"><text>Ligament sprain</text></answer>
+<answer fraction="0" format="html"><text>Nerve root compression</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q005</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 40-year-old carpenter has elbow pain, and the physiotherapist performs Mill’s test. Which tissues does this test primarily place stress on?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Wrist extensors</text></answer>
+<answer fraction="0" format="html"><text>Wrist flexors</text></answer>
+<answer fraction="0" format="html"><text>Elbow flexors</text></answer>
+<answer fraction="0" format="html"><text>Triceps tendon</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q006</text></name>
+<questiontext format="html"><text><![CDATA[<p>During single-leg stance testing, a 50-year-old woman shows a positive Trendelenburg’s sign. Weakness of which muscle group does this sign indicate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Hip adductors</text></answer>
+<answer fraction="0" format="html"><text>Hip flexors</text></answer>
+<answer fraction="0" format="html"><text>Hip extensors</text></answer>
+<answer fraction="100" format="html"><text>Hip abductors</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q007</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is teaching a student how to position a patient for Patrick’s (FABER) test. Which hip position BEST describes this test?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Hip flexion, adduction, internal rotation</text></answer>
+<answer fraction="100" format="html"><text>Hip flexion, abduction, external rotation</text></answer>
+<answer fraction="0" format="html"><text>Hip extension and adduction</text></answer>
+<answer fraction="0" format="html"><text>Hip abduction and internal rotation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q008</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 48-year-old office worker is being screened for carpal tunnel syndrome. What is the correct wrist position during Phalen’s test?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Full wrist flexion</text></answer>
+<answer fraction="0" format="html"><text>Full wrist extension</text></answer>
+<answer fraction="0" format="html"><text>Neutral wrist</text></answer>
+<answer fraction="0" format="html"><text>Radial deviation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q009</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 36-year-old woman has buttock pain, and the physiotherapist performs the piriformis test, which is positive. Which structure is compressed in a positive piriformis test?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Femoral nerve</text></answer>
+<answer fraction="0" format="html"><text>Obturator nerve</text></answer>
+<answer fraction="0" format="html"><text>Lateral femoral cutaneous nerve</text></answer>
+<answer fraction="100" format="html"><text>Sciatic nerve</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q010</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 29-year-old cyclist has lateral thigh and knee tightness. Which test is MOST appropriate for assessing iliotibial band tightness?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Ober’s test</text></answer>
+<answer fraction="0" format="html"><text>Ely’s test</text></answer>
+<answer fraction="0" format="html"><text>Thomas test</text></answer>
+<answer fraction="0" format="html"><text>Piriformis test</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q011</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 42-year-old tennis player with lateral elbow pain has a positive Cozen’s test. Pathology of which structure does this indicate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Flexor carpi radialis</text></answer>
+<answer fraction="100" format="html"><text>Extensor carpi radialis brevis</text></answer>
+<answer fraction="0" format="html"><text>Pronator teres</text></answer>
+<answer fraction="0" format="html"><text>Ulnar collateral ligament</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q012</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 24-year-old basketball player is being examined after an inversion ankle injury, and excessive inversion is noted during the talar tilt test. Injury to which ligament does this indicate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Deltoid ligament</text></answer>
+<answer fraction="0" format="html"><text>Anterior talofibular ligament</text></answer>
+<answer fraction="0" format="html"><text>Spring ligament</text></answer>
+<answer fraction="100" format="html"><text>Calcaneofibular ligament</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q013</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 33-year-old man reports leg symptoms that are reproduced during sequential slump positioning. What does this suggest?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Hamstring tightness</text></answer>
+<answer fraction="100" format="html"><text>Neural tissue involvement</text></answer>
+<answer fraction="0" format="html"><text>Peripheral neuropathy</text></answer>
+<answer fraction="0" format="html"><text>Hip joint pathology</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q014</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is choosing shoulder tests for a 52-year-old patient and wants a test that is performed entirely PASSIVELY by the examiner. Which test fits this description?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Neer impingement test</text></answer>
+<answer fraction="0" format="html"><text>Empty can test</text></answer>
+<answer fraction="0" format="html"><text>Yergason’s test</text></answer>
+<answer fraction="0" format="html"><text>Speed’s test</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q015</text></name>
+<questiontext format="html"><text><![CDATA[<p>While measuring hip range of motion in a 30-year-old patient with a goniometer, the physiotherapist records normal hip flexion. What is the normal range of hip flexion?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>0–100 degrees</text></answer>
+<answer fraction="0" format="html"><text>0–110 degrees</text></answer>
+<answer fraction="100" format="html"><text>0–120 degrees</text></answer>
+<answer fraction="0" format="html"><text>0–135 degrees</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q016</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist plans a spinal manipulation for a 40-year-old patient and considers the timing of the thrust. When is the thrust ideally applied?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>During inspiration</text></answer>
+<answer fraction="0" format="html"><text>During breath holding</text></answer>
+<answer fraction="0" format="html"><text>During coughing</text></answer>
+<answer fraction="100" format="html"><text>At the end of exhalation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q017</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is comparing wrist movements in a 35-year-old patient. Which wrist movement has the greatest normal range?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Flexion</text></answer>
+<answer fraction="0" format="html"><text>Radial deviation</text></answer>
+<answer fraction="0" format="html"><text>Ulnar deviation</text></answer>
+<answer fraction="0" format="html"><text>Extension</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q018</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 45-year-old patient is being screened before spinal manipulation. In which patient condition should manipulation be avoided?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Chronic mechanical pain</text></answer>
+<answer fraction="0" format="html"><text>Mild joint stiffness</text></answer>
+<answer fraction="0" format="html"><text>Joint effusion</text></answer>
+<answer fraction="100" format="html"><text>Ligament laxity</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q019</text></name>
+<questiontext format="html"><text><![CDATA[<p>During cervical spine assessment of a 38-year-old patient, the physiotherapist measures rotation. What is the approximate normal range of cervical rotation?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>30–40°</text></answer>
+<answer fraction="0" format="html"><text>45–50°</text></answer>
+<answer fraction="0" format="html"><text>60–70°</text></answer>
+<answer fraction="100" format="html"><text>80–90°</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q020</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 44-year-old patient is being considered for transverse friction massage. For which condition is this technique MOST appropriately used?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Acute muscle tear</text></answer>
+<answer fraction="100" format="html"><text>Chronic tendinosis</text></answer>
+<answer fraction="0" format="html"><text>Joint effusion</text></answer>
+<answer fraction="0" format="html"><text>Bone fracture</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q021</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist explains to a patient that a high-velocity, low-amplitude thrust will be applied to a stiff joint. Which technique is this BEST described as?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Joint oscillation</text></answer>
+<answer fraction="0" format="html"><text>Joint mobilization</text></answer>
+<answer fraction="0" format="html"><text>Traction</text></answer>
+<answer fraction="100" format="html"><text>Manipulation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q022</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist applies Grade I Maitland oscillations to a patient’s painful joint. What are Grade I oscillations primarily used for?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Pain relief</text></answer>
+<answer fraction="0" format="html"><text>Increasing joint range</text></answer>
+<answer fraction="0" format="html"><text>Stretching the capsule</text></answer>
+<answer fraction="0" format="html"><text>Breaking adhesions</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q023</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist measures shoulder external rotation in a 27-year-old swimmer. What is the normal range of shoulder external rotation?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>0–70 degrees</text></answer>
+<answer fraction="100" format="html"><text>0–90 degrees</text></answer>
+<answer fraction="0" format="html"><text>0–80 degrees</text></answer>
+<answer fraction="0" format="html"><text>0–60 degrees</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q024</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is assessing end-feel during passive movement of a patient’s joint. A hard end feel is normally produced when:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Bone meets bone</text></answer>
+<answer fraction="0" format="html"><text>Capsular tissue stretches</text></answer>
+<answer fraction="0" format="html"><text>Muscle spasm occurs</text></answer>
+<answer fraction="0" format="html"><text>Joint effusion is present</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q025</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 25-year-old athlete asks why her passive flexibility differs from her active range. Passive flexibility primarily depends on:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Muscle strength</text></answer>
+<answer fraction="0" format="html"><text>Neuromuscular coordination</text></answer>
+<answer fraction="0" format="html"><text>Cardiovascular endurance</text></answer>
+<answer fraction="100" format="html"><text>Extensibility of muscle and connective tissue</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q026</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is classifying a patient’s contracture and finds no underlying muscle disease. Which type of contracture occurs without underlying muscle disease?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Irreversible contracture</text></answer>
+<answer fraction="0" format="html"><text>Neurogenic contracture</text></answer>
+<answer fraction="100" format="html"><text>Myostatic contracture</text></answer>
+<answer fraction="0" format="html"><text>Fibrotic contracture</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q027</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist plans a suspension-strap training programme for a 30-year-old client. Which principle does suspension training primarily use for resistance?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>External weights</text></answer>
+<answer fraction="100" format="html"><text>Body weight and gravity</text></answer>
+<answer fraction="0" format="html"><text>Elastic recoil</text></answer>
+<answer fraction="0" format="html"><text>Manual resistance</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q028</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is choosing between PNF stretching techniques for a 28-year-old patient. Contract–relax differs from hold–relax because it uses:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Isometric contraction</text></answer>
+<answer fraction="100" format="html"><text>Isotonic contraction</text></answer>
+<answer fraction="0" format="html"><text>Agonist contraction first</text></answer>
+<answer fraction="0" format="html"><text>Passive stretching only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q029</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 70-year-old woman with osteoporosis is being counselled about fracture risk. Which fracture site is most commonly associated with osteoporosis?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Femoral neck</text></answer>
+<answer fraction="0" format="html"><text>Distal humerus</text></answer>
+<answer fraction="0" format="html"><text>Patella</text></answer>
+<answer fraction="0" format="html"><text>Metatarsals</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q030</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 26-year-old man with chronic inflammatory back pain is suspected of having ankylosing spondylitis. Which genetic marker is most commonly associated with this condition?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>HLA-DR4</text></answer>
+<answer fraction="0" format="html"><text>HLA-B8</text></answer>
+<answer fraction="100" format="html"><text>HLA-B27</text></answer>
+<answer fraction="0" format="html"><text>HLA-DQ2</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q031</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 30-year-old manual worker has wrist pain, and imaging shows avascular necrosis of the lunate bone. What is this condition known as?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Panner’s disease</text></answer>
+<answer fraction="0" format="html"><text>Legg-Calve-Perthes disease</text></answer>
+<answer fraction="0" format="html"><text>Freiberg disease</text></answer>
+<answer fraction="100" format="html"><text>Kienbock’s disease</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q032</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapy student is analysing a patient performing elbow curls. Which anatomical plane primarily allows flexion and extension movements?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Frontal plane</text></answer>
+<answer fraction="0" format="html"><text>Transverse plane</text></answer>
+<answer fraction="0" format="html"><text>Oblique plane</text></answer>
+<answer fraction="100" format="html"><text>Sagittal plane</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q033</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is reviewing the clinical features of psoriatic arthritis with a student. Which feature is most characteristic of psoriatic arthritis?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Joint pain associated with skin lesions</text></answer>
+<answer fraction="0" format="html"><text>Isolated DIP osteoarthritis</text></answer>
+<answer fraction="0" format="html"><text>Hyperuricemia with crystal deposition</text></answer>
+<answer fraction="0" format="html"><text>Severe ligament instability</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q034</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist examines the base of the thumb in a 60-year-old patient. Which joint type characterizes the first carpometacarpal joint of the thumb?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Ball and socket</text></answer>
+<answer fraction="100" format="html"><text>Saddle</text></answer>
+<answer fraction="0" format="html"><text>Hinge</text></answer>
+<answer fraction="0" format="html"><text>Plane</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q035</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 35-year-old patient is being assessed for hand function. Which wrist position produces the strongest grip strength during functional activities?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Full flexion</text></answer>
+<answer fraction="0" format="html"><text>Neutral</text></answer>
+<answer fraction="100" format="html"><text>Slight extension</text></answer>
+<answer fraction="0" format="html"><text>Radial deviation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q036</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 42-year-old man with low back pain is suspected of having a lumbar disc prolapse. Which lumbar intervertebral disc level is most commonly affected in disc prolapse?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>L1–L2</text></answer>
+<answer fraction="0" format="html"><text>L2–L3</text></answer>
+<answer fraction="0" format="html"><text>L3–L4</text></answer>
+<answer fraction="100" format="html"><text>L4–L5</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q037</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist positions a patient’s knee for joint mobilisation. Which joint position represents the close-packed position of the knee joint?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>90° flexion</text></answer>
+<answer fraction="100" format="html"><text>Full extension</text></answer>
+<answer fraction="0" format="html"><text>30° flexion</text></answer>
+<answer fraction="0" format="html"><text>15° flexion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q038</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 19-year-old footballer lands awkwardly and sprains his ankle. Which mechanism most commonly causes an ankle sprain?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Plantarflexion and inversion</text></answer>
+<answer fraction="0" format="html"><text>Dorsiflexion and eversion</text></answer>
+<answer fraction="0" format="html"><text>Plantarflexion and eversion</text></answer>
+<answer fraction="0" format="html"><text>Dorsiflexion and inversion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q039</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist positions a patient’s elbow for joint mobilisation. Which position represents the open-packed position of the elbow joint?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Full extension</text></answer>
+<answer fraction="0" format="html"><text>90° flexion</text></answer>
+<answer fraction="100" format="html"><text>70° flexion with 10° supination</text></answer>
+<answer fraction="0" format="html"><text>30° flexion with pronation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q040</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 24-year-old patient is in early rehabilitation after ACL reconstruction. Within what flexion range is continuous passive motion typically started?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>0–30°</text></answer>
+<answer fraction="0" format="html"><text>0–45°</text></answer>
+<answer fraction="100" format="html"><text>0–70°</text></answer>
+<answer fraction="0" format="html"><text>0–120°</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q041</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 15-year-old girl has undergone Harrington rod fixation for scoliosis. When is ambulation usually initiated after surgery?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>First postoperative day</text></answer>
+<answer fraction="0" format="html"><text>Second postoperative day</text></answer>
+<answer fraction="100" format="html"><text>Fourth to seventh postoperative day</text></answer>
+<answer fraction="0" format="html"><text>After 3 weeks</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q042</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 4-year-old child shows bow-legged alignment during standing assessment. Which deformity does this represent?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Genu valgum</text></answer>
+<answer fraction="0" format="html"><text>Patella alta</text></answer>
+<answer fraction="0" format="html"><text>Coxa vara</text></answer>
+<answer fraction="100" format="html"><text>Genu varum</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q043</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 55-year-old woman with weakness of the gluteus medius shows pelvic drop on the opposite side during single-leg stance. Which clinical sign describes this phenomenon?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Trendelenburg sign</text></answer>
+<answer fraction="0" format="html"><text>Thomas sign</text></answer>
+<answer fraction="0" format="html"><text>Lachman sign</text></answer>
+<answer fraction="0" format="html"><text>Tinel sign</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q044</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has a burn injury involving the anterior neck. A common deformity seen if the anterior neck is involved in a burn injury is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Flexion</text></answer>
+<answer fraction="0" format="html"><text>Extension</text></answer>
+<answer fraction="0" format="html"><text>Lat Flexion</text></answer>
+<answer fraction="0" format="html"><text>Lat Rotation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q045</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has a burn injury involving the hip. A common deformity seen if the hip is involved in a burn injury is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Extension and Adduction</text></answer>
+<answer fraction="0" format="html"><text>Extension and Abduction</text></answer>
+<answer fraction="100" format="html"><text>Flexion and Adduction</text></answer>
+<answer fraction="0" format="html"><text>Flexion and Abduction</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q046</text></name>
+<questiontext format="html"><text><![CDATA[<p>A mother asks a physiotherapist when her infant will start crawling. Crawling is MOST commonly expected at:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>5 months</text></answer>
+<answer fraction="0" format="html"><text>6 months</text></answer>
+<answer fraction="100" format="html"><text>8–9 months</text></answer>
+<answer fraction="0" format="html"><text>12 months</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q047</text></name>
+<questiontext format="html"><text><![CDATA[<p>A paediatric physiotherapist is explaining hydrocephalus to a child’s parents. Cerebrospinal fluid is primarily produced by the:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Arachnoid villi</text></answer>
+<answer fraction="0" format="html"><text>Ependymal lining</text></answer>
+<answer fraction="0" format="html"><text>Superior sagittal sinus</text></answer>
+<answer fraction="100" format="html"><text>Choroid plexus</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q048</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is assessing postural reactions in a young infant. Optical and labyrinthine head-righting reactions normally appear by:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>1 month</text></answer>
+<answer fraction="0" format="html"><text>2 months</text></answer>
+<answer fraction="100" format="html"><text>3 months</text></answer>
+<answer fraction="0" format="html"><text>4 months</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q049</text></name>
+<questiontext format="html"><text><![CDATA[<p>During a developmental screen of a toddler, a physiotherapist checks stair climbing. Reciprocal stair climbing (foot-over-foot) is typically achieved by:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>18 months</text></answer>
+<answer fraction="100" format="html"><text>2 years</text></answer>
+<answer fraction="0" format="html"><text>3 years</text></answer>
+<answer fraction="0" format="html"><text>4 years</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q050</text></name>
+<questiontext format="html"><text><![CDATA[<p>A parent reports that her child can now skip and dress independently. These skills are MOST characteristic of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>4 years</text></answer>
+<answer fraction="100" format="html"><text>5 years</text></answer>
+<answer fraction="0" format="html"><text>6 years</text></answer>
+<answer fraction="0" format="html"><text>7 years</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q051</text></name>
+<questiontext format="html"><text><![CDATA[<p>A paediatric physiotherapist is checking a baby’s motor development. Independent sitting is a KEY milestone expected at:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>4 months</text></answer>
+<answer fraction="0" format="html"><text>5 months</text></answer>
+<answer fraction="100" format="html"><text>6 months</text></answer>
+<answer fraction="0" format="html"><text>7 months</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q052</text></name>
+<questiontext format="html"><text><![CDATA[<p>A newborn is diagnosed with spina bifida. Spina bifida is BEST classified as a:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Degenerative spinal disorder</text></answer>
+<answer fraction="100" format="html"><text>Neural tube defect</text></answer>
+<answer fraction="0" format="html"><text>Postnatal spinal infection</text></answer>
+<answer fraction="0" format="html"><text>Peripheral nerve lesion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q053</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 6-month-old infant is diagnosed with hydrocephalus. Communicating hydrocephalus most commonly occurs due to:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Aqueductal stenosis</text></answer>
+<answer fraction="0" format="html"><text>Foramen of Monro obstruction</text></answer>
+<answer fraction="100" format="html"><text>Damage to arachnoid villi</text></answer>
+<answer fraction="0" format="html"><text>Choroid plexus papilloma</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q054</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist performs a pull-to-sit test on an infant. Absence of head lag is expected by:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>3 months</text></answer>
+<answer fraction="100" format="html"><text>4 months</text></answer>
+<answer fraction="0" format="html"><text>5 months</text></answer>
+<answer fraction="0" format="html"><text>6 months</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q055</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist assesses head control in a baby in the supine position. Head control without lag should be fully established by:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>2 months</text></answer>
+<answer fraction="0" format="html"><text>3 months</text></answer>
+<answer fraction="100" format="html"><text>4 months</text></answer>
+<answer fraction="0" format="html"><text>6 months</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q056</text></name>
+<questiontext format="html"><text><![CDATA[<p>A child with dyskinetic cerebral palsy is being assessed for abnormal movements. Athetosis is characterized by:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Constant high muscle tone</text></answer>
+<answer fraction="100" format="html"><text>Fluctuating muscle tone, usually decreased</text></answer>
+<answer fraction="0" format="html"><text>Pure rigidity</text></answer>
+<answer fraction="0" format="html"><text>Spasticity with clonus</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q057</text></name>
+<questiontext format="html"><text><![CDATA[<p>The family of a 4-year-old boy with Duchenne muscular dystrophy asks how the condition is inherited. Duchenne muscular dystrophy is inherited as:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Autosomal dominant</text></answer>
+<answer fraction="0" format="html"><text>Autosomal recessive</text></answer>
+<answer fraction="100" format="html"><text>X-linked recessive</text></answer>
+<answer fraction="0" format="html"><text>Mitochondrial inheritance</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q058</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 10-year-old child with spina bifida is prescribed HKAFOs. Which gait pattern do these orthoses primarily allow?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Reciprocal gait only</text></answer>
+<answer fraction="0" format="html"><text>Heel-toe gait</text></answer>
+<answer fraction="0" format="html"><text>Step-to gait</text></answer>
+<answer fraction="100" format="html"><text>Swing-through gait</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q059</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapy student is reviewing the epidemiology of Duchenne muscular dystrophy. DMD primarily affects which population?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Boys inherited from carrier mothers</text></answer>
+<answer fraction="0" format="html"><text>Girls only</text></answer>
+<answer fraction="0" format="html"><text>Both genders equally</text></answer>
+<answer fraction="0" format="html"><text>First-born children only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q060</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist reviews the types of cerebral palsy seen in a paediatric clinic. The most common type of cerebral palsy is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Ataxic</text></answer>
+<answer fraction="0" format="html"><text>Dyskinetic</text></answer>
+<answer fraction="0" format="html"><text>Rigid</text></answer>
+<answer fraction="100" format="html"><text>Spastic</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q061</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist reviews brachial plexus anatomy before assessing a patient with shoulder weakness. The axillary nerve originates from which cord?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Lateral cord</text></answer>
+<answer fraction="0" format="html"><text>Medial cord</text></answer>
+<answer fraction="100" format="html"><text>Posterior cord</text></answer>
+<answer fraction="0" format="html"><text>Lower trunk</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q062</text></name>
+<questiontext format="html"><text><![CDATA[<p>A newborn is diagnosed with a brachial plexus birth injury. Klumpke’s palsy results from injury to which nerve roots?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>C5–C6</text></answer>
+<answer fraction="0" format="html"><text>C6–C7</text></answer>
+<answer fraction="0" format="html"><text>C7–C8</text></answer>
+<answer fraction="100" format="html"><text>C8–T1</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q063</text></name>
+<questiontext format="html"><text><![CDATA[<p>A child is diagnosed with hemiplegic cerebral palsy. Cerebral palsy classified as hemiplegia involves:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>One limb</text></answer>
+<answer fraction="100" format="html"><text>Two limbs on the same side</text></answer>
+<answer fraction="0" format="html"><text>Upper limbs only</text></answer>
+<answer fraction="0" format="html"><text>All four limbs</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q064</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 25-year-old man is recovering from a brachial plexus injury, and the physiotherapist elicits a positive Tinel’s sign. In a brachial plexus injury, Tinel’s sign indicates:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Regenerating nerve fibers</text></answer>
+<answer fraction="0" format="html"><text>Complete nerve transection</text></answer>
+<answer fraction="0" format="html"><text>Good prognosis</text></answer>
+<answer fraction="0" format="html"><text>Spinal cord injury</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q065</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 28-year-old patient with a brachial plexus injury is scheduled for Steindler’s flexorplasty. This procedure is primarily performed to restore:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Shoulder abduction</text></answer>
+<answer fraction="0" format="html"><text>Wrist extension</text></answer>
+<answer fraction="100" format="html"><text>Elbow flexion</text></answer>
+<answer fraction="0" format="html"><text>Finger abduction</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q066</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 32-year-old patient recovering from a peripheral nerve injury is being considered for faradic re-education. Faradic re-education is indicated when:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Signs of reinnervation appear</text></answer>
+<answer fraction="0" format="html"><text>MMT grade is 0</text></answer>
+<answer fraction="0" format="html"><text>SDC shows denervation only</text></answer>
+<answer fraction="0" format="html"><text>After complete recovery</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q067</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 30-year-old patient with post-paralytic weakness uses EMG biofeedback during rehabilitation. Why is biofeedback useful?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>It reduces pain</text></answer>
+<answer fraction="100" format="html"><text>It motivates voluntary effort</text></answer>
+<answer fraction="0" format="html"><text>It prevents contracture</text></answer>
+<answer fraction="0" format="html"><text>It replaces strengthening</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q068</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist explains nerve recovery to a patient after nerve repair. The average axonal regeneration speed in peripheral nerves is approximately:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>0.1 mm/day</text></answer>
+<answer fraction="0" format="html"><text>0.5 mm/day</text></answer>
+<answer fraction="100" format="html"><text>1–3 mm/day</text></answer>
+<answer fraction="0" format="html"><text>5–7 mm/day</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q069</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 35-year-old patient is recovering from a peripheral nerve injury. During early recovery, which muscle action typically returns FIRST?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Antagonistic action</text></answer>
+<answer fraction="0" format="html"><text>Eccentric control</text></answer>
+<answer fraction="0" format="html"><text>Isolated movement</text></answer>
+<answer fraction="100" format="html"><text>Synergistic action</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q070</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist reads a referral describing chorea in a 45-year-old man. In which condition is chorea most commonly seen?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Huntington disease</text></answer>
+<answer fraction="0" format="html"><text>Parkinson disease</text></answer>
+<answer fraction="0" format="html"><text>Cerebral palsy</text></answer>
+<answer fraction="0" format="html"><text>Multiple sclerosis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q071</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist tests deep tendon reflexes in a 60-year-old patient and grades one reflex response as 4+. A reflex graded 4+ indicates:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Normal reflex</text></answer>
+<answer fraction="0" format="html"><text>Diminished reflex</text></answer>
+<answer fraction="0" format="html"><text>Absent reflex</text></answer>
+<answer fraction="100" format="html"><text>Hyperactive reflex with clonus</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q072</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 68-year-old man with Parkinson disease is being assessed by a physiotherapist. Which involuntary movement disorder is most commonly associated with Parkinson disease?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Intention tremor</text></answer>
+<answer fraction="0" format="html"><text>Chorea</text></answer>
+<answer fraction="100" format="html"><text>Resting tremor</text></answer>
+<answer fraction="0" format="html"><text>Dystonia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q073</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist tests a stroke patient’s tone with passive movement. Resistance to passive movement that increases with speed is characteristic of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Cogwheel rigidity</text></answer>
+<answer fraction="100" format="html"><text>Spasticity</text></answer>
+<answer fraction="0" format="html"><text>Lead pipe rigidity</text></answer>
+<answer fraction="0" format="html"><text>Flaccidity</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q074</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist elicits the patellar tendon reflex in a 50-year-old patient. The patellar reflex is mediated primarily by which spinal cord levels?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>L1–L2</text></answer>
+<answer fraction="100" format="html"><text>L3–L4</text></answer>
+<answer fraction="0" format="html"><text>L5–S1</text></answer>
+<answer fraction="0" format="html"><text>S1–S2</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q075</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist is describing PNF techniques to a student. Which characteristic best describes proprioceptive neuromuscular facilitation techniques?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Linear movement patterns</text></answer>
+<answer fraction="0" format="html"><text>Isolated joint exercises</text></answer>
+<answer fraction="100" format="html"><text>Diagonal spiral movement patterns</text></answer>
+<answer fraction="0" format="html"><text>Reflex-based strengthening</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q076</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 58-year-old man’s ECG after a heart attack shows pathological Q waves. Pathological Q waves represent:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Myocardial ischemia</text></answer>
+<answer fraction="0" format="html"><text>Reversible injury</text></answer>
+<answer fraction="0" format="html"><text>Early repolarization</text></answer>
+<answer fraction="100" format="html"><text>Electrically inert necrotic tissue</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q077</text></name>
+<questiontext format="html"><text><![CDATA[<p>A cardiac rehabilitation team reviews an ECG showing a shortened QT interval. A shortened QT interval is characteristic of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Hypocalcemia</text></answer>
+<answer fraction="100" format="html"><text>Hypercalcemia</text></answer>
+<answer fraction="0" format="html"><text>Hyperkalemia</text></answer>
+<answer fraction="0" format="html"><text>Hypokalemia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q078</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 66-year-old patient’s oxygen saturation falls below 90% during exercise. Oxygen saturation below 90% is correctly termed:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Hypoxemia</text></answer>
+<answer fraction="0" format="html"><text>Hypoxia</text></answer>
+<answer fraction="0" format="html"><text>Ischemia</text></answer>
+<answer fraction="0" format="html"><text>Anoxia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q079</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 55-year-old man is admitted with chest pain and suspected myocardial infarction. Which biomarker is most diagnostic for myocardial infarction?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Troponin</text></answer>
+<answer fraction="0" format="html"><text>CK</text></answer>
+<answer fraction="0" format="html"><text>LDH</text></answer>
+<answer fraction="0" format="html"><text>SGOT</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q080</text></name>
+<questiontext format="html"><text><![CDATA[<p>A cardiologist’s note describes a full-thickness myocardial infarction in a 62-year-old woman. A full-thickness myocardial infarction is classified as:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Non-transmural infarction</text></answer>
+<answer fraction="100" format="html"><text>Transmural infarction</text></answer>
+<answer fraction="0" format="html"><text>Subendocardial infarction</text></answer>
+<answer fraction="0" format="html"><text>Silent infarction</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q081</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist conducts a submaximal exercise test on a 50-year-old cardiac patient. At what level is a submaximal exercise test usually terminated?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>60% HRmax</text></answer>
+<answer fraction="0" format="html"><text>70% HRmax</text></answer>
+<answer fraction="0" format="html"><text>80% HRmax</text></answer>
+<answer fraction="100" format="html"><text>85% HRmax</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q082</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 30-year-old asthmatic patient’s blood gas analysis shows hypercapnia. In asthma, hypercapnia indicates:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Improved ventilation</text></answer>
+<answer fraction="0" format="html"><text>Early disease</text></answer>
+<answer fraction="0" format="html"><text>Pure anxiety response</text></answer>
+<answer fraction="100" format="html"><text>Failure to increase minute ventilation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q083</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is caring for a patient with suspected tuberculosis. Tuberculosis is primarily transmitted through:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Bloodborne spread</text></answer>
+<answer fraction="0" format="html"><text>Fecal–oral route</text></answer>
+<answer fraction="100" format="html"><text>Aerosol droplets</text></answer>
+<answer fraction="0" format="html"><text>Direct skin contact</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q084</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 65-year-old patient with heart failure coughs up frothy sputum. Frothy sputum is most characteristic of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Bronchitis</text></answer>
+<answer fraction="0" format="html"><text>Anaerobic infection</text></answer>
+<answer fraction="100" format="html"><text>Pulmonary edema</text></answer>
+<answer fraction="0" format="html"><text>Cystic fibrosis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q085</text></name>
+<questiontext format="html"><text><![CDATA[<p>A trauma patient shows paradoxical chest wall movement on breathing. Paradoxical breathing is a hallmark of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Flail chest</text></answer>
+<answer fraction="0" format="html"><text>Pulmonary edema</text></answer>
+<answer fraction="0" format="html"><text>Pneumothorax</text></answer>
+<answer fraction="0" format="html"><text>Pleural effusion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q086</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient in the ICU stops breathing entirely. A complete absence of breathing is termed:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Dyspnea</text></answer>
+<answer fraction="0" format="html"><text>Hyperpnea</text></answer>
+<answer fraction="0" format="html"><text>Tachypnea</text></answer>
+<answer fraction="100" format="html"><text>Apnea</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q087</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 60-year-old postoperative patient is given an incentive spirometer by the physiotherapist. Incentive spirometry mainly helps by:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Increasing expiratory flow rates</text></answer>
+<answer fraction="100" format="html"><text>Preventing atelectasis</text></answer>
+<answer fraction="0" format="html"><text>Strengthening expiratory muscles</text></answer>
+<answer fraction="0" format="html"><text>Reducing airway secretions</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q088</text></name>
+<questiontext format="html"><text><![CDATA[<p>On chest examination, a physiotherapist finds absent breath sounds with hyper-resonant percussion. These findings indicate:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Pneumothorax</text></answer>
+<answer fraction="0" format="html"><text>Hemothorax</text></answer>
+<answer fraction="0" format="html"><text>Pleural effusion</text></answer>
+<answer fraction="0" format="html"><text>Pulmonary edema</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q089</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist reviews the arterial blood gas of a patient whose PaCO₂ is 50 mmHg. A PaCO₂ of 50 mmHg suggests:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Hyperventilation</text></answer>
+<answer fraction="0" format="html"><text>Normal ventilation</text></answer>
+<answer fraction="0" format="html"><text>Improved oxygenation</text></answer>
+<answer fraction="100" format="html"><text>Hypoventilation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q090</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist reviews a patient with a respiratory acid–base disorder. Which organ compensates for respiratory acid–base disorders?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Lungs</text></answer>
+<answer fraction="100" format="html"><text>Kidneys</text></answer>
+<answer fraction="0" format="html"><text>Muscles</text></answer>
+<answer fraction="0" format="html"><text>Brain</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q091</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist reviews a patient with a metabolic acid–base disorder. Which organ primarily compensates for metabolic acid–base disorders?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Kidneys</text></answer>
+<answer fraction="0" format="html"><text>Heart</text></answer>
+<answer fraction="100" format="html"><text>Lungs</text></answer>
+<answer fraction="0" format="html"><text>Liver</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q092</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 62-year-old patient with a chronic wound is being considered for biological debridement. Biological debridement uses:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Enzymes</text></answer>
+<answer fraction="0" format="html"><text>Ultrasound</text></answer>
+<answer fraction="100" format="html"><text>Maggots</text></answer>
+<answer fraction="0" format="html"><text>Chemicals</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q093</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist reviewing a patient’s lymphatic assessment report encounters the term lymphadenopathy. Lymphadenopathy refers to:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Lymphatic obstruction</text></answer>
+<answer fraction="0" format="html"><text>Fibrosis of skin</text></answer>
+<answer fraction="0" format="html"><text>Pitting edema</text></answer>
+<answer fraction="100" format="html"><text>Enlargement of lymph nodes</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q094</text></name>
+<questiontext format="html"><text><![CDATA[<p>During a neuroanatomy tutorial for rehabilitation students, a tutor asks about lumbar puncture findings. Normal CSF pressure in adults is approximately:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>20–60 mmH₂O</text></answer>
+<answer fraction="0" format="html"><text>60–90 mmH₂O</text></answer>
+<answer fraction="100" format="html"><text>90–180 mmH₂O</text></answer>
+<answer fraction="0" format="html"><text>200–300 mmH₂O</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q095</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist reviews the autonomic nervous system with a student. Which nerve fibers carry postganglionic sympathetic impulses?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>A-alpha fibers</text></answer>
+<answer fraction="100" format="html"><text>C fibers</text></answer>
+<answer fraction="0" format="html"><text>A-beta fibers</text></answer>
+<answer fraction="0" format="html"><text>B fibers</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q096</text></name>
+<questiontext format="html"><text><![CDATA[<p>While reviewing brain anatomy with a post-stroke patient’s family, a therapist asks which structure is a component of the brainstem.</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Pons</text></answer>
+<answer fraction="0" format="html"><text>Thalamus</text></answer>
+<answer fraction="0" format="html"><text>Hypothalamus</text></answer>
+<answer fraction="0" format="html"><text>Basal ganglia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q097</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is revising the meninges before assessing a neurosurgical patient. The outermost meningeal layer covering the brain is the:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Arachnoid mater</text></answer>
+<answer fraction="0" format="html"><text>Pia mater</text></answer>
+<answer fraction="0" format="html"><text>Endosteum</text></answer>
+<answer fraction="100" format="html"><text>Dura mater</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q098</text></name>
+<questiontext format="html"><text><![CDATA[<p>A student is reviewing cerebellar anatomy for a patient with balance problems. Which cerebellar anatomical division corresponds to the flocculonodular lobe?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Archicerebellum</text></answer>
+<answer fraction="0" format="html"><text>Paleocerebellum</text></answer>
+<answer fraction="0" format="html"><text>Neocerebellum</text></answer>
+<answer fraction="0" format="html"><text>Spinocerebellum</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q099</text></name>
+<questiontext format="html"><text><![CDATA[<p>A tutor asks a student which sensory pathway transmits crude touch sensations.</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Dorsal column pathway</text></answer>
+<answer fraction="100" format="html"><text>Anterior spinothalamic tract</text></answer>
+<answer fraction="0" format="html"><text>Lateral spinothalamic tract</text></answer>
+<answer fraction="0" format="html"><text>Corticospinal tract</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q100</text></name>
+<questiontext format="html"><text><![CDATA[<p>An 80-year-old patient is being assessed for age-related cognitive change. Which cognitive function decreases with aging?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Long-term memory</text></answer>
+<answer fraction="100" format="html"><text>Short-term memory</text></answer>
+<answer fraction="0" format="html"><text>Context-based memory</text></answer>
+<answer fraction="0" format="html"><text>All of the above</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q101</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 78-year-old patient has urinary complaints, and the physiotherapist reviews age-related renal changes. Which of the following decreases with aging?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Nephron atrophy</text></answer>
+<answer fraction="0" format="html"><text>Blood urea</text></answer>
+<answer fraction="100" format="html"><text>Bladder emptying</text></answer>
+<answer fraction="0" format="html"><text>Incontinence</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q102</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 75-year-old patient’s cardiovascular changes are being reviewed by a physiotherapist. Which of the following increases with aging?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Heart rate</text></answer>
+<answer fraction="0" format="html"><text>Myocardial contractility</text></answer>
+<answer fraction="0" format="html"><text>Stroke volume</text></answer>
+<answer fraction="100" format="html"><text>Peripheral resistance</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q103</text></name>
+<questiontext format="html"><text><![CDATA[<p>During a lecture on nerve physiology for rehabilitation students, a student asks about the state of potassium channels during repolarization. During repolarization, potassium channels are:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Closed</text></answer>
+<answer fraction="0" format="html"><text>Opening</text></answer>
+<answer fraction="100" format="html"><text>Fully open</text></answer>
+<answer fraction="0" format="html"><text>Inactivated</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q104</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is studying nerve conduction before applying electrical stimulation. Saltatory conduction occurs in:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Myelinated nerves</text></answer>
+<answer fraction="0" format="html"><text>Autonomic nerves</text></answer>
+<answer fraction="0" format="html"><text>Unmyelinated fibers</text></answer>
+<answer fraction="0" format="html"><text>Pain fibers only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q105</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapy student reviews the action potential of a nerve membrane. During depolarization, sodium channels are:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Closed</text></answer>
+<answer fraction="100" format="html"><text>Open rapidly</text></answer>
+<answer fraction="0" format="html"><text>Opening slowly</text></answer>
+<answer fraction="0" format="html"><text>Inactivated</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q106</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapy student is reviewing how an action potential begins in a nerve fibre. What event initiates depolarization?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Potassium channels opening</text></answer>
+<answer fraction="0" format="html"><text>Chloride influx</text></answer>
+<answer fraction="100" format="html"><text>Sodium channels opening</text></answer>
+<answer fraction="0" format="html"><text>Calcium efflux</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q107</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 30-year-old man is admitted with a thermal burn, and the team reviews the zones of burn injury. In the zone of coagulation, the cells are:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Dead</text></answer>
+<answer fraction="0" format="html"><text>Minimally injured</text></answer>
+<answer fraction="0" format="html"><text>Moderately injured</text></answer>
+<answer fraction="0" format="html"><text>Non injured</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q108</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is explaining the stages of wound healing to a patient with a burn. The inflammatory phase of healing lasts for:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>3-5 days</text></answer>
+<answer fraction="0" format="html"><text>15-20 days</text></answer>
+<answer fraction="0" format="html"><text>Over a month</text></answer>
+<answer fraction="0" format="html"><text>Over few years</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q109</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist uses the modified Borg dyspnea scale with a patient during exercise. The modified Borg dyspnea scale ranges from:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>0–10</text></answer>
+<answer fraction="0" format="html"><text>6–20</text></answer>
+<answer fraction="0" format="html"><text>1–15</text></answer>
+<answer fraction="0" format="html"><text>0–20</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q110</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist asks a 55-year-old patient to rate effort during exercise using the Borg RPE scale. What does the Borg RPE scale measure?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Severity of pain</text></answer>
+<answer fraction="0" format="html"><text>Level of breathlessness</text></answer>
+<answer fraction="0" format="html"><text>Oxygen saturation</text></answer>
+<answer fraction="100" format="html"><text>Perceived effort during exercise</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q111</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient presents with numbness over the lateral upper arm near the deltoid region. Which nerve root is most likely involved?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>C5</text></answer>
+<answer fraction="0" format="html"><text>C6</text></answer>
+<answer fraction="0" format="html"><text>C7</text></answer>
+<answer fraction="0" format="html"><text>C8</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q112</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient shows loss of sensation in the thumb and lateral forearm. Which nerve root is most likely involved?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>C5</text></answer>
+<answer fraction="100" format="html"><text>C6</text></answer>
+<answer fraction="0" format="html"><text>C7</text></answer>
+<answer fraction="0" format="html"><text>T1</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q113</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient complains of numbness isolated to the middle finger. Which dermatome is affected?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>C7</text></answer>
+<answer fraction="0" format="html"><text>C6</text></answer>
+<answer fraction="0" format="html"><text>C8</text></answer>
+<answer fraction="0" format="html"><text>T1</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q114</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has sensory loss over the little finger and the medial forearm. Which nerve root does this correspond to?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>C7</text></answer>
+<answer fraction="0" format="html"><text>T1</text></answer>
+<answer fraction="0" format="html"><text>C6</text></answer>
+<answer fraction="100" format="html"><text>C8</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q115</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient reports numbness over the medial leg and medial malleolus. Which nerve root is involved?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>L5</text></answer>
+<answer fraction="0" format="html"><text>L3</text></answer>
+<answer fraction="100" format="html"><text>L4</text></answer>
+<answer fraction="0" format="html"><text>S1</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q116</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has loss of sensation on the dorsum of the foot and the big toe. Which nerve root does this point to?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>L3</text></answer>
+<answer fraction="100" format="html"><text>L5</text></answer>
+<answer fraction="0" format="html"><text>L4</text></answer>
+<answer fraction="0" format="html"><text>S1</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q117</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has sensory loss along the lateral foot and little toe. Which dermatome is characteristically affected?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>S1</text></answer>
+<answer fraction="0" format="html"><text>L5</text></answer>
+<answer fraction="0" format="html"><text>S2</text></answer>
+<answer fraction="0" format="html"><text>L4</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q118</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 40-year-old patient shows loss of knee extension strength on myotome testing. Which nerve root is most likely involved?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>L2</text></answer>
+<answer fraction="0" format="html"><text>L5</text></answer>
+<answer fraction="0" format="html"><text>S1</text></answer>
+<answer fraction="100" format="html"><text>L3–L4</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q119</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist tests the biceps reflex in a 45-year-old patient. Which spinal nerve roots does the biceps reflex primarily test?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>C4–C5</text></answer>
+<answer fraction="100" format="html"><text>C5–C6</text></answer>
+<answer fraction="0" format="html"><text>C6–C7</text></answer>
+<answer fraction="0" format="html"><text>C7–C8</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q120</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist scores a 70-year-old patient on the Berg Balance Scale. What is the maximum score of the Berg Balance Scale?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>45</text></answer>
+<answer fraction="0" format="html"><text>50</text></answer>
+<answer fraction="100" format="html"><text>56</text></answer>
+<answer fraction="0" format="html"><text>60</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q121</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is inspecting the burn wounds of several patients on the ward. Blisters are not seen in:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>First Degree (Superficial Burn)</text></answer>
+<answer fraction="0" format="html"><text>Second degree (Deep Partial Thickness Burn)</text></answer>
+<answer fraction="0" format="html"><text>Third degree (Full Thickness Burn)</text></answer>
+<answer fraction="0" format="html"><text>Fourth degree (Sub Dermal Burn)</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q122</text></name>
+<questiontext format="html"><text><![CDATA[<p>During burn assessment, a physiotherapist notes the colour of a patient’s wound. A black coloured burn wound is seen in:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>First Degree (Superficial Burn)</text></answer>
+<answer fraction="0" format="html"><text>Second degree (Deep Partial Thickness Burn)</text></answer>
+<answer fraction="0" format="html"><text>Third degree (Full Thickness Burn)</text></answer>
+<answer fraction="100" format="html"><text>Fourth degree (Sub Dermal Burn)</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q123</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist is asked to estimate the percentage of a patient’s body that has been burned. The patient is a 32-year-old man of normal size. Burns are located along the entire anterior surface of the face. The patient also burned the entire anterior portion of the right upper extremity in an attempt to guard himself from flames. Using the rule of nines, what percentage of the patient’s body is burned?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>9%</text></answer>
+<answer fraction="0" format="html"><text>18%</text></answer>
+<answer fraction="0" format="html"><text>4.5%</text></answer>
+<answer fraction="0" format="html"><text>27%</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q124</text></name>
+<questiontext format="html"><text><![CDATA[<p>During gait analysis of a 50-year-old patient, a physiotherapist considers pelvic control. Hip abductors are most crucial during:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Initial contact</text></answer>
+<answer fraction="100" format="html"><text>Mid stance</text></answer>
+<answer fraction="0" format="html"><text>Loading response</text></answer>
+<answer fraction="0" format="html"><text>Terminal swing</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q125</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist analyses pelvic stability in a patient’s gait. Pelvic stability in mid stance is mainly provided by:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Hip abductors</text></answer>
+<answer fraction="0" format="html"><text>Hip flexors</text></answer>
+<answer fraction="0" format="html"><text>Hip extensors</text></answer>
+<answer fraction="0" format="html"><text>Hip adductors</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q126</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist reviews the nerve supply relevant to Trendelenburg gait in a 55-year-old patient. Which spinal nerve root involvement is MOST closely associated with Trendelenburg gait?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>L2–L3</text></answer>
+<answer fraction="0" format="html"><text>L3–L4</text></answer>
+<answer fraction="100" format="html"><text>L4–S1</text></answer>
+<answer fraction="0" format="html"><text>S1–S2</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q127</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 55-year-old woman walks with a Trendelenburg gait. During which phase of the gait cycle does the pelvic drop occur?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Swing phase of affected limb</text></answer>
+<answer fraction="0" format="html"><text>Terminal swing</text></answer>
+<answer fraction="100" format="html"><text>Stance phase of affected limb</text></answer>
+<answer fraction="0" format="html"><text>Pre-swing</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q128</text></name>
+<questiontext format="html"><text><![CDATA[<p>While observing a patient’s walking, a physiotherapist looks at push-off. Plantarflexors provide push-off primarily during:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Mid stance</text></answer>
+<answer fraction="0" format="html"><text>Terminal stance</text></answer>
+<answer fraction="0" format="html"><text>Initial swing</text></answer>
+<answer fraction="100" format="html"><text>Pre-swing</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q129</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is selecting the mode of shortwave diathermy for a patient. Continuous SWD is BEST indicated for:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Chronic conditions</text></answer>
+<answer fraction="0" format="html"><text>Acute injuries</text></answer>
+<answer fraction="0" format="html"><text>Sub-acute conditions</text></answer>
+<answer fraction="0" format="html"><text>Infections</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q130</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is selecting the mode of shortwave diathermy for a patient. Pulsed SWD is MOST suitable for:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Chronic low back pain</text></answer>
+<answer fraction="100" format="html"><text>Acute or sub-acute conditions</text></answer>
+<answer fraction="0" format="html"><text>Degenerative arthritis</text></answer>
+<answer fraction="0" format="html"><text>Malignant tissues</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q131</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist wants a strong thermal effect for a patient with a chronic condition. Which SWD mode produces strong thermal effects suitable for chronic conditions?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Pulsed SWD</text></answer>
+<answer fraction="0" format="html"><text>MWD</text></answer>
+<answer fraction="100" format="html"><text>Continuous SWD</text></answer>
+<answer fraction="0" format="html"><text>Ultrasound</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q132</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist plans to deliver copper iontophoresis. Which polarity is used for copper iontophoresis?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Negative</text></answer>
+<answer fraction="100" format="html"><text>Positive</text></answer>
+<answer fraction="0" format="html"><text>Alternating</text></answer>
+<answer fraction="0" format="html"><text>Either polarity</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q133</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 45-year-old man has had right trochanteric bursitis for the past 4 weeks, which went untreated by a previous therapist. The physiotherapist decides to use ultrasound to promote healing. What would be the appropriate ultrasound setting?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Pulsed US at 1 MHz</text></answer>
+<answer fraction="0" format="html"><text>Pulsed US at 3 MHz</text></answer>
+<answer fraction="100" format="html"><text>Continuous US at 1 MHz</text></answer>
+<answer fraction="0" format="html"><text>Continuous US at 3 MHz</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q134</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 38-year-old patient has had right plantar heel pain for the past two weeks, diagnosed as plantar fasciitis, and the plan of care calls for ultrasound. Which parameters are the correct settings for this patient?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>1.5 W/cm², continuous 100%, 1 MHz</text></answer>
+<answer fraction="0" format="html"><text>0.5 W/cm², pulsed 20%, 1 MHz</text></answer>
+<answer fraction="0" format="html"><text>0.5 W/cm², continuous 100%, 3 MHz</text></answer>
+<answer fraction="100" format="html"><text>0.5 W/cm², pulsed 20%, 3 MHz</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q135</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist treats the quadriceps of an athlete with ultrasound and wants to produce a heating effect, raising the temperature of tissue 4 cm deep. Which ultrasound parameters should be set?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>3.0 MHz, 1.5 W/cm², 100% duty cycle</text></answer>
+<answer fraction="100" format="html"><text>1.0 MHz, 1.5 W/cm², 100% duty cycle</text></answer>
+<answer fraction="0" format="html"><text>1.0 MHz, 1.5 W/cm², 50% duty cycle</text></answer>
+<answer fraction="0" format="html"><text>3.0 MHz, 1.5 W/cm², 50% duty cycle</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q136</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist plans to perform manual therapy on a competent adult patient. What should be done first?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Ask the patient’s relative for permission</text></answer>
+<answer fraction="0" format="html"><text>Start treatment and obtain consent afterward</text></answer>
+<answer fraction="0" format="html"><text>Obtain consent only if the treatment is painful</text></answer>
+<answer fraction="100" format="html"><text>Obtain informed consent after explaining the procedure</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q137</text></name>
+<questiontext format="html"><text><![CDATA[<p>A competent adult patient refuses a recommended physiotherapy treatment after understanding its risks. What is the best action for the physiotherapist?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Respect the refusal, explain alternatives and document it</text></answer>
+<answer fraction="0" format="html"><text>Proceed because the treatment is medically necessary</text></answer>
+<answer fraction="0" format="html"><text>Ask the family to overrule the patient</text></answer>
+<answer fraction="0" format="html"><text>Discharge the patient immediately</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q138</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient asks a physiotherapist to see their own medical records. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Refuse all access to records</text></answer>
+<answer fraction="0" format="html"><text>Give the original file without following procedure</text></answer>
+<answer fraction="100" format="html"><text>Follow applicable law and facility policy for access to records</text></answer>
+<answer fraction="0" format="html"><text>Allow access only with a family member’s permission</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q139</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient’s friend calls the clinic asking for details of the patient’s diagnosis, and the patient has not authorised any disclosure. What should the physiotherapist do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Share the diagnosis because the caller is a friend</text></answer>
+<answer fraction="0" format="html"><text>Share only the treatment plan</text></answer>
+<answer fraction="0" format="html"><text>Send the complete report by email</text></answer>
+<answer fraction="100" format="html"><text>Maintain confidentiality unless a valid legal basis or applicable exception permits disclosure</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q140</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist’s professional licence has expired while renewal is being processed. What should the physiotherapist do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Continue practising while renewal is pending</text></answer>
+<answer fraction="100" format="html"><text>Stop practising until appropriately authorised under applicable rules</text></answer>
+<answer fraction="0" format="html"><text>Practise only with familiar patients</text></answer>
+<answer fraction="0" format="html"><text>Use a colleague’s licence number</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q141</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is asked by a clinic manager to falsify a treatment record to satisfy an insurance company. What should the physiotherapist do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Refuse falsification and follow appropriate reporting procedures</text></answer>
+<answer fraction="0" format="html"><text>Make the change if the clinic manager requests it</text></answer>
+<answer fraction="0" format="html"><text>Delete the record entirely</text></answer>
+<answer fraction="0" format="html"><text>Ask the patient to approve the false entry</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q142</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist has just completed a treatment session with a patient. When should the clinical encounter be documented?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Only when treatment fails</text></answer>
+<answer fraction="0" format="html"><text>At the end of the month from memory</text></answer>
+<answer fraction="100" format="html"><text>Promptly, accurately and in accordance with record-keeping policy</text></answer>
+<answer fraction="0" format="html"><text>Only when requested by the patient</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q143</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient asks for a chaperone to be present during treatment. What should the physiotherapist do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Refuse because a chaperone is unnecessary</text></answer>
+<answer fraction="0" format="html"><text>Ask the patient’s family to leave</text></answer>
+<answer fraction="0" format="html"><text>Cancel all future appointments</text></answer>
+<answer fraction="100" format="html"><text>Respect the request and arrange a suitable chaperone according to policy</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q144</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist delegates an exercise session to a physiotherapy assistant. What remains essential?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>No supervision is needed once the task is delegated</text></answer>
+<answer fraction="100" format="html"><text>Delegation must be appropriate to the assistant’s competence, with suitable instructions and supervision</text></answer>
+<answer fraction="0" format="html"><text>The assistant assumes all the physiotherapist’s professional accountability</text></answer>
+<answer fraction="0" format="html"><text>The patient need not know who is treating them</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q145</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 60-year-old cardiac patient is about to start an exercise programme. Which medication group blunts the heart rate response during exercise?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Bronchodilators</text></answer>
+<answer fraction="0" format="html"><text>Diuretics</text></answer>
+<answer fraction="100" format="html"><text>Beta-blockers</text></answer>
+<answer fraction="0" format="html"><text>Antibiotics</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q146</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 65-year-old patient who takes anticoagulants is referred for physiotherapy. Which physiotherapy intervention should this patient avoid?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>High-impact exercise</text></answer>
+<answer fraction="0" format="html"><text>Gentle ROM</text></answer>
+<answer fraction="0" format="html"><text>Breathing exercises</text></answer>
+<answer fraction="0" format="html"><text>Postural education</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q147</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is reviewing medications of a hypertensive patient who developed a cough on treatment. Which antihypertensive drug class lowers blood pressure WITHOUT causing cough?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>ACE inhibitors</text></answer>
+<answer fraction="0" format="html"><text>Beta blockers</text></answer>
+<answer fraction="0" format="html"><text>Alpha-1 blockers</text></answer>
+<answer fraction="100" format="html"><text>ARBs</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q148</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is asked to treat a patient with active pulmonary tuberculosis. In which setting should this patient be managed?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Positive pressure isolation room</text></answer>
+<answer fraction="0" format="html"><text>Neutral pressure room</text></answer>
+<answer fraction="100" format="html"><text>Negative pressure isolation room</text></answer>
+<answer fraction="0" format="html"><text>Standard ward with surgical mask</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q149</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is about to treat a patient but notices that the treatment plinth has not been cleaned after the previous patient. What should the physiotherapist do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Proceed if the previous patient appeared healthy</text></answer>
+<answer fraction="100" format="html"><text>Clean and disinfect the equipment according to infection-control policy before treatment</text></answer>
+<answer fraction="0" format="html"><text>Cover it with a towel and proceed in every situation</text></answer>
+<answer fraction="0" format="html"><text>Ask the patient to clean it</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 EASY DHA_TEST_1_filled Q150</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist has a small cut on their hand before treating a patient. What is the appropriate infection-control practice?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Follow hand hygiene, wound covering and risk-based PPE procedures</text></answer>
+<answer fraction="0" format="html"><text>Ignore it if the patient has no known infection</text></answer>
+<answer fraction="0" format="html"><text>Avoid hand hygiene to protect the wound</text></answer>
+<answer fraction="0" format="html"><text>Wear gloves instead of following all other precautions</text></answer>
+</question>
+</quiz>

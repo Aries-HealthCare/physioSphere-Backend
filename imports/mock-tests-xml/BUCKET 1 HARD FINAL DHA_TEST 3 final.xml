@@ -1,0 +1,1654 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="category"><category><text>$course$/top/BUCKET 1 HARD FINAL DHA_TEST 3 final</text></category></question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q001</text></name>
+<questiontext format="html"><text><![CDATA[<p>To perform joint mobilization to the ankle, the therapist places the ankle in its resting (loose-packed) position. This position is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Full plantarflexion</text></answer>
+<answer fraction="0" format="html"><text>Full dorsiflexion</text></answer>
+<answer fraction="100" format="html"><text>10° of plantarflexion with slight inversion</text></answer>
+<answer fraction="0" format="html"><text>Neutral (0° dorsiflexion)</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q002</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient&#x27;s knee lacks full extension post-immobilization. To restore extension, the therapist performs an anterior tibial glide with:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Internal tibial rotation</text></answer>
+<answer fraction="100" format="html"><text>External tibial rotation</text></answer>
+<answer fraction="0" format="html"><text>No rotation component</text></answer>
+<answer fraction="0" format="html"><text>Valgus stress simultaneously</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q003</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has restriction of shoulder abduction and external rotation. Based on kinematic principles, which arthrokinematic motion is most likely restricted?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Inferior glide of humeral head</text></answer>
+<answer fraction="0" format="html"><text>Posterior glide of humeral head</text></answer>
+<answer fraction="0" format="html"><text>Anterior glide of humeral head</text></answer>
+<answer fraction="0" format="html"><text>Superior glide of humeral head</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q004</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient demonstrates anterior slippage of one vertebra over another visible on lateral X-ray, with the Scotty dog appearing decapitated. Which condition is present?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Spondylosis</text></answer>
+<answer fraction="100" format="html"><text>Spondylolisthesis</text></answer>
+<answer fraction="0" format="html"><text>Spondylolysis</text></answer>
+<answer fraction="0" format="html"><text>Facet joint syndrome</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q005</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist wants to screen a patient for median nerve entrapment in carpal tunnel syndrome. Which of the following listed tests has high sensitivity and specificity for it?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Phalen sign</text></answer>
+<answer fraction="0" format="html"><text>Square-wrist sign</text></answer>
+<answer fraction="0" format="html"><text>Palpatory diagnosis</text></answer>
+<answer fraction="100" format="html"><text>Carpal compression test</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q006</text></name>
+<questiontext format="html"><text><![CDATA[<p>During a neurological examination, the straight leg raise test is used to evaluate possible nerve root irritation. Which spinal segments are mainly assessed by this test?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>L2–L4</text></answer>
+<answer fraction="100" format="html"><text>L4–S1</text></answer>
+<answer fraction="0" format="html"><text>T12–L2</text></answer>
+<answer fraction="0" format="html"><text>S2–S4</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q007</text></name>
+<questiontext format="html"><text><![CDATA[<p>During rehabilitation after PCL reconstruction, the patient ambulates with a hinged knee brace locked in extension. What is the primary reason for this precaution?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Prevent valgus stress</text></answer>
+<answer fraction="0" format="html"><text>Prevent anterior tibial translation</text></answer>
+<answer fraction="100" format="html"><text>Prevent posterior tibial translation</text></answer>
+<answer fraction="0" format="html"><text>Prevent patellar instability</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q008</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient complains of burning pain and numbness along the medial ankle radiating to the plantar surface of the foot. Which nerve compression syndrome is most likely?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Common peroneal nerve compression</text></answer>
+<answer fraction="100" format="html"><text>Tibial nerve compression</text></answer>
+<answer fraction="0" format="html"><text>Sural nerve entrapment</text></answer>
+<answer fraction="0" format="html"><text>Femoral nerve compression</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q009</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient sustains a knee injury while squatting and twisting. The mechanism involves flexion combined with compression and rotation. Which structure is most likely injured?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>ACL</text></answer>
+<answer fraction="100" format="html"><text>Meniscus</text></answer>
+<answer fraction="0" format="html"><text>PCL</text></answer>
+<answer fraction="0" format="html"><text>Patellar tendon</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q010</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient is having spondyloarthropathy in lumbar region. A PT wants to measure his Lumbar ROM particularly flexion. The test the PT would utilise will be:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Slump test</text></answer>
+<answer fraction="100" format="html"><text>Schober test</text></answer>
+<answer fraction="0" format="html"><text>Nachlas test</text></answer>
+<answer fraction="0" format="html"><text>Hip drop test</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q011</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with Osgood-Schlatter disease will experience the MOST difficulty and pain while:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Playing basketball or volleyball (jumping/running)</text></answer>
+<answer fraction="0" format="html"><text>Sitting for prolonged periods</text></answer>
+<answer fraction="0" format="html"><text>Walking down stairs</text></answer>
+<answer fraction="0" format="html"><text>Lifting heavy weights</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q012</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with chronic inflammatory arthritis develops a deformity characterized by hyperextension at the PIP joint and flexion at the DIP joint. Which deformity is this?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Boutonniere deformity</text></answer>
+<answer fraction="0" format="html"><text>Mallet finger</text></answer>
+<answer fraction="100" format="html"><text>Swan neck deformity</text></answer>
+<answer fraction="0" format="html"><text>Ape hand deformity</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q013</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has de Quervain&#x27;s tenosynovitis. The MOST appropriate physiotherapy treatment is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Ultrasound with deep friction massage along the tendons</text></answer>
+<answer fraction="0" format="html"><text>TENS only</text></answer>
+<answer fraction="0" format="html"><text>Shortwave diathermy</text></answer>
+<answer fraction="0" format="html"><text>Strengthening exercises of thumb extensors</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q014</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist is assessing a patient&#x27;s shoulder. Which shoulder special test MOST directly assesses integrity of the rotator cuff by observing controlled eccentric movement?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Empty can test</text></answer>
+<answer fraction="0" format="html"><text>Neer impingement test</text></answer>
+<answer fraction="100" format="html"><text>Drop arm test</text></answer>
+<answer fraction="0" format="html"><text>Yergason’s test</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q015</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist performs strengthening of the dorsiflexors. The MOST appropriate exercise is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Walking on toes</text></answer>
+<answer fraction="0" format="html"><text>Sitting with foot on floor and performing full dorsiflexion</text></answer>
+<answer fraction="100" format="html"><text>Maintaining dorsiflexion and walking on heels</text></answer>
+<answer fraction="0" format="html"><text>Standing calf raises</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q016</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with tarsal tunnel syndrome secondary to pes valgus — which shoe modification would NOT help?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Medial heel wedge</text></answer>
+<answer fraction="0" format="html"><text>Heel insert</text></answer>
+<answer fraction="0" format="html"><text>Scaphoid pad</text></answer>
+<answer fraction="100" format="html"><text>Rocker sole</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q017</text></name>
+<questiontext format="html"><text><![CDATA[<p>Clara is having TMJ pain and dysfunction. She complains that she feels her jaw is locked and won’t open. An appropriate treatment to right Clara’s problem is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Lateral glide of the TMJ .</text></answer>
+<answer fraction="100" format="html"><text>Inferior glide of the TMJ.</text></answer>
+<answer fraction="0" format="html"><text>Posterior glide of the TMJ.</text></answer>
+<answer fraction="0" format="html"><text>Superior glide of the TMJ.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q018</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with posterior lumbar disc herniation undergoes mechanical traction. The BEST position is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Prone with towel under abdomen</text></answer>
+<answer fraction="100" format="html"><text>Supine with flexed knees</text></answer>
+<answer fraction="0" format="html"><text>Supine with towel under the back</text></answer>
+<answer fraction="0" format="html"><text>Side-lying with knees flexed</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q019</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient is 1 day post total knee replacement. Which of the following exercises is most appropriate to initiate early to prevent complications such as deep vein thrombosis (DVT)?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Resisted knee extension exercises</text></answer>
+<answer fraction="100" format="html"><text>Ankle pump exercises</text></answer>
+<answer fraction="0" format="html"><text>Deep squats</text></answer>
+<answer fraction="0" format="html"><text>Running exercises</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q020</text></name>
+<questiontext format="html"><text><![CDATA[<p>Troy underwent an arthroscopic repair of medial meniscus 10 days ago. In order to prevent any disturbance at the repaired site, during rehabilitation a PT must:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Avoid full flexion of the knee</text></answer>
+<answer fraction="0" format="html"><text>Avoid full extension of the knee</text></answer>
+<answer fraction="0" format="html"><text>Encourage gastrocnemius strength</text></answer>
+<answer fraction="0" format="html"><text>Encourage full weight bearing</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q021</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has carpal tunnel syndrome with median nerve compression. The MOST common early symptom is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Thenar muscle wasting</text></answer>
+<answer fraction="100" format="html"><text>Nocturnal paraesthesia in the thumb, index, and middle fingers</text></answer>
+<answer fraction="0" format="html"><text>Weakness of wrist extension</text></answer>
+<answer fraction="0" format="html"><text>Ulnar border hand numbness</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q022</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient is found to have a positive Thomas test during examination. The MOST appropriate treatment is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Strengthening hip abductors</text></answer>
+<answer fraction="100" format="html"><text>Stretching hip flexors (iliopsoas)</text></answer>
+<answer fraction="0" format="html"><text>Strengthening hip extensors</text></answer>
+<answer fraction="0" format="html"><text>Stretching hamstrings</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q023</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with a severed ulnar nerve presents with clawing of the ring and little fingers. The PRIMARY cause of the hyperextension at the MCPJs is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Weakness of the dorsal interossei</text></answer>
+<answer fraction="0" format="html"><text>Weakness of the volar interossei</text></answer>
+<answer fraction="100" format="html"><text>Unopposed action of the extensor digitorum due to loss of intrinsic muscle function</text></answer>
+<answer fraction="0" format="html"><text>Overactivity of the flexor digitorum superficialis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q024</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has groin pain with limited abduction and external rotation of the hip. The MOST likely diagnosis is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Inguinal hernia</text></answer>
+<answer fraction="100" format="html"><text>Adductor strain</text></answer>
+<answer fraction="0" format="html"><text>Abductor sprain</text></answer>
+<answer fraction="0" format="html"><text>External oblique weakness</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q025</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient diagnosed with lumbar disc prolapse experiences increased pain during spinal flexion but relief with extension movements. Which rehabilitation approach is most appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Flexion biased exercises</text></answer>
+<answer fraction="100" format="html"><text>Extension biased exercises</text></answer>
+<answer fraction="0" format="html"><text>Isometric cervical exercises</text></answer>
+<answer fraction="0" format="html"><text>Passive stretching only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q026</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with lumbar spinal stenosis reports reduced pain while bending forward and worsening symptoms during lumbar extension. Which type of exercise program is most appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Extension biased exercise program</text></answer>
+<answer fraction="0" format="html"><text>Neutral spine stabilization only</text></answer>
+<answer fraction="100" format="html"><text>Flexion biased exercise program</text></answer>
+<answer fraction="0" format="html"><text>Rotational strengthening exercises</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q027</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient presents with prolonged morning stiffness associated with joint inflammation. This is MOST likely a presenting feature of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Osteoarthritis</text></answer>
+<answer fraction="0" format="html"><text>Tendinopathy</text></answer>
+<answer fraction="100" format="html"><text>Rheumatoid arthritis</text></answer>
+<answer fraction="0" format="html"><text>Bursitis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q028</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient who is 3–4 weeks post total knee replacement is undergoing physiotherapy rehabilitation. What is the minimum knee flexion range typically required to perform independent stair climbing?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>60°</text></answer>
+<answer fraction="0" format="html"><text>75°</text></answer>
+<answer fraction="100" format="html"><text>90°</text></answer>
+<answer fraction="0" format="html"><text>120°</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q029</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient is 2 days post total hip replacement (posterior approach). While transferring from bed to chair, which movement should the physiotherapist strictly avoid to prevent hip dislocation?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Hip abduction</text></answer>
+<answer fraction="0" format="html"><text>Hip extension</text></answer>
+<answer fraction="100" format="html"><text>Hip flexion beyond 90°</text></answer>
+<answer fraction="0" format="html"><text>Neutral hip position</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q030</text></name>
+<questiontext format="html"><text><![CDATA[<p>Following a thigh contusion, a patient receives aggressive stretching early in rehabilitation and later develops localized calcification in the muscle. Which condition has most likely developed?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Osteomyelitis</text></answer>
+<answer fraction="100" format="html"><text>Myositis ossificans</text></answer>
+<answer fraction="0" format="html"><text>Muscle strain</text></answer>
+<answer fraction="0" format="html"><text>Tendinopathy</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q031</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has a calf muscle tear and is referred for massage. The MOST appropriate type of massage in the acute phase is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Tapotement</text></answer>
+<answer fraction="0" format="html"><text>Vibration</text></answer>
+<answer fraction="100" format="html"><text>Effleurage</text></answer>
+<answer fraction="0" format="html"><text>Deep friction</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q032</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient is referred with diagnosis of de Quervain&#x27;s tenosynovitis. On examination, the therapist performs Finkelstein&#x27;s test. A positive result produces pain at:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>The carpal tunnel</text></answer>
+<answer fraction="100" format="html"><text>The radial styloid — along the abductor pollicis longus and extensor pollicis brevis tendons</text></answer>
+<answer fraction="0" format="html"><text>The ulnar aspect of the wrist</text></answer>
+<answer fraction="0" format="html"><text>The first MCP joint</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q033</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has lumbar spinal stenosis encroaching on the spinal cord. The PT should educate the patient to avoid:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Bicycling using a recumbent cycle ergometer.</text></answer>
+<answer fraction="0" format="html"><text>Use of a rowing machine.</text></answer>
+<answer fraction="0" format="html"><text>Tai chi activities.</text></answer>
+<answer fraction="100" format="html"><text>Swimming using a crawl stroke.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q034</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist is performing a valgus stress test for the medial collateral ligament of a patient&#x27;s knee. In what position should the knee be placed?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Full extension.</text></answer>
+<answer fraction="0" format="html"><text>5 ° -10 ° flex.ion.</text></answer>
+<answer fraction="100" format="html"><text>20 ° -30 ° flexion.</text></answer>
+<answer fraction="0" format="html"><text>70 ° -90 ° flex.ion.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q035</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist taps over the flexor retinaculum of a patient&#x27;s wrist and the patient reports tingling in the thumb and first two fingers. This finding represents a positive:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Phalen&#x27;s test for carpal tunnel</text></answer>
+<answer fraction="0" format="html"><text>Finkelstein&#x27;s test for de Quervain&#x27;s</text></answer>
+<answer fraction="100" format="html"><text>Tinel&#x27;s sign for carpal tunnel syndrome</text></answer>
+<answer fraction="0" format="html"><text>Allen&#x27;s test for vascular supply</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q036</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient presents with a painful arc between 70° and 120° of active shoulder abduction. This finding is MOST indicative of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Rotator cuff complete tear</text></answer>
+<answer fraction="0" format="html"><text>Acromioclavicular joint pathology</text></answer>
+<answer fraction="100" format="html"><text>Subacromial impingement</text></answer>
+<answer fraction="0" format="html"><text>Labral tear</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q037</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient is observed to have winging of the scapula on performing push-up plus and wall push-up. The MOST likely weak muscle is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Pectoralis major</text></answer>
+<answer fraction="0" format="html"><text>Subscapularis</text></answer>
+<answer fraction="100" format="html"><text>Serratus anterior</text></answer>
+<answer fraction="0" format="html"><text>Teres major</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q038</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient is evaluated for shoulder abduction strength. He has 42° of active abduction in supine but zero active abduction in standing. The CORRECT MMT grade for shoulder abduction is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>3-/5 (Fair-)</text></answer>
+<answer fraction="0" format="html"><text>2+/5 (Poor+)</text></answer>
+<answer fraction="100" format="html"><text>2-/5 (Poor-)</text></answer>
+<answer fraction="0" format="html"><text>1/5 (Trace)</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q039</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with Dupuytren&#x27;s contracture is referred to physiotherapy. The MOST appropriate initial conservative management is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Aggressive joint mobilization</text></answer>
+<answer fraction="100" format="html"><text>Hand splinting to maintain finger extension</text></answer>
+<answer fraction="0" format="html"><text>Strengthening of the intrinsic hand muscles</text></answer>
+<answer fraction="0" format="html"><text>Electrical stimulation of the palmer fascia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q040</text></name>
+<questiontext format="html"><text><![CDATA[<p>During early rehabilitation after flexor tendon repair, the therapist applies rubber band traction to maintain the interphalangeal joints in a protective position. What is the typical flexion range maintained?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>0–20° flexion</text></answer>
+<answer fraction="100" format="html"><text>30–50° flexion</text></answer>
+<answer fraction="0" format="html"><text>60–80° flexion</text></answer>
+<answer fraction="0" format="html"><text>90° flexion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q041</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient is positioned prone with head rotated left, left arm at side fully internally rotated, and shrugged toward chin. The patient is asked to &#x27;reach toward the feet.&#x27; This tests:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Upper trapezius</text></answer>
+<answer fraction="0" format="html"><text>Posterior deltoid</text></answer>
+<answer fraction="100" format="html"><text>Latissimus dorsi</text></answer>
+<answer fraction="0" format="html"><text>Triceps brachialis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q042</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with chronic knee pain undergoes an X-ray examination. The radiograph reveals non-uniform joint space narrowing, subchondral cysts, and osteophyte formation. These findings are most consistent with:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Rheumatoid arthritis</text></answer>
+<answer fraction="100" format="html"><text>Osteoarthritis</text></answer>
+<answer fraction="0" format="html"><text>Septic arthritis</text></answer>
+<answer fraction="0" format="html"><text>Ankylosing spondylitis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q043</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist performs the navicular drop test in weight bearing on a patient. This test can be used clinically in the examination of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Integrity of the dorsal talonavicular ligament.</text></answer>
+<answer fraction="100" format="html"><text>Medial longitudinal arch collapse.</text></answer>
+<answer fraction="0" format="html"><text>Motion across the longitudinal axis of the midtarsal joint.</text></answer>
+<answer fraction="0" format="html"><text>Tendon injury to the tibialis anterior muscle.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q044</text></name>
+<questiontext format="html"><text><![CDATA[<p>Following a soccer match Melissa has twisted her Right knee. Her knee is swollen and she isn’t able to run or jump. The following special test will be of most help to diagnose the injury?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Posterior drawer test</text></answer>
+<answer fraction="100" format="html"><text>Lachman’s test</text></answer>
+<answer fraction="0" format="html"><text>External Rotation Recurvatum Test</text></answer>
+<answer fraction="0" format="html"><text>Active Lachman’s test</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q045</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has a knee flexion contracture of 20 degrees. Which of the following interventions is NOT appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>strengthening vastus medialis</text></answer>
+<answer fraction="0" format="html"><text>stretching semimembranosus muscle</text></answer>
+<answer fraction="100" format="html"><text>mobilizing knee joint’s posterior capsule</text></answer>
+<answer fraction="0" format="html"><text>inferior glide to the patella</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q046</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with a right hemisphere stroke demonstrates left unilateral neglect. During meals, the therapist should:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Place food only on the right side of the plate</text></answer>
+<answer fraction="0" format="html"><text>Place food only on the left side of the plate</text></answer>
+<answer fraction="100" format="html"><text>Put the food, phone, and all items on the right (functioning) side</text></answer>
+<answer fraction="0" format="html"><text>Cover the right eye to force left-side awareness</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q047</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient post-stroke has right homonymous hemianopia. To compensate for this visual field deficit, the therapist should:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Place all objects on the left side</text></answer>
+<answer fraction="0" format="html"><text>Place all objects on the right side</text></answer>
+<answer fraction="100" format="html"><text>Teach the patient to scan toward the right (affected) side</text></answer>
+<answer fraction="0" format="html"><text>Cover the left eye during functional activities</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q048</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with CVA damage to the LEFT anterior cerebral artery will MOST affect which limb?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Right upper limb</text></answer>
+<answer fraction="0" format="html"><text>Left upper limb</text></answer>
+<answer fraction="100" format="html"><text>Right lower limb</text></answer>
+<answer fraction="0" format="html"><text>Left lower limb</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q049</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient undergoes repeated, task-specific practice of reaching tasks post-stroke. This intervention is PRIMARILY aimed at promoting:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Muscle hypertrophy</text></answer>
+<answer fraction="0" format="html"><text>Spasticity reduction through inhibition</text></answer>
+<answer fraction="100" format="html"><text>Use-dependent cortical reorganization and neuroplasticity</text></answer>
+<answer fraction="0" format="html"><text>Improvement of joint range only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q050</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient presents with cranial nerve deficits, impaired balance, and unstable vital signs following a stroke. Which circulation is most likely affected?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Anterior cerebral circulation</text></answer>
+<answer fraction="0" format="html"><text>Middle cerebral circulation</text></answer>
+<answer fraction="0" format="html"><text>Posterior cerebral circulation</text></answer>
+<answer fraction="100" format="html"><text>Vertebro-basilar circulation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q051</text></name>
+<questiontext format="html"><text><![CDATA[<p>Following CVA Mr. A has poor trunk control. He finds it difficult in the following two transitions: 1 supine to sit 2 left to right side lying. The goal is to improve the above for which PNF techniques will be utilized. Which of the following PNF strategies will be best to achieve this goal?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Rhythmic initiation</text></answer>
+<answer fraction="0" format="html"><text>Hold and relax</text></answer>
+<answer fraction="0" format="html"><text>Slow reversal hold</text></answer>
+<answer fraction="0" format="html"><text>Rhythmic stabilization</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q052</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has spastic left hemiplegia with recurvatum during stance. Using an AFO, the cause might be attributed to:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Not enough limitation by the posterior stop</text></answer>
+<answer fraction="0" format="html"><text>Too much limitation by the posterior stop</text></answer>
+<answer fraction="0" format="html"><text>Too much limitation by the anterior stop</text></answer>
+<answer fraction="0" format="html"><text>AFO set in too much dorsiflexion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q053</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist is setting goals for a patient with a complete C5 spinal cord injury. Which function will the patient MOST likely retain?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Independent transfer with no equipment</text></answer>
+<answer fraction="100" format="html"><text>Elbow flexion and wrist extension with no hand function</text></answer>
+<answer fraction="0" format="html"><text>Full upper limb function</text></answer>
+<answer fraction="0" format="html"><text>Independent ambulation with forearm crutches</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q054</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with SCI has wrist extensors graded 3+/5, elbow extensors 2+/5, and no intrinsic hand function. The HIGHEST possible SCI level is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>C3</text></answer>
+<answer fraction="0" format="html"><text>C4</text></answer>
+<answer fraction="0" format="html"><text>C5</text></answer>
+<answer fraction="100" format="html"><text>C7</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q055</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with Brown-Séquard syndrome (left-sided hemisection at T6). Which statement is INCORRECT about this syndrome?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Ipsilateral spastic paraparesis below the lesion</text></answer>
+<answer fraction="100" format="html"><text>Ipsilateral loss of pain and temperature below the lesion</text></answer>
+<answer fraction="0" format="html"><text>Contralateral loss of pain and temperature below the lesion</text></answer>
+<answer fraction="0" format="html"><text>Ipsilateral loss of vibration and proprioception below the lesion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q056</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has a complete C1 SCI. All of the following effects are expected EXCEPT:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Hypotension</text></answer>
+<answer fraction="0" format="html"><text>Limited respiratory effort</text></answer>
+<answer fraction="0" format="html"><text>Anaesthesia below the level of the lesion</text></answer>
+<answer fraction="100" format="html"><text>Areflexia below the level of the lesion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q057</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with a T8 spinal cord injury and compromised diaphragmatic function is most comfortable and breathes most efficiently in which position?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Sitting upright</text></answer>
+<answer fraction="0" format="html"><text>Semi-Fowler position</text></answer>
+<answer fraction="0" format="html"><text>Standing</text></answer>
+<answer fraction="100" format="html"><text>Supine</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q058</text></name>
+<questiontext format="html"><text><![CDATA[<p>During physiotherapy management of Parkinson’s disease, which intervention is considered appropriate to facilitate movement initiation and coordination?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Rhythmic initiation using PNF</text></answer>
+<answer fraction="0" format="html"><text>Sustained isometric strengthening</text></answer>
+<answer fraction="0" format="html"><text>Quadruped stabilization exercises</text></answer>
+<answer fraction="0" format="html"><text>Modified plantigrade weight bearing</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q059</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist evaluates a Parkinson&#x27;s patient and observes uniform, constant resistance to passive motion at the wrist throughout the range. This is called:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Cogwheel rigidity</text></answer>
+<answer fraction="100" format="html"><text>Lead-pipe rigidity</text></answer>
+<answer fraction="0" format="html"><text>Spasticity</text></answer>
+<answer fraction="0" format="html"><text>Hypertonia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q060</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with multiple sclerosis reports persistent exhaustion that worsens after minimal physical activity and heat exposure. Which symptom characteristic of MS does this represent?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Spasticity</text></answer>
+<answer fraction="100" format="html"><text>Fatigue</text></answer>
+<answer fraction="0" format="html"><text>Ataxia</text></answer>
+<answer fraction="0" format="html"><text>Dystonia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q061</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with Guillain-Barré syndrome demonstrates sensory changes affecting the hands and feet in a symmetrical distribution. Which sensory pattern is most characteristic?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Dermatomal distribution</text></answer>
+<answer fraction="0" format="html"><text>Patchy sensory loss</text></answer>
+<answer fraction="100" format="html"><text>Glove and stocking distribution</text></answer>
+<answer fraction="0" format="html"><text>Unilateral sensory deficit</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q062</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with myasthenia gravis is assessed. Which characteristic finding is MOST diagnostic?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Inability to perform movement without repetition (weakness worsens with use, improves with rest)</text></answer>
+<answer fraction="100" format="html"><text>Inability to perform movement after all repetitions — improves only with adequate rest</text></answer>
+<answer fraction="0" format="html"><text>Constant fixed weakness regardless of activity</text></answer>
+<answer fraction="0" format="html"><text>Spastic weakness with hyperreflexia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q063</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with suspected multiple sclerosis reports electric shock–like sensations radiating down the spine when flexing the neck. Which clinical sign does this indicate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Romberg sign</text></answer>
+<answer fraction="0" format="html"><text>Babinski sign</text></answer>
+<answer fraction="100" format="html"><text>Lhermitte’s sign</text></answer>
+<answer fraction="0" format="html"><text>Kernig’s sign</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q064</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has loss of sensation over the regimental badge area with flattening of the shoulder following a fall. Which nerve is most likely injured?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Suprascapular nerve</text></answer>
+<answer fraction="100" format="html"><text>Axillary nerve</text></answer>
+<answer fraction="0" format="html"><text>Radial nerve</text></answer>
+<answer fraction="0" format="html"><text>Musculocutaneous nerve</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q065</text></name>
+<questiontext format="html"><text><![CDATA[<p>A construction worker stretched his brachial plexus reaching for a beam during a fall. Full function returned in 2.5 weeks. This injury is classified as:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Axonotmesis</text></answer>
+<answer fraction="0" format="html"><text>Neurotmesis</text></answer>
+<answer fraction="100" format="html"><text>Neuropraxia</text></answer>
+<answer fraction="0" format="html"><text>Nerve avulsion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q066</text></name>
+<questiontext format="html"><text><![CDATA[<p>Complete injury to Common peroneal nerve necessitates targeting which of the following exercise in the early phase so as to prevent formation of contracture?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Passive : dorsiflexion of ankle, eversion &amp; toe extension</text></answer>
+<answer fraction="0" format="html"><text>Active : plantarflexion of ankle, inversion &amp; toe extension</text></answer>
+<answer fraction="0" format="html"><text>Passive: plantarflexion of ankle, eversion &amp; toe flexion</text></answer>
+<answer fraction="0" format="html"><text>Active : dorsiflexion of ankle, eversion &amp; toe flexion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q067</text></name>
+<questiontext format="html"><text><![CDATA[<p>A bulging anterior fontanel, dilated scalp veins, and “setting sun” sign are MOST suggestive of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Normal pressure hydrocephalus</text></answer>
+<answer fraction="0" format="html"><text>Arrested hydrocephalus</text></answer>
+<answer fraction="100" format="html"><text>Raised intracranial pressure due to hydrocephalus</text></answer>
+<answer fraction="0" format="html"><text>Hydrocephalus ex vacuo</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q068</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist evaluates a patient in the ICU following a head injury. Unexplained hypotension in this setting warrants evaluation of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Upper cervical spine</text></answer>
+<answer fraction="0" format="html"><text>Lower cervical spine</text></answer>
+<answer fraction="0" format="html"><text>Thoracic spine</text></answer>
+<answer fraction="0" format="html"><text>Lumbar spine</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q069</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with CP has spastic diplegia. The Gross Motor Function Classification System (GMFCS) classifies this patient&#x27;s mobility on a scale of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>1–3 levels</text></answer>
+<answer fraction="100" format="html"><text>1–5 levels</text></answer>
+<answer fraction="0" format="html"><text>1–10 levels</text></answer>
+<answer fraction="0" format="html"><text>0–4 levels</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q070</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist observes that a child older than 6 months exhibits whole-body rolling as a log when the head is turned in supine. This finding indicates persistence of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Neck righting on body</text></answer>
+<answer fraction="0" format="html"><text>ATNR</text></answer>
+<answer fraction="0" format="html"><text>TLR</text></answer>
+<answer fraction="0" format="html"><text>Galant reflex</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q071</text></name>
+<questiontext format="html"><text><![CDATA[<p>In evaluating an infant, the therapist notes no Moro reflex on the right side. The MOST likely cause is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Normal variation</text></answer>
+<answer fraction="100" format="html"><text>Erb&#x27;s palsy (C5-C6 brachial plexus injury) on the right</text></answer>
+<answer fraction="0" format="html"><text>Spinal cord injury</text></answer>
+<answer fraction="0" format="html"><text>Central nervous system damage</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q072</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 4-month-old infant shows persistent head lag during pull-to-sit and poor head control in prone. The MOST appropriate interpretation is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Normal variation</text></answer>
+<answer fraction="100" format="html"><text>Delay in gross motor development</text></answer>
+<answer fraction="0" format="html"><text>Normal until 6 months</text></answer>
+<answer fraction="0" format="html"><text>Isolated upper-limb delay</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q073</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient comes with a tuft of hair over the lumbar spine with no neurological deficit. This MOST likely represents:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Meningocele</text></answer>
+<answer fraction="0" format="html"><text>Meningomyelocele</text></answer>
+<answer fraction="100" format="html"><text>Spina bifida occulta</text></answer>
+<answer fraction="0" format="html"><text>Syringomyelocele</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q074</text></name>
+<questiontext format="html"><text><![CDATA[<p>A frail, elderly wheelchair-dependent resident of a community nursing home has a diagnosis of organic brain syndrome, Alzheimer&#x27;s type, stage 2. During the therapist&#x27;s initial interview, the patient demonstrates limited interaction and mild agitation and keeps trying to wheel the chair down the hall. Because it is late in the day, the therapist decides to resume the examination the next morning. The patient is most likely exhibiting:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Frustration because of an inability to communicate.</text></answer>
+<answer fraction="0" format="html"><text>Disorientation to time and date.</text></answer>
+<answer fraction="100" format="html"><text>Sundowning behavior.</text></answer>
+<answer fraction="0" format="html"><text>Inattention as a result of short-term memory loss.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q075</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with a neurological condition is unable to perform purposeful movements despite intact sensation and motor power. This is called:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Ataxia</text></answer>
+<answer fraction="0" format="html"><text>Dysarthria</text></answer>
+<answer fraction="100" format="html"><text>Dyspraxia/apraxia</text></answer>
+<answer fraction="0" format="html"><text>Agnosia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q076</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with emphysema performs pursed-lip breathing. This technique is indicated because emphysema is a:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Restrictive disease</text></answer>
+<answer fraction="100" format="html"><text>Obstructive disease with loss of elastic recoil causing airway collapse</text></answer>
+<answer fraction="0" format="html"><text>Infective condition</text></answer>
+<answer fraction="0" format="html"><text>Condition with increased airway secretions</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q077</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with cystic fibrosis has secretions in the LEFT lingula. The CORRECT postural drainage position is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Left side-lying with foot of bed elevated</text></answer>
+<answer fraction="100" format="html"><text>Right side-lying with foot of bed elevated</text></answer>
+<answer fraction="0" format="html"><text>Supine with head elevated</text></answer>
+<answer fraction="0" format="html"><text>Prone with pillow under abdomen</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q078</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with a 140° kyphoscoliosis curve has reduced chest wall compliance. The GREATEST clinical concern is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Low back pain</text></answer>
+<answer fraction="0" format="html"><text>Gait deviation</text></answer>
+<answer fraction="100" format="html"><text>Pulmonary compromise — reduced lung volume and respiratory function</text></answer>
+<answer fraction="0" format="html"><text>Poor standing posture</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q079</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with asthma initially demonstrates hypocapnia. With worsening airway obstruction, PaCO₂ later increases. This change indicates:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Improvement in ventilation</text></answer>
+<answer fraction="0" format="html"><text>Onset of respiratory alkalosis</text></answer>
+<answer fraction="100" format="html"><text>Inability to increase minute ventilation</text></answer>
+<answer fraction="0" format="html"><text>Resolution of hypoxemia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q080</text></name>
+<questiontext format="html"><text><![CDATA[<p>Following an exercise session in Phase III cardiac rehab, the therapist does prolonged cool-down PRIMARILY to prevent:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Dyspnoea</text></answer>
+<answer fraction="100" format="html"><text>Tachycardia causing myocardial ischaemia</text></answer>
+<answer fraction="0" format="html"><text>Venous pooling</text></answer>
+<answer fraction="0" format="html"><text>Hypertension</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q081</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient post-CABG is receiving physiotherapy on day 2. The PRIMARY physiotherapy goal during this period is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>High-intensity cardiovascular conditioning</text></answer>
+<answer fraction="100" format="html"><text>Prevention of pulmonary complications through breathing exercises, airway clearance, and early mobilization</text></answer>
+<answer fraction="0" format="html"><text>Heavy lower limb resistance exercises</text></answer>
+<answer fraction="0" format="html"><text>Discharge planning only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q082</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient is positioned in supine with the head flat for postural drainage. This position is optimal for which segment?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Apical segment of upper lobe</text></answer>
+<answer fraction="0" format="html"><text>Posterior segment of upper lobe</text></answer>
+<answer fraction="100" format="html"><text>Anterior segment of upper lobe</text></answer>
+<answer fraction="0" format="html"><text>Lingular segment</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q083</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has respiratory acidosis. The following clinical signs are associated with respiratory acidosis EXCEPT:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Tachypnea</text></answer>
+<answer fraction="0" format="html"><text>Dyspnea</text></answer>
+<answer fraction="0" format="html"><text>CO2 Retention</text></answer>
+<answer fraction="0" format="html"><text>Headaches</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q084</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has left ventricular failure. Which of the following is NOT a characteristic feature of left ventricular failure?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>pleural effusion.</text></answer>
+<answer fraction="0" format="html"><text>dyspnea with exercise.</text></answer>
+<answer fraction="100" format="html"><text>bradycardia.</text></answer>
+<answer fraction="0" format="html"><text>increased diastolic blood pressure.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q085</text></name>
+<questiontext format="html"><text><![CDATA[<p>During cardiac rehabilitation, a patient reports an RPE (Borg Scale 6–20) of 13. This corresponds to which level of perceived exertion?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Very light</text></answer>
+<answer fraction="0" format="html"><text>Light</text></answer>
+<answer fraction="100" format="html"><text>Somewhat hard</text></answer>
+<answer fraction="0" format="html"><text>Very hard</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q086</text></name>
+<questiontext format="html"><text><![CDATA[<p>Pulmonary rehabilitation for COPD patients is MOST strongly indicated when:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Mild COPD (GOLD Stage I) with no symptoms</text></answer>
+<answer fraction="100" format="html"><text>Moderate to severe COPD with exercise intolerance and dyspnoea</text></answer>
+<answer fraction="0" format="html"><text>Only post-hospitalisation for exacerbation</text></answer>
+<answer fraction="0" format="html"><text>Only concurrent cardiac failure</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q087</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist is planning postural drainage for a patient. Which PD position will be given when the goal is to drain the posterior segments of both the lower lobes?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Supine position on a flat surface</text></answer>
+<answer fraction="100" format="html"><text>Prone position, with head facing down at 45 degree angle</text></answer>
+<answer fraction="0" format="html"><text>Sitting position, leaning forward</text></answer>
+<answer fraction="0" format="html"><text>Side lying position with head elevated at 30 degree angle</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q088</text></name>
+<questiontext format="html"><text><![CDATA[<p>Troy underwent CABG operation via an open-heart surgery. Troy is two weeks post op. which of the following precaution does Troy need to undertake?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Restrict shoulder flexion to &lt; 90 degrees B/L</text></answer>
+<answer fraction="0" format="html"><text>Restrict left lower extremity to 50% weight bearing</text></answer>
+<answer fraction="100" format="html"><text>Restrict upper extremity lifting to &lt; 10 pounds</text></answer>
+<answer fraction="0" format="html"><text>Restrict cervical rotation &lt; 45 degrees B/L</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q089</text></name>
+<questiontext format="html"><text><![CDATA[<p>While monitoring an exercise program given to a cardiac patient, you observe that the ECG shows a ST segment depression of 2 mm. What would you do next?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Lower the resistance load.</text></answer>
+<answer fraction="100" format="html"><text>Immediately end the session.</text></answer>
+<answer fraction="0" format="html"><text>Tell the patient to continue on as normal.</text></answer>
+<answer fraction="0" format="html"><text>Tell the patient to take it more slowly.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q090</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has thrombosis and is referred for physiotherapy. The MOST inappropriate intervention is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Limb elevation</text></answer>
+<answer fraction="100" format="html"><text>Deep breathing exercises to enhance cardiac return</text></answer>
+<answer fraction="0" format="html"><text>Passive limb movements</text></answer>
+<answer fraction="0" format="html"><text>Education on compression stockings</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q091</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has undergone heart transplantation. Which of the following changes in cardiovascular status MOST likely occurs following heart transplantation?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>HR remains 60-100 bpm relatively at rest</text></answer>
+<answer fraction="100" format="html"><text>HR elevated at rest in achieving normal cardiac output</text></answer>
+<answer fraction="0" format="html"><text>Systolic BP with exercise increases 7-10 mmHg per MET</text></answer>
+<answer fraction="0" format="html"><text>Stroke volume will be higher than normal</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q092</text></name>
+<questiontext format="html"><text><![CDATA[<p>The type of exercise MOST likely to be harmful in a 64-year-old man with a history of myocardial infarction is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Concentric exercise</text></answer>
+<answer fraction="0" format="html"><text>Eccentric exercise</text></answer>
+<answer fraction="0" format="html"><text>Aerobic exercise</text></answer>
+<answer fraction="100" format="html"><text>Isometric exercise</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q093</text></name>
+<questiontext format="html"><text><![CDATA[<p>A child is diagnosed with cystic fibrosis. The MOST appropriate treatment program for a paediatric patient with cystic fibrosis will include:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Breathing exercises and PD</text></answer>
+<answer fraction="0" format="html"><text>Breathing exercises</text></answer>
+<answer fraction="100" format="html"><text>Chest physical therapy</text></answer>
+<answer fraction="0" format="html"><text>The physician should order some medication therapy</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q094</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist is analysing knee mechanics. Which of the following ligaments will assist in knee rotation and adduction?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Posterior cruciate ligament</text></answer>
+<answer fraction="100" format="html"><text>Anterior cruciate ligament</text></answer>
+<answer fraction="0" format="html"><text>Lateral collateral ligament</text></answer>
+<answer fraction="0" format="html"><text>Medial collateral ligament</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q095</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has a lesion of the inferior gluteal nerve. Which hip movement is affected greatly?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Hip adduction</text></answer>
+<answer fraction="0" format="html"><text>Hip abduction</text></answer>
+<answer fraction="100" format="html"><text>Hip extension</text></answer>
+<answer fraction="0" format="html"><text>Hip flexion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q096</text></name>
+<questiontext format="html"><text><![CDATA[<p>A newborn has Erb-Duchenne palsy. Erb-Duchenne palsy results from damage to which nerve roots?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>C5, C6</text></answer>
+<answer fraction="0" format="html"><text>C4, C5</text></answer>
+<answer fraction="0" format="html"><text>T1, T2</text></answer>
+<answer fraction="0" format="html"><text>C7, C8</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q097</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist is planning hip adductor strengthening. The following muscles adduct the hip joint EXCEPT:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Pectineus</text></answer>
+<answer fraction="0" format="html"><text>Adductor magnus</text></answer>
+<answer fraction="0" format="html"><text>Gracilis</text></answer>
+<answer fraction="100" format="html"><text>Gluteus medius</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q098</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with COPD uses accessory muscles of inspiration. Which muscles act as accessory inspiratory muscles by reverse action in COPD?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Scalenes and SCM</text></answer>
+<answer fraction="0" format="html"><text>Intercostals</text></answer>
+<answer fraction="100" format="html"><text>Pectoralis major and latissimus dorsi</text></answer>
+<answer fraction="0" format="html"><text>Abdominals</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q099</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has weakness of the contralateral lower limb after a stroke. Which cerebral artery occlusion most commonly causes this?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Anterior cerebral artery</text></answer>
+<answer fraction="0" format="html"><text>Middle cerebral artery</text></answer>
+<answer fraction="0" format="html"><text>Posterior cerebral artery</text></answer>
+<answer fraction="0" format="html"><text>Basilar artery</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q100</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has a lesion of the lateral cord of the brachial plexus. Which of the following would the PT expect to be paralysed?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Deltoid</text></answer>
+<answer fraction="100" format="html"><text>Biceps, coracobrachialis, and finger flexors</text></answer>
+<answer fraction="0" format="html"><text>Hand</text></answer>
+<answer fraction="0" format="html"><text>Wrist extensors</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q101</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist is planning resistance exercise for the elbow. In which position will the elbow joint have the maximum advantage for optimum force output?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Flexion supination</text></answer>
+<answer fraction="0" format="html"><text>120 degree of elbow flexion</text></answer>
+<answer fraction="100" format="html"><text>90 degree of elbow flexion</text></answer>
+<answer fraction="0" format="html"><text>Midposition or semiprone</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q102</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist is explaining circulation to a cardiac patient. Cardiac output can be BEST described as:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Amount of Blood pumped in 1 hour by the heart</text></answer>
+<answer fraction="0" format="html"><text>Blood pumped in a 24 hours period by the heart</text></answer>
+<answer fraction="0" format="html"><text>Amount of Blood pumped during an 8-hour period by the heart.</text></answer>
+<answer fraction="100" format="html"><text>Amount of Blood pumped during 60 seconds’ period by the heart</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q103</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is reviewing a patient&#x27;s ABG. Which organ compensates for respiratory acid–base disorders?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Kidneys</text></answer>
+<answer fraction="0" format="html"><text>Lungs</text></answer>
+<answer fraction="0" format="html"><text>Muscles</text></answer>
+<answer fraction="0" format="html"><text>Brain</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q104</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has damage to the left anterior descending artery. Which region of the heart is most likely affected?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Right atrium and AV node</text></answer>
+<answer fraction="0" format="html"><text>Inferior wall of left ventricle</text></answer>
+<answer fraction="100" format="html"><text>Interventricular septum and anterior left ventricle</text></answer>
+<answer fraction="0" format="html"><text>Lateral wall of left ventricle only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q105</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist is explaining nerve conduction to a patient with a peripheral nerve injury. The myelin sheath electrically insulates the nerve fibre. Gaps in the myelin sheath that allow saltatory conduction are called:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Axon hillock</text></answer>
+<answer fraction="100" format="html"><text>Nodes of Ranvier</text></answer>
+<answer fraction="0" format="html"><text>Dendrites</text></answer>
+<answer fraction="0" format="html"><text>Synaptic cleft</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q106</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient begins a bout of exercise. At the beginning of muscle activity, which system makes the initial increase in blood supply to the muscle?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Sympathetic adrenergic</text></answer>
+<answer fraction="0" format="html"><text>Sympathetic cholinergic</text></answer>
+<answer fraction="0" format="html"><text>Parasympathetic</text></answer>
+<answer fraction="0" format="html"><text>Local metabolic autoregulation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q107</text></name>
+<questiontext format="html"><text><![CDATA[<p>Which muscle is responsible for unlocking the knee by internally rotating the tibia during initiation of flexion?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Biceps femoris</text></answer>
+<answer fraction="100" format="html"><text>Popliteus</text></answer>
+<answer fraction="0" format="html"><text>Semimembranosus</text></answer>
+<answer fraction="0" format="html"><text>Gastrocnemius</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q108</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with pelvic floor weakness has reduced elevation of pelvic organs. Which muscle acts as the prime mover of the pelvic floor?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Coccygeus</text></answer>
+<answer fraction="0" format="html"><text>External anal sphincter</text></answer>
+<answer fraction="100" format="html"><text>Levator ani</text></answer>
+<answer fraction="0" format="html"><text>Deep transverse perineal</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q109</text></name>
+<questiontext format="html"><text><![CDATA[<p>A COPD patient has ABG values: pH 7.36, PaCO₂ 60 mmHg, HCO₃⁻ 34 mEq/L. What is the diagnosis?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Fully compensated respiratory acidosis</text></answer>
+<answer fraction="0" format="html"><text>Uncompensated respiratory acidosis</text></answer>
+<answer fraction="0" format="html"><text>Metabolic alkalosis</text></answer>
+<answer fraction="0" format="html"><text>Mixed acidosis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q110</text></name>
+<questiontext format="html"><text><![CDATA[<p>ABG: pH 7.34, PaCO₂ 58 mmHg, HCO₃⁻ 30 mEq/L. Interpretation?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Partially compensated respiratory acidosis</text></answer>
+<answer fraction="0" format="html"><text>Uncompensated respiratory acidosis</text></answer>
+<answer fraction="0" format="html"><text>Fully compensated respiratory acidosis</text></answer>
+<answer fraction="0" format="html"><text>Mixed acidosis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q111</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with anxiety is hyperventilating. ABG shows pH 7.47, PaCO₂ 28 mmHg, HCO₃⁻ 20 mEq/L. Diagnosis?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Partially compensated respiratory alkalosis</text></answer>
+<answer fraction="0" format="html"><text>Uncompensated respiratory alkalosis</text></answer>
+<answer fraction="0" format="html"><text>Metabolic acidosis</text></answer>
+<answer fraction="0" format="html"><text>Fully compensated respiratory alkalosis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q112</text></name>
+<questiontext format="html"><text><![CDATA[<p>ABG: pH 7.38, HCO₃⁻ 18 mEq/L, PaCO₂ 30 mmHg. Identify the condition.</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Partially compensated metabolic acidosis</text></answer>
+<answer fraction="100" format="html"><text>Fully compensated metabolic acidosis</text></answer>
+<answer fraction="0" format="html"><text>Respiratory alkalosis</text></answer>
+<answer fraction="0" format="html"><text>Mixed acidosis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q113</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has preserved motor function with most muscles graded less than 3/5. What is the ASIA grade?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Grade D</text></answer>
+<answer fraction="100" format="html"><text>Grade C</text></answer>
+<answer fraction="0" format="html"><text>Grade B</text></answer>
+<answer fraction="0" format="html"><text>Grade E</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q114</text></name>
+<questiontext format="html"><text><![CDATA[<p>A Parkinson’s patient demonstrates impaired postural reflexes and difficulty maintaining balance during gait but can still walk independently. Which Hoehn and Yahr stage best fits this presentation?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Stage 3</text></answer>
+<answer fraction="0" format="html"><text>Stage 1</text></answer>
+<answer fraction="0" format="html"><text>Stage 5</text></answer>
+<answer fraction="0" format="html"><text>Stage 4</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q115</text></name>
+<questiontext format="html"><text><![CDATA[<p>The 6-minute walk test is a helpful outcome measure as it has:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>The ability to determine the severity of lung disease.</text></answer>
+<answer fraction="0" format="html"><text>The ability to determine peak oxygen uptake.</text></answer>
+<answer fraction="100" format="html"><text>Good correlation with functiona l abilities, such as ADLs.</text></answer>
+<answer fraction="0" format="html"><text>The ability to document maximal exercise capacity.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q116</text></name>
+<questiontext format="html"><text><![CDATA[<p>A newborn is examined at birth using the APGAR test. Based on the following results, the neonatal therapist suspects that neurological complications are likely with an APGAR of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>3 at 10 minutes.</text></answer>
+<answer fraction="0" format="html"><text>8 at 5 minutes.</text></answer>
+<answer fraction="0" format="html"><text>9 at 1 minute.</text></answer>
+<answer fraction="0" format="html"><text>8 at 1 minute.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q117</text></name>
+<questiontext format="html"><text><![CDATA[<p>A COPD patient reports a Borg dyspnea score of 5 while exercising. What is the most appropriate action?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Reduce or stop exercise</text></answer>
+<answer fraction="0" format="html"><text>Increase exercise intensity</text></answer>
+<answer fraction="0" format="html"><text>Continue at the same level</text></answer>
+<answer fraction="0" format="html"><text>Encourage faster breathing</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q118</text></name>
+<questiontext format="html"><text><![CDATA[<p>Charlie complains of back pain for two months which is increasing steadily. The pain is constant and has no relation to the body position whatsoever. He also complains of radiating pain in both the LE and weakness in his Left LE. As a PT, you will:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Start a core strengthening programme with a transversus abdominis training emphasis, progressing gradually up to a long-term stabilisation programme.</text></answer>
+<answer fraction="100" format="html"><text>Stop administering medication and refer the patient to their primary care physician for further testing.</text></answer>
+<answer fraction="0" format="html"><text>To promote mobility throughout the lumbar spine, begin piriformis stretching as tolerated and teach the patient self-mobilization strategies.</text></answer>
+<answer fraction="0" format="html"><text>Teach the patient the proper lower extremity exercises to increase leg strength, with a particular emphasis on the right leg.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q119</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient reports numbness and tingling along the lateral aspect of the forearm extending to the thumb. Neurological examination confirms reduced sensation in this area. Which dermatome is most likely involved?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>C4</text></answer>
+<answer fraction="0" format="html"><text>C5</text></answer>
+<answer fraction="100" format="html"><text>C6</text></answer>
+<answer fraction="0" format="html"><text>C7</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q120</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient complains of sensory loss along the medial side of the forearm and extending to the little finger. Which dermatome corresponds to this sensory distribution?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>C6</text></answer>
+<answer fraction="0" format="html"><text>C7</text></answer>
+<answer fraction="100" format="html"><text>C8</text></answer>
+<answer fraction="0" format="html"><text>T1</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q121</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient presents with numbness over the lateral aspect of the leg and the dorsum of the foot. Which dermatome is most likely affected?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>L3</text></answer>
+<answer fraction="0" format="html"><text>L4</text></answer>
+<answer fraction="100" format="html"><text>L5</text></answer>
+<answer fraction="0" format="html"><text>S1</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q122</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient complains of weakness while rising from a chair and extending the knee during walking. On examination, the knee extension strength is reduced. Which myotome is primarily responsible for this movement?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>L2</text></answer>
+<answer fraction="100" format="html"><text>L3</text></answer>
+<answer fraction="0" format="html"><text>L4</text></answer>
+<answer fraction="0" format="html"><text>L5</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q123</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has difficulty standing on tiptoes and shows reduced plantarflexion strength during manual muscle testing. Which spinal nerve root (myotome) is most likely involved?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>L4</text></answer>
+<answer fraction="0" format="html"><text>L5</text></answer>
+<answer fraction="100" format="html"><text>S1</text></answer>
+<answer fraction="0" format="html"><text>S2</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q124</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient has a fracture of the upper tibia fixed with a plate and screw. Which modality is CONTRAINDICATED?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>TENS</text></answer>
+<answer fraction="0" format="html"><text>Ice massage</text></answer>
+<answer fraction="100" format="html"><text>Shortwave diathermy</text></answer>
+<answer fraction="0" format="html"><text>Ultrasound in pulsed mode</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q125</text></name>
+<questiontext format="html"><text><![CDATA[<p>After exposure to ultraviolet radiation (UVR), a patient develops erythema. This is due to the release of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Melanin</text></answer>
+<answer fraction="100" format="html"><text>Histamine</text></answer>
+<answer fraction="0" format="html"><text>Bradykinin</text></answer>
+<answer fraction="0" format="html"><text>Endorphins</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q126</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient reports severe pain during TENS application. The IMMEDIATE appropriate response by the therapist is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Decrease frequency</text></answer>
+<answer fraction="0" format="html"><text>Increase wavelength</text></answer>
+<answer fraction="0" format="html"><text>Decrease pulse width</text></answer>
+<answer fraction="100" format="html"><text>Switch off the device</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q127</text></name>
+<questiontext format="html"><text><![CDATA[<p>Infrared radiation: halving the distance between the source and the patient causes the intensity to:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Double</text></answer>
+<answer fraction="100" format="html"><text>Quadruple (inverse square law)</text></answer>
+<answer fraction="0" format="html"><text>Stay the same</text></answer>
+<answer fraction="0" format="html"><text>Reduce by half</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q128</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist plans muscle strengthening using Russian current. Which pulse rate range is MOST appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>10–20 pps</text></answer>
+<answer fraction="0" format="html"><text>25–30 pps</text></answer>
+<answer fraction="100" format="html"><text>50–70 pps</text></answer>
+<answer fraction="0" format="html"><text>80–100 pps</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q129</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist is stimulating a denervated muscle. For a denervated muscle, the MINIMUM pulse duration required for stimulation is AT LEAST:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>10 ms</text></answer>
+<answer fraction="0" format="html"><text>50 ms</text></answer>
+<answer fraction="100" format="html"><text>100 ms</text></answer>
+<answer fraction="0" format="html"><text>300 ms</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q130</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist is choosing a coupling medium for therapeutic ultrasound. Which coupling medium provides the LEAST effective transmission?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Aquatic gel</text></answer>
+<answer fraction="0" format="html"><text>Glycerol</text></answer>
+<answer fraction="100" format="html"><text>Liquid paraffin</text></answer>
+<answer fraction="0" format="html"><text>Degassed water</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q131</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient complains of discomfort during IFT despite correct parameters. The MOST appropriate first adjustment is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Reduce electrode size</text></answer>
+<answer fraction="0" format="html"><text>Increase sweep range</text></answer>
+<answer fraction="100" format="html"><text>Improve electrode–skin contact</text></answer>
+<answer fraction="0" format="html"><text>Increase carrier frequency</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q132</text></name>
+<questiontext format="html"><text><![CDATA[<p>Electrical stimulation of the ankle to decrease oedema — the MOST appropriate modality is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>High-voltage pulsed galvanic stimulation (HVGS)</text></answer>
+<answer fraction="0" format="html"><text>Russian current</text></answer>
+<answer fraction="0" format="html"><text>Interferential therapy</text></answer>
+<answer fraction="0" format="html"><text>Faradic current only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q133</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with Bell&#x27;s palsy is treated with electrical stimulation. The MOST appropriate is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Continuous alternating current</text></answer>
+<answer fraction="0" format="html"><text>TENS</text></answer>
+<answer fraction="100" format="html"><text>Interrupted direct current (IDC) — denervated muscle</text></answer>
+<answer fraction="0" format="html"><text>Russian current</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q134</text></name>
+<questiontext format="html"><text><![CDATA[<p>During single-limb stance, a patient’s pelvis drops on the unsupported side. Which muscle weakness is primarily responsible for this finding?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Gluteus maximus</text></answer>
+<answer fraction="100" format="html"><text>Gluteus medius</text></answer>
+<answer fraction="0" format="html"><text>Iliopsoas</text></answer>
+<answer fraction="0" format="html"><text>Quadratus lumborum</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q135</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient ambulates with a cane in the contralateral hand to the affected hip. The PRIMARY biomechanical benefit of this cane placement is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>It reduces floor reaction force on the ipsilateral foot</text></answer>
+<answer fraction="100" format="html"><text>It reduces the abductor muscle force required and decreases joint reaction force on the involved hip</text></answer>
+<answer fraction="0" format="html"><text>It shifts the center of gravity to the unaffected side</text></answer>
+<answer fraction="0" format="html"><text>It has no significant biomechanical benefit</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q136</text></name>
+<questiontext format="html"><text><![CDATA[<p>You are assessing Melissa who has come to PT clinic with a complain of chronic pain. The history reveals that she had repeated fractures and contusions in various part of the body. On evaluation it is observed that she has bruises in different parts of the body. The bruises are different stages of healing. You are suspecting that Melissa is a victim of domestic abuse. The appropriate question to be asked to Melissa is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>“You seem to have signs of physical abuse. Don’t you worry, you are safe here.”</text></answer>
+<answer fraction="0" format="html"><text>“You seem to have signs of physical abuse. Is there someone who has hurt you?”</text></answer>
+<answer fraction="0" format="html"><text>“Have you done something that caused your partner to beat you?”</text></answer>
+<answer fraction="100" format="html"><text>“The bruises you have painful. Is it your partner who hit you?”</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q137</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient is referred and treated by a PT after the patient underwent THR. She took 2 sessions after which she decided to skip the therapy session due to pain. She informs her decision to the therapist. The therapist tries to explain the patient the benefit she would get is she is consistent and follows the treatment plan designed for her. However, she has made up her mind and refuses to attend the therapy session. The next action that a therapist should do is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Inform the patient’s proxy and explain them the situation.</text></answer>
+<answer fraction="0" format="html"><text>Leave the room and advise an increased dosage of pain medication.</text></answer>
+<answer fraction="0" format="html"><text>Ring the physician and inform him the refusal.</text></answer>
+<answer fraction="100" format="html"><text>Record that the patient has refused treatment.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q138</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is supervising a patient&#x27;s treatment session. According to the safety principle, physiotherapy must be stopped when:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Patient safety is compromised</text></answer>
+<answer fraction="0" format="html"><text>Patient reports mild fatigue</text></answer>
+<answer fraction="0" format="html"><text>Exercise causes sweating</text></answer>
+<answer fraction="0" format="html"><text>Heart rate increases appropriately</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q139</text></name>
+<questiontext format="html"><text><![CDATA[<p>Melissa is admitted in the ICU and is in coma. Her notes read a turning schedule of 2 hours should be utilized for Melissa and she should be turned every 2 hours. However, you notice that she has not been turned for 7 hours now. As a PT, you will:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Inform the nursing personnel right away and review the significance of pressure offloading.</text></answer>
+<answer fraction="0" format="html"><text>Report the incident to the doctor right away and note it in the patient&#x27;s record.</text></answer>
+<answer fraction="0" format="html"><text>Carry out normal patient treatment as usual and record the incident in the patient&#x27;s chart.</text></answer>
+<answer fraction="0" format="html"><text>Turn the patient immediately and record the offloading in the patient&#x27;s chart.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q140</text></name>
+<questiontext format="html"><text><![CDATA[<p>Troy sustained a blow to head while playing a football match. He is being examined by a PT on the sideline. He exhibits the signs of concussion but is oriented and awake. As a PT, you would:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Disqualify the participant from the game and administer sideline concussion testing.</text></answer>
+<answer fraction="0" format="html"><text>Take the patient right away to the emergency room.</text></answer>
+<answer fraction="0" format="html"><text>Take the player out of the game and tell his parents to put him to bed as soon as they can.</text></answer>
+<answer fraction="0" format="html"><text>Keep an eye on the patient from the sidelines and let him play again if the symptoms are gone.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q141</text></name>
+<questiontext format="html"><text><![CDATA[<p>In order to perform an ethical research study, the researcher must FIRST:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>After the experiment, inform the patient</text></answer>
+<answer fraction="0" format="html"><text>Explain to the patient that they have the option to stop the experiment at any moment.</text></answer>
+<answer fraction="100" format="html"><text>Have the patient sign the consent form.</text></answer>
+<answer fraction="0" format="html"><text>Inform the patient of the experiment&#x27;s results.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q142</text></name>
+<questiontext format="html"><text><![CDATA[<p>You are performing research to study the effects of iontophoresis versus phonophoresis on medial epicondylitis. As a part of study, the subjects as well as the administrator are unaware of the experiment conditions. This kind of study can be described as:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Control group</text></answer>
+<answer fraction="0" format="html"><text>Blind study</text></answer>
+<answer fraction="0" format="html"><text>T-test</text></answer>
+<answer fraction="100" format="html"><text>Double blind study</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q143</text></name>
+<questiontext format="html"><text><![CDATA[<p>A PT wishes to study the effect of Hot packs on PROM in a group of 20 patients. He plans to apply the packs on Hamstring muscle once a day for five days. The experimental design which will be MOST appropriate in this study will be?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>For both the groups (experimental &amp; control), measure ROM of both groups on day 5</text></answer>
+<answer fraction="0" format="html"><text>For both the groups (experimental &amp; control), gather data from pt record</text></answer>
+<answer fraction="0" format="html"><text>For the experimental groups = measure ROM every day. For the control group = measure ROM on days 1 and 5</text></answer>
+<answer fraction="100" format="html"><text>For both the groups (experimental &amp; control), measure ROM on days 1 and 5</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q144</text></name>
+<questiontext format="html"><text><![CDATA[<p>A cross sectional study is BEST described as:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Interviewing different people through their life span</text></answer>
+<answer fraction="0" format="html"><text>Interviewing the same people at the same time</text></answer>
+<answer fraction="100" format="html"><text>Interviewing different people at the same time</text></answer>
+<answer fraction="0" format="html"><text>Interviewing the same people through their life span</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q145</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient is taking anticoagulants. Which physiotherapy intervention should he avoid?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Gentle ROM</text></answer>
+<answer fraction="100" format="html"><text>High-impact exercise</text></answer>
+<answer fraction="0" format="html"><text>Breathing exercises</text></answer>
+<answer fraction="0" format="html"><text>Postural education</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q146</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient on long-term diuretics presenting with flattened T waves is likely experiencing:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Hyperkalemia</text></answer>
+<answer fraction="100" format="html"><text>Hypokalemia</text></answer>
+<answer fraction="0" format="html"><text>Hypercalcemia</text></answer>
+<answer fraction="0" format="html"><text>Hyponatremia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q147</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient asks the therapist to explain how verapamil works. The MOST accurate answer is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Increases contractility and causes vasoconstriction</text></answer>
+<answer fraction="100" format="html"><text>Decreases myocardial contractility and causes coronary vasodilation</text></answer>
+<answer fraction="0" format="html"><text>Blocks beta receptors only</text></answer>
+<answer fraction="0" format="html"><text>Increases heart rate and blood pressure</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q148</text></name>
+<questiontext format="html"><text><![CDATA[<p>Which of the following is LEAST LIKELY to be followed with respect to contact isolation precautions in a patient with Clostridium difficile infection?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Wearing N-95 masks</text></answer>
+<answer fraction="0" format="html"><text>Washing hands with chlorhexidine gluconate soap upon leaving the room</text></answer>
+<answer fraction="0" format="html"><text>Wearing gloves upon entering the room</text></answer>
+<answer fraction="0" format="html"><text>Wearing a gown when in direct contact with the patient.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q149</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient with a methicillin-resistant Staphylococcus aureus (MRSA) infection has been discharged from an isolation setting with an open wound of the buttocks. The patient is now returning to physical therapy as an outpatient. The precaution that needs to be adhered to is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Treatment can be performed in the therapy gym if contact surfaces are covered.</text></answer>
+<answer fraction="100" format="html"><text>An open wound must be contained within a dressing.</text></answer>
+<answer fraction="0" format="html"><text>Direct contact with the patient should be avoided.</text></answer>
+<answer fraction="0" format="html"><text>Gloves are needed only with dressing changes.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 1 HARD FINAL DHA_TEST 3 final Q150</text></name>
+<questiontext format="html"><text><![CDATA[<p>A PT is treating a patient with active hepatitis B infection. Transmission of the disease is best minimized if the PT:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Washes hands before and after treatment.</text></answer>
+<answer fraction="100" format="html"><text>Wears gloves during any direct contact with blood or body fluids.</text></answer>
+<answer fraction="0" format="html"><text>Has the patient wear a gown and mask during treatment.</text></answer>
+<answer fraction="0" format="html"><text>Has the patient wear gloves to prevent direct contact with the therapist.</text></answer>
+</question>
+</quiz>

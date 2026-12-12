@@ -1,0 +1,1324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="category"><category><text>$course$/top/BUCKET 2 HARD Final APC TEST 3</text></category></question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q001</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 1: Arthur Kemp, 72</b></p><p>Mr Kemp is a retired farmer with 6 months of bilateral buttock and thigh pain and heaviness after walking about 200 metres. The symptoms ease when he sits or leans on his shopping trolley, and he can ride his exercise bike for 30 minutes without symptoms. His foot pulses are normal and there are no neurological deficits. He is hard of hearing, and his wife says she holds his power of attorney and wants to make the treatment decisions.</p><hr><p>Which condition best explains Mr Kemp&#x27;s symptoms?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Hip osteoarthritis with referred buttock pain</text></answer>
+<answer fraction="100" format="html"><text>Neurogenic claudication from lumbar spinal stenosis</text></answer>
+<answer fraction="0" format="html"><text>Vascular claudication from peripheral arterial disease</text></answer>
+<answer fraction="0" format="html"><text>Piriformis syndrome with sciatic nerve irritation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q002</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 1: Arthur Kemp, 72</b></p><p>Mr Kemp is a retired farmer with 6 months of bilateral buttock and thigh pain and heaviness after walking about 200 metres. The symptoms ease when he sits or leans on his shopping trolley, and he can ride his exercise bike for 30 minutes without symptoms. His foot pulses are normal and there are no neurological deficits. He is hard of hearing, and his wife says she holds his power of attorney and wants to make the treatment decisions.</p><hr><p>Which finding best differentiates neurogenic from vascular claudication in Mr Kemp?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Relief by lumbar flexion and sitting, and tolerance of cycling</text></answer>
+<answer fraction="0" format="html"><text>Pain that is reproduced by passive straight leg raising only</text></answer>
+<answer fraction="0" format="html"><text>Absent pedal pulses and cool, pale skin at the feet</text></answer>
+<answer fraction="0" format="html"><text>Relief by standing still and no change with posture or cycling</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q003</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 1: Arthur Kemp, 72</b></p><p>Mr Kemp is a retired farmer with 6 months of bilateral buttock and thigh pain and heaviness after walking about 200 metres. The symptoms ease when he sits or leans on his shopping trolley, and he can ride his exercise bike for 30 minutes without symptoms. His foot pulses are normal and there are no neurological deficits. He is hard of hearing, and his wife says she holds his power of attorney and wants to make the treatment decisions.</p><hr><p>Which first-line management is most appropriate for Mr Kemp?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Early referral for a decompressive laminectomy without any trial of exercise</text></answer>
+<answer fraction="0" format="html"><text>Lumbar extension exercises performed through his leg pain</text></answer>
+<answer fraction="0" format="html"><text>Bed rest and lumbar traction until his symptoms resolve</text></answer>
+<answer fraction="100" format="html"><text>Education, a walking and cycling program, and flexion-based exercise</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q004</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 1: Arthur Kemp, 72</b></p><p>Mr Kemp is a retired farmer with 6 months of bilateral buttock and thigh pain and heaviness after walking about 200 metres. The symptoms ease when he sits or leans on his shopping trolley, and he can ride his exercise bike for 30 minutes without symptoms. His foot pulses are normal and there are no neurological deficits. He is hard of hearing, and his wife says she holds his power of attorney and wants to make the treatment decisions.</p><hr><p>Mrs Kemp says that she holds Mr Kemp&#x27;s power of attorney and wants to decide his treatment. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Accept her decisions on his behalf, because she holds the power of attorney</text></answer>
+<answer fraction="0" format="html"><text>Ask her to sign all of the consent forms on his behalf from this point on</text></answer>
+<answer fraction="100" format="html"><text>Explain that he decides while he has capacity, and involve her with his consent</text></answer>
+<answer fraction="0" format="html"><text>Exclude her from all of the appointments, because he is the patient here</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q005</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 2: Zoe Ferguson, 17</b></p><p>Zoe plays women&#x27;s Australian rules football. Three days ago she was hit in the head in a collision, and she has had a headache, light sensitivity, dizziness and difficulty concentrating since. She did not lose consciousness. She tells you she feels &#x27;a bit better&#x27; and asks you not to tell her parents how bad her symptoms are because they will stop her from playing.</p><hr><p>Which advice is most appropriate for Zoe&#x27;s initial management?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Complete rest in a dark room for several weeks until all symptoms have gone</text></answer>
+<answer fraction="0" format="html"><text>Heavy gym exercise to speed up the recovery of her balance and dizziness</text></answer>
+<answer fraction="0" format="html"><text>Return to full contact training as soon as her headache has eased a little</text></answer>
+<answer fraction="100" format="html"><text>Relative rest for a day or two, then gradual return to light activity</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q006</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 2: Zoe Ferguson, 17</b></p><p>Zoe plays women&#x27;s Australian rules football. Three days ago she was hit in the head in a collision, and she has had a headache, light sensitivity, dizziness and difficulty concentrating since. She did not lose consciousness. She tells you she feels &#x27;a bit better&#x27; and asks you not to tell her parents how bad her symptoms are because they will stop her from playing.</p><hr><p>Which new finding would require urgent medical referral for Zoe?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Difficulty concentrating for long periods of reading or screen use</text></answer>
+<answer fraction="0" format="html"><text>A mild headache that settles with simple paracetamol and some rest</text></answer>
+<answer fraction="100" format="html"><text>Repeated vomiting with a worsening headache and increasing drowsiness</text></answer>
+<answer fraction="0" format="html"><text>Mild light sensitivity that gradually improves through the day</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q007</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 2: Zoe Ferguson, 17</b></p><p>Zoe plays women&#x27;s Australian rules football. Three days ago she was hit in the head in a collision, and she has had a headache, light sensitivity, dizziness and difficulty concentrating since. She did not lose consciousness. She tells you she feels &#x27;a bit better&#x27; and asks you not to tell her parents how bad her symptoms are because they will stop her from playing.</p><hr><p>Which statement about Zoe&#x27;s return to sport is correct?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>A stepwise graduated program, symptom-free at each stage, with medical clearance</text></answer>
+<answer fraction="0" format="html"><text>She can return once her coach decides that she looks fit enough to play</text></answer>
+<answer fraction="0" format="html"><text>She can return to full contact sport as soon as her headache has completely gone</text></answer>
+<answer fraction="0" format="html"><text>She can return to light contact training even while she still has symptoms</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q008</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 2: Zoe Ferguson, 17</b></p><p>Zoe plays women&#x27;s Australian rules football. Three days ago she was hit in the head in a collision, and she has had a headache, light sensitivity, dizziness and difficulty concentrating since. She did not lose consciousness. She tells you she feels &#x27;a bit better&#x27; and asks you not to tell her parents how bad her symptoms are because they will stop her from playing.</p><hr><p>Zoe asks you not to tell her parents about her symptoms. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Ignore her request completely, as parents always have the right to know everything</text></answer>
+<answer fraction="100" format="html"><text>Encourage her to tell them, explain the limits of confidentiality, and offer help</text></answer>
+<answer fraction="0" format="html"><text>Promise not to tell them under any circumstances, because she is nearly an adult</text></answer>
+<answer fraction="0" format="html"><text>Telephone her parents immediately, without letting Zoe know that you have done so</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q009</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 3: Gloria Esposito, 66</b></p><p>Mrs Esposito has idiopathic pulmonary fibrosis, diagnosed 2 years ago, and is a non-smoker. She becomes breathless walking 50 metres. During a six-minute walk test her SpO2 fell from 94% to 82%. She is about to finish the 8-week program and wants to continue exercising at a local community gym.</p><hr><p>Which finding on chest auscultation is typical of Mrs Esposito&#x27;s condition?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Coarse crackles that clear after coughing</text></answer>
+<answer fraction="0" format="html"><text>Expiratory polyphonic wheeze throughout the chest</text></answer>
+<answer fraction="100" format="html"><text>Fine, late-inspiratory &#x27;Velcro&#x27; crackles at the bases</text></answer>
+<answer fraction="0" format="html"><text>Bronchial breath sounds with increased vocal resonance</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q010</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 3: Gloria Esposito, 66</b></p><p>Mrs Esposito has idiopathic pulmonary fibrosis, diagnosed 2 years ago, and is a non-smoker. She becomes breathless walking 50 metres. During a six-minute walk test her SpO2 fell from 94% to 82%. She is about to finish the 8-week program and wants to continue exercising at a local community gym.</p><hr><p>Which pulmonary function pattern would be expected in Mrs Esposito?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Obstructive pattern, with air trapping and reversible bronchoconstriction</text></answer>
+<answer fraction="100" format="html"><text>Restrictive pattern, with reduced FVC and a normal or high FEV1/FVC ratio</text></answer>
+<answer fraction="0" format="html"><text>Obstructive pattern, with reduced FEV1/FVC ratio and increased residual volume</text></answer>
+<answer fraction="0" format="html"><text>Normal spirometry with an increased total lung capacity</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q011</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 3: Gloria Esposito, 66</b></p><p>Mrs Esposito has idiopathic pulmonary fibrosis, diagnosed 2 years ago, and is a non-smoker. She becomes breathless walking 50 metres. During a six-minute walk test her SpO2 fell from 94% to 82%. She is about to finish the 8-week program and wants to continue exercising at a local community gym.</p><hr><p>Which exercise approach is most appropriate for Mrs Esposito given her exertional desaturation?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Supervised aerobic and resistance training with oxygen to keep SpO2 in range</text></answer>
+<answer fraction="0" format="html"><text>Breathing exercises alone, without any form of whole-body exercise training</text></answer>
+<answer fraction="0" format="html"><text>Avoiding exercise entirely, because exertion will make the fibrosis progress</text></answer>
+<answer fraction="0" format="html"><text>High-intensity exercise with no monitoring, to maximise her fitness gains</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q012</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 3: Gloria Esposito, 66</b></p><p>Mrs Esposito has idiopathic pulmonary fibrosis, diagnosed 2 years ago, and is a non-smoker. She becomes breathless walking 50 metres. During a six-minute walk test her SpO2 fell from 94% to 82%. She is about to finish the 8-week program and wants to continue exercising at a local community gym.</p><hr><p>What is the most appropriate way to manage Mrs Esposito&#x27;s transition to the community gym?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Discharge her without any written advice, since she has become experienced</text></answer>
+<answer fraction="0" format="html"><text>Tell her to find a suitable program herself and not to contact you again</text></answer>
+<answer fraction="0" format="html"><text>Send the gym her whole medical file, so that its staff know her full history</text></answer>
+<answer fraction="100" format="html"><text>Provide a written program and summary, sharing information only with her consent</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q013</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 4: Linda Cho, 61</b></p><p>Mrs Cho has had medial right knee pain for 2 years. It is worse with stairs and after walking, and she has morning stiffness lasting 15 minutes. Her BMI is 31. Examination shows crepitus, a small bony enlargement and flexion limited to 115 degrees, with no effusion or instability. She asks whether she needs an X-ray before starting exercise. You are also auditing your outcomes for knee osteoarthritis patients.</p><hr><p>Which finding supports a clinical diagnosis of knee osteoarthritis in Mrs Cho?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Activity-related pain, short morning stiffness, crepitus and bony enlargement</text></answer>
+<answer fraction="0" format="html"><text>Sudden onset of severe pain in a hot, red and swollen knee with a fever</text></answer>
+<answer fraction="0" format="html"><text>Prolonged morning stiffness of two hours, with symmetrical warm swollen joints</text></answer>
+<answer fraction="0" format="html"><text>Locking of the knee with a clear history of a recent twisting injury</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q014</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 4: Linda Cho, 61</b></p><p>Mrs Cho has had medial right knee pain for 2 years. It is worse with stairs and after walking, and she has morning stiffness lasting 15 minutes. Her BMI is 31. Examination shows crepitus, a small bony enlargement and flexion limited to 115 degrees, with no effusion or instability. She asks whether she needs an X-ray before starting exercise. You are also auditing your outcomes for knee osteoarthritis patients.</p><hr><p>Which treatments are first-line for Mrs Cho&#x27;s knee osteoarthritis?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Arthroscopic lavage and debridement of the knee joint, followed by rest</text></answer>
+<answer fraction="100" format="html"><text>Education, exercise including strengthening, and weight management</text></answer>
+<answer fraction="0" format="html"><text>A rigid knee brace with rest from walking for several months at a time</text></answer>
+<answer fraction="0" format="html"><text>Regular glucosamine supplements taken as the main form of treatment</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q015</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 4: Linda Cho, 61</b></p><p>Mrs Cho has had medial right knee pain for 2 years. It is worse with stairs and after walking, and she has morning stiffness lasting 15 minutes. Her BMI is 31. Examination shows crepitus, a small bony enlargement and flexion limited to 115 degrees, with no effusion or instability. She asks whether she needs an X-ray before starting exercise. You are also auditing your outcomes for knee osteoarthritis patients.</p><hr><p>Which muscle group is the most important to strengthen to reduce Mrs Cho&#x27;s knee pain and improve function?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Plantar flexor and dorsiflexor muscles of the foot only</text></answer>
+<answer fraction="0" format="html"><text>Upper trapezius and levator scapulae of the neck and shoulder</text></answer>
+<answer fraction="100" format="html"><text>Quadriceps, together with the hip abductors and extensors</text></answer>
+<answer fraction="0" format="html"><text>Hip adductor muscles and the lumbar extensors only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q016</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 4: Linda Cho, 61</b></p><p>Mrs Cho has had medial right knee pain for 2 years. It is worse with stairs and after walking, and she has morning stiffness lasting 15 minutes. Her BMI is 31. Examination shows crepitus, a small bony enlargement and flexion limited to 115 degrees, with no effusion or instability. She asks whether she needs an X-ray before starting exercise. You are also auditing your outcomes for knee osteoarthritis patients.</p><hr><p>You want to use Mrs Cho&#x27;s outcome data in a clinical audit. What is the most appropriate approach?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Avoid any auditing, because patient data may never be used for any reason</text></answer>
+<answer fraction="0" format="html"><text>Publish her outcomes in the clinic newsletter together with her name</text></answer>
+<answer fraction="0" format="html"><text>Use her full details in the audit and share them freely with colleagues</text></answer>
+<answer fraction="100" format="html"><text>Use de-identified data for quality assurance, in line with privacy law</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q017</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 5: Frank Sullivan, 74</b></p><p>Mr Sullivan has a 6 cm ulcer above his medial left ankle that has been present for 4 months. The surrounding skin is brown and scaly with visible varicose veins and leg swelling that settles overnight. The pain eases when he elevates the leg. His ankle-brachial index is 0.95. His wife is his carer and says that she is exhausted and has stopped attending her own medical appointments.</p><hr><p>Which finding best supports a venous aetiology for Mr Sullivan&#x27;s ulcer?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Gaiter-area location with haemosiderin staining and varicose veins</text></answer>
+<answer fraction="0" format="html"><text>Ulcer on the toes with dry gangrene and rest pain</text></answer>
+<answer fraction="0" format="html"><text>Punched-out ulcer over the lateral malleolus with cool pale skin</text></answer>
+<answer fraction="0" format="html"><text>Ulcer on the plantar surface of the foot with callus</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q018</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 5: Frank Sullivan, 74</b></p><p>Mr Sullivan has a 6 cm ulcer above his medial left ankle that has been present for 4 months. The surrounding skin is brown and scaly with visible varicose veins and leg swelling that settles overnight. The pain eases when he elevates the leg. His ankle-brachial index is 0.95. His wife is his carer and says that she is exhausted and has stopped attending her own medical appointments.</p><hr><p>Which treatment is the most effective for healing Mr Sullivan&#x27;s ulcer?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Prolonged bed rest with the leg elevated for the next several months</text></answer>
+<answer fraction="0" format="html"><text>Dry dressings changed only once a month, with no compression bandaging applied</text></answer>
+<answer fraction="0" format="html"><text>Daily soaking of the whole leg in hot water to improve his circulation</text></answer>
+<answer fraction="100" format="html"><text>Graduated compression therapy, once arterial supply is confirmed adequate</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q019</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 5: Frank Sullivan, 74</b></p><p>Mr Sullivan has a 6 cm ulcer above his medial left ankle that has been present for 4 months. The surrounding skin is brown and scaly with visible varicose veins and leg swelling that settles overnight. The pain eases when he elevates the leg. His ankle-brachial index is 0.95. His wife is his carer and says that she is exhausted and has stopped attending her own medical appointments.</p><hr><p>Why is an ankle-brachial index measured before applying compression?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>To check whether he has a bacterial infection in the wound or the tissues</text></answer>
+<answer fraction="0" format="html"><text>To determine how much pitting oedema is present in the leg and the ankle</text></answer>
+<answer fraction="100" format="html"><text>To exclude significant arterial disease, for which compression may be unsafe</text></answer>
+<answer fraction="0" format="html"><text>To measure the depth of the ulcer and help in planning the choice of dressing</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q020</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 5: Frank Sullivan, 74</b></p><p>Mr Sullivan has a 6 cm ulcer above his medial left ankle that has been present for 4 months. The surrounding skin is brown and scaly with visible varicose veins and leg swelling that settles overnight. The pain eases when he elevates the leg. His ankle-brachial index is 0.95. His wife is his carer and says that she is exhausted and has stopped attending her own medical appointments.</p><hr><p>Mr Sullivan&#x27;s wife says she is exhausted. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Tell her that her health is not within the scope of your practice at all</text></answer>
+<answer fraction="100" format="html"><text>Acknowledge her role, offer information on carer support and encourage a GP visit</text></answer>
+<answer fraction="0" format="html"><text>Tell her that caring is a family responsibility and not for the health team</text></answer>
+<answer fraction="0" format="html"><text>Suggest that she carry out the compression bandaging herself without training</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q021</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 6: Aisha Rahman, 21</b></p><p>Aisha is a distance runner who has increased her weekly mileage rapidly over 6 weeks. She has pain over the medial border of her right shin that is worse with running and now hurts when walking. There is a focal area of bony tenderness about 10 cm above the medial malleolus, and pain with a single-leg hop. She mentions that she has been restricting her food intake to &#x27;stay light&#x27; and her periods have stopped for 4 months.</p><hr><p>Which diagnosis is most likely for Aisha&#x27;s shin pain?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Chronic exertional compartment syndrome</text></answer>
+<answer fraction="0" format="html"><text>Medial tibial stress syndrome only</text></answer>
+<answer fraction="0" format="html"><text>Peroneal tendinopathy</text></answer>
+<answer fraction="100" format="html"><text>Tibial stress fracture</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q022</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 6: Aisha Rahman, 21</b></p><p>Aisha is a distance runner who has increased her weekly mileage rapidly over 6 weeks. She has pain over the medial border of her right shin that is worse with running and now hurts when walking. There is a focal area of bony tenderness about 10 cm above the medial malleolus, and pain with a single-leg hop. She mentions that she has been restricting her food intake to &#x27;stay light&#x27; and her periods have stopped for 4 months.</p><hr><p>Which management is most appropriate for a medial tibial stress fracture in Aisha?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Continue running through the pain while stretching the calf daily</text></answer>
+<answer fraction="0" format="html"><text>Complete bed rest with no weight-bearing at all for twelve weeks</text></answer>
+<answer fraction="100" format="html"><text>Relative rest from impact, with cross-training and a graded return</text></answer>
+<answer fraction="0" format="html"><text>Immediate surgical fixation with an intramedullary nail in all cases</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q023</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 6: Aisha Rahman, 21</b></p><p>Aisha is a distance runner who has increased her weekly mileage rapidly over 6 weeks. She has pain over the medial border of her right shin that is worse with running and now hurts when walking. There is a focal area of bony tenderness about 10 cm above the medial malleolus, and pain with a single-leg hop. She mentions that she has been restricting her food intake to &#x27;stay light&#x27; and her periods have stopped for 4 months.</p><hr><p>Which combination of findings in Aisha raises concern about relative energy deficiency in sport (RED-S)?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Restricted intake, amenorrhoea and a bone stress injury</text></answer>
+<answer fraction="0" format="html"><text>High training volume alone with no change to her menstrual cycle</text></answer>
+<answer fraction="0" format="html"><text>Iron supplements taken without any dietary change</text></answer>
+<answer fraction="0" format="html"><text>A recent increase in muscle mass and a normal diet</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q024</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 6: Aisha Rahman, 21</b></p><p>Aisha is a distance runner who has increased her weekly mileage rapidly over 6 weeks. She has pain over the medial border of her right shin that is worse with running and now hurts when walking. There is a focal area of bony tenderness about 10 cm above the medial malleolus, and pain with a single-leg hop. She mentions that she has been restricting her food intake to &#x27;stay light&#x27; and her periods have stopped for 4 months.</p><hr><p>Aisha discloses that she is restricting her food intake. What is the most appropriate action?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Write her a detailed meal plan yourself to help her to restore her weight</text></answer>
+<answer fraction="100" format="html"><text>Respond sensitively without blame, and encourage her to see her GP and a dietitian</text></answer>
+<answer fraction="0" format="html"><text>Ignore the disclosure and focus only on her shin injury and her training</text></answer>
+<answer fraction="0" format="html"><text>Tell her coach about the disordered eating straight away so he can monitor her</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q025</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 7: Grace Liu, 38</b></p><p>Grace was diagnosed with generalised myasthenia gravis 8 months ago and takes pyridostigmine. Her legs and neck feel stronger in the morning, but by late afternoon she has drooping eyelids, double vision and difficulty climbing stairs. She is frustrated that it took 14 months and three doctors to reach her diagnosis and asks how she can make a complaint.</p><hr><p>Which feature is characteristic of myasthenia gravis in Grace?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Spasticity with brisk reflexes and clonus</text></answer>
+<answer fraction="0" format="html"><text>Sensory loss in a stocking distribution with absent reflexes</text></answer>
+<answer fraction="100" format="html"><text>Muscle weakness that worsens with repetitive activity and improves with rest</text></answer>
+<answer fraction="0" format="html"><text>Muscle weakness that is worse in the morning and improves with activity</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q026</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 7: Grace Liu, 38</b></p><p>Grace was diagnosed with generalised myasthenia gravis 8 months ago and takes pyridostigmine. Her legs and neck feel stronger in the morning, but by late afternoon she has drooping eyelids, double vision and difficulty climbing stairs. She is frustrated that it took 14 months and three doctors to reach her diagnosis and asks how she can make a complaint.</p><hr><p>Which exercise approach is most appropriate for Grace?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Prolonged endurance exercise performed without any planned rest periods</text></answer>
+<answer fraction="0" format="html"><text>Maximal strengthening to exhaustion in the late afternoon when she is weakest</text></answer>
+<answer fraction="0" format="html"><text>Complete avoidance of all exercise, to prevent any fatigue or relapse</text></answer>
+<answer fraction="100" format="html"><text>Low to moderate exercise with rest breaks, timed to her medication peaks</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q027</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 7: Grace Liu, 38</b></p><p>Grace was diagnosed with generalised myasthenia gravis 8 months ago and takes pyridostigmine. Her legs and neck feel stronger in the morning, but by late afternoon she has drooping eyelids, double vision and difficulty climbing stairs. She is frustrated that it took 14 months and three doctors to reach her diagnosis and asks how she can make a complaint.</p><hr><p>Which symptom would indicate a possible myasthenic crisis and require immediate medical help?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Increasing difficulty swallowing and breathing with weak cough</text></answer>
+<answer fraction="0" format="html"><text>Mild drooping of one eyelid late in the day, easing with rest</text></answer>
+<answer fraction="0" format="html"><text>Brief double vision after reading for an hour, settling with rest</text></answer>
+<answer fraction="0" format="html"><text>Aching in her legs after a long walk, easing with rest overnight</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q028</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 7: Grace Liu, 38</b></p><p>Grace was diagnosed with generalised myasthenia gravis 8 months ago and takes pyridostigmine. Her legs and neck feel stronger in the morning, but by late afternoon she has drooping eyelids, double vision and difficulty climbing stairs. She is frustrated that it took 14 months and three doctors to reach her diagnosis and asks how she can make a complaint.</p><hr><p>Grace asks how she can make a complaint about the delay in her diagnosis. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Advise her not to complain because it will affect her future care</text></answer>
+<answer fraction="100" format="html"><text>Explain the options, such as the service or a health complaints body</text></answer>
+<answer fraction="0" format="html"><text>Tell her that you will make the complaint on her behalf this week</text></answer>
+<answer fraction="0" format="html"><text>Say that complaints are not something you can discuss with her</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q029</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 8: Barry Nolan, 68</b></p><p>Mr Nolan fell from a ladder and has fractures of ribs 5 to 9 on the left, with a small pneumothorax treated with an intercostal drain. His pain is 8/10 with breathing and he is taking shallow breaths with a respiratory rate of 26. SpO2 is 92% on 4 L/min of oxygen. When you ask him to sit up and cough, he becomes frustrated and shouts at you and tells you to &#x27;get out&#x27;.</p><hr><p>What is the most likely cause of Mr Nolan&#x27;s shallow breathing?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Pulmonary fibrosis from long-term lung disease</text></answer>
+<answer fraction="100" format="html"><text>Pain from the rib fractures that limits chest expansion</text></answer>
+<answer fraction="0" format="html"><text>Weakness of the diaphragm from phrenic nerve palsy</text></answer>
+<answer fraction="0" format="html"><text>Obstruction of the upper airway by secretions</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q030</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 8: Barry Nolan, 68</b></p><p>Mr Nolan fell from a ladder and has fractures of ribs 5 to 9 on the left, with a small pneumothorax treated with an intercostal drain. His pain is 8/10 with breathing and he is taking shallow breaths with a respiratory rate of 26. SpO2 is 92% on 4 L/min of oxygen. When you ask him to sit up and cough, he becomes frustrated and shouts at you and tells you to &#x27;get out&#x27;.</p><hr><p>Which intervention is the most important before respiratory physiotherapy for Mr Nolan?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Avoiding all analgesia so that he stays alert and cooperative in therapy</text></answer>
+<answer fraction="0" format="html"><text>Telling him to breathe deeply and cough regardless of how much it hurts</text></answer>
+<answer fraction="0" format="html"><text>Restricting him to strict bed rest for several days to avoid any pain</text></answer>
+<answer fraction="100" format="html"><text>Adequate analgesia, including regional or multimodal, given before treatment</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q031</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 8: Barry Nolan, 68</b></p><p>Mr Nolan fell from a ladder and has fractures of ribs 5 to 9 on the left, with a small pneumothorax treated with an intercostal drain. His pain is 8/10 with breathing and he is taking shallow breaths with a respiratory rate of 26. SpO2 is 92% on 4 L/min of oxygen. When you ask him to sit up and cough, he becomes frustrated and shouts at you and tells you to &#x27;get out&#x27;.</p><hr><p>Which sign would suggest that his pneumothorax is deteriorating?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>A mild increase in discomfort while he is turning in bed</text></answer>
+<answer fraction="0" format="html"><text>A small amount of serous fluid in the drainage bottle</text></answer>
+<answer fraction="100" format="html"><text>Increasing breathlessness, falling SpO2 and subcutaneous emphysema</text></answer>
+<answer fraction="0" format="html"><text>A drain that swings with respiration and bubbles slightly on coughing</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q032</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 8: Barry Nolan, 68</b></p><p>Mr Nolan fell from a ladder and has fractures of ribs 5 to 9 on the left, with a small pneumothorax treated with an intercostal drain. His pain is 8/10 with breathing and he is taking shallow breaths with a respiratory rate of 26. SpO2 is 92% on 4 L/min of oxygen. When you ask him to sit up and cough, he becomes frustrated and shouts at you and tells you to &#x27;get out&#x27;.</p><hr><p>Mr Nolan shouts at you and tells you to get out. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Stay calm, step back safely, acknowledge his pain, and return when he is ready</text></answer>
+<answer fraction="0" format="html"><text>Leave straight away and record that the patient refused all further treatment</text></answer>
+<answer fraction="0" format="html"><text>Raise your voice to show that you are not intimidated by his behaviour</text></answer>
+<answer fraction="0" format="html"><text>Insist that he cooperate with the treatment immediately, as it is essential</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q033</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 9: Dean Fisher, 58</b></p><p>Mr Fisher is 6 weeks after arthroscopic repair of a full-thickness supraspinatus tear of his right dominant shoulder. He has been in an abduction sling and is cleared to begin passive range of motion. He is a plumber who hopes to be back at work within 3 months. He is unhappy with the pace of his recovery and says he wants a second opinion from another surgeon.</p><hr><p>Which type of exercise is appropriate at this stage after rotator cuff repair?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Overhead pulley exercises performed with maximum effort</text></answer>
+<answer fraction="0" format="html"><text>Active resisted shoulder elevation using a heavy resistance band</text></answer>
+<answer fraction="0" format="html"><text>Weight-bearing push-ups through the operated arm</text></answer>
+<answer fraction="100" format="html"><text>Passive range of motion, avoiding active elevation and resistance</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q034</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 9: Dean Fisher, 58</b></p><p>Mr Fisher is 6 weeks after arthroscopic repair of a full-thickness supraspinatus tear of his right dominant shoulder. He has been in an abduction sling and is cleared to begin passive range of motion. He is a plumber who hopes to be back at work within 3 months. He is unhappy with the pace of his recovery and says he wants a second opinion from another surgeon.</p><hr><p>Why is an early return to heavy overhead work not recommended for Mr Fisher?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Overhead work always causes a re-tear within a month</text></answer>
+<answer fraction="0" format="html"><text>The tendon heals completely within three weeks and then needs no further care</text></answer>
+<answer fraction="100" format="html"><text>The repaired tendon takes about 12 weeks or more to heal and needs gradual loading</text></answer>
+<answer fraction="0" format="html"><text>Return to work is never possible after a rotator cuff repair</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q035</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 9: Dean Fisher, 58</b></p><p>Mr Fisher is 6 weeks after arthroscopic repair of a full-thickness supraspinatus tear of his right dominant shoulder. He has been in an abduction sling and is cleared to begin passive range of motion. He is a plumber who hopes to be back at work within 3 months. He is unhappy with the pace of his recovery and says he wants a second opinion from another surgeon.</p><hr><p>Which finding would raise concern about a re-tear of the repaired tendon?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Mild tightness at the end of range after the stretching exercises</text></answer>
+<answer fraction="100" format="html"><text>A sudden pain with a pop, then new weakness in active elevation</text></answer>
+<answer fraction="0" format="html"><text>Gradual improvement in passive external rotation each week</text></answer>
+<answer fraction="0" format="html"><text>Tiredness in the arm after finishing the whole therapy session</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q036</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 9: Dean Fisher, 58</b></p><p>Mr Fisher is 6 weeks after arthroscopic repair of a full-thickness supraspinatus tear of his right dominant shoulder. He has been in an abduction sling and is cleared to begin passive range of motion. He is a plumber who hopes to be back at work within 3 months. He is unhappy with the pace of his recovery and says he wants a second opinion from another surgeon.</p><hr><p>Mr Fisher says he wants a second opinion from another surgeon. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Support his right to a second opinion, and offer a progress summary with consent</text></answer>
+<answer fraction="0" format="html"><text>Discourage him, because it will undermine his relationship with the surgeon</text></answer>
+<answer fraction="0" format="html"><text>Tell him that second opinions are usually a waste of both time and money</text></answer>
+<answer fraction="0" format="html"><text>Refuse to continue treating him unless he stays with the original surgeon</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q037</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 10: Oliver Bennett, 5 months</b></p><p>Oliver was born at 29 weeks and is now 5 months old (3 months corrected age). He has some head lag when pulled to sit and tends to keep his legs extended and stiff, with toe-pointing when placed in supported standing. His mother is anxious and reports that he is hard to settle. During the assessment you notice a large bruise on his upper arm and the explanation she gives does not match the injury.</p><hr><p>What age should be used when assessing Oliver&#x27;s motor development?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>His chronological age of 5 months</text></answer>
+<answer fraction="0" format="html"><text>The age of other children in his playgroup</text></answer>
+<answer fraction="0" format="html"><text>His gestational age at birth, which was 29 weeks</text></answer>
+<answer fraction="100" format="html"><text>His corrected age of about 3 months</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q038</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 10: Oliver Bennett, 5 months</b></p><p>Oliver was born at 29 weeks and is now 5 months old (3 months corrected age). He has some head lag when pulled to sit and tends to keep his legs extended and stiff, with toe-pointing when placed in supported standing. His mother is anxious and reports that he is hard to settle. During the assessment you notice a large bruise on his upper arm and the explanation she gives does not match the injury.</p><hr><p>Which finding in Oliver would be of greatest concern for cerebral palsy?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Persistent extensor stiffness of the legs with toe-pointing and asymmetry</text></answer>
+<answer fraction="0" format="html"><text>Mild head lag when pulled to sit, which is expected at his corrected age</text></answer>
+<answer fraction="0" format="html"><text>Brief periods of fussiness in the evening that settle with feeding or holding</text></answer>
+<answer fraction="0" format="html"><text>Normal sucking and feeding, with steady weight gain and good alertness</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q039</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 10: Oliver Bennett, 5 months</b></p><p>Oliver was born at 29 weeks and is now 5 months old (3 months corrected age). He has some head lag when pulled to sit and tends to keep his legs extended and stiff, with toe-pointing when placed in supported standing. His mother is anxious and reports that he is hard to settle. During the assessment you notice a large bruise on his upper arm and the explanation she gives does not match the injury.</p><hr><p>Which strategy best supports Oliver&#x27;s early motor development at home?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Placing him in a baby bouncer for several hours every day to keep him calm</text></answer>
+<answer fraction="100" format="html"><text>Supervised tummy time and play, with handling that encourages midline movement</text></answer>
+<answer fraction="0" format="html"><text>Leaving him in the same position for most of the day to avoid overstimulation</text></answer>
+<answer fraction="0" format="html"><text>Early sitting in a high-backed seat to speed up the development of sitting</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q040</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 10: Oliver Bennett, 5 months</b></p><p>Oliver was born at 29 weeks and is now 5 months old (3 months corrected age). He has some head lag when pulled to sit and tends to keep his legs extended and stiff, with toe-pointing when placed in supported standing. His mother is anxious and reports that he is hard to settle. During the assessment you notice a large bruise on his upper arm and the explanation she gives does not match the injury.</p><hr><p>The bruise on Oliver&#x27;s arm and the inconsistent explanation concern you. What is the most appropriate action?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Accuse his mother of abusing Oliver and end the appointment immediately</text></answer>
+<answer fraction="0" format="html"><text>Say nothing about it, because it is not within your role to ask questions</text></answer>
+<answer fraction="100" format="html"><text>Document objectively, consult your supervisor and follow child protection rules</text></answer>
+<answer fraction="0" format="html"><text>Wait to see whether it happens again at a later visit before taking any action</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q041</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 11: Lucas Papas, 9</b></p><p>Lucas has Duchenne muscular dystrophy. He walks with a waddling gait, uses his hands to push up his thighs when rising from the floor, and has calf enlargement. He is losing ankle range and is prescribed night resting splints, but he refuses to wear them, saying they hurt and he feels different. His parents insist that he must wear them.</p><hr><p>Which sign is characteristic of Duchenne muscular dystrophy in Lucas?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Babinski sign on plantar stimulation</text></answer>
+<answer fraction="0" format="html"><text>Romberg sign with eyes closed</text></answer>
+<answer fraction="100" format="html"><text>Gowers&#x27; sign when rising from the floor</text></answer>
+<answer fraction="0" format="html"><text>Trendelenburg sign with unilateral stance only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q042</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 11: Lucas Papas, 9</b></p><p>Lucas has Duchenne muscular dystrophy. He walks with a waddling gait, uses his hands to push up his thighs when rising from the floor, and has calf enlargement. He is losing ankle range and is prescribed night resting splints, but he refuses to wear them, saying they hurt and he feels different. His parents insist that he must wear them.</p><hr><p>Which exercise approach is most appropriate for Lucas?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Heavy eccentric resistance training to maintain his muscle bulk and strength</text></answer>
+<answer fraction="0" format="html"><text>Complete rest from all physical activity, to protect his weakened muscles</text></answer>
+<answer fraction="0" format="html"><text>High-intensity exhaustive exercise to try to delay the disease progression</text></answer>
+<answer fraction="100" format="html"><text>Submaximal, low-resistance activity and stretching, avoiding eccentric loading</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q043</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 11: Lucas Papas, 9</b></p><p>Lucas has Duchenne muscular dystrophy. He walks with a waddling gait, uses his hands to push up his thighs when rising from the floor, and has calf enlargement. He is losing ankle range and is prescribed night resting splints, but he refuses to wear them, saying they hurt and he feels different. His parents insist that he must wear them.</p><hr><p>Which intervention helps to delay contractures of the ankles in Lucas?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Aggressive passive stretching to the point of pain</text></answer>
+<answer fraction="100" format="html"><text>Daily stretching of the calf muscles with night splinting</text></answer>
+<answer fraction="0" format="html"><text>Casting both ankles in plantarflexion</text></answer>
+<answer fraction="0" format="html"><text>Prolonged sitting with his feet plantarflexed</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q044</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 11: Lucas Papas, 9</b></p><p>Lucas has Duchenne muscular dystrophy. He walks with a waddling gait, uses his hands to push up his thighs when rising from the floor, and has calf enlargement. He is losing ankle range and is prescribed night resting splints, but he refuses to wear them, saying they hurt and he feels different. His parents insist that he must wear them.</p><hr><p>Lucas says he does not want to wear his splints, but his parents insist. What is the most appropriate approach?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Hear Lucas&#x27;s concerns, involve him in solving the problem and agree a plan</text></answer>
+<answer fraction="0" format="html"><text>Agree to drop the splinting altogether, because Lucas dislikes wearing the splints</text></answer>
+<answer fraction="0" format="html"><text>Tell Lucas firmly that he has no say in the matter, because he is still only a child</text></answer>
+<answer fraction="0" format="html"><text>Tell his parents to insist, and to make him wear the splints every night</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q045</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 12: Ron Harper, 70</b></p><p>Mr Harper is on day 2 after a right upper lobectomy via video-assisted thoracoscopic surgery for lung cancer. He has an intercostal drain with a small air leak, mild chest pain, and a weak cough. He is an ex-smoker with moderate COPD. His daughter, who is a physiotherapist at the same hospital, asks you for access to his notes so that she can &#x27;keep an eye on things&#x27;. She is not involved in his care.</p><hr><p>Which postoperative complication is Mr Harper most at risk of after thoracic surgery?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Sputum retention and atelectasis leading to pneumonia</text></answer>
+<answer fraction="0" format="html"><text>Acute urinary retention caused by the anaesthetic agents only</text></answer>
+<answer fraction="0" format="html"><text>Pressure injury of the heels and the sacrum from bed rest</text></answer>
+<answer fraction="0" format="html"><text>Hypertensive encephalopathy with raised intracranial pressure</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q046</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 12: Ron Harper, 70</b></p><p>Mr Harper is on day 2 after a right upper lobectomy via video-assisted thoracoscopic surgery for lung cancer. He has an intercostal drain with a small air leak, mild chest pain, and a weak cough. He is an ex-smoker with moderate COPD. His daughter, who is a physiotherapist at the same hospital, asks you for access to his notes so that she can &#x27;keep an eye on things&#x27;. She is not involved in his care.</p><hr><p>Which treatment is most appropriate for Mr Harper&#x27;s weak cough?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Strict bed rest until the intercostal drain has been completely removed</text></answer>
+<answer fraction="100" format="html"><text>Wound-supported huffing and coughing after analgesia, with early mobilisation</text></answer>
+<answer fraction="0" format="html"><text>Routine nasopharyngeal suctioning regardless of how well he can cough</text></answer>
+<answer fraction="0" format="html"><text>Vigorous chest percussion applied directly over the surgical site wounds</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q047</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 12: Ron Harper, 70</b></p><p>Mr Harper is on day 2 after a right upper lobectomy via video-assisted thoracoscopic surgery for lung cancer. He has an intercostal drain with a small air leak, mild chest pain, and a weak cough. He is an ex-smoker with moderate COPD. His daughter, who is a physiotherapist at the same hospital, asks you for access to his notes so that she can &#x27;keep an eye on things&#x27;. She is not involved in his care.</p><hr><p>During mobilisation, the drain bottle starts bubbling continuously and Mr Harper becomes breathless with new swelling of the chest wall. What is the most appropriate action?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Clamp the drain tube close to the chest to stop the continuous bubbling</text></answer>
+<answer fraction="0" format="html"><text>Continue walking, as the exercise will help to improve his lung expansion</text></answer>
+<answer fraction="100" format="html"><text>Stop, keep the drain upright below chest level, and call the doctors urgently</text></answer>
+<answer fraction="0" format="html"><text>Raise the drain bottle above chest level to try to reduce the air leak</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q048</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 12: Ron Harper, 70</b></p><p>Mr Harper is on day 2 after a right upper lobectomy via video-assisted thoracoscopic surgery for lung cancer. He has an intercostal drain with a small air leak, mild chest pain, and a weak cough. He is an ex-smoker with moderate COPD. His daughter, who is a physiotherapist at the same hospital, asks you for access to his notes so that she can &#x27;keep an eye on things&#x27;. She is not involved in his care.</p><hr><p>Mr Harper&#x27;s daughter asks to see his notes. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Allow it, since she is a fellow physiotherapist who works at the same hospital</text></answer>
+<answer fraction="0" format="html"><text>Allow it, provided that she promises not to share any of the information</text></answer>
+<answer fraction="0" format="html"><text>Let her read the notes briefly at the nurses&#x27; station when nobody else is looking</text></answer>
+<answer fraction="100" format="html"><text>Explain that staff may only access records if involved in his care, or with consent</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q049</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 13: Judith Rowe, 56</b></p><p>Mrs Rowe has had rheumatoid arthritis for 8 years. Her hands are swollen and painful, and she has ulnar drift at the MCP joints and swan neck deformities of two fingers. She has difficulty opening jars and buttoning clothes. A pharmaceutical representative has offered you a payment if you will publicly promote a hand cream and tell your patients it improves joint function.</p><hr><p>Which deformity occurs with MCP ulnar drift and is common in rheumatoid arthritis?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Subluxation of the MCP joints with ulnar deviation of the fingers</text></answer>
+<answer fraction="0" format="html"><text>Swelling of the distal interphalangeal joints with Heberden&#x27;s nodes</text></answer>
+<answer fraction="0" format="html"><text>Hyperextension of the DIP with flexion of the PIP joints only</text></answer>
+<answer fraction="0" format="html"><text>Fixed flexion of the ring and little fingers from palmar fascia thickening</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q050</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 13: Judith Rowe, 56</b></p><p>Mrs Rowe has had rheumatoid arthritis for 8 years. Her hands are swollen and painful, and she has ulnar drift at the MCP joints and swan neck deformities of two fingers. She has difficulty opening jars and buttoning clothes. A pharmaceutical representative has offered you a payment if you will publicly promote a hand cream and tell your patients it improves joint function.</p><hr><p>Which principle should guide hand exercise during an active flare in Mrs Rowe?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Complete immobilisation of both hands in rigid splints for three months</text></answer>
+<answer fraction="0" format="html"><text>Strong resisted gripping exercises to rebuild her hand strength quickly</text></answer>
+<answer fraction="100" format="html"><text>Gentle pain-free movement with joint protection and rest for inflamed joints</text></answer>
+<answer fraction="0" format="html"><text>Passive stretching of all the fingers into end-range pain each day</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q051</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 13: Judith Rowe, 56</b></p><p>Mrs Rowe has had rheumatoid arthritis for 8 years. Her hands are swollen and painful, and she has ulnar drift at the MCP joints and swan neck deformities of two fingers. She has difficulty opening jars and buttoning clothes. A pharmaceutical representative has offered you a payment if you will publicly promote a hand cream and tell your patients it improves joint function.</p><hr><p>Which joint protection strategy is most appropriate for Mrs Rowe?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Use the fingertips rather than the palm to open jars and bottles</text></answer>
+<answer fraction="0" format="html"><text>Perform all tasks with a strong pinch grip to maintain finger strength</text></answer>
+<answer fraction="0" format="html"><text>Keep the fingers in a flexed position for most of the working day</text></answer>
+<answer fraction="100" format="html"><text>Use larger joints and built-up handles, and avoid sustained tight gripping</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q052</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 13: Judith Rowe, 56</b></p><p>Mrs Rowe has had rheumatoid arthritis for 8 years. Her hands are swollen and painful, and she has ulnar drift at the MCP joints and swan neck deformities of two fingers. She has difficulty opening jars and buttoning clothes. A pharmaceutical representative has offered you a payment if you will publicly promote a hand cream and tell your patients it improves joint function.</p><hr><p>How should you respond to the offer of payment to promote the hand cream?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Accept it, but avoid mentioning the product to Mrs Rowe or other patients</text></answer>
+<answer fraction="100" format="html"><text>Decline, as you must not endorse products for payment or make unsupported claims</text></answer>
+<answer fraction="0" format="html"><text>Accept and promote it, as long as you disclose the payment to your patients</text></answer>
+<answer fraction="0" format="html"><text>Accept the payment and promote it only to your patients who have arthritis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q053</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 14: Nancy Hart, 69</b></p><p>Mrs Hart has metastatic lung cancer and is under the care of the palliative care team. She is breathless on minimal exertion, has marked fatigue and has been spending most of the day in bed. She says her main goals are to sit in her garden and to be at home with her family at the end of her life. Her daughter has told you she is worried that any activity will &#x27;use up&#x27; her mother&#x27;s energy.</p><hr><p>Which is the primary aim of physiotherapy for Mrs Hart?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Prepare her for a full return to work within the next six months</text></answer>
+<answer fraction="0" format="html"><text>Cure the lung cancer through a long and intensive exercise program</text></answer>
+<answer fraction="0" format="html"><text>Restore her normal lung function and her previous exercise capacity</text></answer>
+<answer fraction="100" format="html"><text>Maximise comfort, function and quality of life in line with her goals</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q054</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 14: Nancy Hart, 69</b></p><p>Mrs Hart has metastatic lung cancer and is under the care of the palliative care team. She is breathless on minimal exertion, has marked fatigue and has been spending most of the day in bed. She says her main goals are to sit in her garden and to be at home with her family at the end of her life. Her daughter has told you she is worried that any activity will &#x27;use up&#x27; her mother&#x27;s energy.</p><hr><p>Which technique is most useful to help relieve Mrs Hart&#x27;s breathlessness at rest?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Forward-lean sitting, pacing and a handheld fan directed at her face</text></answer>
+<answer fraction="0" format="html"><text>Prolonged supine lying with her head flat and arms by her sides</text></answer>
+<answer fraction="0" format="html"><text>High-intensity inspiratory muscle training for thirty minutes daily</text></answer>
+<answer fraction="0" format="html"><text>Having her breathe rapidly and shallowly through the open mouth</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q055</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 14: Nancy Hart, 69</b></p><p>Mrs Hart has metastatic lung cancer and is under the care of the palliative care team. She is breathless on minimal exertion, has marked fatigue and has been spending most of the day in bed. She says her main goals are to sit in her garden and to be at home with her family at the end of her life. Her daughter has told you she is worried that any activity will &#x27;use up&#x27; her mother&#x27;s energy.</p><hr><p>Which approach should you take to Mrs Hart&#x27;s daughter&#x27;s concern about &#x27;using up&#x27; her energy?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Tell her daughter that exercise will definitely extend her mother&#x27;s life</text></answer>
+<answer fraction="100" format="html"><text>Explain that paced activity can help her function, and plan it with her mother</text></answer>
+<answer fraction="0" format="html"><text>Agree that her mother should do no activity and simply stay in bed all day</text></answer>
+<answer fraction="0" format="html"><text>Avoid discussing it, because the family&#x27;s views are not relevant to therapy</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q056</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 14: Nancy Hart, 69</b></p><p>Mrs Hart has metastatic lung cancer and is under the care of the palliative care team. She is breathless on minimal exertion, has marked fatigue and has been spending most of the day in bed. She says her main goals are to sit in her garden and to be at home with her family at the end of her life. Her daughter has told you she is worried that any activity will &#x27;use up&#x27; her mother&#x27;s energy.</p><hr><p>Mrs Hart says she wants to die at home. What is the most appropriate action?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Keep her wishes private so that her family is not distressed by them</text></answer>
+<answer fraction="0" format="html"><text>Tell her that hospital is safer and that it should be her preference</text></answer>
+<answer fraction="100" format="html"><text>Share her wishes with the team and support her advance care plan</text></answer>
+<answer fraction="0" format="html"><text>Wait until she is unconscious before raising it with the team</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q057</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 15: Colin Pratt, 59</b></p><p>Mr Pratt is 3 weeks after a right transtibial amputation for diabetic foot gangrene. The residual limb is conical, with moderate oedema and a healing incision. He has a knee flexion contracture of 10 degrees developing, and he is beginning pre-prosthetic training. He tells you he feels hopeless about losing his leg and has lost interest in everything.</p><hr><p>Which position should be avoided in Mr Pratt&#x27;s rehabilitation to prevent a knee flexion contracture?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Standing at a bench with the knee held in extension</text></answer>
+<answer fraction="0" format="html"><text>Lying prone for set periods with the hips and knees extended</text></answer>
+<answer fraction="0" format="html"><text>Lying supine with the residual limb flat on the bed</text></answer>
+<answer fraction="100" format="html"><text>Prolonged sitting with a pillow under the residual limb</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q058</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 15: Colin Pratt, 59</b></p><p>Mr Pratt is 3 weeks after a right transtibial amputation for diabetic foot gangrene. The residual limb is conical, with moderate oedema and a healing incision. He has a knee flexion contracture of 10 degrees developing, and he is beginning pre-prosthetic training. He tells you he feels hopeless about losing his leg and has lost interest in everything.</p><hr><p>Which method is most useful to control oedema and shape the residual limb for a prosthesis?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Compression with a shrinker or figure-of-eight elastic bandaging</text></answer>
+<answer fraction="0" format="html"><text>Elevating the residual limb over a pillow for prolonged periods</text></answer>
+<answer fraction="0" format="html"><text>Wearing a loose sock to avoid any pressure on the incision site</text></answer>
+<answer fraction="0" format="html"><text>Deep massage of the residual limb with heavy pressure each day</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q059</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 15: Colin Pratt, 59</b></p><p>Mr Pratt is 3 weeks after a right transtibial amputation for diabetic foot gangrene. The residual limb is conical, with moderate oedema and a healing incision. He has a knee flexion contracture of 10 degrees developing, and he is beginning pre-prosthetic training. He tells you he feels hopeless about losing his leg and has lost interest in everything.</p><hr><p>Which exercise is the most important for preparing Mr Pratt to walk with a transtibial prosthesis?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Upper limb exercises only, until the day that the new prosthesis arrives</text></answer>
+<answer fraction="0" format="html"><text>Ankle plantarflexion exercises performed on the amputated side of his body</text></answer>
+<answer fraction="100" format="html"><text>Strengthening of the quadriceps, hip extensors and core, with balance training</text></answer>
+<answer fraction="0" format="html"><text>Resisted hip flexion exercises performed in sitting only, with no balance work</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q060</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 15: Colin Pratt, 59</b></p><p>Mr Pratt is 3 weeks after a right transtibial amputation for diabetic foot gangrene. The residual limb is conical, with moderate oedema and a healing incision. He has a knee flexion contracture of 10 degrees developing, and he is beginning pre-prosthetic training. He tells you he feels hopeless about losing his leg and has lost interest in everything.</p><hr><p>Mr Pratt tells you he feels hopeless and has lost interest in everything. What is the most appropriate action?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Tell him that everyone feels this way after surgery and that it will pass</text></answer>
+<answer fraction="100" format="html"><text>Acknowledge his feelings, ask about his mood and safety, and tell the team</text></answer>
+<answer fraction="0" format="html"><text>Wait until his mood improves by itself before continuing any further therapy</text></answer>
+<answer fraction="0" format="html"><text>Advise him that his mood is not related to physiotherapy or to your role</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q061</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 16: Rachel Dunn, 35</b></p><p>Rachel works in a call centre and spends hours on the phone with her elbow flexed. For 3 months she has had tingling in her right ring and little fingers, worse at night and when holding the phone. Tinel&#x27;s sign is positive at the medial elbow, and the elbow flexion test reproduces her symptoms within 60 seconds. Grip strength is normal and there is no muscle wasting. She posted a review of your clinic online and gave details of her condition; she now asks if you will reply.</p><hr><p>Which nerve is most likely involved in Rachel&#x27;s symptoms?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Anterior interosseous nerve at the forearm</text></answer>
+<answer fraction="0" format="html"><text>Radial nerve at the supinator</text></answer>
+<answer fraction="100" format="html"><text>Ulnar nerve at the cubital tunnel</text></answer>
+<answer fraction="0" format="html"><text>Median nerve at the carpal tunnel</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q062</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 16: Rachel Dunn, 35</b></p><p>Rachel works in a call centre and spends hours on the phone with her elbow flexed. For 3 months she has had tingling in her right ring and little fingers, worse at night and when holding the phone. Tinel&#x27;s sign is positive at the medial elbow, and the elbow flexion test reproduces her symptoms within 60 seconds. Grip strength is normal and there is no muscle wasting. She posted a review of your clinic online and gave details of her condition; she now asks if you will reply.</p><hr><p>Which initial management is most appropriate for Rachel?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Heavy gripping exercises to strengthen the forearm and hand muscles daily</text></answer>
+<answer fraction="100" format="html"><text>Avoid prolonged elbow flexion, use a night extension splint and nerve glides</text></answer>
+<answer fraction="0" format="html"><text>Stretch the elbow into maximum flexion for ten minutes at a time every hour</text></answer>
+<answer fraction="0" format="html"><text>Complete rest of the whole arm in a sling, with the elbow flexed, for six weeks</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q063</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 16: Rachel Dunn, 35</b></p><p>Rachel works in a call centre and spends hours on the phone with her elbow flexed. For 3 months she has had tingling in her right ring and little fingers, worse at night and when holding the phone. Tinel&#x27;s sign is positive at the medial elbow, and the elbow flexion test reproduces her symptoms within 60 seconds. Grip strength is normal and there is no muscle wasting. She posted a review of your clinic online and gave details of her condition; she now asks if you will reply.</p><hr><p>Which finding would indicate more severe ulnar nerve compromise in Rachel?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Wasting of the first dorsal interosseous with a positive Froment&#x27;s sign</text></answer>
+<answer fraction="0" format="html"><text>Normal sensation in the little finger, with a normal grip strength</text></answer>
+<answer fraction="0" format="html"><text>Tenderness of the medial epicondyle with resisted wrist flexion</text></answer>
+<answer fraction="0" format="html"><text>Mild tingling that eases as soon as she moves and straightens the elbow</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q064</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 16: Rachel Dunn, 35</b></p><p>Rachel works in a call centre and spends hours on the phone with her elbow flexed. For 3 months she has had tingling in her right ring and little fingers, worse at night and when holding the phone. Tinel&#x27;s sign is positive at the medial elbow, and the elbow flexion test reproduces her symptoms within 60 seconds. Grip strength is normal and there is no muscle wasting. She posted a review of your clinic online and gave details of her condition; she now asks if you will reply.</p><hr><p>Rachel asks you to reply to her online review. What is the most appropriate approach?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Reply with a detailed explanation of her diagnosis and her treatment plan</text></answer>
+<answer fraction="0" format="html"><text>Ignore her request, because online reviews are not your professional concern</text></answer>
+<answer fraction="0" format="html"><text>Thank her and publicly confirm the details of her visit to the clinic</text></answer>
+<answer fraction="100" format="html"><text>Do not confirm she is a patient or discuss her care; respond only generally</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q065</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 17: Jordan Pike, 27</b></p><p>Jordan came off his motorcycle 8 weeks ago, and has an upper trunk (C5-C6) brachial plexus injury on the right. He cannot abduct the shoulder, externally rotate it or flex the elbow, but hand function is normal. The arm hangs adducted and internally rotated with a palpable gap under the acromion. His surgeon is planning nerve transfers. He is worried about the cost of treatment since he cannot work and asks whether you will reduce your fees.</p><hr><p>Which muscle group is most affected by Jordan&#x27;s upper trunk injury?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Deltoid, supraspinatus, infraspinatus and biceps</text></answer>
+<answer fraction="0" format="html"><text>Serratus anterior and rhomboids only</text></answer>
+<answer fraction="0" format="html"><text>Triceps, wrist extensors and finger extensors</text></answer>
+<answer fraction="0" format="html"><text>Intrinsic hand muscles and wrist flexors</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q066</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 17: Jordan Pike, 27</b></p><p>Jordan came off his motorcycle 8 weeks ago, and has an upper trunk (C5-C6) brachial plexus injury on the right. He cannot abduct the shoulder, externally rotate it or flex the elbow, but hand function is normal. The arm hangs adducted and internally rotated with a palpable gap under the acromion. His surgeon is planning nerve transfers. He is worried about the cost of treatment since he cannot work and asks whether you will reduce your fees.</p><hr><p>Which strategy is most important while awaiting nerve recovery?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Perform heavy resistance exercise on the denervated shoulder muscles</text></answer>
+<answer fraction="0" format="html"><text>Avoid all movement of the arm until sensation has fully returned</text></answer>
+<answer fraction="100" format="html"><text>Maintain passive range and support the shoulder to prevent subluxation</text></answer>
+<answer fraction="0" format="html"><text>Immobilise the whole arm in a rigid brace for at least six months</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q067</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 17: Jordan Pike, 27</b></p><p>Jordan came off his motorcycle 8 weeks ago, and has an upper trunk (C5-C6) brachial plexus injury on the right. He cannot abduct the shoulder, externally rotate it or flex the elbow, but hand function is normal. The arm hangs adducted and internally rotated with a palpable gap under the acromion. His surgeon is planning nerve transfers. He is worried about the cost of treatment since he cannot work and asks whether you will reduce your fees.</p><hr><p>Which statement about the timing of surgical repair for Jordan&#x27;s injury is correct?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Surgery is never appropriate for any type of brachial plexus injury</text></answer>
+<answer fraction="100" format="html"><text>Earlier surgery, within about six months, gives the best chance</text></answer>
+<answer fraction="0" format="html"><text>The timing of the surgery has no effect on the final outcome</text></answer>
+<answer fraction="0" format="html"><text>Surgery is best delayed for at least three years after the injury</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q068</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 17: Jordan Pike, 27</b></p><p>Jordan came off his motorcycle 8 weeks ago, and has an upper trunk (C5-C6) brachial plexus injury on the right. He cannot abduct the shoulder, externally rotate it or flex the elbow, but hand function is normal. The arm hangs adducted and internally rotated with a palpable gap under the acromion. His surgeon is planning nerve transfers. He is worried about the cost of treatment since he cannot work and asks whether you will reduce your fees.</p><hr><p>Jordan asks if you will reduce your fees because he cannot work. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Treat him for free and bill his insurer for the full amount</text></answer>
+<answer fraction="0" format="html"><text>Reduce the number of sessions he receives without telling him</text></answer>
+<answer fraction="0" format="html"><text>Refuse to discuss fees and tell him to find a cheaper clinic</text></answer>
+<answer fraction="100" format="html"><text>Discuss it openly, agree a fee plan and keep the quality of care</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q069</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 18: Anita Kapoor, 44</b></p><p>Mrs Kapoor is a primary school teacher who had COVID-19 four months ago. She remains fatigued and breathless on stairs, and her symptoms flare for one to two days after exertion. Her chest X-ray and spirometry are normal. During a one-minute sit-to-stand test her SpO2 falls from 97% to 93%, and her heart rate rises from 78 to 112 bpm. She asks whether she should push herself with graded exercise.</p><hr><p>Which pattern best describes Mrs Kapoor&#x27;s reported flare of symptoms after exertion?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Exercise-induced bronchospasm</text></answer>
+<answer fraction="0" format="html"><text>Orthostatic hypotension</text></answer>
+<answer fraction="0" format="html"><text>Delayed-onset muscle soreness</text></answer>
+<answer fraction="100" format="html"><text>Post-exertional symptom exacerbation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q070</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 18: Anita Kapoor, 44</b></p><p>Mrs Kapoor is a primary school teacher who had COVID-19 four months ago. She remains fatigued and breathless on stairs, and her symptoms flare for one to two days after exertion. Her chest X-ray and spirometry are normal. During a one-minute sit-to-stand test her SpO2 falls from 97% to 93%, and her heart rate rises from 78 to 112 bpm. She asks whether she should push herself with graded exercise.</p><hr><p>Which approach to exercise is most appropriate for Mrs Kapoor?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Pacing within her energy limits, with gradual symptom-guided progression</text></answer>
+<answer fraction="0" format="html"><text>Maximal-intensity interval training to restore her pre-illness fitness</text></answer>
+<answer fraction="0" format="html"><text>Complete rest from all activity until every symptom has fully resolved</text></answer>
+<answer fraction="0" format="html"><text>Pushing through fatigue with fixed weekly increases in exercise intensity</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q071</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 18: Anita Kapoor, 44</b></p><p>Mrs Kapoor is a primary school teacher who had COVID-19 four months ago. She remains fatigued and breathless on stairs, and her symptoms flare for one to two days after exertion. Her chest X-ray and spirometry are normal. During a one-minute sit-to-stand test her SpO2 falls from 97% to 93%, and her heart rate rises from 78 to 112 bpm. She asks whether she should push herself with graded exercise.</p><hr><p>Which finding would require urgent medical review before continuing her exercise program?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Mild fatigue lasting a few hours after exercise</text></answer>
+<answer fraction="100" format="html"><text>Exertional desaturation below 90%, chest pain or fainting</text></answer>
+<answer fraction="0" format="html"><text>A heart rate rise of about 30 bpm walking upstairs</text></answer>
+<answer fraction="0" format="html"><text>Mild breathlessness that settles within five minutes</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q072</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 18: Anita Kapoor, 44</b></p><p>Mrs Kapoor is a primary school teacher who had COVID-19 four months ago. She remains fatigued and breathless on stairs, and her symptoms flare for one to two days after exertion. Her chest X-ray and spirometry are normal. During a one-minute sit-to-stand test her SpO2 falls from 97% to 93%, and her heart rate rises from 78 to 112 bpm. She asks whether she should push herself with graded exercise.</p><hr><p>Mrs Kapoor asks whether graded exercise is the right approach for long COVID. What is the best response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Say that exercise is dangerous for anyone with long COVID and must be avoided</text></answer>
+<answer fraction="0" format="html"><text>Say that graded exercise has been proven to cure long COVID in most people</text></answer>
+<answer fraction="100" format="html"><text>Explain the evidence is still developing, and tailor the program to her response</text></answer>
+<answer fraction="0" format="html"><text>Avoid giving her any answer, because the evidence is still too uncertain to discuss</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q073</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 19: Max Taylor, 7</b></p><p>Max has had a painless limp and intermittent right knee pain for 3 months. His hip abduction and internal rotation are reduced, and he has a positive Trendelenburg sign. An X-ray shows fragmentation and flattening of the right femoral head, and the diagnosis is Legg-Calve-Perthes disease. His parents are separated and his father, who has not attended before, calls and asks to consent to a change in treatment.</p><hr><p>What is the underlying pathology of Max&#x27;s condition?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Dysplasia of the acetabulum that has been present since birth</text></answer>
+<answer fraction="100" format="html"><text>Idiopathic avascular necrosis of the femoral capital epiphysis</text></answer>
+<answer fraction="0" format="html"><text>Infection of the hip joint caused by bacteria entering the blood</text></answer>
+<answer fraction="0" format="html"><text>Slipping of the femoral head off the neck at the growth plate</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q074</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 19: Max Taylor, 7</b></p><p>Max has had a painless limp and intermittent right knee pain for 3 months. His hip abduction and internal rotation are reduced, and he has a positive Trendelenburg sign. An X-ray shows fragmentation and flattening of the right femoral head, and the diagnosis is Legg-Calve-Perthes disease. His parents are separated and his father, who has not attended before, calls and asks to consent to a change in treatment.</p><hr><p>Which hip movements are typically restricted early in Perthes disease?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Adduction and external rotation</text></answer>
+<answer fraction="0" format="html"><text>External rotation and extension</text></answer>
+<answer fraction="100" format="html"><text>Abduction and internal rotation</text></answer>
+<answer fraction="0" format="html"><text>Flexion and adduction</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q075</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 19: Max Taylor, 7</b></p><p>Max has had a painless limp and intermittent right knee pain for 3 months. His hip abduction and internal rotation are reduced, and he has a positive Trendelenburg sign. An X-ray shows fragmentation and flattening of the right femoral head, and the diagnosis is Legg-Calve-Perthes disease. His parents are separated and his father, who has not attended before, calls and asks to consent to a change in treatment.</p><hr><p>Which management principle is most appropriate for Max?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Maintain hip range, especially abduction, with low-impact activity like swimming</text></answer>
+<answer fraction="0" format="html"><text>Encourage high-impact running and jumping sports to speed up healing of the hip</text></answer>
+<answer fraction="0" format="html"><text>Complete bed rest for several years until the femoral head has fully healed</text></answer>
+<answer fraction="0" format="html"><text>Aggressive passive stretching of the hip into end-range pain several times daily</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q076</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 19: Max Taylor, 7</b></p><p>Max has had a painless limp and intermittent right knee pain for 3 months. His hip abduction and internal rotation are reduced, and he has a positive Trendelenburg sign. An X-ray shows fragmentation and flattening of the right femoral head, and the diagnosis is Legg-Calve-Perthes disease. His parents are separated and his father, who has not attended before, calls and asks to consent to a change in treatment.</p><hr><p>Max&#x27;s father asks to give consent for a change in treatment. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Refuse to speak to him at all, because his mother usually attends the clinic</text></answer>
+<answer fraction="0" format="html"><text>Accept his consent straight away, because he is Max&#x27;s biological father</text></answer>
+<answer fraction="0" format="html"><text>Ask Max to decide for himself, because the treatment affects him the most</text></answer>
+<answer fraction="100" format="html"><text>Check who holds parental responsibility and any orders, and record consent</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q077</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 20: Brian Tate, 48</b></p><p>Mr Tate has Huntington&#x27;s disease, diagnosed 3 years ago. He has involuntary jerky movements of his arms and trunk, a wide-based unsteady gait and has fallen four times this year. He is irritable at times and has difficulty with planning and multi-step instructions. His adult daughter asks you whether she is likely to have the gene and what her risk is.</p><hr><p>Which feature of Mr Tate&#x27;s movement disorder is typical of Huntington&#x27;s disease?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>A rhythmic intention tremor with past-pointing</text></answer>
+<answer fraction="100" format="html"><text>Chorea, with irregular, unpredictable, flowing movements</text></answer>
+<answer fraction="0" format="html"><text>Sustained, painful muscle contractions with twisting postures</text></answer>
+<answer fraction="0" format="html"><text>A resting pill-rolling tremor with bradykinesia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q078</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 20: Brian Tate, 48</b></p><p>Mr Tate has Huntington&#x27;s disease, diagnosed 3 years ago. He has involuntary jerky movements of his arms and trunk, a wide-based unsteady gait and has fallen four times this year. He is irritable at times and has difficulty with planning and multi-step instructions. His adult daughter asks you whether she is likely to have the gene and what her risk is.</p><hr><p>Which approach is most appropriate to reduce Mr Tate&#x27;s falls?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Restricting him to a wheelchair for all of his mobility as soon as possible</text></answer>
+<answer fraction="0" format="html"><text>Complex multi-step exercise sequences with minimal supervision from others</text></answer>
+<answer fraction="0" format="html"><text>Passive stretching of the limbs only, without any balance or strength work</text></answer>
+<answer fraction="100" format="html"><text>Home modifications, balance and strength training, and a consistent routine</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q079</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 20: Brian Tate, 48</b></p><p>Mr Tate has Huntington&#x27;s disease, diagnosed 3 years ago. He has involuntary jerky movements of his arms and trunk, a wide-based unsteady gait and has fallen four times this year. He is irritable at times and has difficulty with planning and multi-step instructions. His adult daughter asks you whether she is likely to have the gene and what her risk is.</p><hr><p>Which communication strategy helps with Mr Tate&#x27;s cognitive difficulties?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Change the routine at every visit to keep him interested and alert</text></answer>
+<answer fraction="0" format="html"><text>Rely on written handouts alone, without giving any verbal explanation</text></answer>
+<answer fraction="100" format="html"><text>Give one simple instruction at a time, using consistent cues and routine</text></answer>
+<answer fraction="0" format="html"><text>Give several complex instructions together at the start of each session</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q080</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 20: Brian Tate, 48</b></p><p>Mr Tate has Huntington&#x27;s disease, diagnosed 3 years ago. He has involuntary jerky movements of his arms and trunk, a wide-based unsteady gait and has fallen four times this year. He is irritable at times and has difficulty with planning and multi-step instructions. His adult daughter asks you whether she is likely to have the gene and what her risk is.</p><hr><p>Mr Tate&#x27;s daughter asks about her own risk of carrying the gene. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Explain that you cannot discuss his information, and suggest genetic counselling</text></answer>
+<answer fraction="0" format="html"><text>Tell her that the disease is not inherited, so she need not worry about it</text></answer>
+<answer fraction="0" format="html"><text>Show her the genetic test results in her father&#x27;s file so she can read them</text></answer>
+<answer fraction="0" format="html"><text>Tell her that she definitely carries the gene because her father is affected</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q081</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 21: Alex Morgan, 24</b></p><p>Alex is a transgender man who wears a chest binder most of the day, including when he plays soccer and sleeps. He presents with right-sided lower rib pain, breathlessness on exertion and a rash under the binder. His referral and the booking form use his birth name, but he asks to be called Alex and to use he/him pronouns. His father, who is not aware of his transition, telephones the clinic and asks about Alex&#x27;s appointments.</p><hr><p>Which advice about binder use is most appropriate for Alex?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Use elastic bandages or duct tape instead, for a firmer and more secure hold</text></answer>
+<answer fraction="100" format="html"><text>Limit wear time, avoid sleeping or exercising in it, and ensure a proper fit</text></answer>
+<answer fraction="0" format="html"><text>Wear it tighter during exercise, to give more support to the chest and ribs</text></answer>
+<answer fraction="0" format="html"><text>Wear it continuously, including overnight, and remove it only for showering</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q082</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 21: Alex Morgan, 24</b></p><p>Alex is a transgender man who wears a chest binder most of the day, including when he plays soccer and sleeps. He presents with right-sided lower rib pain, breathlessness on exertion and a rash under the binder. His referral and the booking form use his birth name, but he asks to be called Alex and to use he/him pronouns. His father, who is not aware of his transition, telephones the clinic and asks about Alex&#x27;s appointments.</p><hr><p>Which respiratory effect is most likely from prolonged tight chest binding?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>No change in breathing at all, since the ribs are not affected by binding</text></answer>
+<answer fraction="0" format="html"><text>Hyperinflation of the lungs with obstruction of the airflow on expiration</text></answer>
+<answer fraction="100" format="html"><text>Reduced chest expansion and lung volumes, with a risk of atelectasis</text></answer>
+<answer fraction="0" format="html"><text>Increased lung volumes with better ventilation of the lung bases</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q083</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 21: Alex Morgan, 24</b></p><p>Alex is a transgender man who wears a chest binder most of the day, including when he plays soccer and sleeps. He presents with right-sided lower rib pain, breathlessness on exertion and a rash under the binder. His referral and the booking form use his birth name, but he asks to be called Alex and to use he/him pronouns. His father, who is not aware of his transition, telephones the clinic and asks about Alex&#x27;s appointments.</p><hr><p>Which approach is most appropriate when communicating with Alex?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Use his chosen name and pronouns, and ask how he wants his records to show them</text></answer>
+<answer fraction="0" format="html"><text>Avoid using any name or pronouns at all, to prevent causing him any offence</text></answer>
+<answer fraction="0" format="html"><text>Use his birth name, because that is the name which appears on the referral form</text></answer>
+<answer fraction="0" format="html"><text>Ask him to provide documentary proof of his gender before using his chosen name</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q084</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 21: Alex Morgan, 24</b></p><p>Alex is a transgender man who wears a chest binder most of the day, including when he plays soccer and sleeps. He presents with right-sided lower rib pain, breathlessness on exertion and a rash under the binder. His referral and the booking form use his birth name, but he asks to be called Alex and to use he/him pronouns. His father, who is not aware of his transition, telephones the clinic and asks about Alex&#x27;s appointments.</p><hr><p>Alex&#x27;s father telephones and asks about Alex&#x27;s appointments. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Tell his father that Alex is transgender, so that he understands the situation</text></answer>
+<answer fraction="0" format="html"><text>Give his father the appointment dates and times, but not the reason for them</text></answer>
+<answer fraction="0" format="html"><text>Confirm the appointments, because the caller is Alex&#x27;s father and his next of kin</text></answer>
+<answer fraction="100" format="html"><text>Explain that you cannot confirm or discuss whether Alex attends without his consent</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q085</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 22: Tracy Wells, 40</b></p><p>Tracy was the driver in a rear-end motor vehicle collision 10 days ago. She has neck pain and stiffness, headaches, and tenderness in the paraspinal muscles. She has no midline bony tenderness, neurological deficit, or arm symptoms. Active rotation is 50 degrees each way. She has started a compensation claim and asks you to describe her injury as &#x27;much worse than it is&#x27; in your report.</p><hr><p>Which grade of the Quebec Task Force classification best describes Tracy&#x27;s whiplash-associated disorder?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Grade 0 (no complaint or signs)</text></answer>
+<answer fraction="100" format="html"><text>Grade II (neck complaint with musculoskeletal signs)</text></answer>
+<answer fraction="0" format="html"><text>Grade III (neurological signs)</text></answer>
+<answer fraction="0" format="html"><text>Grade IV (fracture or dislocation)</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q086</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 22: Tracy Wells, 40</b></p><p>Tracy was the driver in a rear-end motor vehicle collision 10 days ago. She has neck pain and stiffness, headaches, and tenderness in the paraspinal muscles. She has no midline bony tenderness, neurological deficit, or arm symptoms. Active rotation is 50 degrees each way. She has started a compensation claim and asks you to describe her injury as &#x27;much worse than it is&#x27; in your report.</p><hr><p>Which management is most appropriate for Tracy?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Strong rotational manipulation of the upper cervical spine in the first week</text></answer>
+<answer fraction="0" format="html"><text>Wearing a soft cervical collar continuously for the next six weeks</text></answer>
+<answer fraction="0" format="html"><text>Complete rest of the neck until all of her symptoms have stopped</text></answer>
+<answer fraction="100" format="html"><text>Reassurance, advice to stay active and a graded neck exercise program</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q087</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 22: Tracy Wells, 40</b></p><p>Tracy was the driver in a rear-end motor vehicle collision 10 days ago. She has neck pain and stiffness, headaches, and tenderness in the paraspinal muscles. She has no midline bony tenderness, neurological deficit, or arm symptoms. Active rotation is 50 degrees each way. She has started a compensation claim and asks you to describe her injury as &#x27;much worse than it is&#x27; in your report.</p><hr><p>Which finding would require imaging or urgent referral for Tracy?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Midline cervical tenderness with new arm weakness or sensory loss</text></answer>
+<answer fraction="0" format="html"><text>Paraspinal muscle tenderness with mild neck stiffness on rotation</text></answer>
+<answer fraction="0" format="html"><text>Headache that gets worse in the afternoon after computer work</text></answer>
+<answer fraction="0" format="html"><text>Neck pain and stiffness that ease with gentle active movement</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q088</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 22: Tracy Wells, 40</b></p><p>Tracy was the driver in a rear-end motor vehicle collision 10 days ago. She has neck pain and stiffness, headaches, and tenderness in the paraspinal muscles. She has no midline bony tenderness, neurological deficit, or arm symptoms. Active rotation is 50 degrees each way. She has started a compensation claim and asks you to describe her injury as &#x27;much worse than it is&#x27; in your report.</p><hr><p>Tracy asks you to describe her injury as &#x27;much worse than it is&#x27; in your report. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Agree to exaggerate her pain scores but not her measured range of motion</text></answer>
+<answer fraction="0" format="html"><text>Refuse to write any report so that you avoid the whole matter altogether</text></answer>
+<answer fraction="100" format="html"><text>Decline, explaining that reports must be an honest and accurate account</text></answer>
+<answer fraction="0" format="html"><text>Agree to increase the severity of her injuries so that her claim succeeds</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q089</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 23: Neil Cassidy, 54</b></p><p>Mr Cassidy has dilated cardiomyopathy with an ejection fraction of 30%. An implantable cardioverter defibrillator (ICD) was inserted 4 weeks ago in his left upper chest, with the therapy zone programmed to start at 170 bpm. He is starting a supervised exercise program. At a session he asks, quietly, whether it is safe to resume sexual activity.</p><hr><p>What is the recommended upper heart rate limit for Mr Cassidy&#x27;s exercise?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>At least 10 to 20 bpm below the ICD therapy threshold</text></answer>
+<answer fraction="0" format="html"><text>Up to 20 beats per minute above the ICD therapy threshold</text></answer>
+<answer fraction="0" format="html"><text>Right at the ICD therapy threshold of 170 beats per minute</text></answer>
+<answer fraction="0" format="html"><text>No heart rate limit is required for anyone who has an ICD</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q090</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 23: Neil Cassidy, 54</b></p><p>Mr Cassidy has dilated cardiomyopathy with an ejection fraction of 30%. An implantable cardioverter defibrillator (ICD) was inserted 4 weeks ago in his left upper chest, with the therapy zone programmed to start at 170 bpm. He is starting a supervised exercise program. At a session he asks, quietly, whether it is safe to resume sexual activity.</p><hr><p>Which precaution applies to the left arm in the first weeks after the ICD implant?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Avoid any movement of the elbow, wrist and hand as well as the shoulder</text></answer>
+<answer fraction="0" format="html"><text>Perform heavy overhead lifting right away, to prevent a frozen shoulder developing</text></answer>
+<answer fraction="100" format="html"><text>Avoid raising the arm above shoulder height and heavy lifting for several weeks</text></answer>
+<answer fraction="0" format="html"><text>Keep the arm strapped firmly across the chest for the next four to six months</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q091</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 23: Neil Cassidy, 54</b></p><p>Mr Cassidy has dilated cardiomyopathy with an ejection fraction of 30%. An implantable cardioverter defibrillator (ICD) was inserted 4 weeks ago in his left upper chest, with the therapy zone programmed to start at 170 bpm. He is starting a supervised exercise program. At a session he asks, quietly, whether it is safe to resume sexual activity.</p><hr><p>During exercise Mr Cassidy receives a single ICD shock and feels well afterwards. What is the most appropriate action?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Remove the dressing over the ICD pocket to inspect the device yourself</text></answer>
+<answer fraction="0" format="html"><text>Tell him to drive himself home and report the shock at his next review</text></answer>
+<answer fraction="0" format="html"><text>Continue exercising, because a single shock is harmless if he feels well</text></answer>
+<answer fraction="100" format="html"><text>Stop exercise, rest him, notify the cardiologist, and call emergency if unwell</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q092</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 23: Neil Cassidy, 54</b></p><p>Mr Cassidy has dilated cardiomyopathy with an ejection fraction of 30%. An implantable cardioverter defibrillator (ICD) was inserted 4 weeks ago in his left upper chest, with the therapy zone programmed to start at 170 bpm. He is starting a supervised exercise program. At a session he asks, quietly, whether it is safe to resume sexual activity.</p><hr><p>Mr Cassidy asks quietly whether sexual activity is safe. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Make a light joke to relieve his embarrassment and then move on quickly</text></answer>
+<answer fraction="100" format="html"><text>Respond respectfully, give general information within your scope and refer him on</text></answer>
+<answer fraction="0" format="html"><text>Tell him it is always safe, regardless of how he is feeling or his symptoms</text></answer>
+<answer fraction="0" format="html"><text>Tell him that this is not an appropriate topic for physiotherapy at all</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q093</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 24: Dale Ross, 55</b></p><p>Mr Ross fell forward at home, hitting his face and hyperextending his neck, 3 weeks ago. He has an incomplete cervical cord injury with a central cord pattern. His arms and hands are much weaker than his legs, he has patchy sensory loss and he has needed a catheter. He is now able to stand with a frame. He tells you that he is sure he will be &#x27;completely cured&#x27; and back to work in a month.</p><hr><p>Which pattern is typical of central cord syndrome in Mr Ross?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Upper limb weakness greater than lower limb weakness, with variable sensory loss</text></answer>
+<answer fraction="0" format="html"><text>Complete loss of motor and sensory function below the injury</text></answer>
+<answer fraction="0" format="html"><text>Loss of motor function on one side and loss of pain on the other</text></answer>
+<answer fraction="0" format="html"><text>Lower limb weakness greater than upper limb weakness with a sensory level</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q094</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 24: Dale Ross, 55</b></p><p>Mr Ross fell forward at home, hitting his face and hyperextending his neck, 3 weeks ago. He has an incomplete cervical cord injury with a central cord pattern. His arms and hands are much weaker than his legs, he has patchy sensory loss and he has needed a catheter. He is now able to stand with a frame. He tells you that he is sure he will be &#x27;completely cured&#x27; and back to work in a month.</p><hr><p>Which statement best describes the usual recovery pattern in central cord syndrome?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Hand function recovers completely and quickly in all of the patients</text></answer>
+<answer fraction="0" format="html"><text>No further neurological recovery is expected after the first month</text></answer>
+<answer fraction="100" format="html"><text>Leg function usually recovers first, while hand function recovers least</text></answer>
+<answer fraction="0" format="html"><text>Arm function usually recovers first, while leg function recovers last</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q095</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 24: Dale Ross, 55</b></p><p>Mr Ross fell forward at home, hitting his face and hyperextending his neck, 3 weeks ago. He has an incomplete cervical cord injury with a central cord pattern. His arms and hands are much weaker than his legs, he has patchy sensory loss and he has needed a catheter. He is now able to stand with a frame. He tells you that he is sure he will be &#x27;completely cured&#x27; and back to work in a month.</p><hr><p>Which focus is most appropriate for Mr Ross&#x27;s physiotherapy?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Walking practice only, without addressing the function of the arm and hand</text></answer>
+<answer fraction="100" format="html"><text>Task-specific gait and balance training, with upper limb and hand practice</text></answer>
+<answer fraction="0" format="html"><text>Strengthening of the legs only, since the arms will recover naturally</text></answer>
+<answer fraction="0" format="html"><text>Passive movements only, until the neurological deficit has fully resolved</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q096</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 24: Dale Ross, 55</b></p><p>Mr Ross fell forward at home, hitting his face and hyperextending his neck, 3 weeks ago. He has an incomplete cervical cord injury with a central cord pattern. His arms and hands are much weaker than his legs, he has patchy sensory loss and he has needed a catheter. He is now able to stand with a frame. He tells you that he is sure he will be &#x27;completely cured&#x27; and back to work in a month.</p><hr><p>Mr Ross says he is sure he will be completely cured and back at work in a month. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Tell him bluntly that his injury means he will never work again</text></answer>
+<answer fraction="0" format="html"><text>Agree that he will be fully cured, to help maintain his motivation</text></answer>
+<answer fraction="0" format="html"><text>Avoid discussing it and change the subject back to his exercises</text></answer>
+<answer fraction="100" format="html"><text>Acknowledge his hope, give honest information and set goals together</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q097</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 25: Pauline Hughes, 58</b></p><p>Mrs Hughes has had 4 months of right lateral hip pain that wakes her when she lies on that side. There is marked tenderness over the greater trochanter, and 30 seconds of single-leg stance reproduces her pain. Hip range of motion is normal. She is also your neighbour and a close friend, and she has asked you to treat her at home without a booking or notes.</p><hr><p>Which diagnosis is most likely for Mrs Hughes?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Femoral neck stress fracture in a postmenopausal woman</text></answer>
+<answer fraction="0" format="html"><text>Hip osteoarthritis with a capsular pattern of movement</text></answer>
+<answer fraction="100" format="html"><text>Greater trochanteric pain syndrome (gluteal tendinopathy)</text></answer>
+<answer fraction="0" format="html"><text>Lumbar radiculopathy involving the L4 or L5 nerve root</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q098</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 25: Pauline Hughes, 58</b></p><p>Mrs Hughes has had 4 months of right lateral hip pain that wakes her when she lies on that side. There is marked tenderness over the greater trochanter, and 30 seconds of single-leg stance reproduces her pain. Hip range of motion is normal. She is also your neighbour and a close friend, and she has asked you to treat her at home without a booking or notes.</p><hr><p>Which advice is most appropriate to reduce compressive load on the gluteal tendons?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Lie on the affected side for most of the night to strengthen the hip</text></answer>
+<answer fraction="100" format="html"><text>Avoid lying on the affected side, crossing the legs and hip adduction posture</text></answer>
+<answer fraction="0" format="html"><text>Stretch the iliotibial band aggressively into adduction several times daily</text></answer>
+<answer fraction="0" format="html"><text>Sit with the legs crossed at the knees for long periods to rest the hip</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q099</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 25: Pauline Hughes, 58</b></p><p>Mrs Hughes has had 4 months of right lateral hip pain that wakes her when she lies on that side. There is marked tenderness over the greater trochanter, and 30 seconds of single-leg stance reproduces her pain. Hip range of motion is normal. She is also your neighbour and a close friend, and she has asked you to treat her at home without a booking or notes.</p><hr><p>Which treatment has the strongest support for long-term improvement in Mrs Hughes?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Education with a progressive gluteal loading exercise program</text></answer>
+<answer fraction="0" format="html"><text>Stretching of the iliotibial band as the sole treatment</text></answer>
+<answer fraction="0" format="html"><text>Prolonged rest and avoidance of weight-bearing</text></answer>
+<answer fraction="0" format="html"><text>Repeated corticosteroid injections as a long-term solution</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q100</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 25: Pauline Hughes, 58</b></p><p>Mrs Hughes has had 4 months of right lateral hip pain that wakes her when she lies on that side. There is marked tenderness over the greater trochanter, and 30 seconds of single-leg stance reproduces her pain. Hip range of motion is normal. She is also your neighbour and a close friend, and she has asked you to treat her at home without a booking or notes.</p><hr><p>Mrs Hughes, your friend and neighbour, asks you to treat her at home without a booking or notes. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Treat her for free because she is a friend, and record nothing about the visit</text></answer>
+<answer fraction="0" format="html"><text>Refuse to speak to her about her hip, so as to avoid any dual relationship</text></answer>
+<answer fraction="0" format="html"><text>Treat her informally and without notes, because she is a friend and neighbour</text></answer>
+<answer fraction="100" format="html"><text>Consider whether you can stay objective, and keep a full record as for any patient</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q101</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 26: Vince Tully, 60</b></p><p>Mr Tully had a right radical neck dissection for oral cancer 3 months ago, with sacrifice of the spinal accessory nerve. His right shoulder droops, the scapula wings on abduction and he cannot lift his arm above 80 degrees. He has shoulder pain, and the outreach service sees him fortnightly. During the visit he coughs when drinking tea and says that food &#x27;sticks&#x27; in his throat.</p><hr><p>Which muscle is paralysed by the loss of the spinal accessory nerve in Mr Tully?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Serratus anterior</text></answer>
+<answer fraction="100" format="html"><text>Trapezius</text></answer>
+<answer fraction="0" format="html"><text>Rhomboid major</text></answer>
+<answer fraction="0" format="html"><text>Latissimus dorsi</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q102</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 26: Vince Tully, 60</b></p><p>Mr Tully had a right radical neck dissection for oral cancer 3 months ago, with sacrifice of the spinal accessory nerve. His right shoulder droops, the scapula wings on abduction and he cannot lift his arm above 80 degrees. He has shoulder pain, and the outreach service sees him fortnightly. During the visit he coughs when drinking tea and says that food &#x27;sticks&#x27; in his throat.</p><hr><p>Which treatment is most appropriate for Mr Tully&#x27;s shoulder?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Overhead pulley exercises used to force the arm into full elevation each day</text></answer>
+<answer fraction="0" format="html"><text>Heavy resisted shoulder shrugs to strengthen the paralysed trapezius only</text></answer>
+<answer fraction="100" format="html"><text>Scapular stabilisation and strengthening of the remaining shoulder muscles</text></answer>
+<answer fraction="0" format="html"><text>Strict rest of the whole arm in a sling for at least the next six months</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q103</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 26: Vince Tully, 60</b></p><p>Mr Tully had a right radical neck dissection for oral cancer 3 months ago, with sacrifice of the spinal accessory nerve. His right shoulder droops, the scapula wings on abduction and he cannot lift his arm above 80 degrees. He has shoulder pain, and the outreach service sees him fortnightly. During the visit he coughs when drinking tea and says that food &#x27;sticks&#x27; in his throat.</p><hr><p>Which strategy helps the shoulder pain from traction on the glenohumeral joint?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Carry a heavy shopping bag in the affected hand to strengthen the shoulder</text></answer>
+<answer fraction="0" format="html"><text>Pull the arm firmly overhead at the end of each treatment session to stretch it</text></answer>
+<answer fraction="0" format="html"><text>Allow the arm to hang unsupported by his side for most of the waking day</text></answer>
+<answer fraction="100" format="html"><text>Support the arm with a sling or pillow at rest, and avoid carrying heavy loads</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q104</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 26: Vince Tully, 60</b></p><p>Mr Tully had a right radical neck dissection for oral cancer 3 months ago, with sacrifice of the spinal accessory nerve. His right shoulder droops, the scapula wings on abduction and he cannot lift his arm above 80 degrees. He has shoulder pain, and the outreach service sees him fortnightly. During the visit he coughs when drinking tea and says that food &#x27;sticks&#x27; in his throat.</p><hr><p>Mr Tully coughs when he drinks and says that food sticks in his throat. What is the most appropriate action?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Advise urgent GP or speech pathology review for swallowing, and inform the team</text></answer>
+<answer fraction="0" format="html"><text>Ignore it, because swallowing problems are not related to physiotherapy at all</text></answer>
+<answer fraction="0" format="html"><text>Suggest that he thicken his drinks himself and then carry on as normal</text></answer>
+<answer fraction="0" format="html"><text>Tell him that it is a normal effect of the surgery and will settle in time</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q105</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 27: Shane Burke, 31</b></p><p>Mr Burke is on day 1 after intramedullary nailing of a closed right tibial shaft fracture. Overnight his pain increased despite regular analgesia. His calf is swollen and tense, and he has severe pain on passive stretching of his toes. His pulses are present and capillary refill is normal. He left school early and finds written instructions difficult, so you want to make sure he understands his exercise program.</p><hr><p>Which symptom is the earliest and most reliable sign of compartment syndrome in Mr Burke?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Marked pallor and coolness of the whole foot compared with the other side</text></answer>
+<answer fraction="0" format="html"><text>Paralysis of the toes with complete loss of active movement in the foot</text></answer>
+<answer fraction="0" format="html"><text>Absent pulses over the dorsalis pedis and posterior tibial arteries</text></answer>
+<answer fraction="100" format="html"><text>Pain out of proportion to the injury, with pain on passive stretch</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q106</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 27: Shane Burke, 31</b></p><p>Mr Burke is on day 1 after intramedullary nailing of a closed right tibial shaft fracture. Overnight his pain increased despite regular analgesia. His calf is swollen and tense, and he has severe pain on passive stretching of his toes. His pulses are present and capillary refill is normal. He left school early and finds written instructions difficult, so you want to make sure he understands his exercise program.</p><hr><p>What is the most appropriate immediate action for Mr Burke?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Apply a tight elastic compression bandage to the whole calf to reduce swelling</text></answer>
+<answer fraction="100" format="html"><text>Stop, keep the limb at heart level, loosen dressings and call the surgeon</text></answer>
+<answer fraction="0" format="html"><text>Elevate the leg high above the level of the heart and continue the session</text></answer>
+<answer fraction="0" format="html"><text>Mobilise him out of bed to the chair straight away to improve circulation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q107</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 27: Shane Burke, 31</b></p><p>Mr Burke is on day 1 after intramedullary nailing of a closed right tibial shaft fracture. Overnight his pain increased despite regular analgesia. His calf is swollen and tense, and he has severe pain on passive stretching of his toes. His pulses are present and capillary refill is normal. He left school early and finds written instructions difficult, so you want to make sure he understands his exercise program.</p><hr><p>Why is it important that normal pulses and capillary refill do not exclude compartment syndrome?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Pulses are always absent from the very start of an acute compartment syndrome</text></answer>
+<answer fraction="0" format="html"><text>Compartment syndrome affects only the nerves and never the muscles of the leg</text></answer>
+<answer fraction="100" format="html"><text>Pressure can compromise muscle perfusion before large artery flow is affected</text></answer>
+<answer fraction="0" format="html"><text>Capillary refill is never normal during the early phase of the condition itself</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q108</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 27: Shane Burke, 31</b></p><p>Mr Burke is on day 1 after intramedullary nailing of a closed right tibial shaft fracture. Overnight his pain increased despite regular analgesia. His calf is swollen and tense, and he has severe pain on passive stretching of his toes. His pulses are present and capillary refill is normal. He left school early and finds written instructions difficult, so you want to make sure he understands his exercise program.</p><hr><p>Which approach is most appropriate to check that Mr Burke understands his exercises?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Use simple language and pictures, then ask him to explain or show them back</text></answer>
+<answer fraction="0" format="html"><text>Hand him a detailed written sheet of instructions and then leave him to it</text></answer>
+<answer fraction="0" format="html"><text>Assume that he has understood the exercises, if he nods his head in agreement</text></answer>
+<answer fraction="0" format="html"><text>Ask a family member to read all of the written instructions out aloud to him</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q109</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 28: Rita Beck, 62</b></p><p>Mrs Beck has been ventilated for 18 days with severe pneumonia and now has a cuffed tracheostomy. She is awake, follows commands and is triggering the ventilator. She has generalised weakness, cannot lift her arms against gravity and is frustrated because she cannot speak. A nurse suggests that you place a speaking valve on her tracheostomy at the bedside this afternoon.</p><hr><p>Which finding supports a diagnosis of ICU-acquired weakness in Mrs Beck?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Symmetrical limb weakness with a low MRC sum score after critical illness</text></answer>
+<answer fraction="0" format="html"><text>Asymmetrical limb weakness with facial droop and difficulty speaking</text></answer>
+<answer fraction="0" format="html"><text>Isolated weakness of one hand, with wasting of the thenar muscles only</text></answer>
+<answer fraction="0" format="html"><text>Weakness that affects only the muscles of her face, eyes and eyelids</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q110</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 28: Rita Beck, 62</b></p><p>Mrs Beck has been ventilated for 18 days with severe pneumonia and now has a cuffed tracheostomy. She is awake, follows commands and is triggering the ventilator. She has generalised weakness, cannot lift her arms against gravity and is frustrated because she cannot speak. A nurse suggests that you place a speaking valve on her tracheostomy at the bedside this afternoon.</p><hr><p>Which intervention is most appropriate for Mrs Beck&#x27;s weakness at this stage?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Maximal-intensity resistance training to rebuild her muscle bulk quickly</text></answer>
+<answer fraction="0" format="html"><text>Strict bed rest until she has been fully weaned from the ventilator support</text></answer>
+<answer fraction="100" format="html"><text>Early graded rehabilitation, including exercise, sitting out and standing when stable</text></answer>
+<answer fraction="0" format="html"><text>Passive limb movements performed by her relatives only, with no staff input</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q111</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 28: Rita Beck, 62</b></p><p>Mrs Beck has been ventilated for 18 days with severe pneumonia and now has a cuffed tracheostomy. She is awake, follows commands and is triggering the ventilator. She has generalised weakness, cannot lift her arms against gravity and is frustrated because she cannot speak. A nurse suggests that you place a speaking valve on her tracheostomy at the bedside this afternoon.</p><hr><p>Which criterion should be met before considering a trial of cuff deflation or a speaking valve?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>She is still on maximal ventilatory support with very high oxygen needs</text></answer>
+<answer fraction="100" format="html"><text>She is alert and stable, with manageable secretions and tolerates cuff deflation</text></answer>
+<answer fraction="0" format="html"><text>She is still sedated and unable to cough or protect her own airway</text></answer>
+<answer fraction="0" format="html"><text>She has copious thick secretions that she is unable to clear herself at all</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q112</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 28: Rita Beck, 62</b></p><p>Mrs Beck has been ventilated for 18 days with severe pneumonia and now has a cuffed tracheostomy. She is awake, follows commands and is triggering the ventilator. She has generalised weakness, cannot lift her arms against gravity and is frustrated because she cannot speak. A nurse suggests that you place a speaking valve on her tracheostomy at the bedside this afternoon.</p><hr><p>The nurse suggests that you place the speaking valve at the bedside this afternoon. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Refuse, and avoid discussing any communication options with Mrs Beck at all</text></answer>
+<answer fraction="0" format="html"><text>Place it immediately, because Mrs Beck is clearly desperate to be able to speak</text></answer>
+<answer fraction="0" format="html"><text>Place it if you have previously watched another clinician do it successfully</text></answer>
+<answer fraction="100" format="html"><text>Explain it needs a team protocol, and arrange speech pathology and medical review</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q113</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 29: Allan Grey, 63</b></p><p>Mr Grey had a left middle cerebral artery stroke 6 months ago. He now has right arm spasticity with his elbow flexed, wrist flexed and fingers clenched into the palm, and skin maceration in the palm. His Modified Ashworth Scale scores are 3 for the elbow flexors and 3 for the finger flexors. He asks whether you can organise an injection for his arm.</p><hr><p>Which tool measures the severity of Mr Grey&#x27;s spasticity?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Modified Ashworth Scale</text></answer>
+<answer fraction="0" format="html"><text>Berg Balance Scale</text></answer>
+<answer fraction="0" format="html"><text>Barthel Index</text></answer>
+<answer fraction="0" format="html"><text>Glasgow Coma Scale</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q114</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 29: Allan Grey, 63</b></p><p>Mr Grey had a left middle cerebral artery stroke 6 months ago. He now has right arm spasticity with his elbow flexed, wrist flexed and fingers clenched into the palm, and skin maceration in the palm. His Modified Ashworth Scale scores are 3 for the elbow flexors and 3 for the finger flexors. He asks whether you can organise an injection for his arm.</p><hr><p>Which combination of treatments is the most appropriate for Mr Grey&#x27;s focal arm spasticity?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Rest and avoidance of using the arm to prevent increasing the spasticity</text></answer>
+<answer fraction="0" format="html"><text>Heavy resistive exercise of the arm and finger flexors to build strength</text></answer>
+<answer fraction="0" format="html"><text>Passive stretching of the arm on its own, without any other treatment</text></answer>
+<answer fraction="100" format="html"><text>Botulinum toxin from a doctor, with stretching, splinting and task practice</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q115</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 29: Allan Grey, 63</b></p><p>Mr Grey had a left middle cerebral artery stroke 6 months ago. He now has right arm spasticity with his elbow flexed, wrist flexed and fingers clenched into the palm, and skin maceration in the palm. His Modified Ashworth Scale scores are 3 for the elbow flexors and 3 for the finger flexors. He asks whether you can organise an injection for his arm.</p><hr><p>Which strategy helps to manage the skin maceration in Mr Grey&#x27;s palm?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Apply heat packs to the closed palm several times a day to soften the skin</text></answer>
+<answer fraction="0" format="html"><text>Keep the fist tightly closed, so that the palm has no contact with the air</text></answer>
+<answer fraction="100" format="html"><text>Regular washing and drying of the palm, with a palm protector and stretching</text></answer>
+<answer fraction="0" format="html"><text>Cover the palm with a sealed plastic bag overnight to keep the skin moist</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q116</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 29: Allan Grey, 63</b></p><p>Mr Grey had a left middle cerebral artery stroke 6 months ago. He now has right arm spasticity with his elbow flexed, wrist flexed and fingers clenched into the palm, and skin maceration in the palm. His Modified Ashworth Scale scores are 3 for the elbow flexors and 3 for the finger flexors. He asks whether you can organise an injection for his arm.</p><hr><p>Mr Grey asks you to organise a botulinum toxin injection. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Advise him to buy the injection online, to avoid any delay in treatment</text></answer>
+<answer fraction="100" format="html"><text>Explain a doctor gives the injection, and refer him to his GP or specialist</text></answer>
+<answer fraction="0" format="html"><text>Tell him that you are able to give the injection yourself in the clinic</text></answer>
+<answer fraction="0" format="html"><text>Tell him that injections are not available for treating arm spasticity at all</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q117</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 30: Carla Hill, 33</b></p><p>Ms Hill attends for neck pain. During the assessment she becomes distressed and says that her previous physiotherapist made sexual comments and touched her breast during treatment last year. She says that she has told no one and that she is afraid she will not be believed. She asks if you can keep this confidential.</p><hr><p>Which is the most appropriate initial response to Ms Hill&#x27;s disclosure?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Change the subject gently, in order to avoid causing her any further distress</text></answer>
+<answer fraction="100" format="html"><text>Listen without judgement, acknowledge her courage, and avoid leading questions</text></answer>
+<answer fraction="0" format="html"><text>Tell her that the previous physiotherapist probably meant no harm by his actions</text></answer>
+<answer fraction="0" format="html"><text>Question her closely and in detail, to establish exactly what happened first</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q118</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 30: Carla Hill, 33</b></p><p>Ms Hill attends for neck pain. During the assessment she becomes distressed and says that her previous physiotherapist made sexual comments and touched her breast during treatment last year. She says that she has told no one and that she is afraid she will not be believed. She asks if you can keep this confidential.</p><hr><p>Which statement about sexual contact between a physiotherapist and a patient is correct?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Sexual contact is acceptable once the treatment for the week has finished</text></answer>
+<answer fraction="0" format="html"><text>Sexual contact is acceptable if the practitioner is attracted to the patient</text></answer>
+<answer fraction="100" format="html"><text>Sexual contact or sexualised comments toward a patient is never acceptable</text></answer>
+<answer fraction="0" format="html"><text>Sexual contact is acceptable provided the patient appears to consent to it</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q119</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 30: Carla Hill, 33</b></p><p>Ms Hill attends for neck pain. During the assessment she becomes distressed and says that her previous physiotherapist made sexual comments and touched her breast during treatment last year. She says that she has told no one and that she is afraid she will not be believed. She asks if you can keep this confidential.</p><hr><p>Which body receives complaints about the professional conduct of a registered physiotherapist?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>The Medicare benefits claims compliance office only</text></answer>
+<answer fraction="0" format="html"><text>The Fair Work Commission&#x27;s employment relations unit</text></answer>
+<answer fraction="0" format="html"><text>The Australian Taxation Office tax enquiries team</text></answer>
+<answer fraction="100" format="html"><text>AHPRA, with the Physiotherapy Board of Australia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 HARD Final APC TEST 3 Q120</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>CASE 30: Carla Hill, 33</b></p><p>Ms Hill attends for neck pain. During the assessment she becomes distressed and says that her previous physiotherapist made sexual comments and touched her breast during treatment last year. She says that she has told no one and that she is afraid she will not be believed. She asks if you can keep this confidential.</p><hr><p>Ms Hill asks you to keep her disclosure completely confidential. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Be honest about confidentiality limits, outline her options and respect her choices</text></answer>
+<answer fraction="0" format="html"><text>Report the matter to the regulator immediately, without telling her that you have</text></answer>
+<answer fraction="0" format="html"><text>Promise her absolute confidentiality, regardless of any legal duties that may apply</text></answer>
+<answer fraction="0" format="html"><text>Tell her that she is obliged to make a formal complaint today, before she leaves</text></answer>
+</question>
+</quiz>

@@ -260,12 +260,12 @@ describe("M3 Regional Pricing, Razorpay Webhooks, Entitlements, Invoices & Refun
       .set("Authorization", `Bearer ${studentToken}`);
     expect(entsAfterFail.body.data.entitlements).toHaveLength(0);
 
-    // Student claims free diagnostic directly without documentation prerequisite
+    // Free diagnostic claims are blocked; all mock tests must be paid
     const diagClaim = await request(app)
       .post("/api/v1/entitlements/claim-diagnostic")
       .set("Authorization", `Bearer ${studentToken}`)
       .send({ packageCode: "DIAG-NPTE" });
-    expect(diagClaim.status).toBe(201);
-    expect(diagClaim.body.data.entitlement.entitlementType).toBe("diagnostic");
+    expect(diagClaim.status).toBe(403);
+    expect(diagClaim.body.error.code).toBe("FREE_MOCK_TESTS_DISABLED");
   });
 });

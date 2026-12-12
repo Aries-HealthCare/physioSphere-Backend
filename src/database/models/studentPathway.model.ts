@@ -77,6 +77,11 @@ export interface IStudentPathway extends Document {
   authorityCode: string;
   name: string;
   scopeLimitationNote: string;
+  pathwayRole: "primary" | "additional_paid";
+  isPaidAddon: boolean;
+  sourceOrderId: Types.ObjectId | null;
+  sourceEntitlementId: Types.ObjectId | null;
+  validUntil: Date | null;
   status: "active" | "completed" | "archived";
   stages: IStudentStageRecord[];
   dependencies: IPathwayDependency[];
@@ -151,7 +156,7 @@ const studentStageSchema = new Schema<IStudentStageRecord>(
 
 const studentPathwaySchema = new Schema<IStudentPathway>(
   {
-    studentUserId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
+    studentUserId: { type: Schema.Types.ObjectId, ref: "User", required: true },
     studentId: { type: String, required: true, trim: true, index: true },
     templateId: { type: Schema.Types.ObjectId, ref: "PathwayTemplate", required: true },
     templateKey: { type: String, required: true, trim: true },
@@ -160,6 +165,17 @@ const studentPathwaySchema = new Schema<IStudentPathway>(
     authorityCode: { type: String, required: true, uppercase: true, trim: true },
     name: { type: String, required: true, trim: true },
     scopeLimitationNote: { type: String, default: "" },
+    pathwayRole: {
+      type: String,
+      enum: ["primary", "additional_paid"],
+      required: true,
+      default: "primary",
+      index: true,
+    },
+    isPaidAddon: { type: Boolean, required: true, default: false },
+    sourceOrderId: { type: Schema.Types.ObjectId, ref: "Order", default: null },
+    sourceEntitlementId: { type: Schema.Types.ObjectId, ref: "Entitlement", default: null },
+    validUntil: { type: Date, default: null },
     status: {
       type: String,
       enum: ["active", "completed", "archived"],
@@ -180,6 +196,22 @@ const studentPathwaySchema = new Schema<IStudentPathway>(
 );
 
 studentPathwaySchema.index({ studentUserId: 1, status: 1 });
+studentPathwaySchema.index(
+  { studentUserId: 1 },
+  {
+    name: "uniq_active_primary_pathway_per_student",
+    unique: true,
+    partialFilterExpression: { status: "active", pathwayRole: "primary" },
+  }
+);
+studentPathwaySchema.index(
+  { studentUserId: 1, countryCode: 1, authorityCode: 1 },
+  {
+    name: "uniq_active_country_authority_per_student",
+    unique: true,
+    partialFilterExpression: { status: "active" },
+  }
+);
 
 export const StudentPathwayModel =
   (mongoose.models.StudentPathway as mongoose.Model<IStudentPathway>) ||

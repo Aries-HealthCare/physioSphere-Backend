@@ -1,0 +1,1324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="category"><category><text>$course$/top/BUCKET 2 MODERATE APC_Mock_Test_2</text></category></question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q001</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 1: Greg Barlow, 45 – Pain in the Achilles tendon</b></p><p>Greg is a recreational runner with 4 months of right Achilles pain, worst on the first steps in the morning and at the start of runs. Pain is 4 cm above the calcaneus. He rates it 5/10 after runs. There is a localised thickened area that moves with the tendon when the ankle is dorsiflexed, and a positive painful arc sign. Thompson test is negative and he is otherwise well.</p><hr><p>Which finding best supports a diagnosis of midportion Achilles tendinopathy rather than a rupture?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>A thickened tender area that moves with the tendon and a positive painful arc sign</text></answer>
+<answer fraction="0" format="html"><text>A positive Thompson test with absent plantarflexion on calf squeeze</text></answer>
+<answer fraction="0" format="html"><text>A palpable gap in the tendon after a sudden pop while sprinting</text></answer>
+<answer fraction="0" format="html"><text>Pain at the calcaneal insertion that worsens with passive dorsiflexion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q002</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 1: Greg Barlow, 45 – Pain in the Achilles tendon</b></p><p>Greg is a recreational runner with 4 months of right Achilles pain, worst on the first steps in the morning and at the start of runs. Pain is 4 cm above the calcaneus. He rates it 5/10 after runs. There is a localised thickened area that moves with the tendon when the ankle is dorsiflexed, and a positive painful arc sign. Thompson test is negative and he is otherwise well.</p><hr><p>Which management has the best support for Greg&#x27;s condition?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Complete rest from all running until the tendon is entirely pain-free</text></answer>
+<answer fraction="0" format="html"><text>Calf stretching alone, performed several times each day</text></answer>
+<answer fraction="0" format="html"><text>A corticosteroid injection into the tendon as first-line treatment</text></answer>
+<answer fraction="100" format="html"><text>Progressive calf loading (heavy slow or eccentric) with load management</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q003</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 1: Greg Barlow, 45 – Pain in the Achilles tendon</b></p><p>Greg is a recreational runner with 4 months of right Achilles pain, worst on the first steps in the morning and at the start of runs. Pain is 4 cm above the calcaneus. He rates it 5/10 after runs. There is a localised thickened area that moves with the tendon when the ankle is dorsiflexed, and a positive painful arc sign. Thompson test is negative and he is otherwise well.</p><hr><p>How much pain is acceptable during Greg&#x27;s loading exercises?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Up to about 4/10, if it settles within 24 hours and is not worse next morning</text></answer>
+<answer fraction="0" format="html"><text>No pain at all, stopping the exercise at the first twinge of discomfort</text></answer>
+<answer fraction="0" format="html"><text>Up to 8/10, because stronger pain means a stronger loading stimulus</text></answer>
+<answer fraction="0" format="html"><text>Any level of pain, provided he completes every set and repetition</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q004</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 1: Greg Barlow, 45 – Pain in the Achilles tendon</b></p><p>Greg is a recreational runner with 4 months of right Achilles pain, worst on the first steps in the morning and at the start of runs. Pain is 4 cm above the calcaneus. He rates it 5/10 after runs. There is a localised thickened area that moves with the tendon when the ankle is dorsiflexed, and a positive painful arc sign. Thompson test is negative and he is otherwise well.</p><hr><p>Greg&#x27;s friend suggests platelet-rich plasma (PRP) injections. Which statement best reflects the evidence?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>PRP has been shown to be clearly superior to exercise in several large trials</text></answer>
+<answer fraction="100" format="html"><text>Trials have not shown PRP to beat saline injection for chronic Achilles tendinopathy</text></answer>
+<answer fraction="0" format="html"><text>PRP is the only treatment that can change the structure of the tendon</text></answer>
+<answer fraction="0" format="html"><text>PRP is recommended before any loading rehabilitation is attempted</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q005</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 2: Ryan Cho, 24 – Tibial fracture and crutch training</b></p><p>Ryan had open reduction and internal fixation of a left tibial shaft fracture two days ago. He is to be non-weight-bearing on the left for 6 weeks. He lives in a first-floor flat with six steps and a rail on one side. He is fit and keen to go home. On the ward he is walking with a pair of axillary crutches.</p><hr><p>Which gait pattern is appropriate for Ryan?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Advance both crutches and the left leg together, then step through with the right leg</text></answer>
+<answer fraction="0" format="html"><text>Move the right crutch, then the left foot, then the left crutch, then the right foot</text></answer>
+<answer fraction="0" format="html"><text>Place both crutches ahead, then swing both legs to the crutch line</text></answer>
+<answer fraction="0" format="html"><text>Advance the left leg first, then both crutches, then the right leg</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q006</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 2: Ryan Cho, 24 – Tibial fracture and crutch training</b></p><p>Ryan had open reduction and internal fixation of a left tibial shaft fracture two days ago. He is to be non-weight-bearing on the left for 6 weeks. He lives in a first-floor flat with six steps and a rail on one side. He is fit and keen to go home. On the ward he is walking with a pair of axillary crutches.</p><hr><p>How should Ryan climb the six steps to his flat?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Place both crutches on the step, then the left leg, then the right leg</text></answer>
+<answer fraction="100" format="html"><text>Step up with the right leg first, then bring the crutches and left leg up</text></answer>
+<answer fraction="0" format="html"><text>Step up with the left leg first so the injured leg takes the stairs slowly</text></answer>
+<answer fraction="0" format="html"><text>Hop up each step with both crutches held in one hand</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q007</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 2: Ryan Cho, 24 – Tibial fracture and crutch training</b></p><p>Ryan had open reduction and internal fixation of a left tibial shaft fracture two days ago. He is to be non-weight-bearing on the left for 6 weeks. He lives in a first-floor flat with six steps and a rail on one side. He is fit and keen to go home. On the ward he is walking with a pair of axillary crutches.</p><hr><p>Which crutch set-up is correct for Ryan?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Handgrips at waist level so the elbows are fully extended</text></answer>
+<answer fraction="0" format="html"><text>Crutch tops pressed firmly into the armpits to support his weight</text></answer>
+<answer fraction="100" format="html"><text>Handgrips at the level of the greater trochanter with about 30° of elbow flexion</text></answer>
+<answer fraction="0" format="html"><text>Handgrips at wrist crease height with his arms hanging relaxed</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q008</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 2: Ryan Cho, 24 – Tibial fracture and crutch training</b></p><p>Ryan had open reduction and internal fixation of a left tibial shaft fracture two days ago. He is to be non-weight-bearing on the left for 6 weeks. He lives in a first-floor flat with six steps and a rail on one side. He is fit and keen to go home. On the ward he is walking with a pair of axillary crutches.</p><hr><p>On day 3 Ryan has severe pain that is not relieved by analgesia, the calf is tense and swollen, passive toe movement increases pain, and he has pins and needles in his foot. What do you do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Stop, keep the leg at heart level and alert the surgical team now</text></answer>
+<answer fraction="0" format="html"><text>Elevate the leg well above heart level and apply an ice pack to the calf</text></answer>
+<answer fraction="0" format="html"><text>Encourage ankle pumps and reassess the pain again in about an hour</text></answer>
+<answer fraction="0" format="html"><text>Loosen the bandage a little and continue with the crutch practice</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q009</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 3: Tony Russo, 34 – Quadriceps weakness after meniscectomy</b></p><p>Tony is 3 weeks post arthroscopic partial medial meniscectomy on his right knee. His wounds are healed, and effusion is trace. Right thigh girth is 2 cm less than left, he has a 10° active extension lag, and he can perform only a weak quadriceps set. His referring doctor suggests adding electrical stimulation to his programme.</p><hr><p>Which modality is most appropriate to help increase quadriceps strength?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Transcutaneous electrical nerve stimulation</text></answer>
+<answer fraction="100" format="html"><text>Neuromuscular electrical stimulation</text></answer>
+<answer fraction="0" format="html"><text>Interferential current at a pain-relieving frequency</text></answer>
+<answer fraction="0" format="html"><text>Iontophoresis with an anti-inflammatory drug</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q010</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 3: Tony Russo, 34 – Quadriceps weakness after meniscectomy</b></p><p>Tony is 3 weeks post arthroscopic partial medial meniscectomy on his right knee. His wounds are healed, and effusion is trace. Right thigh girth is 2 cm less than left, he has a 10° active extension lag, and he can perform only a weak quadriceps set. His referring doctor suggests adding electrical stimulation to his programme.</p><hr><p>Which set of parameters best suits NMES for strengthening?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>A sensory-level, continuous 100 Hz output without any visible contraction</text></answer>
+<answer fraction="100" format="html"><text>A strong tolerated contraction at about 50 Hz, with a 1:5 on–off ratio</text></answer>
+<answer fraction="0" format="html"><text>A 4 Hz twitch contraction at a 1:1 duty cycle for 30 minutes</text></answer>
+<answer fraction="0" format="html"><text>A very low intensity just above perception, applied for the whole session</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q011</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 3: Tony Russo, 34 – Quadriceps weakness after meniscectomy</b></p><p>Tony is 3 weeks post arthroscopic partial medial meniscectomy on his right knee. His wounds are healed, and effusion is trace. Right thigh girth is 2 cm less than left, he has a 10° active extension lag, and he can perform only a weak quadriceps set. His referring doctor suggests adding electrical stimulation to his programme.</p><hr><p>Tony mentions he has a demand-type cardiac pacemaker. What is the most appropriate action?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Proceed with NMES because the thigh is a long way from the heart</text></answer>
+<answer fraction="0" format="html"><text>Proceed at sensory-level intensity only and monitor his pulse closely</text></answer>
+<answer fraction="0" format="html"><text>Try NMES on the unaffected leg first to see how he responds</text></answer>
+<answer fraction="100" format="html"><text>Seek medical clearance first and avoid placing electrodes across the trunk</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q012</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 3: Tony Russo, 34 – Quadriceps weakness after meniscectomy</b></p><p>Tony is 3 weeks post arthroscopic partial medial meniscectomy on his right knee. His wounds are healed, and effusion is trace. Right thigh girth is 2 cm less than left, he has a 10° active extension lag, and he can perform only a weak quadriceps set. His referring doctor suggests adding electrical stimulation to his programme.</p><hr><p>What must you explain before the first NMES treatment?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Only the expected benefits, so that he stays motivated with treatment</text></answer>
+<answer fraction="0" format="html"><text>Nothing, because the modality is low risk and a routine procedure</text></answer>
+<answer fraction="0" format="html"><text>The settings only, and nothing about sensations, to avoid anxiety</text></answer>
+<answer fraction="100" format="html"><text>The purpose, the expected sensations, and that he can stop at any time</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q013</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 4: Janet Morrison, 49 – Lateral elbow pain</b></p><p>Janet is an office worker with 3 months of right lateral elbow pain, which is worse with typing and lifting a kettle. She is tender over the lateral epicondyle, and has pain on resisted wrist extension with the elbow extended. Grip strength is reduced on the right. She wants to know what the research says about her treatment options.</p><hr><p>Which findings best support lateral epicondylalgia?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Tenderness at the lateral epicondyle with pain on resisted wrist extension</text></answer>
+<answer fraction="0" format="html"><text>Tenderness at the medial epicondyle with pain on resisted wrist flexion</text></answer>
+<answer fraction="0" format="html"><text>Pain with passive elbow flexion and a hard end feel</text></answer>
+<answer fraction="0" format="html"><text>Tingling in the ring and little fingers with elbow flexion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q014</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 4: Janet Morrison, 49 – Lateral elbow pain</b></p><p>Janet is an office worker with 3 months of right lateral elbow pain, which is worse with typing and lifting a kettle. She is tender over the lateral epicondyle, and has pain on resisted wrist extension with the elbow extended. Grip strength is reduced on the right. She wants to know what the research says about her treatment options.</p><hr><p>Janet asks which type of study gives the strongest evidence that a treatment works. What is the best answer?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>A well-designed prospective cohort study of several hundred patients</text></answer>
+<answer fraction="100" format="html"><text>A systematic review of randomised controlled trials</text></answer>
+<answer fraction="0" format="html"><text>A case series describing outcomes in 30 consecutive patients</text></answer>
+<answer fraction="0" format="html"><text>An expert consensus statement from a recognised professional group</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q015</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 4: Janet Morrison, 49 – Lateral elbow pain</b></p><p>Janet is an office worker with 3 months of right lateral elbow pain, which is worse with typing and lifting a kettle. She is tender over the lateral epicondyle, and has pain on resisted wrist extension with the elbow extended. Grip strength is reduced on the right. She wants to know what the research says about her treatment options.</p><hr><p>A trial reports a mean pain reduction of 1.5 points (95% CI −0.2 to 3.2) for a new treatment compared to control. How should this be interpreted?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>The treatment is proven to work because the mean difference is positive</text></answer>
+<answer fraction="0" format="html"><text>The result is significant because the upper limit of the interval exceeds 3</text></answer>
+<answer fraction="100" format="html"><text>The interval includes zero, so the result is not statistically significant</text></answer>
+<answer fraction="0" format="html"><text>The trial must be biased because the interval is so wide</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q016</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 4: Janet Morrison, 49 – Lateral elbow pain</b></p><p>Janet is an office worker with 3 months of right lateral elbow pain, which is worse with typing and lifting a kettle. She is tender over the lateral epicondyle, and has pain on resisted wrist extension with the elbow extended. Grip strength is reduced on the right. She wants to know what the research says about her treatment options.</p><hr><p>A company representative offers your clinic a payment for every brace you sell to patients. What is the most appropriate response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Decline any incentive that could sway clinical advice and choose on patient need</text></answer>
+<answer fraction="0" format="html"><text>Accept the payment but avoid telling patients about the arrangement</text></answer>
+<answer fraction="0" format="html"><text>Accept the payment and recommend the brace to every patient</text></answer>
+<answer fraction="0" format="html"><text>Accept the payment and donate it to the clinic&#x27;s staff social fund</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q017</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 5: Liam Taufa, 21 – First anterior shoulder dislocation</b></p><p>Liam plays rugby union and dislocated his left shoulder in a tackle one week ago. It was reduced in the emergency department and he has been in a sling since. He has a positive apprehension test and is frustrated that he cannot train. His finals game is in three weeks and his coach has phoned the clinic.</p><hr><p>Which sensory area should you test to screen for axillary nerve involvement?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>The skin over the lateral deltoid</text></answer>
+<answer fraction="0" format="html"><text>The dorsum of the first web space</text></answer>
+<answer fraction="0" format="html"><text>The medial aspect of the forearm</text></answer>
+<answer fraction="0" format="html"><text>The pad of the thumb</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q018</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 5: Liam Taufa, 21 – First anterior shoulder dislocation</b></p><p>Liam plays rugby union and dislocated his left shoulder in a tackle one week ago. It was reduced in the emergency department and he has been in a sling since. He has a positive apprehension test and is frustrated that he cannot train. His finals game is in three weeks and his coach has phoned the clinic.</p><hr><p>Which shoulder position should be avoided in the early phase?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Adduction with internal rotation</text></answer>
+<answer fraction="100" format="html"><text>Abduction combined with external rotation</text></answer>
+<answer fraction="0" format="html"><text>Flexion to 45° with the elbow supported</text></answer>
+<answer fraction="0" format="html"><text>Neutral rotation at the side</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q019</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 5: Liam Taufa, 21 – First anterior shoulder dislocation</b></p><p>Liam plays rugby union and dislocated his left shoulder in a tackle one week ago. It was reduced in the emergency department and he has been in a sling since. He has a positive apprehension test and is frustrated that he cannot train. His finals game is in three weeks and his coach has phoned the clinic.</p><hr><p>At three weeks, which exercise is most appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Isokinetic external rotation at 90° of abduction to build power early</text></answer>
+<answer fraction="0" format="html"><text>Loaded overhead wall slides to regain full elevation range</text></answer>
+<answer fraction="100" format="html"><text>Submaximal isometric cuff and scapular exercises in a protected range</text></answer>
+<answer fraction="0" format="html"><text>Passive stretching into abduction and external rotation to regain range</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q020</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 5: Liam Taufa, 21 – First anterior shoulder dislocation</b></p><p>Liam plays rugby union and dislocated his left shoulder in a tackle one week ago. It was reduced in the emergency department and he has been in a sling since. He has a positive apprehension test and is frustrated that he cannot train. His finals game is in three weeks and his coach has phoned the clinic.</p><hr><p>Liam&#x27;s coach asks you whether he will play on Saturday. What should you do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Tell the coach, because the team has a right to know about injuries</text></answer>
+<answer fraction="0" format="html"><text>Give the coach a prediction about timing to help team selection</text></answer>
+<answer fraction="0" format="html"><text>Clear Liam to play because the team needs him in the finals</text></answer>
+<answer fraction="100" format="html"><text>Seek Liam&#x27;s consent first and base clearance on objective criteria</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q021</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 6: Ella Papadakis, 13 – School scoliosis screening</b></p><p>Ella was referred after screening by her school nurse. She is growing quickly and is premenarchal. On forward bending there is a right thoracic rib hump of 8° on the scoliometer, and the curve does not correct. A radiograph from her GP shows a Cobb angle of 28° with a Risser grade of 1. She is embarrassed about being examined.</p><hr><p>What does persistence of the rib hump on forward bending indicate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>A functional scoliosis caused by a leg length difference</text></answer>
+<answer fraction="100" format="html"><text>A structural scoliosis with vertebral rotation</text></answer>
+<answer fraction="0" format="html"><text>A postural habit that will correct with exercise</text></answer>
+<answer fraction="0" format="html"><text>A normal variation of the thoracic spine</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q022</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 6: Ella Papadakis, 13 – School scoliosis screening</b></p><p>Ella was referred after screening by her school nurse. She is growing quickly and is premenarchal. On forward bending there is a right thoracic rib hump of 8° on the scoliometer, and the curve does not correct. A radiograph from her GP shows a Cobb angle of 28° with a Risser grade of 1. She is embarrassed about being examined.</p><hr><p>What is the most appropriate recommendation for Ella?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Observe only and rescreen her again in about five years&#x27; time</text></answer>
+<answer fraction="0" format="html"><text>Refer for immediate surgical correction of the curve</text></answer>
+<answer fraction="100" format="html"><text>Refer to an orthopaedic specialist, as bracing may be indicated</text></answer>
+<answer fraction="0" format="html"><text>Perform manipulation to reduce the size of the curve</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q023</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 6: Ella Papadakis, 13 – School scoliosis screening</b></p><p>Ella was referred after screening by her school nurse. She is growing quickly and is premenarchal. On forward bending there is a right thoracic rib hump of 8° on the scoliometer, and the curve does not correct. A radiograph from her GP shows a Cobb angle of 28° with a Risser grade of 1. She is embarrassed about being examined.</p><hr><p>Which advice about physical activity is most appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Advise her to stop all sport to avoid progression of the curve</text></answer>
+<answer fraction="0" format="html"><text>Restrict her to swimming only until skeletal maturity</text></answer>
+<answer fraction="100" format="html"><text>Encourage normal sport, with scoliosis-specific exercise as an adjunct</text></answer>
+<answer fraction="0" format="html"><text>Prohibit all weight-bearing exercise while she is in a brace</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q024</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 6: Ella Papadakis, 13 – School scoliosis screening</b></p><p>Ella was referred after screening by her school nurse. She is growing quickly and is premenarchal. On forward bending there is a right thoracic rib hump of 8° on the scoliometer, and the curve does not correct. A radiograph from her GP shows a Cobb angle of 28° with a Risser grade of 1. She is embarrassed about being examined.</p><hr><p>Ella is embarrassed about exposing her back. What is the best approach?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Explain the purpose, offer a gown and chaperone, and let her choose who is present</text></answer>
+<answer fraction="0" format="html"><text>Examine her in the school corridor to save time</text></answer>
+<answer fraction="0" format="html"><text>Ask her parent to leave and complete the examination quickly</text></answer>
+<answer fraction="0" format="html"><text>Skip the visual inspection and rely on the x-ray alone</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q025</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 7: Graham Pearce, 60 – Right hemisphere stroke with pushing</b></p><p>Graham had a right MCA stroke 4 days ago. He has left hemiparesis. In sitting, he pushes strongly with his right arm and leg toward his left side and resists attempts to correct his posture. He is alert but unaware of his tilt, and his visual fields appear intact. His family is keen to help and often bring him drinks.</p><hr><p>Which problem best explains Graham&#x27;s behaviour?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>A disturbed perception of his own upright body position</text></answer>
+<answer fraction="0" format="html"><text>A homonymous hemianopia affecting his left visual field</text></answer>
+<answer fraction="0" format="html"><text>Ideomotor apraxia affecting his motor planning</text></answer>
+<answer fraction="0" format="html"><text>Cerebellar dysmetria affecting his limb coordination</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q026</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 7: Graham Pearce, 60 – Right hemisphere stroke with pushing</b></p><p>Graham had a right MCA stroke 4 days ago. He has left hemiparesis. In sitting, he pushes strongly with his right arm and leg toward his left side and resists attempts to correct his posture. He is alert but unaware of his tilt, and his visual fields appear intact. His family is keen to help and often bring him drinks.</p><hr><p>Which strategy is most appropriate when seating Graham?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Apply firm manual pressure to move his trunk into the midline</text></answer>
+<answer fraction="0" format="html"><text>Restrain his right arm so that he cannot push</text></answer>
+<answer fraction="100" format="html"><text>Use visual feedback of upright and guide active weight shift to midline</text></answer>
+<answer fraction="0" format="html"><text>Seat him in a deep recliner that supports both sides of his trunk</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q027</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 7: Graham Pearce, 60 – Right hemisphere stroke with pushing</b></p><p>Graham had a right MCA stroke 4 days ago. He has left hemiparesis. In sitting, he pushes strongly with his right arm and leg toward his left side and resists attempts to correct his posture. He is alert but unaware of his tilt, and his visual fields appear intact. His family is keen to help and often bring him drinks.</p><hr><p>During a session Graham coughs and has a wet voice after sipping water from his family&#x27;s cup. What should you do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Stop oral intake, sit him upright and tell nursing for a swallow review</text></answer>
+<answer fraction="0" format="html"><text>Encourage him to continue sipping slowly through a straw</text></answer>
+<answer fraction="0" format="html"><text>Tell his family that this is normal after a stroke</text></answer>
+<answer fraction="0" format="html"><text>Continue the session and report the cough at handover</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q028</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 7: Graham Pearce, 60 – Right hemisphere stroke with pushing</b></p><p>Graham had a right MCA stroke 4 days ago. He has left hemiparesis. In sitting, he pushes strongly with his right arm and leg toward his left side and resists attempts to correct his posture. He is alert but unaware of his tilt, and his visual fields appear intact. His family is keen to help and often bring him drinks.</p><hr><p>Graham&#x27;s wife asks if she can walk with him in the corridor. What is the best response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Assess her skills, teach a safe method and agree a written plan</text></answer>
+<answer fraction="0" format="html"><text>Say that only physiotherapists may walk him in the corridor</text></answer>
+<answer fraction="0" format="html"><text>Allow her to walk him without any guidance or instruction</text></answer>
+<answer fraction="0" format="html"><text>Let her walk him only when no staff are watching</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q029</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 8: Aisha Rahman, 30 – C6 complete spinal cord injury</b></p><p>Aisha is 12 weeks after a diving injury that caused a C6 complete (AIS A) spinal cord injury. She has strong wrist extension, a weak biceps, and no triceps function. She uses a manual wheelchair and a sliding board for transfers. She is tearful in sessions and has missed three therapy sessions.</p><hr><p>Which functional outcome is most realistic for a person with a C6 complete injury?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Independent community walking using knee–ankle–foot orthoses</text></answer>
+<answer fraction="100" format="html"><text>Independent manual wheelchair use on level ground, with sliding-board transfers</text></answer>
+<answer fraction="0" format="html"><text>Fully independent self-care including bowel care without equipment</text></answer>
+<answer fraction="0" format="html"><text>Independent power wheelchair control through chin input only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q030</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 8: Aisha Rahman, 30 – C6 complete spinal cord injury</b></p><p>Aisha is 12 weeks after a diving injury that caused a C6 complete (AIS A) spinal cord injury. She has strong wrist extension, a weak biceps, and no triceps function. She uses a manual wheelchair and a sliding board for transfers. She is tearful in sessions and has missed three therapy sessions.</p><hr><p>How should her finger flexors be managed to preserve hand function?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Stretch finger flexors and wrist extensors together to full length</text></answer>
+<answer fraction="0" format="html"><text>Apply resting splints that hold the fingers in full extension with the wrist</text></answer>
+<answer fraction="100" format="html"><text>Avoid stretching them when the wrist is extended, so tenodesis grasp is preserved</text></answer>
+<answer fraction="0" format="html"><text>Strengthen finger flexors through the whole day</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q031</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 8: Aisha Rahman, 30 – C6 complete spinal cord injury</b></p><p>Aisha is 12 weeks after a diving injury that caused a C6 complete (AIS A) spinal cord injury. She has strong wrist extension, a weak biceps, and no triceps function. She uses a manual wheelchair and a sliding board for transfers. She is tearful in sessions and has missed three therapy sessions.</p><hr><p>Which pressure-relief routine is most appropriate for Aisha in her wheelchair?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Once an hour for about 10 seconds at a time</text></answer>
+<answer fraction="0" format="html"><text>Only when she feels discomfort in her buttocks</text></answer>
+<answer fraction="0" format="html"><text>Only at night when she is lying in bed</text></answer>
+<answer fraction="100" format="html"><text>Forward or side lean about every 30 minutes</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q032</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 8: Aisha Rahman, 30 – C6 complete spinal cord injury</b></p><p>Aisha is 12 weeks after a diving injury that caused a C6 complete (AIS A) spinal cord injury. She has strong wrist extension, a weak biceps, and no triceps function. She uses a manual wheelchair and a sliding board for transfers. She is tearful in sessions and has missed three therapy sessions.</p><hr><p>Aisha says she can see no reason to keep going. What should you do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Take it seriously, stay with her, ask about suicidal thoughts and escalate now</text></answer>
+<answer fraction="0" format="html"><text>Reassure her that things will improve and finish the planned session</text></answer>
+<answer fraction="0" format="html"><text>Record it in her notes and raise it at the next weekly meeting</text></answer>
+<answer fraction="0" format="html"><text>Encourage her to talk to her family when they next visit</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q033</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 9: Ron Hughes, 64 – Peripheral neuropathy in diabetes</b></p><p>Ron has had type 2 diabetes for 20 years and lost sensation in both feet. Monofilament testing found loss at 5 of 10 sites. His heels are dry and cracked. Romberg test is positive, and he takes 17 seconds to complete five sit-to-stands. He takes insulin and he reports cold feet at night.</p><hr><p>What does his positive Romberg test indicate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Dysfunction of the cerebellar vermis affecting trunk control</text></answer>
+<answer fraction="100" format="html"><text>Loss of proprioceptive input affecting balance</text></answer>
+<answer fraction="0" format="html"><text>Isolated vestibular failure affecting the eye reflexes</text></answer>
+<answer fraction="0" format="html"><text>Weakness from a motor cortex lesion affecting the legs</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q034</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 9: Ron Hughes, 64 – Peripheral neuropathy in diabetes</b></p><p>Ron has had type 2 diabetes for 20 years and lost sensation in both feet. Monofilament testing found loss at 5 of 10 sites. His heels are dry and cracked. Romberg test is positive, and he takes 17 seconds to complete five sit-to-stands. He takes insulin and he reports cold feet at night.</p><hr><p>Which exercise advice is most appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>High-impact jumping barefoot to stimulate recovery of sensation</text></answer>
+<answer fraction="0" format="html"><text>Complete avoidance of weight-bearing exercise to protect the feet</text></answer>
+<answer fraction="0" format="html"><text>Warm packs on the feet before exercise to increase sensation</text></answer>
+<answer fraction="100" format="html"><text>A supervised balance and strength programme with protective footwear</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q035</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 9: Ron Hughes, 64 – Peripheral neuropathy in diabetes</b></p><p>Ron has had type 2 diabetes for 20 years and lost sensation in both feet. Monofilament testing found loss at 5 of 10 sites. His heels are dry and cracked. Romberg test is positive, and he takes 17 seconds to complete five sit-to-stands. He takes insulin and he reports cold feet at night.</p><hr><p>Ron says his feet are cold at night and wants a heat pack. What should you advise?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Use a heat pack on a high setting for a short time</text></answer>
+<answer fraction="0" format="html"><text>Use a hot water bottle on his feet wrapped in a towel</text></answer>
+<answer fraction="100" format="html"><text>Avoid direct heat and use warm socks, as he cannot feel burns</text></answer>
+<answer fraction="0" format="html"><text>Soak his feet in hot water just before going to bed</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q036</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 9: Ron Hughes, 64 – Peripheral neuropathy in diabetes</b></p><p>Ron has had type 2 diabetes for 20 years and lost sensation in both feet. Monofilament testing found loss at 5 of 10 sites. His heels are dry and cracked. Romberg test is positive, and he takes 17 seconds to complete five sit-to-stands. He takes insulin and he reports cold feet at night.</p><hr><p>During the session Ron becomes sweaty, shaky and confused. He is conscious and can swallow. What should you do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Give him a dose of insulin from his kit to settle the episode</text></answer>
+<answer fraction="0" format="html"><text>Let him rest quietly and reassess his symptoms in an hour</text></answer>
+<answer fraction="100" format="html"><text>Stop, give about 15 g of fast carbohydrate, recheck glucose and notify his doctor</text></answer>
+<answer fraction="0" format="html"><text>Give a sugar-free drink and continue with the exercise at low intensity</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q037</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 10: Lachie Brown, 4 – Asthma exacerbation</b></p><p>Lachie was discharged from the emergency department 3 days ago after an acute asthma exacerbation. His mother attends the clinic with him and has a written asthma action plan, a reliever inhaler and a spacer. He wheezes when he runs around. Today his SpO₂ is 97%, respiratory rate 24 and there is no indrawing.</p><hr><p>Which feature is NOT part of the pathology of asthma?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Hypersecretion of mucus</text></answer>
+<answer fraction="0" format="html"><text>Hyperplasia of goblet cells</text></answer>
+<answer fraction="0" format="html"><text>Oedema and inflammation of the airway wall</text></answer>
+<answer fraction="100" format="html"><text>Destruction of alveolar walls</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q038</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 10: Lachie Brown, 4 – Asthma exacerbation</b></p><p>Lachie was discharged from the emergency department 3 days ago after an acute asthma exacerbation. His mother attends the clinic with him and has a written asthma action plan, a reliever inhaler and a spacer. He wheezes when he runs around. Today his SpO₂ is 97%, respiratory rate 24 and there is no indrawing.</p><hr><p>How should exercise be managed for Lachie?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Avoid all sport and active play to prevent further attacks</text></answer>
+<answer fraction="0" format="html"><text>Take the reliever only after symptoms have appeared</text></answer>
+<answer fraction="0" format="html"><text>Start with a short maximal burst to open up the airways</text></answer>
+<answer fraction="100" format="html"><text>A gradual warm-up and his reliever beforehand, per his action plan</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q039</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 10: Lachie Brown, 4 – Asthma exacerbation</b></p><p>Lachie was discharged from the emergency department 3 days ago after an acute asthma exacerbation. His mother attends the clinic with him and has a written asthma action plan, a reliever inhaler and a spacer. He wheezes when he runs around. Today his SpO₂ is 97%, respiratory rate 24 and there is no indrawing.</p><hr><p>In the next session Lachie has chest indrawing, speaks only single words, RR 40 and SpO₂ 91%. What do you do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Lay him flat and begin chest percussion to loosen secretions</text></answer>
+<answer fraction="100" format="html"><text>Sit him upright, give the reliever by spacer per plan and call for help</text></answer>
+<answer fraction="0" format="html"><text>Let him rest and observe him for the next 30 minutes</text></answer>
+<answer fraction="0" format="html"><text>Continue the session at a lower exercise intensity and recheck</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q040</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 10: Lachie Brown, 4 – Asthma exacerbation</b></p><p>Lachie was discharged from the emergency department 3 days ago after an acute asthma exacerbation. His mother attends the clinic with him and has a written asthma action plan, a reliever inhaler and a spacer. He wheezes when he runs around. Today his SpO₂ is 97%, respiratory rate 24 and there is no indrawing.</p><hr><p>His mother asks whether chest physiotherapy percussion would help. What is the evidence-informed response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Percussion is the main treatment for all children who wheeze</text></answer>
+<answer fraction="100" format="html"><text>Percussion is not routine in asthma; focus on the action plan and inhaler technique</text></answer>
+<answer fraction="0" format="html"><text>Percussion should be done after each meal to prevent attacks</text></answer>
+<answer fraction="0" format="html"><text>Chest physiotherapy replaces the need for a reliever inhaler</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q041</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 11: Ivan Kovac, 66 – Day 4 after coronary artery bypass grafting</b></p><p>Ivan had a three-vessel CABG through a median sternotomy, with a left saphenous vein graft. He is on day 4 and walking in the corridor. He has a new atrial fibrillation diagnosed yesterday and is on a monitor. Pain is 4/10 and he is nervous about coughing.</p><hr><p>Which advice best protects his sternum?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Hug a pillow to the chest when coughing and avoid pushing up through the arms</text></answer>
+<answer fraction="0" format="html"><text>Push up through his arms to stand so that his legs are protected</text></answer>
+<answer fraction="0" format="html"><text>Lift his shopping bags regularly to maintain his strength</text></answer>
+<answer fraction="0" format="html"><text>Avoid coughing altogether to protect the sternal wound</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q042</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 11: Ivan Kovac, 66 – Day 4 after coronary artery bypass grafting</b></p><p>Ivan had a three-vessel CABG through a median sternotomy, with a left saphenous vein graft. He is on day 4 and walking in the corridor. He has a new atrial fibrillation diagnosed yesterday and is on a monitor. Pain is 4/10 and he is nervous about coughing.</p><hr><p>While walking, the monitor shows an irregular rate of 135 bpm and Ivan feels dizzy. What do you do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Walk him back to his room at a faster pace</text></answer>
+<answer fraction="0" format="html"><text>Encourage deep breathing and continue walking</text></answer>
+<answer fraction="0" format="html"><text>Continue and check again after the session</text></answer>
+<answer fraction="100" format="html"><text>Stop, sit him down, monitor and inform nursing staff</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q043</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 11: Ivan Kovac, 66 – Day 4 after coronary artery bypass grafting</b></p><p>Ivan had a three-vessel CABG through a median sternotomy, with a left saphenous vein graft. He is on day 4 and walking in the corridor. He has a new atrial fibrillation diagnosed yesterday and is on a monitor. Pain is 4/10 and he is nervous about coughing.</p><hr><p>Ivan reports a click in his chest on coughing, and the wound is red and oozing with a temperature of 38.2°C. What should you do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Stop arm-loaded activity and inform the surgical team promptly</text></answer>
+<answer fraction="0" format="html"><text>Continue his programme because it is usual after sternotomy</text></answer>
+<answer fraction="0" format="html"><text>Give him a stronger chest support and review tomorrow</text></answer>
+<answer fraction="0" format="html"><text>Advise heat on the sternum to ease the click</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q044</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 11: Ivan Kovac, 66 – Day 4 after coronary artery bypass grafting</b></p><p>Ivan had a three-vessel CABG through a median sternotomy, with a left saphenous vein graft. He is on day 4 and walking in the corridor. He has a new atrial fibrillation diagnosed yesterday and is on a monitor. Pain is 4/10 and he is nervous about coughing.</p><hr><p>Ivan asks when he can drive again. What is the best response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Tell him he can drive as soon as he leaves hospital</text></answer>
+<answer fraction="0" format="html"><text>Tell him he can drive once he can walk 500 m comfortably</text></answer>
+<answer fraction="0" format="html"><text>Tell him that he must not drive for the next 12 months</text></answer>
+<answer fraction="100" format="html"><text>Explain driving is a medical decision and refer him to his surgeon or GP</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q045</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 12: Claire Dunn, 45 – Ventilated patient with pneumonia</b></p><p>Claire is on day 5 of mechanical ventilation for right lower lobe pneumonia. She is on FiO₂ 0.4, PEEP 8 cmH₂O, SpO₂ 96%, HR 98 and MAP 70 mmHg on a low dose of noradrenaline. She is lightly sedated (RASS −1). Her husband is at the bedside. She has methicillin-resistant Staphylococcus aureus (MRSA) in her sputum and is on contact precautions.</p><hr><p>Which finding would be a reason to defer mobilisation today?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>SpO₂ of 94% on an FiO₂ of 0.4 with stable ventilation</text></answer>
+<answer fraction="100" format="html"><text>MAP of 58 mmHg despite rising vasopressor needs</text></answer>
+<answer fraction="0" format="html"><text>PEEP of 8 cmH₂O with a stable respiratory rate</text></answer>
+<answer fraction="0" format="html"><text>A RASS of −1, so she is drowsy but rousable to voice</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q046</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 12: Claire Dunn, 45 – Ventilated patient with pneumonia</b></p><p>Claire is on day 5 of mechanical ventilation for right lower lobe pneumonia. She is on FiO₂ 0.4, PEEP 8 cmH₂O, SpO₂ 96%, HR 98 and MAP 70 mmHg on a low dose of noradrenaline. She is lightly sedated (RASS −1). Her husband is at the bedside. She has methicillin-resistant Staphylococcus aureus (MRSA) in her sputum and is on contact precautions.</p><hr><p>Her blood gas shows pH 7.31, PaCO₂ 52 mmHg and HCO₃ 25 mmol/L. What is the interpretation?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Metabolic acidosis</text></answer>
+<answer fraction="0" format="html"><text>Respiratory alkalosis</text></answer>
+<answer fraction="0" format="html"><text>Compensated metabolic alkalosis</text></answer>
+<answer fraction="100" format="html"><text>Acute respiratory acidosis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q047</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 12: Claire Dunn, 45 – Ventilated patient with pneumonia</b></p><p>Claire is on day 5 of mechanical ventilation for right lower lobe pneumonia. She is on FiO₂ 0.4, PEEP 8 cmH₂O, SpO₂ 96%, HR 98 and MAP 70 mmHg on a low dose of noradrenaline. She is lightly sedated (RASS −1). Her husband is at the bedside. She has methicillin-resistant Staphylococcus aureus (MRSA) in her sputum and is on contact precautions.</p><hr><p>Which position is most likely to improve oxygenation for her right lower lobe consolidation?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Right side-lying, with the affected lung dependent</text></answer>
+<answer fraction="0" format="html"><text>Flat supine with the head of bed at 0°</text></answer>
+<answer fraction="0" format="html"><text>Prone with her head turned to the right</text></answer>
+<answer fraction="100" format="html"><text>Left side-lying, with the healthy lung dependent</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q048</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 12: Claire Dunn, 45 – Ventilated patient with pneumonia</b></p><p>Claire is on day 5 of mechanical ventilation for right lower lobe pneumonia. She is on FiO₂ 0.4, PEEP 8 cmH₂O, SpO₂ 96%, HR 98 and MAP 70 mmHg on a low dose of noradrenaline. She is lightly sedated (RASS −1). Her husband is at the bedside. She has methicillin-resistant Staphylococcus aureus (MRSA) in her sputum and is on contact precautions.</p><hr><p>Which approach is correct for treating Claire on contact precautions?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Wear a surgical mask only, as MRSA is spread by droplets</text></answer>
+<answer fraction="0" format="html"><text>Wear gloves only and reuse equipment without cleaning it</text></answer>
+<answer fraction="100" format="html"><text>Hand hygiene, gown and gloves, and dedicated or cleaned equipment</text></answer>
+<answer fraction="0" format="html"><text>Perform hand hygiene before entering and nothing further</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q049</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 13: Zara Nguyen, 4 months – Head tilt</b></p><p>Zara is a 4-month-old girl whose parents noticed her head tilts to the right and she prefers to look to the left. She was born at term by forceps delivery. There is a small lump in the right neck, and her head is flattened on the left posterior side. She is otherwise well and feeding normally. She sleeps on her back.</p><hr><p>Which description matches a right-sided congenital muscular torticollis?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Head tilted to the right with the face rotated to the right</text></answer>
+<answer fraction="0" format="html"><text>Head tilted to the left with the face rotated to the left</text></answer>
+<answer fraction="100" format="html"><text>Head tilted to the right with the face rotated to the left</text></answer>
+<answer fraction="0" format="html"><text>Head tilted to the left with the face rotated to the right</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q050</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 13: Zara Nguyen, 4 months – Head tilt</b></p><p>Zara is a 4-month-old girl whose parents noticed her head tilts to the right and she prefers to look to the left. She was born at term by forceps delivery. There is a small lump in the right neck, and her head is flattened on the left posterior side. She is otherwise well and feeding normally. She sleeps on her back.</p><hr><p>Which stretch is appropriate for Zara&#x27;s right sternocleidomastoid?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Tilt her head to the right and rotate her face to the left</text></answer>
+<answer fraction="0" format="html"><text>Tilt her head to the left and rotate her face to the left</text></answer>
+<answer fraction="0" format="html"><text>Rotate her face to the right while tilting to the right</text></answer>
+<answer fraction="100" format="html"><text>Tilt her head to the left and rotate her face to the right</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q051</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 13: Zara Nguyen, 4 months – Head tilt</b></p><p>Zara is a 4-month-old girl whose parents noticed her head tilts to the right and she prefers to look to the left. She was born at term by forceps delivery. There is a small lump in the right neck, and her head is flattened on the left posterior side. She is otherwise well and feeding normally. She sleeps on her back.</p><hr><p>Which associated condition should be considered in Zara&#x27;s assessment?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Congenital heart disease</text></answer>
+<answer fraction="100" format="html"><text>Developmental dysplasia of the hip</text></answer>
+<answer fraction="0" format="html"><text>Spastic diplegic cerebral palsy</text></answer>
+<answer fraction="0" format="html"><text>Congenital scoliosis only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q052</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 13: Zara Nguyen, 4 months – Head tilt</b></p><p>Zara is a 4-month-old girl whose parents noticed her head tilts to the right and she prefers to look to the left. She was born at term by forceps delivery. There is a small lump in the right neck, and her head is flattened on the left posterior side. She is otherwise well and feeding normally. She sleeps on her back.</p><hr><p>Zara&#x27;s parents ask about preventing a flat head. What is the best advice?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Let her sleep prone to reduce the flattening</text></answer>
+<answer fraction="0" format="html"><text>Use a sleep positioner wedge to hold her in position</text></answer>
+<answer fraction="100" format="html"><text>Back sleeping, plus supervised tummy time when awake</text></answer>
+<answer fraction="0" format="html"><text>Avoid tummy time because it strains her neck</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q053</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 14: Norman Green, 81 – Sacral pressure injury</b></p><p>Norman has dementia and mobility limits and spends most of the day in a chair or bed. He has a sacral pressure injury, with full-thickness skin loss and visible subcutaneous fat but no exposed bone, tendon or muscle. His Braden score is 12. He is thin and eats poorly. His daughter visits daily and asks how the injury happened.</p><hr><p>Which description matches Norman&#x27;s injury?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Stage 3 pressure injury</text></answer>
+<answer fraction="0" format="html"><text>Stage 1 pressure injury</text></answer>
+<answer fraction="0" format="html"><text>Stage 2 pressure injury</text></answer>
+<answer fraction="0" format="html"><text>Stage 4 pressure injury</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q054</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 14: Norman Green, 81 – Sacral pressure injury</b></p><p>Norman has dementia and mobility limits and spends most of the day in a chair or bed. He has a sacral pressure injury, with full-thickness skin loss and visible subcutaneous fat but no exposed bone, tendon or muscle. His Braden score is 12. He is thin and eats poorly. His daughter visits daily and asks how the injury happened.</p><hr><p>Which positioning approach is most appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>A 90° side-lying position directly on the hip</text></answer>
+<answer fraction="0" format="html"><text>Supine with the head of the bed at 60° for most of the day</text></answer>
+<answer fraction="0" format="html"><text>A ring cushion placed under the sacrum at all times</text></answer>
+<answer fraction="100" format="html"><text>A 30° side-lying position, with no direct pressure on the sacrum</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q055</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 14: Norman Green, 81 – Sacral pressure injury</b></p><p>Norman has dementia and mobility limits and spends most of the day in a chair or bed. He has a sacral pressure injury, with full-thickness skin loss and visible subcutaneous fat but no exposed bone, tendon or muscle. His Braden score is 12. He is thin and eats poorly. His daughter visits daily and asks how the injury happened.</p><hr><p>Which strategy best reduces shear during transfers?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Drag him up the bed while he is lying flat</text></answer>
+<answer fraction="0" format="html"><text>Pull him by the arms into the chair</text></answer>
+<answer fraction="100" format="html"><text>Lift with a slide sheet or hoist instead of dragging</text></answer>
+<answer fraction="0" format="html"><text>Use a rough towel under him for extra grip</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q056</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 14: Norman Green, 81 – Sacral pressure injury</b></p><p>Norman has dementia and mobility limits and spends most of the day in a chair or bed. He has a sacral pressure injury, with full-thickness skin loss and visible subcutaneous fat but no exposed bone, tendon or muscle. His Braden score is 12. He is thin and eats poorly. His daughter visits daily and asks how the injury happened.</p><hr><p>Norman&#x27;s daughter asks how the injury developed. What is the best approach?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Tell her it is a normal part of ageing and not preventable</text></answer>
+<answer fraction="100" format="html"><text>Be honest, explain what is known and follow open disclosure</text></answer>
+<answer fraction="0" format="html"><text>Tell her to take her concerns to the regulator</text></answer>
+<answer fraction="0" format="html"><text>Decline to answer because it is not part of your role</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q057</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 15: Tanya Hill, 31 – Pelvic pain in pregnancy</b></p><p>Tanya is 28 weeks pregnant with her second child and has pain over the sacroiliac area, which is worse when climbing stairs and rolling in bed. She works full time in an office and has trouble standing for long periods. Her posterior pelvic pain provocation test reproduces her pain, and the active straight leg raise is painful and weak on the right. Her midwife is aware of her symptoms.</p><hr><p>Which test result best supports pelvic girdle pain?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Leg pain with symptoms reproduced on the slump test</text></answer>
+<answer fraction="100" format="html"><text>Pain reproduced by the thigh thrust (posterior pelvic pain provocation) test</text></answer>
+<answer fraction="0" format="html"><text>A positive Thomas test showing hip flexor tightness</text></answer>
+<answer fraction="0" format="html"><text>A positive Spurling test with symptoms in the arm</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q058</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 15: Tanya Hill, 31 – Pelvic pain in pregnancy</b></p><p>Tanya is 28 weeks pregnant with her second child and has pain over the sacroiliac area, which is worse when climbing stairs and rolling in bed. She works full time in an office and has trouble standing for long periods. Her posterior pelvic pain provocation test reproduces her pain, and the active straight leg raise is painful and weak on the right. Her midwife is aware of her symptoms.</p><hr><p>Which management is most appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Bed rest at home until after delivery of the baby</text></answer>
+<answer fraction="0" format="html"><text>High-velocity thrust manipulation of the sacroiliac joint</text></answer>
+<answer fraction="0" format="html"><text>Intensive abdominal crunches to stabilise the pelvis</text></answer>
+<answer fraction="100" format="html"><text>Education, load modification, graded exercise and a pelvic belt if needed</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q059</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 15: Tanya Hill, 31 – Pelvic pain in pregnancy</b></p><p>Tanya is 28 weeks pregnant with her second child and has pain over the sacroiliac area, which is worse when climbing stairs and rolling in bed. She works full time in an office and has trouble standing for long periods. Her posterior pelvic pain provocation test reproduces her pain, and the active straight leg raise is painful and weak on the right. Her midwife is aware of her symptoms.</p><hr><p>During a session at 28 weeks Tanya reports fluid leaking and regular painful tightenings. What should you do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Continue the session at a lower exercise intensity</text></answer>
+<answer fraction="100" format="html"><text>Stop, position her on her left side and arrange urgent obstetric review</text></answer>
+<answer fraction="0" format="html"><text>Advise rest at home and rebook for next week</text></answer>
+<answer fraction="0" format="html"><text>Teach pelvic floor exercises to reduce the leakage</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q060</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 15: Tanya Hill, 31 – Pelvic pain in pregnancy</b></p><p>Tanya is 28 weeks pregnant with her second child and has pain over the sacroiliac area, which is worse when climbing stairs and rolling in bed. She works full time in an office and has trouble standing for long periods. Her posterior pelvic pain provocation test reproduces her pain, and the active straight leg raise is painful and weak on the right. Her midwife is aware of her symptoms.</p><hr><p>Tanya&#x27;s employer asks for a letter about her work limits. What is the best approach?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Send her full clinical file directly to her manager</text></answer>
+<answer fraction="0" format="html"><text>Decline any communication because it is not your role</text></answer>
+<answer fraction="100" format="html"><text>With consent, describe her functional limits and suggested adjustments only</text></answer>
+<answer fraction="0" format="html"><text>Tell the employer that she cannot work until after the birth</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q061</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 16: Bruce Ellis, 66 – Right hip osteoarthritis</b></p><p>Bruce is a retired mechanic with right hip osteoarthritis confirmed on x-ray. He has groin pain on walking (5/10), stiffness in the morning, and walks 380 m in six minutes. His BMI is 31. His GP has referred him under a chronic condition management plan. He has used all five Medicare-subsidised visits for this calendar year.</p><hr><p>Which approach is the recommended first-line management for Bruce?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Referral for total hip replacement before other treatment</text></answer>
+<answer fraction="100" format="html"><text>Education, exercise therapy and weight management</text></answer>
+<answer fraction="0" format="html"><text>Rest and avoidance of weight-bearing activity</text></answer>
+<answer fraction="0" format="html"><text>An intra-articular corticosteroid injection as the main treatment</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q062</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 16: Bruce Ellis, 66 – Right hip osteoarthritis</b></p><p>Bruce is a retired mechanic with right hip osteoarthritis confirmed on x-ray. He has groin pain on walking (5/10), stiffness in the morning, and walks 380 m in six minutes. His BMI is 31. His GP has referred him under a chronic condition management plan. He has used all five Medicare-subsidised visits for this calendar year.</p><hr><p>Which exercise guidance is most appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Exercise only on days when he has no pain at all</text></answer>
+<answer fraction="0" format="html"><text>Non-weight-bearing exercise only, to protect the joint surface</text></answer>
+<answer fraction="100" format="html"><text>Strengthening and neuromuscular exercise 2–3 times a week, pain up to about 5/10</text></answer>
+<answer fraction="0" format="html"><text>High-impact running to stimulate cartilage repair and strength</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q063</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 16: Bruce Ellis, 66 – Right hip osteoarthritis</b></p><p>Bruce is a retired mechanic with right hip osteoarthritis confirmed on x-ray. He has groin pain on walking (5/10), stiffness in the morning, and walks 380 m in six minutes. His BMI is 31. His GP has referred him under a chronic condition management plan. He has used all five Medicare-subsidised visits for this calendar year.</p><hr><p>Bruce is prescribed a walking stick. Which hand should hold it?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>The right hand, on the same side as the painful hip</text></answer>
+<answer fraction="100" format="html"><text>The left hand, opposite to the painful hip</text></answer>
+<answer fraction="0" format="html"><text>Either hand, depending on his preference</text></answer>
+<answer fraction="0" format="html"><text>Both hands, in a double-stick pattern</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q064</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 16: Bruce Ellis, 66 – Right hip osteoarthritis</b></p><p>Bruce is a retired mechanic with right hip osteoarthritis confirmed on x-ray. He has groin pain on walking (5/10), stiffness in the morning, and walks 380 m in six minutes. His BMI is 31. His GP has referred him under a chronic condition management plan. He has used all five Medicare-subsidised visits for this calendar year.</p><hr><p>Bruce has used his five subsidised visits and wants more sessions. What is the correct response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Bill the extra visits to Medicare under the same referral</text></answer>
+<answer fraction="100" format="html"><text>Explain further visits are private fees, agree costs and suggest he asks his GP</text></answer>
+<answer fraction="0" format="html"><text>Discharge him at once because the funding has ended</text></answer>
+<answer fraction="0" format="html"><text>Date the visits next year so that Medicare will cover them</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q065</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 17: Walter Brandt, 73 – Leg pain on walking</b></p><p>Walter has had 8 months of bilateral buttock and thigh pain after 200 m of walking. It eases when he sits or leans on a shopping trolley. He can cycle for 30 minutes without symptoms. Foot pulses are normal, and MRI shows moderate lumbar central canal stenosis. He wants to avoid surgery if possible.</p><hr><p>Which feature favours neurogenic claudication over vascular claudication?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Pain that is relieved by standing still in an upright posture</text></answer>
+<answer fraction="0" format="html"><text>Pain brought on by cycling and relieved by standing still</text></answer>
+<answer fraction="0" format="html"><text>Cold, pale feet with absent foot pulses and rest pain</text></answer>
+<answer fraction="100" format="html"><text>Symptoms ease with sitting or flexion, and foot pulses are normal</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q066</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 17: Walter Brandt, 73 – Leg pain on walking</b></p><p>Walter has had 8 months of bilateral buttock and thigh pain after 200 m of walking. It eases when he sits or leans on a shopping trolley. He can cycle for 30 minutes without symptoms. Foot pulses are normal, and MRI shows moderate lumbar central canal stenosis. He wants to avoid surgery if possible.</p><hr><p>Which exercise approach is most suitable?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Extension-based exercises to open up the spinal canal</text></answer>
+<answer fraction="0" format="html"><text>Lumbar extension traction using heavy loads</text></answer>
+<answer fraction="100" format="html"><text>Flexion-based exercise, cycling and walking with forward-leaning support</text></answer>
+<answer fraction="0" format="html"><text>Avoidance of all walking until the pain resolves completely</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q067</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 17: Walter Brandt, 73 – Leg pain on walking</b></p><p>Walter has had 8 months of bilateral buttock and thigh pain after 200 m of walking. It eases when he sits or leans on a shopping trolley. He can cycle for 30 minutes without symptoms. Foot pulses are normal, and MRI shows moderate lumbar central canal stenosis. He wants to avoid surgery if possible.</p><hr><p>Which measure best monitors his walking tolerance?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Straight leg raise angle measured on each side</text></answer>
+<answer fraction="0" format="html"><text>Modified Schober measurement of lumbar flexion</text></answer>
+<answer fraction="0" format="html"><text>Thomas test for hip flexor length on both sides</text></answer>
+<answer fraction="100" format="html"><text>A self-paced walking test of distance or time to symptoms</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q068</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 17: Walter Brandt, 73 – Leg pain on walking</b></p><p>Walter has had 8 months of bilateral buttock and thigh pain after 200 m of walking. It eases when he sits or leans on a shopping trolley. He can cycle for 30 minutes without symptoms. Foot pulses are normal, and MRI shows moderate lumbar central canal stenosis. He wants to avoid surgery if possible.</p><hr><p>Walter asks whether surgery is better than conservative care. What does the evidence suggest?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Surgery gives faster early relief, but long-term outcomes are often similar</text></answer>
+<answer fraction="0" format="html"><text>Surgery is always better and should be done as early as possible</text></answer>
+<answer fraction="0" format="html"><text>Conservative care is useless for stenosis and only delays recovery</text></answer>
+<answer fraction="0" format="html"><text>Surgery is contraindicated in anyone over the age of 70</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q069</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 18: Donna Kerr, 45 – Persistent low back pain</b></p><p>Donna is a nurse with low back pain for 14 months. She avoids lifting and bending, and has reduced her hours. Her Fear-Avoidance Beliefs Questionnaire physical activity score is 22/24. An MRI shows a mild disc bulge at L4–5 without nerve compression, and she is worried it will &#x27;get worse&#x27;. After eight sessions of passive treatment her progress has plateaued.</p><hr><p>How should her questionnaire score be interpreted?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>A normal result that does not need any action</text></answer>
+<answer fraction="100" format="html"><text>High fear-avoidance beliefs, which predict ongoing disability</text></answer>
+<answer fraction="0" format="html"><text>A sign that she is exaggerating her symptoms</text></answer>
+<answer fraction="0" format="html"><text>A sign that she needs further imaging immediately</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q070</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 18: Donna Kerr, 45 – Persistent low back pain</b></p><p>Donna is a nurse with low back pain for 14 months. She avoids lifting and bending, and has reduced her hours. Her Fear-Avoidance Beliefs Questionnaire physical activity score is 22/24. An MRI shows a mild disc bulge at L4–5 without nerve compression, and she is worried it will &#x27;get worse&#x27;. After eight sessions of passive treatment her progress has plateaued.</p><hr><p>Which explanation is most helpful for Donna?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Her spine is fragile, so she should avoid bending and lifting</text></answer>
+<answer fraction="100" format="html"><text>Pain does not always match tissue damage, and nerves can become sensitised</text></answer>
+<answer fraction="0" format="html"><text>The disc bulge proves that her pain will keep worsening</text></answer>
+<answer fraction="0" format="html"><text>Her pain is imagined and will resolve if she ignores it</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q071</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 18: Donna Kerr, 45 – Persistent low back pain</b></p><p>Donna is a nurse with low back pain for 14 months. She avoids lifting and bending, and has reduced her hours. Her Fear-Avoidance Beliefs Questionnaire physical activity score is 22/24. An MRI shows a mild disc bulge at L4–5 without nerve compression, and she is worried it will &#x27;get worse&#x27;. After eight sessions of passive treatment her progress has plateaued.</p><hr><p>Donna is worried about the disc bulge on her MRI. What is the best response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Disc bulges are common in people without pain and do not predict pain</text></answer>
+<answer fraction="0" format="html"><text>Agree that the bulge is the cause and advise lifelong bending restrictions</text></answer>
+<answer fraction="0" format="html"><text>Order further MRI scans to follow its progress each year</text></answer>
+<answer fraction="0" format="html"><text>Tell her the MRI is unreliable and should be disregarded</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q072</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 18: Donna Kerr, 45 – Persistent low back pain</b></p><p>Donna is a nurse with low back pain for 14 months. She avoids lifting and bending, and has reduced her hours. Her Fear-Avoidance Beliefs Questionnaire physical activity score is 22/24. An MRI shows a mild disc bulge at L4–5 without nerve compression, and she is worried it will &#x27;get worse&#x27;. After eight sessions of passive treatment her progress has plateaued.</p><hr><p>Donna&#x27;s progress has plateaued after eight sessions. What is the most appropriate action?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Continue the same passive treatment for as long as she wishes</text></answer>
+<answer fraction="0" format="html"><text>Discharge her without a plan or any further advice</text></answer>
+<answer fraction="100" format="html"><text>Review goals, consider a pain management referral and avoid indefinite passive care</text></answer>
+<answer fraction="0" format="html"><text>Double the number of treatment sessions per week</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q073</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 19: Karen Lim, 58 – Rheumatoid arthritis of the hands</b></p><p>Karen has had rheumatoid arthritis for 6 years. She has 90 minutes of morning stiffness, swollen metacarpophalangeal joints, and a swan neck deformity in two fingers. She takes methotrexate and low-dose prednisolone. She has noticed facial puffiness and easy bruising and asks if she should stop the prednisolone. She is having a flare in her right wrist.</p><hr><p>Which deformity involves hyperextension of the PIP joint and flexion of the DIP joint?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Boutonnière deformity</text></answer>
+<answer fraction="0" format="html"><text>Mallet finger deformity</text></answer>
+<answer fraction="0" format="html"><text>Ulnar drift deformity</text></answer>
+<answer fraction="100" format="html"><text>Swan neck deformity</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q074</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 19: Karen Lim, 58 – Rheumatoid arthritis of the hands</b></p><p>Karen has had rheumatoid arthritis for 6 years. She has 90 minutes of morning stiffness, swollen metacarpophalangeal joints, and a swan neck deformity in two fingers. She takes methotrexate and low-dose prednisolone. She has noticed facial puffiness and easy bruising and asks if she should stop the prednisolone. She is having a flare in her right wrist.</p><hr><p>Which advice best reflects joint protection principles?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Use larger joints, avoid tight gripping and alternate tasks</text></answer>
+<answer fraction="0" format="html"><text>Grip as hard as possible to build up hand strength</text></answer>
+<answer fraction="0" format="html"><text>Rest the hands completely at all times</text></answer>
+<answer fraction="0" format="html"><text>Use only the fingers and not the palms to lift objects</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q075</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 19: Karen Lim, 58 – Rheumatoid arthritis of the hands</b></p><p>Karen has had rheumatoid arthritis for 6 years. She has 90 minutes of morning stiffness, swollen metacarpophalangeal joints, and a swan neck deformity in two fingers. She takes methotrexate and low-dose prednisolone. She has noticed facial puffiness and easy bruising and asks if she should stop the prednisolone. She is having a flare in her right wrist.</p><hr><p>How should her wrist flare be managed?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Rest the joint in a splint and perform gentle active range of movement</text></answer>
+<answer fraction="0" format="html"><text>Perform heavy resisted wrist exercises to build strength</text></answer>
+<answer fraction="0" format="html"><text>Apply deep heat with high-dose ultrasound over the joint</text></answer>
+<answer fraction="0" format="html"><text>Stretch the wrist aggressively to preserve range</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q076</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 19: Karen Lim, 58 – Rheumatoid arthritis of the hands</b></p><p>Karen has had rheumatoid arthritis for 6 years. She has 90 minutes of morning stiffness, swollen metacarpophalangeal joints, and a swan neck deformity in two fingers. She takes methotrexate and low-dose prednisolone. She has noticed facial puffiness and easy bruising and asks if she should stop the prednisolone. She is having a flare in her right wrist.</p><hr><p>Karen asks whether she should stop her prednisolone because of the side effects. What is the best response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Advise her to stop immediately because side effects outweigh benefits</text></answer>
+<answer fraction="100" format="html"><text>Advise her not to stop it herself and to discuss side effects with her rheumatologist</text></answer>
+<answer fraction="0" format="html"><text>Advise her to halve the dose and see how she feels</text></answer>
+<answer fraction="0" format="html"><text>Reassure her these effects are harmless and need no review</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q077</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 20: Kai Anderson, 22 – Acute hamstring strain</b></p><p>Kai is a 100 m sprinter who felt a sudden pain in the back of his right thigh while accelerating five days ago. There is bruising over the posterior thigh, pain on resisted knee flexion at 90°, and tenderness over the biceps femoris. He can walk with a slight limp. A club doctor has offered a platelet-rich plasma injection.</p><hr><p>Which approach is best in the first week?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Complete rest for the first three weeks after the injury</text></answer>
+<answer fraction="0" format="html"><text>Maximal eccentric Nordic loading starting from the first day</text></answer>
+<answer fraction="100" format="html"><text>Early pain-free movement and graded loading, without aggressive stretching</text></answer>
+<answer fraction="0" format="html"><text>Deep tissue massage to the bruised area on the first day</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q078</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 20: Kai Anderson, 22 – Acute hamstring strain</b></p><p>Kai is a 100 m sprinter who felt a sudden pain in the back of his right thigh while accelerating five days ago. There is bruising over the posterior thigh, pain on resisted knee flexion at 90°, and tenderness over the biceps femoris. He can walk with a slight limp. A club doctor has offered a platelet-rich plasma injection.</p><hr><p>Which exercise has the best evidence for reducing future hamstring injury?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>The Nordic hamstring exercise</text></answer>
+<answer fraction="0" format="html"><text>Static hamstring stretching alone</text></answer>
+<answer fraction="0" format="html"><text>Foam rolling the hamstrings</text></answer>
+<answer fraction="0" format="html"><text>Straight leg raises in lying</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q079</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 20: Kai Anderson, 22 – Acute hamstring strain</b></p><p>Kai is a 100 m sprinter who felt a sudden pain in the back of his right thigh while accelerating five days ago. There is bruising over the posterior thigh, pain on resisted knee flexion at 90°, and tenderness over the biceps femoris. He can walk with a slight limp. A club doctor has offered a platelet-rich plasma injection.</p><hr><p>Which criterion best indicates readiness to return to sprinting?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Pain-free walking and the ability to manage stairs</text></answer>
+<answer fraction="0" format="html"><text>Full range of motion on passive hamstring stretch</text></answer>
+<answer fraction="100" format="html"><text>Pain-free full-speed running with strength at 90% of the other side</text></answer>
+<answer fraction="0" format="html"><text>A bruise that has completely disappeared from the thigh</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q080</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 20: Kai Anderson, 22 – Acute hamstring strain</b></p><p>Kai is a 100 m sprinter who felt a sudden pain in the back of his right thigh while accelerating five days ago. There is bruising over the posterior thigh, pain on resisted knee flexion at 90°, and tenderness over the biceps femoris. He can walk with a slight limp. A club doctor has offered a platelet-rich plasma injection.</p><hr><p>Kai asks what the evidence says about platelet-rich plasma for his injury. What is the best response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>PRP has been proven to halve the time to return in all studies</text></answer>
+<answer fraction="0" format="html"><text>PRP is the only way to heal injured muscle fibres</text></answer>
+<answer fraction="0" format="html"><text>PRP is essential before any rehabilitation can start</text></answer>
+<answer fraction="100" format="html"><text>High-quality trials show no meaningful benefit of PRP over placebo</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q081</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 21: Sophie Ward, 16 – Concussion after netball</b></p><p>Sophie hit her head in a netball collision 5 days ago and was assessed by a doctor, who diagnosed concussion. She has a headache (4/10), sensitivity to bright light, and difficulty concentrating at school. She is anxious about missing training before a state competition. Her mother attends with her. Sophie asks you not to tell her coach about her symptoms.</p><hr><p>Which advice is most appropriate now?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Strict dark-room rest until all of her symptoms have gone</text></answer>
+<answer fraction="0" format="html"><text>Return to full training as soon as the headache eases</text></answer>
+<answer fraction="0" format="html"><text>Complete bed rest for the first two weeks after the injury</text></answer>
+<answer fraction="100" format="html"><text>A short period of relative rest (24–48 h), then gradual symptom-limited activity</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q082</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 21: Sophie Ward, 16 – Concussion after netball</b></p><p>Sophie hit her head in a netball collision 5 days ago and was assessed by a doctor, who diagnosed concussion. She has a headache (4/10), sensitivity to bright light, and difficulty concentrating at school. She is anxious about missing training before a state competition. Her mother attends with her. Sophie asks you not to tell her coach about her symptoms.</p><hr><p>Which stage typically follows light aerobic exercise in a graded return-to-sport protocol?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Full-contact practice with the team</text></answer>
+<answer fraction="0" format="html"><text>Return to competition for the state event</text></answer>
+<answer fraction="100" format="html"><text>Sport-specific exercise without a risk of head impact</text></answer>
+<answer fraction="0" format="html"><text>Heavy resistance training with maximal loads</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q083</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 21: Sophie Ward, 16 – Concussion after netball</b></p><p>Sophie hit her head in a netball collision 5 days ago and was assessed by a doctor, who diagnosed concussion. She has a headache (4/10), sensitivity to bright light, and difficulty concentrating at school. She is anxious about missing training before a state competition. Her mother attends with her. Sophie asks you not to tell her coach about her symptoms.</p><hr><p>Sophie begins vomiting repeatedly, her headache worsens and she becomes drowsy. What should you do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Advise rest at home and review her again tomorrow</text></answer>
+<answer fraction="0" format="html"><text>Give simple analgesia and observe her at home overnight</text></answer>
+<answer fraction="0" format="html"><text>Book a GP appointment for the following day</text></answer>
+<answer fraction="100" format="html"><text>Call emergency services or arrange immediate hospital assessment</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q084</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 21: Sophie Ward, 16 – Concussion after netball</b></p><p>Sophie hit her head in a netball collision 5 days ago and was assessed by a doctor, who diagnosed concussion. She has a headache (4/10), sensitivity to bright light, and difficulty concentrating at school. She is anxious about missing training before a state competition. Her mother attends with her. Sophie asks you not to tell her coach about her symptoms.</p><hr><p>Her coach phones for an update. What should you do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Obtain consent from Sophie and her parent before sharing information</text></answer>
+<answer fraction="0" format="html"><text>Give the coach full medical details to ensure a safe return</text></answer>
+<answer fraction="0" format="html"><text>Tell the coach nothing at all, even if she and her mother consent</text></answer>
+<answer fraction="0" format="html"><text>Tell the coach she is likely to be back for the competition</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q085</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 22: Margaret Fong, 79 – Alzheimer&#x27;s disease at home</b></p><p>Margaret has early Alzheimer&#x27;s dementia (MMSE 22/30). She lives with her husband, who is her main carer. She has had one fall in the kitchen at night and is unsteady when turning. Her husband looks exhausted and tells you he is not sleeping. Margaret agrees to exercises but says she &#x27;can&#x27;t remember what they are for&#x27;.</p><hr><p>Which type of exercise programme has the best support for people with dementia?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>A supervised programme of balance, strength and walking</text></answer>
+<answer fraction="0" format="html"><text>Rest and avoidance of exercise to prevent falls</text></answer>
+<answer fraction="0" format="html"><text>Cognitive games delivered without physical activity</text></answer>
+<answer fraction="0" format="html"><text>A high-intensity interval programme without supervision</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q086</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 22: Margaret Fong, 79 – Alzheimer&#x27;s disease at home</b></p><p>Margaret has early Alzheimer&#x27;s dementia (MMSE 22/30). She lives with her husband, who is her main carer. She has had one fall in the kitchen at night and is unsteady when turning. Her husband looks exhausted and tells you he is not sleeping. Margaret agrees to exercises but says she &#x27;can&#x27;t remember what they are for&#x27;.</p><hr><p>Which communication strategy is most appropriate when teaching her exercises?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Give a long list of instructions and ask her to repeat them</text></answer>
+<answer fraction="0" format="html"><text>Provide a detailed written handout to take home</text></answer>
+<answer fraction="100" format="html"><text>Use short single-step instructions, with demonstration and routine</text></answer>
+<answer fraction="0" format="html"><text>Correct her mistakes loudly each time they happen</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q087</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 22: Margaret Fong, 79 – Alzheimer&#x27;s disease at home</b></p><p>Margaret has early Alzheimer&#x27;s dementia (MMSE 22/30). She lives with her husband, who is her main carer. She has had one fall in the kitchen at night and is unsteady when turning. Her husband looks exhausted and tells you he is not sleeping. Margaret agrees to exercises but says she &#x27;can&#x27;t remember what they are for&#x27;.</p><hr><p>What is the most appropriate response to the husband&#x27;s exhaustion?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Tell him he needs to cope because it is his role as a spouse</text></answer>
+<answer fraction="0" format="html"><text>Ignore it, as it is outside the physiotherapist&#x27;s role</text></answer>
+<answer fraction="0" format="html"><text>Tell him he should place Margaret in care immediately</text></answer>
+<answer fraction="100" format="html"><text>Acknowledge his strain, share carer support and respite information</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q088</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 22: Margaret Fong, 79 – Alzheimer&#x27;s disease at home</b></p><p>Margaret has early Alzheimer&#x27;s dementia (MMSE 22/30). She lives with her husband, who is her main carer. She has had one fall in the kitchen at night and is unsteady when turning. Her husband looks exhausted and tells you he is not sleeping. Margaret agrees to exercises but says she &#x27;can&#x27;t remember what they are for&#x27;.</p><hr><p>Margaret says she doesn&#x27;t want to do exercises. How should her capacity be considered?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Assume she lacks capacity because she has dementia</text></answer>
+<answer fraction="0" format="html"><text>Ask her husband to make the decision on her behalf</text></answer>
+<answer fraction="0" format="html"><text>Ignore her wishes and continue the programme as planned</text></answer>
+<answer fraction="100" format="html"><text>Presume capacity, support her to decide and involve her husband if she agrees</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q089</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 23: Peter Langley, 58 – Motor neurone disease</b></p><p>Peter was diagnosed with motor neurone disease 18 months ago. He now has weakness in both arms and legs, uses a stick, and has mild difficulty swallowing. He has started to notice morning headaches and trouble lying flat. His forced vital capacity has fallen from 85% to 55% of predicted. He has told you he does not want invasive ventilation, but his wife wants &#x27;everything done&#x27;.</p><hr><p>Which exercise approach is most suitable?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>High-intensity resistance training to rebuild lost strength</text></answer>
+<answer fraction="100" format="html"><text>Low-to-moderate, non-fatiguing exercise, stopping before fatigue</text></answer>
+<answer fraction="0" format="html"><text>Intensive stretching of every joint each day</text></answer>
+<answer fraction="0" format="html"><text>Complete rest to protect the remaining motor neurones</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q090</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 23: Peter Langley, 58 – Motor neurone disease</b></p><p>Peter was diagnosed with motor neurone disease 18 months ago. He now has weakness in both arms and legs, uses a stick, and has mild difficulty swallowing. He has started to notice morning headaches and trouble lying flat. His forced vital capacity has fallen from 85% to 55% of predicted. He has told you he does not want invasive ventilation, but his wife wants &#x27;everything done&#x27;.</p><hr><p>Which signs suggest respiratory muscle weakness needing review?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Morning headaches, trouble lying flat and a falling vital capacity</text></answer>
+<answer fraction="0" format="html"><text>Muscle fasciculations in the calves at rest</text></answer>
+<answer fraction="0" format="html"><text>Cramps in the hands at night after exercise</text></answer>
+<answer fraction="0" format="html"><text>Increased muscle bulk in the forearms</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q091</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 23: Peter Langley, 58 – Motor neurone disease</b></p><p>Peter was diagnosed with motor neurone disease 18 months ago. He now has weakness in both arms and legs, uses a stick, and has mild difficulty swallowing. He has started to notice morning headaches and trouble lying flat. His forced vital capacity has fallen from 85% to 55% of predicted. He has told you he does not want invasive ventilation, but his wife wants &#x27;everything done&#x27;.</p><hr><p>Which approach to equipment is best given his rate of progression?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Wait until he cannot walk before assessing for equipment</text></answer>
+<answer fraction="100" format="html"><text>Anticipate needs and arrange equipment trials early</text></answer>
+<answer fraction="0" format="html"><text>Provide equipment only after he asks for it</text></answer>
+<answer fraction="0" format="html"><text>Avoid equipment altogether so that he stays independent</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q092</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 23: Peter Langley, 58 – Motor neurone disease</b></p><p>Peter was diagnosed with motor neurone disease 18 months ago. He now has weakness in both arms and legs, uses a stick, and has mild difficulty swallowing. He has started to notice morning headaches and trouble lying flat. His forced vital capacity has fallen from 85% to 55% of predicted. He has told you he does not want invasive ventilation, but his wife wants &#x27;everything done&#x27;.</p><hr><p>How should you respond to the difference between Peter&#x27;s and his wife&#x27;s wishes?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Follow his wife&#x27;s wishes because she is his carer</text></answer>
+<answer fraction="100" format="html"><text>Respect Peter&#x27;s wishes if he has capacity, and encourage advance care planning</text></answer>
+<answer fraction="0" format="html"><text>Avoid the topic, as it is not part of your role</text></answer>
+<answer fraction="0" format="html"><text>Tell Peter that he must change his mind for his family</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q093</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 24: Ben Xu, 8 – Duchenne muscular dystrophy</b></p><p>Ben has Duchenne muscular dystrophy and is still walking. He gets up from the floor by using his hands to climb up his legs, has calf pseudohypertrophy, and has tight heel cords. He tires easily and is falling more often. His school wants advice about physical education, and his parents are worried about doing too much.</p><hr><p>What does his way of rising from the floor demonstrate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Distal weakness of the ankles and feet</text></answer>
+<answer fraction="0" format="html"><text>Cerebellar ataxia affecting his trunk control</text></answer>
+<answer fraction="100" format="html"><text>Proximal hip and pelvic weakness (Gowers&#x27; manoeuvre)</text></answer>
+<answer fraction="0" format="html"><text>Vestibular dysfunction affecting his balance</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q094</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 24: Ben Xu, 8 – Duchenne muscular dystrophy</b></p><p>Ben has Duchenne muscular dystrophy and is still walking. He gets up from the floor by using his hands to climb up his legs, has calf pseudohypertrophy, and has tight heel cords. He tires easily and is falling more often. His school wants advice about physical education, and his parents are worried about doing too much.</p><hr><p>Which exercise guidance is most appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>High-resistance strength training to build muscle bulk</text></answer>
+<answer fraction="0" format="html"><text>Complete rest to protect the muscles from damage</text></answer>
+<answer fraction="0" format="html"><text>Maximal eccentric exercises to maintain his strength</text></answer>
+<answer fraction="100" format="html"><text>Submaximal activity such as swimming or cycling, avoiding exhaustion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q095</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 24: Ben Xu, 8 – Duchenne muscular dystrophy</b></p><p>Ben has Duchenne muscular dystrophy and is still walking. He gets up from the floor by using his hands to climb up his legs, has calf pseudohypertrophy, and has tight heel cords. He tires easily and is falling more often. His school wants advice about physical education, and his parents are worried about doing too much.</p><hr><p>Which strategy best addresses his tight heel cords?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Passive stretching once a week at the clinic only</text></answer>
+<answer fraction="0" format="html"><text>Repeated heel raises for calf strengthening</text></answer>
+<answer fraction="100" format="html"><text>Daily stretching, with night splints or ankle–foot orthoses</text></answer>
+<answer fraction="0" format="html"><text>No intervention until he is no longer walking</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q096</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 24: Ben Xu, 8 – Duchenne muscular dystrophy</b></p><p>Ben has Duchenne muscular dystrophy and is still walking. He gets up from the floor by using his hands to climb up his legs, has calf pseudohypertrophy, and has tight heel cords. He tires easily and is falling more often. His school wants advice about physical education, and his parents are worried about doing too much.</p><hr><p>The school asks how to include Ben in physical education. What is the best advice?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Agree a plan with Ben, his parents and the teachers for modified participation, avoiding forced high-intensity tasks</text></answer>
+<answer fraction="0" format="html"><text>Exclude him from all physical activity</text></answer>
+<answer fraction="0" format="html"><text>Include him in the full class programme without modifications</text></answer>
+<answer fraction="0" format="html"><text>Let him decide alone how much to do each lesson</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q097</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 25: Don Alvarez, 63 – After right upper lobectomy</b></p><p>Don is on day 2 after a video-assisted right upper lobectomy for lung cancer. He has a single intercostal chest drain on water seal. Pain is 5/10 and SpO₂ is 93% on room air. The drain bubbles intermittently when he coughs. A physiotherapy assistant suggests she could take him for his walk this morning.</p><hr><p>How should the drainage system be handled when Don walks?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Clamp the tubing for the whole time that he walks</text></answer>
+<answer fraction="100" format="html"><text>Keep it below chest level, upright and unclamped</text></answer>
+<answer fraction="0" format="html"><text>Carry the bottle at shoulder level for convenience</text></answer>
+<answer fraction="0" format="html"><text>Lay the bottle on its side on the bed</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q098</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 25: Don Alvarez, 63 – After right upper lobectomy</b></p><p>Don is on day 2 after a video-assisted right upper lobectomy for lung cancer. He has a single intercostal chest drain on water seal. Pain is 5/10 and SpO₂ is 93% on room air. The drain bubbles intermittently when he coughs. A physiotherapy assistant suggests she could take him for his walk this morning.</p><hr><p>Which drain finding should you report?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Fluid level swinging with his breathing</text></answer>
+<answer fraction="0" format="html"><text>Intermittent bubbling when he coughs</text></answer>
+<answer fraction="0" format="html"><text>A small amount of straw-coloured drainage</text></answer>
+<answer fraction="100" format="html"><text>Continuous bubbling that persists at rest</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q099</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 25: Don Alvarez, 63 – After right upper lobectomy</b></p><p>Don is on day 2 after a video-assisted right upper lobectomy for lung cancer. He has a single intercostal chest drain on water seal. Pain is 5/10 and SpO₂ is 93% on room air. The drain bubbles intermittently when he coughs. A physiotherapy assistant suggests she could take him for his walk this morning.</p><hr><p>During the walk the tubing disconnects from the drain bottle. What should you do immediately?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Clamp the tube and continue walking back to bed</text></answer>
+<answer fraction="0" format="html"><text>Leave the tube open to air while he finds a nurse</text></answer>
+<answer fraction="100" format="html"><text>Reconnect it or put the end in sterile saline, and call for help</text></answer>
+<answer fraction="0" format="html"><text>Push the tube further into the chest to hold it in</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q100</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 25: Don Alvarez, 63 – After right upper lobectomy</b></p><p>Don is on day 2 after a video-assisted right upper lobectomy for lung cancer. He has a single intercostal chest drain on water seal. Pain is 5/10 and SpO₂ is 93% on room air. The drain bubbles intermittently when he coughs. A physiotherapy assistant suggests she could take him for his walk this morning.</p><hr><p>The assistant offers to mobilise Don. What is the best decision?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Delegate fully, as walking is a routine task</text></answer>
+<answer fraction="0" format="html"><text>Delegate and review the notes at the end of the day</text></answer>
+<answer fraction="0" format="html"><text>Ask the assistant to decide whether he is well enough</text></answer>
+<answer fraction="100" format="html"><text>Treat or directly supervise him yourself, given his drain</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q101</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 26: Rosa Moretti, 70 – Non-cystic fibrosis bronchiectasis</b></p><p>Rosa produces about 30 mL of purulent sputum a day and has had two chest infections this year. She also has reflux (GORD). Her GP has asked for help with airway clearance. She uses nebulised hypertonic saline and an inhaled bronchodilator. SpO₂ is 95% at rest.</p><hr><p>Which approach is appropriate for Rosa&#x27;s airway clearance?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>The active cycle of breathing technique or oscillating positive expiratory pressure, once or twice daily</text></answer>
+<answer fraction="0" format="html"><text>Coughing alone, with no particular technique</text></answer>
+<answer fraction="0" format="html"><text>Self-percussion on her chest for 30 minutes</text></answer>
+<answer fraction="0" format="html"><text>Exercise alone, with no specific clearance technique</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q102</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 26: Rosa Moretti, 70 – Non-cystic fibrosis bronchiectasis</b></p><p>Rosa produces about 30 mL of purulent sputum a day and has had two chest infections this year. She also has reflux (GORD). Her GP has asked for help with airway clearance. She uses nebulised hypertonic saline and an inhaled bronchodilator. SpO₂ is 95% at rest.</p><hr><p>How should gravity-assisted positioning be modified for Rosa?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Use head-down tilt for 20 minutes after each meal</text></answer>
+<answer fraction="100" format="html"><text>Avoid head-down tilt because of reflux, and use modified positions</text></answer>
+<answer fraction="0" format="html"><text>Use head-down tilt only at night when she is lying down</text></answer>
+<answer fraction="0" format="html"><text>Use prone positioning with the head lowered below the chest</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q103</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 26: Rosa Moretti, 70 – Non-cystic fibrosis bronchiectasis</b></p><p>Rosa produces about 30 mL of purulent sputum a day and has had two chest infections this year. She also has reflux (GORD). Her GP has asked for help with airway clearance. She uses nebulised hypertonic saline and an inhaled bronchodilator. SpO₂ is 95% at rest.</p><hr><p>In what order should she use her treatments?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Bronchodilator, then hypertonic saline, then airway clearance</text></answer>
+<answer fraction="0" format="html"><text>Airway clearance, then nebulised saline, then bronchodilator</text></answer>
+<answer fraction="0" format="html"><text>Nebulised saline, then bronchodilator, then a period of rest</text></answer>
+<answer fraction="0" format="html"><text>Airway clearance only, as the medications are optional</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q104</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 26: Rosa Moretti, 70 – Non-cystic fibrosis bronchiectasis</b></p><p>Rosa produces about 30 mL of purulent sputum a day and has had two chest infections this year. She also has reflux (GORD). Her GP has asked for help with airway clearance. She uses nebulised hypertonic saline and an inhaled bronchodilator. SpO₂ is 95% at rest.</p><hr><p>Rosa reports more sputum with a change to green, a fever and increased breathlessness. What is the best response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Suggest she increases her exercise to clear the mucus</text></answer>
+<answer fraction="0" format="html"><text>Advise her to start some leftover antibiotics at home</text></answer>
+<answer fraction="100" format="html"><text>Advise her to contact her GP promptly for review of a possible exacerbation</text></answer>
+<answer fraction="0" format="html"><text>Reassure her this is normal for her condition and continue</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q105</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 27: Hung Tran, 55 – Type 2 diabetes and hypertension</b></p><p>Hung is joining a community exercise group for type 2 diabetes. His GP referral lists hypertension and obesity (BMI 33). He takes gliclazide and an antihypertensive. Today his resting BP is 148/92 mmHg and his pre-exercise blood glucose is 4.8 mmol/L. HbA1c is 8.2%. He has no symptoms.</p><hr><p>Which decision is most appropriate regarding his blood pressure?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Proceed with moderate exercise, as BP is below deferral thresholds</text></answer>
+<answer fraction="0" format="html"><text>Cancel exercise because his BP is above 140/90</text></answer>
+<answer fraction="0" format="html"><text>Send him to the emergency department for assessment</text></answer>
+<answer fraction="0" format="html"><text>Allow only isometric exercise for the session</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q106</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 27: Hung Tran, 55 – Type 2 diabetes and hypertension</b></p><p>Hung is joining a community exercise group for type 2 diabetes. His GP referral lists hypertension and obesity (BMI 33). He takes gliclazide and an antihypertensive. Today his resting BP is 148/92 mmHg and his pre-exercise blood glucose is 4.8 mmol/L. HbA1c is 8.2%. He has no symptoms.</p><hr><p>Which exercise prescription is most appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>About 150 minutes a week of moderate aerobic plus resistance exercise</text></answer>
+<answer fraction="0" format="html"><text>Occasional vigorous exercise once a week at high intensity</text></answer>
+<answer fraction="0" format="html"><text>Resistance training alone, with no aerobic component</text></answer>
+<answer fraction="0" format="html"><text>Light stretching only, to avoid raising his blood pressure</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q107</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 27: Hung Tran, 55 – Type 2 diabetes and hypertension</b></p><p>Hung is joining a community exercise group for type 2 diabetes. His GP referral lists hypertension and obesity (BMI 33). He takes gliclazide and an antihypertensive. Today his resting BP is 148/92 mmHg and his pre-exercise blood glucose is 4.8 mmol/L. HbA1c is 8.2%. He has no symptoms.</p><hr><p>His blood glucose is 4.8 mmol/L before exercise and he takes gliclazide. What is the best action?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Start exercise immediately, as his glucose is acceptable</text></answer>
+<answer fraction="0" format="html"><text>Advise him to skip his gliclazide on exercise days</text></answer>
+<answer fraction="100" format="html"><text>Give about 15 g of carbohydrate and recheck before starting</text></answer>
+<answer fraction="0" format="html"><text>Start with a high-intensity burst to raise his glucose</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q108</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 27: Hung Tran, 55 – Type 2 diabetes and hypertension</b></p><p>Hung is joining a community exercise group for type 2 diabetes. His GP referral lists hypertension and obesity (BMI 33). He takes gliclazide and an antihypertensive. Today his resting BP is 148/92 mmHg and his pre-exercise blood glucose is 4.8 mmol/L. HbA1c is 8.2%. He has no symptoms.</p><hr><p>Which statement about Medicare-funded group services for type 2 diabetes is correct?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Unlimited sessions each year once he has a diagnosis</text></answer>
+<answer fraction="100" format="html"><text>One assessment and up to eight group sessions a year with a GP referral</text></answer>
+<answer fraction="0" format="html"><text>No referral is needed to access the group sessions</text></answer>
+<answer fraction="0" format="html"><text>Group sessions are only available for people with type 1 diabetes</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q109</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 28: Doris Wilkins, 87 – Deconditioning after pneumonia</b></p><p>Doris lived independently until admitted with pneumonia 8 days ago. She had a brief delirium that has resolved. She is now very weak and spends most of the day in bed. Her gait speed over 4 metres is 0.4 m/s and her Clinical Frailty Scale score is 6. Lying BP is 128/70 and drops to 98/58 on standing with dizziness. She wants to go home, but her family wants a nursing home.</p><hr><p>Which approach best limits further hospital-associated deconditioning?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Keep her in bed until she is fully recovered</text></answer>
+<answer fraction="0" format="html"><text>Mobilise only on days when she asks to get up</text></answer>
+<answer fraction="0" format="html"><text>Use a wheelchair for all movement to save her energy</text></answer>
+<answer fraction="100" format="html"><text>Mobilise her at least twice a day and sit her out for meals</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q110</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 28: Doris Wilkins, 87 – Deconditioning after pneumonia</b></p><p>Doris lived independently until admitted with pneumonia 8 days ago. She had a brief delirium that has resolved. She is now very weak and spends most of the day in bed. Her gait speed over 4 metres is 0.4 m/s and her Clinical Frailty Scale score is 6. Lying BP is 128/70 and drops to 98/58 on standing with dizziness. She wants to go home, but her family wants a nursing home.</p><hr><p>Her BP falls on standing with dizziness. What should you do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Return her to sitting, report to nursing and use staged position changes</text></answer>
+<answer fraction="0" format="html"><text>Continue walking, as the dizziness will resolve with movement</text></answer>
+<answer fraction="0" format="html"><text>Make her stand still for five minutes to adapt</text></answer>
+<answer fraction="0" format="html"><text>Sit her up and stand her quickly to build up her tolerance</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q111</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 28: Doris Wilkins, 87 – Deconditioning after pneumonia</b></p><p>Doris lived independently until admitted with pneumonia 8 days ago. She had a brief delirium that has resolved. She is now very weak and spends most of the day in bed. Her gait speed over 4 metres is 0.4 m/s and her Clinical Frailty Scale score is 6. Lying BP is 128/70 and drops to 98/58 on standing with dizziness. She wants to go home, but her family wants a nursing home.</p><hr><p>How should a gait speed of 0.4 m/s be interpreted?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>A normal gait speed for a woman of her age</text></answer>
+<answer fraction="0" format="html"><text>A speed showing she is safe to live alone at home</text></answer>
+<answer fraction="100" format="html"><text>Well below 0.6–0.8 m/s, indicating high risk and a need for rehabilitation</text></answer>
+<answer fraction="0" format="html"><text>A measure that is not useful for discharge decisions</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q112</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 28: Doris Wilkins, 87 – Deconditioning after pneumonia</b></p><p>Doris lived independently until admitted with pneumonia 8 days ago. She had a brief delirium that has resolved. She is now very weak and spends most of the day in bed. Her gait speed over 4 metres is 0.4 m/s and her Clinical Frailty Scale score is 6. Lying BP is 128/70 and drops to 98/58 on standing with dizziness. She wants to go home, but her family wants a nursing home.</p><hr><p>Doris wants to go home, but her family prefers a nursing home. What is the best approach?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Follow her family&#x27;s wishes because they know her best</text></answer>
+<answer fraction="0" format="html"><text>Discharge her home at once without any plan or supports</text></answer>
+<answer fraction="0" format="html"><text>Avoid discussing the issue, as it is not physiotherapy</text></answer>
+<answer fraction="100" format="html"><text>Support Doris&#x27;s informed choice and arrange a family meeting</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q113</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 29: Daniel Osei, practice owner – Professional issues in private practice</b></p><p>Daniel owns a busy physiotherapy clinic with two employed physiotherapists, a receptionist and a student on placement. Over a week, several professional issues arise that he must manage.</p><hr><p>Which statement in the clinic&#x27;s advertising is non-compliant with national advertising requirements?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Clinic open Monday to Friday, 8 am to 6 pm</text></answer>
+<answer fraction="0" format="html"><text>Registered physiotherapists offering sports and neurological care</text></answer>
+<answer fraction="0" format="html"><text>Initial consultation fee of $120</text></answer>
+<answer fraction="100" format="html"><text>Guaranteed cure of chronic back pain in six sessions</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q114</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 29: Daniel Osei, practice owner – Professional issues in private practice</b></p><p>Daniel owns a busy physiotherapy clinic with two employed physiotherapists, a receptionist and a student on placement. Over a week, several professional issues arise that he must manage.</p><hr><p>A student will treat a patient in the clinic. What should Daniel do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Let the student treat without telling the patient</text></answer>
+<answer fraction="0" format="html"><text>Leave the student alone with the patient if they appear confident</text></answer>
+<answer fraction="100" format="html"><text>Obtain the patient&#x27;s consent and supervise according to the student&#x27;s competence</text></answer>
+<answer fraction="0" format="html"><text>Assume that consent for the clinic covers treatment by students</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q115</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 29: Daniel Osei, practice owner – Professional issues in private practice</b></p><p>Daniel owns a busy physiotherapy clinic with two employed physiotherapists, a receptionist and a student on placement. Over a week, several professional issues arise that he must manage.</p><hr><p>The receptionist emails a patient&#x27;s clinical report to the wrong person. What should Daniel do first?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Contain the breach, assess the harm risk and notify those affected</text></answer>
+<answer fraction="0" format="html"><text>Ask the recipient to delete it and take no further action</text></answer>
+<answer fraction="0" format="html"><text>Wait to see whether the patient makes a complaint</text></answer>
+<answer fraction="0" format="html"><text>Record the error in the daily log and move on</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q116</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 29: Daniel Osei, practice owner – Professional issues in private practice</b></p><p>Daniel owns a busy physiotherapy clinic with two employed physiotherapists, a receptionist and a student on placement. Over a week, several professional issues arise that he must manage.</p><hr><p>A current patient asks Daniel to go on a date. What is the best response?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Accept, as long as the date is outside working hours</text></answer>
+<answer fraction="100" format="html"><text>Politely decline and keep professional boundaries, transferring care if needed</text></answer>
+<answer fraction="0" format="html"><text>Accept once her current treatment finishes next week</text></answer>
+<answer fraction="0" format="html"><text>Ignore the question and carry on with the session</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q117</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 30: Bill Pappas, 60 – Diabetic foot ulcer</b></p><p>Bill has type 2 diabetes with peripheral neuropathy. He has a 1.5 cm plantar ulcer under the first metatarsal head that has been present for 6 weeks. His ankle–brachial index is 1.4. He walks daily in soft slippers and wants to keep fit. At review today the area around the ulcer is red and warm, there is pus, and his temperature is 38.2°C.</p><hr><p>Which offloading option is best for a plantar neuropathic ulcer?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Soft cushioned slippers worn at home</text></answer>
+<answer fraction="0" format="html"><text>Bed rest alone with no weight on the foot</text></answer>
+<answer fraction="100" format="html"><text>A total contact cast or other non-removable device</text></answer>
+<answer fraction="0" format="html"><text>A compression bandage applied around the ankle</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q118</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 30: Bill Pappas, 60 – Diabetic foot ulcer</b></p><p>Bill has type 2 diabetes with peripheral neuropathy. He has a 1.5 cm plantar ulcer under the first metatarsal head that has been present for 6 weeks. His ankle–brachial index is 1.4. He walks daily in soft slippers and wants to keep fit. At review today the area around the ulcer is red and warm, there is pus, and his temperature is 38.2°C.</p><hr><p>How should an ankle–brachial index of 1.4 be interpreted?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>It shows normal arterial supply, so no further tests are needed</text></answer>
+<answer fraction="100" format="html"><text>It may be falsely high from calcified vessels, so toe pressures are needed</text></answer>
+<answer fraction="0" format="html"><text>It shows severe arterial disease in both legs</text></answer>
+<answer fraction="0" format="html"><text>It shows that he has venous disease rather than arterial disease</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q119</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 30: Bill Pappas, 60 – Diabetic foot ulcer</b></p><p>Bill has type 2 diabetes with peripheral neuropathy. He has a 1.5 cm plantar ulcer under the first metatarsal head that has been present for 6 weeks. His ankle–brachial index is 1.4. He walks daily in soft slippers and wants to keep fit. At review today the area around the ulcer is red and warm, there is pus, and his temperature is 38.2°C.</p><hr><p>Which exercise is most appropriate while the ulcer is present?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Treadmill walking in his soft slippers</text></answer>
+<answer fraction="0" format="html"><text>Barefoot walking to build up tolerance</text></answer>
+<answer fraction="0" format="html"><text>Jumping exercises to improve his bone health</text></answer>
+<answer fraction="100" format="html"><text>Seated and upper body exercise while keeping offloading</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 2 MODERATE APC_Mock_Test_2 Q120</text></name>
+<questiontext format="html"><text><![CDATA[<p><b>Case 30: Bill Pappas, 60 – Diabetic foot ulcer</b></p><p>Bill has type 2 diabetes with peripheral neuropathy. He has a 1.5 cm plantar ulcer under the first metatarsal head that has been present for 6 weeks. His ankle–brachial index is 1.4. He walks daily in soft slippers and wants to keep fit. At review today the area around the ulcer is red and warm, there is pus, and his temperature is 38.2°C.</p><hr><p>Today the area around the ulcer is red, warm and purulent, and he has a fever. What should you do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Continue as usual and review him next week</text></answer>
+<answer fraction="0" format="html"><text>Encourage more walking to improve his circulation</text></answer>
+<answer fraction="100" format="html"><text>Arrange urgent medical assessment for probable infection</text></answer>
+<answer fraction="0" format="html"><text>Apply a heat pack over the infected area</text></answer>
+</question>
+</quiz>

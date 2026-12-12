@@ -323,44 +323,49 @@ export async function startExaminationAttempt(params: {
 
   await reconcileExpiredEntitlements(params.studentUserId);
 
-  if (!exam.isFreeDiagnostic) {
-    const now = new Date();
-    const entitlement = await EntitlementModel.findOneAndUpdate(
-      {
-        studentUserId: params.studentUserId,
-        examCategory: exam.examCategory,
-        status: "active",
-        remainingCredits: { $gte: 1 },
-        validUntil: { $gt: now },
-      },
-      {
-        $inc: { remainingCredits: -1, usedCredits: 1 },
-      },
-      { sort: { validUntil: 1 }, new: true }
+  if (exam.isFreeDiagnostic) {
+    throw ForbiddenError(
+      "FREE_MOCK_TESTS_DISABLED",
+      "Free diagnostic examinations are disabled. Only paid mock tests with active credits may be started."
     );
-
-    if (entitlement && entitlement.activatedAt === null) {
-      await EntitlementModel.updateOne(
-        { _id: entitlement._id, activatedAt: null },
-        { $set: { activatedAt: now } }
-      );
-    }
-
-    if (!entitlement) {
-      throw ForbiddenError(
-        "ENTITLEMENT_REQUIRED",
-        `Active examination credit required for ${exam.examCategory}. Purchase a mock package in Services & Packages first.`
-      );
-    }
-
-    if (entitlement.remainingCredits <= 0) {
-      await EntitlementModel.updateOne(
-        { _id: entitlement._id },
-        { $set: { status: "exhausted" } }
-      );
-    }
-    consumedEntitlementId = entitlement._id;
   }
+
+  const creditCheckNow = new Date();
+  const entitlement = await EntitlementModel.findOneAndUpdate(
+    {
+      studentUserId: params.studentUserId,
+      examCategory: exam.examCategory,
+      status: "active",
+      remainingCredits: { $gte: 1 },
+      validUntil: { $gt: creditCheckNow },
+    },
+    {
+      $inc: { remainingCredits: -1, usedCredits: 1 },
+    },
+    { sort: { validUntil: 1 }, new: true }
+  );
+
+  if (entitlement && entitlement.activatedAt === null) {
+    await EntitlementModel.updateOne(
+      { _id: entitlement._id, activatedAt: null },
+      { $set: { activatedAt: creditCheckNow } }
+    );
+  }
+
+  if (!entitlement) {
+    throw ForbiddenError(
+      "ENTITLEMENT_REQUIRED",
+      `Active paid examination credit required for ${exam.examCategory}. Purchase a mock package in Services & Packages first.`
+    );
+  }
+
+  if (entitlement.remainingCredits <= 0) {
+    await EntitlementModel.updateOne(
+      { _id: entitlement._id },
+      { $set: { status: "exhausted" } }
+    );
+  }
+  consumedEntitlementId = entitlement._id;
 
   const now = new Date();
   const totalDeadline = new Date(now.getTime() + exam.totalDurationSeconds * 1000);

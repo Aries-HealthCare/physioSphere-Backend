@@ -1,0 +1,1655 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="category"><category><text>$course$/top/BUCKET 3 HARD DHA_TEST_3_filled</text></category></question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q001</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 78-year-old woman is diagnosed with osteoporosis. Which cellular activity pattern best explains osteoporosis in the elderly?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Decreased osteoclast activity and increased osteoblast activity</text></answer>
+<answer fraction="0" format="html"><text>Increased osteoblast activity only</text></answer>
+<answer fraction="0" format="html"><text>Equal osteoclastic and osteoblastic activity</text></answer>
+<answer fraction="100" format="html"><text>Increased osteoclast activity and decreased osteoblast activity</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q002</text></name>
+<questiontext format="html"><text><![CDATA[<p>A newborn presents with plantarflexion, adduction and inversion deformity of the foot. Which condition is this?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Pes cavus</text></answer>
+<answer fraction="0" format="html"><text>Pes planus</text></answer>
+<answer fraction="0" format="html"><text>Hallux valgus</text></answer>
+<answer fraction="100" format="html"><text>Talipes equinovarus</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q003</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist applies a sustained stretch at the end range of a patient’s joint to increase joint play. According to Kaltenborn’s concept, this is classified as:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Grade I</text></answer>
+<answer fraction="100" format="html"><text>Grade III</text></answer>
+<answer fraction="0" format="html"><text>Grade II</text></answer>
+<answer fraction="0" format="html"><text>Grade IV</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q004</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 60-year-old patient asks which muscle contraction produces the greatest force and is most associated with functional activities such as stair descent. Which contraction is this?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Concentric</text></answer>
+<answer fraction="0" format="html"><text>Isometric</text></answer>
+<answer fraction="0" format="html"><text>Isokinetic</text></answer>
+<answer fraction="100" format="html"><text>Eccentric</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q005</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 36-year-old woman has a positive Finkelstein’s test. This MOST commonly indicates involvement of which tendons?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Abductor pollicis longus and extensor pollicis brevis</text></answer>
+<answer fraction="0" format="html"><text>Flexor carpi radialis and ulnaris</text></answer>
+<answer fraction="0" format="html"><text>Extensor carpi ulnaris</text></answer>
+<answer fraction="0" format="html"><text>Flexor digitorum profundus</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q006</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 47-year-old patient sustains a shoulder injury after falling on an abducted and externally rotated arm. Which type of dislocation is most common in this mechanism?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Posterior shoulder dislocation</text></answer>
+<answer fraction="0" format="html"><text>Inferior shoulder dislocation</text></answer>
+<answer fraction="100" format="html"><text>Anterior-inferior shoulder dislocation</text></answer>
+<answer fraction="0" format="html"><text>Superior shoulder dislocation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q007</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist explains that training adaptations are specific to muscle group, speed and type of contraction. Which principle does this describe?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Specificity</text></answer>
+<answer fraction="0" format="html"><text>Individuality</text></answer>
+<answer fraction="0" format="html"><text>Overload</text></answer>
+<answer fraction="0" format="html"><text>Periodization</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q008</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist performs the Anterior Apprehension test on a 24-year-old athlete. Which patient response is MOST indicative of a positive test?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Localized pain over biceps tendon</text></answer>
+<answer fraction="100" format="html"><text>Fear or apprehension rather than pain</text></answer>
+<answer fraction="0" format="html"><text>Sudden muscle weakness</text></answer>
+<answer fraction="0" format="html"><text>Crepitus during movement</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q009</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 20-year-old man with hereditary neuropathy presents with peroneal muscle atrophy and high-arched feet. Which disease is most likely?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Guillain–Barré syndrome</text></answer>
+<answer fraction="0" format="html"><text>Peripheral neuropathy</text></answer>
+<answer fraction="0" format="html"><text>Muscular dystrophy</text></answer>
+<answer fraction="100" format="html"><text>Charcot–Marie–Tooth disease</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q010</text></name>
+<questiontext format="html"><text><![CDATA[<p>A coach asks a physiotherapist which aerobic training method allows greater total work by alternating activity and rest periods.</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Continuous training</text></answer>
+<answer fraction="0" format="html"><text>Isometric training</text></answer>
+<answer fraction="0" format="html"><text>Passive cycling</text></answer>
+<answer fraction="100" format="html"><text>Interval training</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q011</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist performs the ROOS (EAST) test on a 30-year-old patient. What is the correct arm position during the test?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Arms at side with elbows extended</text></answer>
+<answer fraction="0" format="html"><text>Full shoulder flexion with elbows extended</text></answer>
+<answer fraction="100" format="html"><text>90° shoulder abduction and external rotation with elbows flexed</text></answer>
+<answer fraction="0" format="html"><text>Shoulder hyperabduction with elbows flexed</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q012</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist explains that osteoarthritis is primarily a degenerative disorder affecting articular cartilage. Which statement best characterizes this condition?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Autoimmune destruction of synovial membrane</text></answer>
+<answer fraction="100" format="html"><text>Progressive degeneration of articular cartilage</text></answer>
+<answer fraction="0" format="html"><text>Inflammation of tendon sheath</text></answer>
+<answer fraction="0" format="html"><text>Infection of the bone marrow</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q013</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist explains why overstretching a muscle beyond its optimal length leads to reduced force production. This is due to:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Disruption of cross-bridge formation</text></answer>
+<answer fraction="0" format="html"><text>Increased alpha motor neuron firing</text></answer>
+<answer fraction="0" format="html"><text>Increased elastic recoil</text></answer>
+<answer fraction="0" format="html"><text>Enhanced actin-myosin overlap</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q014</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist performs the Posterior Apprehension test on a 25-year-old athlete. In which direction is force applied to the humeral head?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Anteriorly</text></answer>
+<answer fraction="0" format="html"><text>Inferiorly</text></answer>
+<answer fraction="100" format="html"><text>Posteriorly</text></answer>
+<answer fraction="0" format="html"><text>Superiorly</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q015</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist explains the key difference in rehabilitation timing between flexor and extensor tendon repairs. Which statement is correct?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Extensor repairs begin AROM earlier than flexor repairs</text></answer>
+<answer fraction="100" format="html"><text>Flexor repairs begin AROM earlier than extensor repairs</text></answer>
+<answer fraction="0" format="html"><text>Both begin AROM at the same time</text></answer>
+<answer fraction="0" format="html"><text>Neither involves early AROM</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q016</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist explains that maximum muscle tension during an isotonic contraction is generated at which point?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>At full muscle shortening</text></answer>
+<answer fraction="0" format="html"><text>At full muscle lengthening</text></answer>
+<answer fraction="0" format="html"><text>At resting length only</text></answer>
+<answer fraction="100" format="html"><text>At mid-range of motion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q017</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 24-year-old footballer shows excessive posterior displacement of the tibia during testing. Injury to which structure does this indicate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Anterior cruciate ligament</text></answer>
+<answer fraction="100" format="html"><text>Posterior cruciate ligament</text></answer>
+<answer fraction="0" format="html"><text>Medial collateral ligament</text></answer>
+<answer fraction="0" format="html"><text>Lateral meniscus</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q018</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 52-year-old patient presents with a stress fracture of the pars interarticularis without vertebral slippage. Which spinal condition is this?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Spondylolysis</text></answer>
+<answer fraction="0" format="html"><text>Spondylolisthesis</text></answer>
+<answer fraction="0" format="html"><text>Spondylosis</text></answer>
+<answer fraction="0" format="html"><text>Spinal stenosis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q019</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist performs the AC Shear test on a 40-year-old patient. On which structures are the therapist’s hands placed?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Acromion and clavicle</text></answer>
+<answer fraction="0" format="html"><text>Coracoid and humeral head</text></answer>
+<answer fraction="0" format="html"><text>Scapular spine and clavicle</text></answer>
+<answer fraction="0" format="html"><text>Greater tuberosity and acromion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q020</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 43-year-old patient with numbness and tingling in the thumb, index, and middle fingers is diagnosed with increased pressure within the carpal tunnel. Which nerve is compressed?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Ulnar nerve</text></answer>
+<answer fraction="100" format="html"><text>Median nerve</text></answer>
+<answer fraction="0" format="html"><text>Radial nerve</text></answer>
+<answer fraction="0" format="html"><text>Musculocutaneous nerve</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q021</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist performs the Clunk test on a 28-year-old patient. Which movement is MOST critical to elicit a positive test?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Passive shoulder flexion</text></answer>
+<answer fraction="0" format="html"><text>Resisted external rotation</text></answer>
+<answer fraction="100" format="html"><text>Passive abduction with anterior pressure on humeral head</text></answer>
+<answer fraction="0" format="html"><text>Passive internal rotation only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q022</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 47-year-old patient presents with flattening of the medial longitudinal arch during weight bearing. Which deformity does this represent?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Pes cavus</text></answer>
+<answer fraction="0" format="html"><text>Talipes equinus</text></answer>
+<answer fraction="0" format="html"><text>Hallux valgus</text></answer>
+<answer fraction="100" format="html"><text>Pes planus</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q023</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 30-year-old patient has a positive Wright test. Which structure is MOST likely compressed?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Brachial plexus between scalene muscles</text></answer>
+<answer fraction="100" format="html"><text>Subclavian artery beneath pectoralis minor</text></answer>
+<answer fraction="0" format="html"><text>Radial nerve at spiral groove</text></answer>
+<answer fraction="0" format="html"><text>Ulnar nerve at cubital tunnel</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q024</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is revising musculoskeletal assessment with a student. During hip examination, a physiotherapist notices that internal rotation is the first movement lost in a degenerative hip disorder. Which pathology is most likely responsible?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Osteoarthritis of knee</text></answer>
+<answer fraction="0" format="html"><text>Femoral anteversion</text></answer>
+<answer fraction="100" format="html"><text>Avascular necrosis of femoral head</text></answer>
+<answer fraction="0" format="html"><text>Trochanteric bursitis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q025</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist compares thoracic outlet tests. Which test involves monitoring vascular changes rather than pain reproduction as the PRIMARY positive sign?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Adson’s test</text></answer>
+<answer fraction="0" format="html"><text>Cozen’s test</text></answer>
+<answer fraction="0" format="html"><text>Mills test</text></answer>
+<answer fraction="0" format="html"><text>Medial epicondylitis test</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q026</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is revising musculoskeletal assessment with a student. During examination of plantar heel pain, dorsiflexion of the great toe produces pain by tightening the plantar fascia. Which test is being performed?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Thompson test</text></answer>
+<answer fraction="0" format="html"><text>Tinel test</text></answer>
+<answer fraction="0" format="html"><text>Anterior drawer test</text></answer>
+<answer fraction="100" format="html"><text>Windlass test</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q027</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 38-year-old woman has pain radiating down the leg when the hip is flexed, adducted and internally rotated. This suggests a positive:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Patrick’s test</text></answer>
+<answer fraction="0" format="html"><text>Tripod test</text></answer>
+<answer fraction="100" format="html"><text>Piriformis test</text></answer>
+<answer fraction="0" format="html"><text>Trendelenburg’s test</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q028</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 44-year-old patient presents with pain over the radial side of the wrist due to inflammation of the tendons in the first dorsal compartment involving APL and EPB. Which condition is most likely?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Carpal tunnel syndrome</text></answer>
+<answer fraction="100" format="html"><text>De Quervain’s disease</text></answer>
+<answer fraction="0" format="html"><text>Intersection syndrome</text></answer>
+<answer fraction="0" format="html"><text>Trigger finger</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q029</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 25-year-old athlete fails to extend the knee fully, with a rubbery end feel during passive extension. This suggests:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Meniscal injury</text></answer>
+<answer fraction="0" format="html"><text>ACL tear</text></answer>
+<answer fraction="0" format="html"><text>Loose body</text></answer>
+<answer fraction="0" format="html"><text>Quadriceps weakness</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q030</text></name>
+<questiontext format="html"><text><![CDATA[<p>A newborn presents with multiple congenital joint contractures and sausage-shaped limbs but normal intelligence. Which condition does this describe?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Osteogenesis imperfecta</text></answer>
+<answer fraction="0" format="html"><text>Cerebral palsy</text></answer>
+<answer fraction="0" format="html"><text>Achondroplasia</text></answer>
+<answer fraction="100" format="html"><text>Arthrogryposis multiplex congenita</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q031</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist performs the Wright (Hyperabduction) test on a 30-year-old patient. Into which movement is the shoulder positioned?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Flexion and internal rotation</text></answer>
+<answer fraction="100" format="html"><text>Hyperabduction with external rotation</text></answer>
+<answer fraction="0" format="html"><text>Abduction and external rotation</text></answer>
+<answer fraction="0" format="html"><text>Extension with adduction</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q032</text></name>
+<questiontext format="html"><text><![CDATA[<p>A fracture with volar displacement of the distal radius fragment resulting in a garden-spade deformity is known as:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Colles fracture</text></answer>
+<answer fraction="0" format="html"><text>Scaphoid fracture</text></answer>
+<answer fraction="0" format="html"><text>Bennett fracture</text></answer>
+<answer fraction="100" format="html"><text>Smith’s fracture</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q033</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 45-year-old patient has localized pain during extension, rotation and side flexion to the opposite side. This suggests:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Nerve root compression</text></answer>
+<answer fraction="0" format="html"><text>Disc herniation</text></answer>
+<answer fraction="100" format="html"><text>Facet joint dysfunction</text></answer>
+<answer fraction="0" format="html"><text>Muscle strain</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q034</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 48-year-old patient with a tibial fracture develops severe deep pain, tightness in the leg, and pain out of proportion to clinical findings. Which condition should be suspected?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Compartment syndrome</text></answer>
+<answer fraction="0" format="html"><text>Shin splints</text></answer>
+<answer fraction="0" format="html"><text>Anterior tibial periostitis</text></answer>
+<answer fraction="0" format="html"><text>Medial tibial stress syndrome</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q035</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 35-year-old man has localized pain without radiation when the acromioclavicular joint is compressed. Which condition is MOST likely?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>AC joint dysfunction</text></answer>
+<answer fraction="0" format="html"><text>Subacromial impingement</text></answer>
+<answer fraction="0" format="html"><text>Suprascapular nerve lesion</text></answer>
+<answer fraction="0" format="html"><text>Rotator cuff tendinopathy</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q036</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is revising musculoskeletal assessment with a student. During rehabilitation after flexor tendon repair, which active movement is introduced first to minimize stress on the repaired tendon?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Active flexion</text></answer>
+<answer fraction="0" format="html"><text>Isometric gripping</text></answer>
+<answer fraction="100" format="html"><text>Active extension</text></answer>
+<answer fraction="0" format="html"><text>Resistive flexion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q037</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist teaches a student how to perform Finkelstein’s test on a 32-year-old patient. What is the correct method?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Patient flexes wrist while therapist resists</text></answer>
+<answer fraction="0" format="html"><text>Patient extends wrist against resistance</text></answer>
+<answer fraction="0" format="html"><text>Patient holds paper between fingers</text></answer>
+<answer fraction="100" format="html"><text>Patient makes a fist with thumb inside and wrist is ulnar deviated</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q038</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 49-year-old patient presents with progressive flexion contracture of the ring and little finger due to thickening of the palmar fascia. Which condition is this?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Trigger finger</text></answer>
+<answer fraction="100" format="html"><text>Dupuytren’s contracture</text></answer>
+<answer fraction="0" format="html"><text>Claw hand</text></answer>
+<answer fraction="0" format="html"><text>Mallet finger</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q039</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 50-year-old patient has dermatomal arm pain reproduced by downward compression of the cervical spine with side flexion. Which test is positive?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Distraction test</text></answer>
+<answer fraction="0" format="html"><text>Vertebral artery test</text></answer>
+<answer fraction="100" format="html"><text>Spurling’s test</text></answer>
+<answer fraction="0" format="html"><text>Slump test</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q040</text></name>
+<questiontext format="html"><text><![CDATA[<p>A football player sustains a knee injury due to valgus stress with the knee flexed and externally rotated. Which structures are most likely injured?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>ACL, MCL, medial meniscus</text></answer>
+<answer fraction="0" format="html"><text>PCL, LCL, lateral meniscus</text></answer>
+<answer fraction="0" format="html"><text>ACL, LCL, medial meniscus</text></answer>
+<answer fraction="0" format="html"><text>PCL, MCL, lateral meniscus</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q041</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 70-year-old woman has a T-score of –0.8 on a DEXA scan. Into which category does this fall?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Osteopenia</text></answer>
+<answer fraction="0" format="html"><text>Osteoporosis</text></answer>
+<answer fraction="0" format="html"><text>Severe osteoporosis</text></answer>
+<answer fraction="100" format="html"><text>Normal bone density</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q042</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is revising musculoskeletal assessment with a student. During shoulder abduction, the humeral head rolls superiorly while gliding inferiorly according to which biomechanical principle?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Length–tension relationship</text></answer>
+<answer fraction="100" format="html"><text>Convex–concave rule</text></answer>
+<answer fraction="0" format="html"><text>Law of inertia</text></answer>
+<answer fraction="0" format="html"><text>Torque principle</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q043</text></name>
+<questiontext format="html"><text><![CDATA[<p>A burn patient has just undergone grafting surgery, and the physiotherapist plans rehabilitation. Following grafting surgery, passive movement of the part can be initiated after:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>4 weeks</text></answer>
+<answer fraction="0" format="html"><text>3 weeks</text></answer>
+<answer fraction="0" format="html"><text>7-10 days</text></answer>
+<answer fraction="100" format="html"><text>3-4 days</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q044</text></name>
+<questiontext format="html"><text><![CDATA[<p>What is the major concern of the physical therapist treating a patient with an acute deep partial thickness burn covering 27% of the total body? The patient was admitted to the intensive care burn unit 2 days ago.</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Range of motion</text></answer>
+<answer fraction="0" format="html"><text>Fluid retention</text></answer>
+<answer fraction="0" format="html"><text>Helping the family copes with the injured patient.</text></answer>
+<answer fraction="0" format="html"><text>Home modification on discharge.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q045</text></name>
+<questiontext format="html"><text><![CDATA[<p>Twenty-four hours following a major thermal burn, a patient experiences syncope while the physical therapist works on positioning as part of edema management. The syncope is most likely a result of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Orthostatic hypotension</text></answer>
+<answer fraction="0" format="html"><text>Extreme pain</text></answer>
+<answer fraction="100" format="html"><text>Intravascular hypovolemia</text></answer>
+<answer fraction="0" format="html"><text>Massive infection</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q046</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 50-year-old patient develops rapidly progressive symmetrical weakness beginning in the feet and ascending proximally over several days. Which neurological disorder most likely explains this presentation?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Guillain-Barré syndrome</text></answer>
+<answer fraction="0" format="html"><text>Multiple sclerosis</text></answer>
+<answer fraction="0" format="html"><text>Amyotrophic lateral sclerosis</text></answer>
+<answer fraction="0" format="html"><text>Myasthenia gravis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q047</text></name>
+<questiontext format="html"><text><![CDATA[<p>A child develops hydrocephalus following bacterial meningitis. Imaging shows dilated ventricles with no obstruction within the ventricular system. The PRIMARY pathological mechanism responsible is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Excess CSF production</text></answer>
+<answer fraction="0" format="html"><text>Foramen of Monro blockage</text></answer>
+<answer fraction="100" format="html"><text>Impaired CSF absorption at arachnoid villi</text></answer>
+<answer fraction="0" format="html"><text>Choroid plexus tumor</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q048</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 62-year-old patient sustained a fracture of the surgical neck of the humerus. He presents with loss of sensation over the regimental badge area and inability to abduct the arm beyond initial range. Which is the MOST appropriate physiotherapy priority in the early paralytic stage?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Faradic re-education of the deltoid</text></answer>
+<answer fraction="100" format="html"><text>Functional splinting with pain and edema control</text></answer>
+<answer fraction="0" format="html"><text>Resisted shoulder abduction exercises</text></answer>
+<answer fraction="0" format="html"><text>Aggressive PNF diagonal patterns</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q049</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is revising neurological rehabilitation with a student. During a seizure episode, a patient experiences localized motor twitching in one limb but remains fully conscious and aware throughout the event. Which seizure type is most consistent with this presentation?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Complex partial seizure</text></answer>
+<answer fraction="0" format="html"><text>Absence seizure</text></answer>
+<answer fraction="0" format="html"><text>Tonic-clonic seizure</text></answer>
+<answer fraction="100" format="html"><text>Simple partial seizure</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q050</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 9-month-old child has difficulty bringing hands to midline and shows asymmetrical posturing when the head is turned. This presentation MOST strongly suggests abnormal persistence of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>STNR</text></answer>
+<answer fraction="100" format="html"><text>ATNR</text></answer>
+<answer fraction="0" format="html"><text>TLR</text></answer>
+<answer fraction="0" format="html"><text>Palmar grasp</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q051</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 67-year-old patient presents with wrist drop following prolonged compression of the radial nerve during sleep. Nerve conduction velocity (NCV) testing is performed within the first week. Which finding is MOST consistent with neurapraxia?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Conduction block across the lesion with preserved distal response</text></answer>
+<answer fraction="0" format="html"><text>Absent compound muscle action potential</text></answer>
+<answer fraction="0" format="html"><text>Marked reduction in sensory nerve action potential amplitude</text></answer>
+<answer fraction="0" format="html"><text>No abnormality on NCV for 6 weeks</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q052</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist uses a bilateral upper-limb PNF movement to facilitate trunk flexion and initiate rolling in a patient after stroke. Which PNF technique is being applied?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Reverse lift</text></answer>
+<answer fraction="0" format="html"><text>Rhythmic stabilization</text></answer>
+<answer fraction="0" format="html"><text>Contract-relax</text></answer>
+<answer fraction="100" format="html"><text>Chop</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q053</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is revising neurological rehabilitation with a student. Turning the head of an infant in supine causes the entire body to roll as a unit toward the same side. This reflex normally integrates by:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>3 months</text></answer>
+<answer fraction="100" format="html"><text>6 months</text></answer>
+<answer fraction="0" format="html"><text>9 months</text></answer>
+<answer fraction="0" format="html"><text>12 months</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q054</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist evaluates a Parkinson’s disease patient who is completely dependent and confined to bed or a wheelchair. Which Hoehn and Yahr stage corresponds to this level of disability?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Stage 3</text></answer>
+<answer fraction="0" format="html"><text>Stage 4</text></answer>
+<answer fraction="100" format="html"><text>Stage 5</text></answer>
+<answer fraction="0" format="html"><text>Stage 1</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q055</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 4-month-old infant presents with progressive increase in head circumference, bulging anterior fontanel, dilated scalp veins, and “setting sun” sign. Neuroimaging shows dilated lateral and third ventricles with narrowing of the cerebral aqueduct. The MOST likely diagnosis is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Communicating hydrocephalus</text></answer>
+<answer fraction="0" format="html"><text>Normal pressure hydrocephalus</text></answer>
+<answer fraction="100" format="html"><text>Obstructive hydrocephalus due to aqueductal stenosis</text></answer>
+<answer fraction="0" format="html"><text>Hydrocephalus ex vacuo</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q056</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist applies deep pressure over a spastic muscle group to reduce tone in a patient with upper motor neuron lesion. Which Rood principle explains this intervention?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Inhibition through prolonged pressure</text></answer>
+<answer fraction="0" format="html"><text>Facilitation of stretch reflex</text></answer>
+<answer fraction="0" format="html"><text>Activation of nociceptors</text></answer>
+<answer fraction="0" format="html"><text>Excitation of muscle spindle</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q057</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 6-month-old infant cannot sit independently and exhibits sudden abduction of upper limbs with head movement. Persistence of which reflex is MOST likely delaying postural control?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>STNR</text></answer>
+<answer fraction="0" format="html"><text>ATNR</text></answer>
+<answer fraction="0" format="html"><text>Landau reaction</text></answer>
+<answer fraction="100" format="html"><text>Moro reflex</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q058</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 49-year-old patient with Guillain-Barré syndrome demonstrates slowed nerve conduction velocity due to loss of myelin while the axon remains structurally intact. Which pathological process does this represent?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Wallerian degeneration</text></answer>
+<answer fraction="100" format="html"><text>Segmental demyelination</text></answer>
+<answer fraction="0" format="html"><text>Neurotmesis</text></answer>
+<answer fraction="0" format="html"><text>Axonal degeneration</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q059</text></name>
+<questiontext format="html"><text><![CDATA[<p>A child older than 6 months exhibits poor head control in prone and inability to lift the head against gravity. Persistence of which reflex is MOST likely abnormal?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>STNR</text></answer>
+<answer fraction="100" format="html"><text>TLR</text></answer>
+<answer fraction="0" format="html"><text>ATNR</text></answer>
+<answer fraction="0" format="html"><text>Moro reflex</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q060</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 58-year-old patient diagnosed with Parkinson’s disease is being treated with a medication that improves dopamine levels in the brain. Which drug is most commonly used for symptomatic management?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Baclofen</text></answer>
+<answer fraction="0" format="html"><text>Diazepam</text></answer>
+<answer fraction="100" format="html"><text>Levodopa</text></answer>
+<answer fraction="0" format="html"><text>Phenytoin</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q061</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 9-month-old child demonstrates difficulty bringing hands to midline and shows poor reaching activities. When the head turns to one side, the arm on the face side extends while the opposite arm flexes. Which reflex persistence BEST explains this presentation?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>STNR</text></answer>
+<answer fraction="0" format="html"><text>TLR</text></answer>
+<answer fraction="0" format="html"><text>Palmar grasp</text></answer>
+<answer fraction="100" format="html"><text>ATNR</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q062</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 43-year-old patient presents with weakness of the face and upper limb greater than the leg after a stroke. Which cerebral artery territory is most likely involved?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Middle cerebral artery</text></answer>
+<answer fraction="0" format="html"><text>Posterior cerebral artery</text></answer>
+<answer fraction="0" format="html"><text>Anterior cerebral artery</text></answer>
+<answer fraction="0" format="html"><text>Vertebral artery</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q063</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 4-month-old infant shows a strong palmar grasp that prevents voluntary release of objects. At this age, this reflex should be considered:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Abnormal and pathological</text></answer>
+<answer fraction="0" format="html"><text>Indicative of upper motor neuron lesion</text></answer>
+<answer fraction="100" format="html"><text>Normal but nearing integration</text></answer>
+<answer fraction="0" format="html"><text>A sign of delayed development</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q064</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is revising neurological rehabilitation with a student. During the Dix–Hallpike test, after observing nystagmus and vertigo in the supine head-hanging position, what is the next step to complete the examination?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Return the patient to sitting and test the opposite side</text></answer>
+<answer fraction="0" format="html"><text>Immediately repeat the test on the same side</text></answer>
+<answer fraction="0" format="html"><text>Rotate the head to neutral while supine</text></answer>
+<answer fraction="0" format="html"><text>Place the patient in prone lying</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q065</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 63-year-old patient with stroke demonstrates the typical upper limb flexor synergy pattern. Which combination of movements is most characteristic of this pattern?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Shoulder adduction, shoulder internal rotation, elbow extension, forearm pronation</text></answer>
+<answer fraction="0" format="html"><text>Shoulder flexion, elbow extension, wrist flexion</text></answer>
+<answer fraction="0" format="html"><text>Shoulder adduction, elbow flexion, wrist extension</text></answer>
+<answer fraction="100" format="html"><text>Shoulder abduction, external rotation, elbow flexion, forearm supination</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q066</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist suspects myasthenia gravis in a patient with drooping eyelids. Applying an ice pack over the eyelid temporarily improves the ptosis. What is the next appropriate step?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Begin strengthening exercises</text></answer>
+<answer fraction="100" format="html"><text>Refer for medical evaluation</text></answer>
+<answer fraction="0" format="html"><text>Ignore the finding</text></answer>
+<answer fraction="0" format="html"><text>Initiate vestibular rehabilitation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q067</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 53-year-old patient suffers a deep laceration that completely transects a peripheral nerve, disrupting both the axon and the surrounding connective tissue structures. Which injury classification best describes this condition?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Neuropraxia</text></answer>
+<answer fraction="0" format="html"><text>Axonotmesis</text></answer>
+<answer fraction="100" format="html"><text>Neurotmesis</text></answer>
+<answer fraction="0" format="html"><text>Segmental demyelination</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q068</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist uses tactile and proprioceptive sensory stimulation to facilitate initiation of movement in a patient who has difficulty starting voluntary activity. During which stage of learning is this intervention most appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Late learning stage</text></answer>
+<answer fraction="100" format="html"><text>Early learning stage</text></answer>
+<answer fraction="0" format="html"><text>Autonomous stage</text></answer>
+<answer fraction="0" format="html"><text>Maintenance phase</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q069</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 53-year-old patient presents with ipsilateral facial pain loss, contralateral body pain and temperature loss, dysphagia, and ipsilateral Horner syndrome. This pattern is characteristic of:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Wallenberg syndrome</text></answer>
+<answer fraction="0" format="html"><text>Brown-Sequard syndrome</text></answer>
+<answer fraction="0" format="html"><text>Central cord syndrome</text></answer>
+<answer fraction="0" format="html"><text>Locked-in syndrome</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q070</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 60-year-old patient recovering from neurological injury is learning to initiate voluntary movement of a limb without external assistance. Which level of motor control is primarily being trained?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Stability</text></answer>
+<answer fraction="0" format="html"><text>Controlled mobility</text></answer>
+<answer fraction="0" format="html"><text>Skill</text></answer>
+<answer fraction="100" format="html"><text>Mobility</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q071</text></name>
+<questiontext format="html"><text><![CDATA[<p>A therapist selects diagonal spiral movement patterns to enhance functional motor control during neurorehabilitation. Which characteristic best explains the effectiveness of PNF patterns?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>They isolate individual muscles during training</text></answer>
+<answer fraction="0" format="html"><text>They eliminate the need for proprioceptive feedback</text></answer>
+<answer fraction="100" format="html"><text>They mimic natural functional movement patterns</text></answer>
+<answer fraction="0" format="html"><text>They focus only on isometric contractions</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q072</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is revising neurological rehabilitation with a student. Following peripheral nerve injury, degeneration of the axon occurs distal to the site of injury and progresses along the nerve fiber. In which direction does Wallerian degeneration primarily occur?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Distal to proximal</text></answer>
+<answer fraction="0" format="html"><text>Proximal to distal</text></answer>
+<answer fraction="0" format="html"><text>Medial to lateral</text></answer>
+<answer fraction="0" format="html"><text>Central to peripheral</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q073</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist observes that a patient with Parkinson’s disease demonstrates slowness in initiating and performing voluntary movements. Which core symptom of Parkinson’s disease does this represent?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Postural instability</text></answer>
+<answer fraction="0" format="html"><text>Rigidity</text></answer>
+<answer fraction="0" format="html"><text>Resting tremor</text></answer>
+<answer fraction="100" format="html"><text>Bradykinesia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q074</text></name>
+<questiontext format="html"><text><![CDATA[<p>A newborn demonstrates extension of the limbs when pressure is applied to the soles of the feet during supported standing. This reflex is known as:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Asymmetrical tonic neck reflex</text></answer>
+<answer fraction="100" format="html"><text>Positive support reflex</text></answer>
+<answer fraction="0" format="html"><text>Flexor withdrawal reflex</text></answer>
+<answer fraction="0" format="html"><text>Crossed extensor reflex</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q075</text></name>
+<questiontext format="html"><text><![CDATA[<p>A stroke rehabilitation program involves modified constraint-induced movement therapy where the affected limb is trained approximately 1 hour per session, three times per week. What is the typical duration of this program?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>2 weeks</text></answer>
+<answer fraction="0" format="html"><text>4 weeks</text></answer>
+<answer fraction="100" format="html"><text>8 weeks</text></answer>
+<answer fraction="0" format="html"><text>12 weeks</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q076</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 67-year-old patient with asthma initially demonstrates hypocapnia. With worsening airway obstruction, PaCO₂ later increases. This change indicates:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Improvement in ventilation</text></answer>
+<answer fraction="0" format="html"><text>Onset of respiratory alkalosis</text></answer>
+<answer fraction="0" format="html"><text>Resolution of hypoxemia</text></answer>
+<answer fraction="100" format="html"><text>Inability to increase minute ventilation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q077</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist reviews an ABG: pH 7.28, HCO₃⁻ 16 mEq/L, PaCO₂ 40 mmHg. What is the primary acid–base disorder?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Respiratory acidosis</text></answer>
+<answer fraction="0" format="html"><text>Metabolic alkalosis</text></answer>
+<answer fraction="100" format="html"><text>Metabolic acidosis</text></answer>
+<answer fraction="0" format="html"><text>Respiratory alkalosis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q078</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 45-year-old client has a resting heart rate of 70 bpm and a maximum heart rate of 170 bpm. Using the Karvonen formula at 60% intensity, what is the target heart rate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>100 bpm</text></answer>
+<answer fraction="0" format="html"><text>120 bpm</text></answer>
+<answer fraction="100" format="html"><text>130 bpm</text></answer>
+<answer fraction="0" format="html"><text>150 bpm</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q079</text></name>
+<questiontext format="html"><text><![CDATA[<p>In the cardiac ICU, a physiotherapist reviews Swan–Ganz readings. Which hemodynamic parameter helps differentiate cardiogenic shock from hypovolemic shock?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Pulmonary capillary wedge pressure</text></answer>
+<answer fraction="0" format="html"><text>Heart rate</text></answer>
+<answer fraction="0" format="html"><text>Systemic blood pressure</text></answer>
+<answer fraction="0" format="html"><text>Oxygen saturation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q080</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 50-year-old patient with weak abdominal muscles adopts an upright posture. Which immediate mechanical change occurs in the diaphragm?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Increased dome shape</text></answer>
+<answer fraction="100" format="html"><text>Flattening of diaphragm</text></answer>
+<answer fraction="0" format="html"><text>Increased excursion</text></answer>
+<answer fraction="0" format="html"><text>Improved length–tension relationship</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q081</text></name>
+<questiontext format="html"><text><![CDATA[<p>A diabetic patient has a painless ulcer on the plantar surface with surrounding callus. This indicates:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Arterial ulcer</text></answer>
+<answer fraction="0" format="html"><text>Venous ulcer</text></answer>
+<answer fraction="100" format="html"><text>Neuropathic ulcer</text></answer>
+<answer fraction="0" format="html"><text>Pressure ulcer</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q082</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapy student is reviewing a normal ECG. A normal sinus rhythm is BEST defined by which combination of ECG findings?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Irregular rhythm with variable PR interval</text></answer>
+<answer fraction="100" format="html"><text>Regular rhythm with P wave before every QRS</text></answer>
+<answer fraction="0" format="html"><text>Wide QRS complexes with absent P waves</text></answer>
+<answer fraction="0" format="html"><text>Heart rate greater than 100 bpm</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q083</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 55-year-old patient with weak abdominal muscles is positioned for breathing exercises. Which body position would improve inspiratory capacity the most?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Supine lying</text></answer>
+<answer fraction="0" format="html"><text>Standing upright</text></answer>
+<answer fraction="0" format="html"><text>High sitting</text></answer>
+<answer fraction="0" format="html"><text>Forward leaning sitting</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q084</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist estimates oxygen consumption for a patient performing an activity requiring 4 METs. What is the approximate VO₂ consumption?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>14 ml/kg/min</text></answer>
+<answer fraction="0" format="html"><text>7 ml/kg/min</text></answer>
+<answer fraction="0" format="html"><text>10.5 ml/kg/min</text></answer>
+<answer fraction="0" format="html"><text>17.5 ml/kg/min</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q085</text></name>
+<questiontext format="html"><text><![CDATA[<p>A vascular team reviews arterial occlusion in a 68-year-old patient. The MOST common anatomical site for acute arterial occlusion in the lower limb is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Dorsalis pedis artery</text></answer>
+<answer fraction="0" format="html"><text>Posterior tibial artery</text></answer>
+<answer fraction="0" format="html"><text>Common iliac artery</text></answer>
+<answer fraction="100" format="html"><text>Femoral–popliteal bifurcation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q086</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapy student asks about ECG use in clinical cardiophysiotherapy practice. What is the primary purpose of an electrocardiogram?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>A graphical recording of the electrical activity of the heart obtained from body surface electrodes</text></answer>
+<answer fraction="0" format="html"><text>A measurement of cardiac output during exercise</text></answer>
+<answer fraction="0" format="html"><text>An imaging technique to visualize heart chambers</text></answer>
+<answer fraction="0" format="html"><text>A method to assess lung perfusion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q087</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 40-year-old patient has pleuritic chest pain. Pain perception from the pleura during pleuritis is most likely due to involvement of which pleural layer?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Visceral pleura</text></answer>
+<answer fraction="0" format="html"><text>Alveolar pleura</text></answer>
+<answer fraction="0" format="html"><text>Mediastinal pleura</text></answer>
+<answer fraction="100" format="html"><text>Parietal pleura</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q088</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist examines a 70-year-old patient with chronic peripheral arterial disease. Which motor finding is MOST consistent with this condition?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Spasticity and hyperreflexia</text></answer>
+<answer fraction="100" format="html"><text>Muscle weakness with atrophy</text></answer>
+<answer fraction="0" format="html"><text>Fasciculations only</text></answer>
+<answer fraction="0" format="html"><text>Normal strength with sensory loss</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q089</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is treating a patient with a pacemaker. Which factor should be CONTINUOUSLY monitored during physiotherapy?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Only blood pressure</text></answer>
+<answer fraction="0" format="html"><text>Only oxygen saturation</text></answer>
+<answer fraction="100" format="html"><text>Heart rate and symptoms</text></answer>
+<answer fraction="0" format="html"><text>Respiratory rate only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q090</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 68-year-old male presents with sudden onset severe leg pain, coldness, and absent distal pulses after a cardiac event. Which diagnosis is MOST likely?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Arteriosclerosis obliterans</text></answer>
+<answer fraction="0" format="html"><text>Raynaud’s disease</text></answer>
+<answer fraction="0" format="html"><text>Chronic venous insufficiency</text></answer>
+<answer fraction="100" format="html"><text>Acute arterial occlusion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q091</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist reviews the effects of a heart attack in a 60-year-old patient. Damage to the left anterior descending artery most likely affects which region?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Right atrium and AV node</text></answer>
+<answer fraction="0" format="html"><text>Inferior wall of left ventricle</text></answer>
+<answer fraction="100" format="html"><text>Interventricular septum and anterior left ventricle</text></answer>
+<answer fraction="0" format="html"><text>Lateral wall of left ventricle only</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q092</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist reviews spirometry results. FEF 25–75% is considered more sensitive than FEV₁ for detecting pathology in:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Large airways</text></answer>
+<answer fraction="100" format="html"><text>Small airways</text></answer>
+<answer fraction="0" format="html"><text>Upper airway obstruction</text></answer>
+<answer fraction="0" format="html"><text>Pleural disease</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q093</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist counsels a 60-year-old patient with chronic arterial disease. Which risk factor is MOST significant in its development?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Low hemoglobin</text></answer>
+<answer fraction="0" format="html"><text>Hypothyroidism</text></answer>
+<answer fraction="100" format="html"><text>Smoking</text></answer>
+<answer fraction="0" format="html"><text>Vitamin D deficiency</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q094</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient is conscious but unable to move or speak following a brainstem stroke. Which condition is this?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Vegetative state</text></answer>
+<answer fraction="100" format="html"><text>Locked-in syndrome</text></answer>
+<answer fraction="0" format="html"><text>Coma</text></answer>
+<answer fraction="0" format="html"><text>Stupor</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q095</text></name>
+<questiontext format="html"><text><![CDATA[<p>An 82-year-old patient reports difficulty reading and trouble adapting to low-light conditions. Examination shows decreased lens elasticity and slower pupillary response. Which sensory change is responsible?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Decreased accommodation</text></answer>
+<answer fraction="0" format="html"><text>Enhanced visual acuity</text></answer>
+<answer fraction="0" format="html"><text>Improved sensitivity to light</text></answer>
+<answer fraction="0" format="html"><text>Enhanced colour differentiation</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q096</text></name>
+<questiontext format="html"><text><![CDATA[<p>A stroke patient presents with contralateral vision loss due to involvement of the occipital cortex. Which artery is most likely occluded?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Middle cerebral artery</text></answer>
+<answer fraction="100" format="html"><text>Posterior cerebral artery</text></answer>
+<answer fraction="0" format="html"><text>Anterior cerebral artery</text></answer>
+<answer fraction="0" format="html"><text>Basilar artery</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q097</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist working in a geriatric rehabilitation unit should be MOST vigilant for functional limitations secondary to which leading cause of death in older adults?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Asthma</text></answer>
+<answer fraction="0" format="html"><text>Tuberculosis</text></answer>
+<answer fraction="100" format="html"><text>Coronary heart disease</text></answer>
+<answer fraction="0" format="html"><text>Osteoporosis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q098</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 55-year-old patient has loss of vibration sense and joint position sense. This most strongly indicates damage to which tract?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Dorsal column pathway</text></answer>
+<answer fraction="0" format="html"><text>Anterior spinothalamic tract</text></answer>
+<answer fraction="0" format="html"><text>Vestibulospinal tract</text></answer>
+<answer fraction="0" format="html"><text>Tectospinal tract</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q099</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist reviews mortality statistics in the elderly. Which of the following conditions ranks LAST among the leading causes of death in elderly patients?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Cancer</text></answer>
+<answer fraction="0" format="html"><text>Stroke</text></answer>
+<answer fraction="0" format="html"><text>Chronic obstructive pulmonary disease</text></answer>
+<answer fraction="100" format="html"><text>Pneumonia and influenza</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q100</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 57-year-old patient with facial nerve damage demonstrates loss of taste sensation over the anterior two-thirds of the tongue. Which cranial nerve is responsible for this sensory deficit?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Trigeminal nerve</text></answer>
+<answer fraction="100" format="html"><text>Facial nerve</text></answer>
+<answer fraction="0" format="html"><text>Glossopharyngeal nerve</text></answer>
+<answer fraction="0" format="html"><text>Hypoglossal nerve</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q101</text></name>
+<questiontext format="html"><text><![CDATA[<p>An elderly woman shows thin, fragile skin with decreased hydration and sebaceous activity. Which integumentary system change is responsible for delayed wound healing?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Decrease in vascularity</text></answer>
+<answer fraction="0" format="html"><text>Increase in elastin</text></answer>
+<answer fraction="0" format="html"><text>Increase in nail growth</text></answer>
+<answer fraction="0" format="html"><text>Enhanced sensitivity to touch</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q102</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 57-year-old patient with a cerebellar disorder demonstrates inability to perform rapid alternating movements of the forearm. Which neurological sign describes this deficit?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Dysmetria</text></answer>
+<answer fraction="0" format="html"><text>Dyssynergia</text></answer>
+<answer fraction="0" format="html"><text>Hypotonia</text></answer>
+<answer fraction="100" format="html"><text>Dysdiadochokinesia</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q103</text></name>
+<questiontext format="html"><text><![CDATA[<p>A stroke affecting the medial surface of the frontal lobe produces weakness predominantly in the lower limb. Which artery is most likely involved?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Middle cerebral artery</text></answer>
+<answer fraction="0" format="html"><text>Posterior cerebral artery</text></answer>
+<answer fraction="100" format="html"><text>Anterior cerebral artery</text></answer>
+<answer fraction="0" format="html"><text>Basilar artery</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q104</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient’s tongue deviates toward the affected side during protrusion. A lesion of which cranial nerve does this indicate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Glossopharyngeal nerve</text></answer>
+<answer fraction="0" format="html"><text>Accessory nerve</text></answer>
+<answer fraction="100" format="html"><text>Hypoglossal nerve</text></answer>
+<answer fraction="0" format="html"><text>Trigeminal nerve</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q105</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist observes a patient automatically turning their head toward a sudden visual stimulus. Which tract mediates this reflex?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Tectospinal tract</text></answer>
+<answer fraction="0" format="html"><text>Vestibulospinal tract</text></answer>
+<answer fraction="0" format="html"><text>Corticospinal tract</text></answer>
+<answer fraction="0" format="html"><text>Spinothalamic tract</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q106</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient’s burn wound is healing without hypertrophic scarring, and the physiotherapist is estimating the time to maturity. A burn wound without hypertrophic scarring will take _______ to mature.</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>2-3 weeks</text></answer>
+<answer fraction="0" format="html"><text>A week</text></answer>
+<answer fraction="0" format="html"><text>Over 2 years</text></answer>
+<answer fraction="100" format="html"><text>4-8 weeks</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q107</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is counselling a burn patient about abnormal scarring. Which of the following statements about a keloid scar is FALSE?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>It is red</text></answer>
+<answer fraction="0" format="html"><text>It is raised and firm</text></answer>
+<answer fraction="100" format="html"><text>It stays within the boundaries of original burn wound</text></answer>
+<answer fraction="0" format="html"><text>It is commonly seen in women with dark skin</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q108</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is revising the layers of skin involved in burn injury. Dermis is involved in all the following wounds EXCEPT:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>First Degree (Superficial Burn)</text></answer>
+<answer fraction="0" format="html"><text>Second degree (Deep Partial Thickness Burn)</text></answer>
+<answer fraction="0" format="html"><text>Third degree (Full Thickness Burn)</text></answer>
+<answer fraction="0" format="html"><text>Fourth degree (Sub Dermal Burn)</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q109</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist plans rehabilitation for a 35-year-old patient after tendon transfer. The PRIMARY goal of physiotherapy after tendon transfer is to:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Increase joint ROM</text></answer>
+<answer fraction="100" format="html"><text>Re-educate the tendon for its new role</text></answer>
+<answer fraction="0" format="html"><text>Prevent edema</text></answer>
+<answer fraction="0" format="html"><text>Improve skin texture</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q110</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is reviewing assessment principles with a student. ABI measurement is MOST contraindicated or unreliable in patients with:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Chronic venous insufficiency</text></answer>
+<answer fraction="0" format="html"><text>Lymphedema</text></answer>
+<answer fraction="0" format="html"><text>Pressure ulcers</text></answer>
+<answer fraction="100" format="html"><text>Diabetes mellitus with arterial calcification</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q111</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist reviews red flags in a 50-year-old patient. Which clinical finding is considered a red flag requiring immediate referral?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Saddle anesthesia</text></answer>
+<answer fraction="0" format="html"><text>Isolated thumb numbness</text></answer>
+<answer fraction="0" format="html"><text>Mild unilateral leg numbness</text></answer>
+<answer fraction="0" format="html"><text>Transient tingling in fingers</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q112</text></name>
+<questiontext format="html"><text><![CDATA[<p>Troy sustained a blow to head while playing a football match. He is being examined by a PT on the sideline. He exhibits the signs of concussion but is oriented and awake. As a PT, you would:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Take the patient right away to the emergency room.</text></answer>
+<answer fraction="0" format="html"><text>Take the player out of the game and tell his parents to put him to bed as soon as they can.</text></answer>
+<answer fraction="0" format="html"><text>Keep an eye on the patient from the sidelines and let him play again if the symptoms are gone.</text></answer>
+<answer fraction="100" format="html"><text>Disqualify the participant from the game and administer sideline concussion testing .</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q113</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist plans lymphedema care for a 55-year-old patient. The PRIMARY long-term goal of lymphedema management is:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Complete cure</text></answer>
+<answer fraction="0" format="html"><text>Edema elimination permanently</text></answer>
+<answer fraction="100" format="html"><text>Volume control and prevention of progression</text></answer>
+<answer fraction="0" format="html"><text>Avoidance of compression</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q114</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist asks a patient to rate effort on the Borg RPE scale. Which value represents the ideal training zone for most rehabilitation patients?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>18</text></answer>
+<answer fraction="0" format="html"><text>20</text></answer>
+<answer fraction="100" format="html"><text>13</text></answer>
+<answer fraction="0" format="html"><text>7</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q115</text></name>
+<questiontext format="html"><text><![CDATA[<p>Troy comes to PT department with deep pain his calf muscle. On evaluation it is observed that his calf muscle is warm to touch, tender, swollen and red.  the swelling and redness have been developed in the last 2 days. There is no history of trauma. As a PT which of the following will be the MOST appropriate to do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Apply an ice modality while elevating the lower extremity.</text></answer>
+<answer fraction="100" format="html"><text>Instruct the doctor to perform further examine the patient.</text></answer>
+<answer fraction="0" format="html"><text>To reduce the edoema, do instrument assisted manual soft tissue mobilisation.</text></answer>
+<answer fraction="0" format="html"><text>Begin a home exercise programme and teach the patient range of motion exercises.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q116</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient reports an RPE of 11 on the Borg scale during exercise. This is best described as:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Hard training intensity</text></answer>
+<answer fraction="0" format="html"><text>Very hard exertion</text></answer>
+<answer fraction="0" format="html"><text>Maximal effort</text></answer>
+<answer fraction="100" format="html"><text>Light intensity suitable for warm-up</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q117</text></name>
+<questiontext format="html"><text><![CDATA[<p>You have been ordered to give manipulation to a patient who has neck pain. Before giving manipulation, it is advisable to inform the patient that the side effect of it can result in:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Weakness</text></answer>
+<answer fraction="100" format="html"><text>Increase in neck pain</text></answer>
+<answer fraction="0" format="html"><text>Increase in or early menses</text></answer>
+<answer fraction="0" format="html"><text>Increase in sweating</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q118</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient reports a Borg dyspnea score of 0 during exercise. This indicates:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>No breathlessness</text></answer>
+<answer fraction="0" format="html"><text>Mild breathlessness</text></answer>
+<answer fraction="0" format="html"><text>Moderate breathlessness</text></answer>
+<answer fraction="0" format="html"><text>Severe breathlessness</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q119</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 26 y.o patient arrived to an outpatient after a TBI from soccer which occurred 2 days ago. The physical therapist considered stationary cycling by keeping intensity at 70% of max predicted heart rate. After 24 hours of training, the PT progressed patient to running drills in soccer however patient reported having blurred vision, nausea, light sensitivity, ringing in the ears, and sleep disturbances. The physical therapist seemed concerned during the activity. Which of the following should the PT MOST LIKELY do in this scenario?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Call 911</text></answer>
+<answer fraction="0" format="html"><text>Refer patient to medical doctor</text></answer>
+<answer fraction="100" format="html"><text>Patient should take a step back to the previous activity with 24 hour rest with attempt to progress.</text></answer>
+<answer fraction="0" format="html"><text>Continue to progress activity as this is normal symptom and symptoms will eventually subside</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q120</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist explains the Borg scales to a student. Borg scales are primarily used in physiotherapy to:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Measure joint range of motion</text></answer>
+<answer fraction="100" format="html"><text>Monitor exercise intensity</text></answer>
+<answer fraction="0" format="html"><text>Assess muscle tone</text></answer>
+<answer fraction="0" format="html"><text>Evaluate balance reactions</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q121</text></name>
+<questiontext format="html"><text><![CDATA[<p>You are performing a treadmill stress test on a patient using Bruce protocol. During the stage 3 it is observed that there is an increase in height of P wave and significant upsloping of ST segment. As a PT, you will:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Carry out the test as-is while keeping an eye out for signs of cardiac distress.</text></answer>
+<answer fraction="0" format="html"><text>Reset the stage to stage 2 and keep an eye out for better electrocardiographic signs.</text></answer>
+<answer fraction="0" format="html"><text>Stop the test and suggest the patient see a doctor.</text></answer>
+<answer fraction="0" format="html"><text>Stop the test, and for 10 minutes, keep an eye on the patient&#x27;s vital signs.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q122</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist examines the burn injury shown in the image. Based on the image given, identify the degree of burn injury:</p><p><img src="@@PLUGINFILE@@/q122_image1.png" alt="Diagram" style="max-width:100%;height:auto;"></p>]]></text>
+<file name="q122_image1.png" path="/" encoding="base64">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</file>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Superficial Partial thickness</text></answer>
+<answer fraction="0" format="html"><text>Deep partial thickness (Second Degree)</text></answer>
+<answer fraction="0" format="html"><text>Full thickness (Third Degree)</text></answer>
+<answer fraction="100" format="html"><text>Subdermal (Fourth Degree)</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q123</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient is referred to physical therapy services for care of a burn wound on the left foot. The majority of the wound is anesthetic. There is significant eschar formation over the dorsum of the involved foot, and moderate subcutaneous tissue damage is present. What is the most likely classification of this burn?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Electrical</text></answer>
+<answer fraction="0" format="html"><text>Superficial partial thickness</text></answer>
+<answer fraction="0" format="html"><text>Deep partial thickness</text></answer>
+<answer fraction="100" format="html"><text>Full thickness</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q124</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 46-year-old patient with hip osteoarthritis walks with a shortened stance phase on the affected limb and quickly transfers weight to the opposite side. What gait pattern is most likely present?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Trendelenburg gait</text></answer>
+<answer fraction="0" format="html"><text>Steppage gait</text></answer>
+<answer fraction="0" format="html"><text>Parkinsonian gait</text></answer>
+<answer fraction="100" format="html"><text>Antalgic gait</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q125</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist explains that most skeletal muscles in the human body operate in a lever system where the effort lies closer to the joint than the resistance. What is the primary mechanical advantage of this arrangement?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Increased lifting power</text></answer>
+<answer fraction="0" format="html"><text>Improved joint stability</text></answer>
+<answer fraction="100" format="html"><text>Greater speed and range of motion</text></answer>
+<answer fraction="0" format="html"><text>Reduced muscular activity</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q126</text></name>
+<questiontext format="html"><text><![CDATA[<p>Percutaneous electrical nerve stimulation (PENS) is one of the newer variants of TENS. which of the following statement describes PENS the BEST?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>The signals build up to an amplitude that is strong enough to stimulate when they are in phase.</text></answer>
+<answer fraction="0" format="html"><text>It is based on the addition of two signals from an alternating current with marginally different frequencies.</text></answer>
+<answer fraction="100" format="html"><text>It delivers electrical stimulation at the exact level using needle probes similar those used in acupuncture.</text></answer>
+<answer fraction="0" format="html"><text>It utilises more applicators—two, four, or six—and delivers stronger currents than TENS.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q127</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is revising gait and electrotherapy with a student. Cryotherapy should be AVOIDED in a patient with intermittent finger blanching and color changes triggered by cold exposure. This condition is known as:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Raynaud’s disease</text></answer>
+<answer fraction="0" format="html"><text>Cryoglobulinemia</text></answer>
+<answer fraction="0" format="html"><text>Peripheral neuropathy</text></answer>
+<answer fraction="0" format="html"><text>Cold hypersensitivity</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q128</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 32-year-old patient with acute ligament sprain cannot tolerate aggressive stimulation. The therapist wants a beat frequency of 5 Hz using a carrier frequency of 4000 Hz. Which second carrier frequency setting is MOST appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>4005 Hz</text></answer>
+<answer fraction="0" format="html"><text>4050 Hz</text></answer>
+<answer fraction="0" format="html"><text>4150 Hz</text></answer>
+<answer fraction="0" format="html"><text>4500 Hz</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q129</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist measures pain reduction using VAS scores before and after an exercise program. Which type of research is being conducted?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Research based on patient experiences</text></answer>
+<answer fraction="0" format="html"><text>Study exploring patient beliefs</text></answer>
+<answer fraction="0" format="html"><text>Study describing opinions only</text></answer>
+<answer fraction="100" format="html"><text>Research dealing with numerical data and statistical analysis</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q130</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is revising gait and electrotherapy with a student. During elbow flexion with a dumbbell, the biceps muscle attaches close to the elbow joint while the weight is held in the hand farther from the joint. Which lever class is primarily involved?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>First class lever</text></answer>
+<answer fraction="100" format="html"><text>Third class lever</text></answer>
+<answer fraction="0" format="html"><text>Second class lever</text></answer>
+<answer fraction="0" format="html"><text>Interdependent lever</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q131</text></name>
+<questiontext format="html"><text><![CDATA[<p>Which of the following measure will ensure minimal skin irritation during an application of FES?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>lower intensity, greater inter-electrode distance &amp; smaller electrodes</text></answer>
+<answer fraction="0" format="html"><text>lower intensity, closely placed electrodes &amp; larger electrodes</text></answer>
+<answer fraction="0" format="html"><text>higher intensity, closely placed electrodes &amp; smaller electrodes</text></answer>
+<answer fraction="100" format="html"><text>lower intensity, greater inter-electrode distance &amp; larger electrodes</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q132</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 57-year-old patient with impaired temperature sensation following a stroke is referred for ice massage to reduce spasticity. What is the MOST appropriate decision?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Avoid cryotherapy due to safety risk</text></answer>
+<answer fraction="0" format="html"><text>Proceed with short-duration cryotherapy</text></answer>
+<answer fraction="0" format="html"><text>Use contrast bath instead</text></answer>
+<answer fraction="0" format="html"><text>Apply cold with frequent skin checks</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q133</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 29-year-old patient with chronic osteoarthritis of the knee complains of stiffness. You plan SWD therapy. Which combination is MOST suitable?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Pulsed SWD using drum electrode</text></answer>
+<answer fraction="0" format="html"><text>MWD using director antenna</text></answer>
+<answer fraction="100" format="html"><text>Continuous SWD using capacitor plates</text></answer>
+<answer fraction="0" format="html"><text>Ultrasound using 3 MHz head</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q134</text></name>
+<questiontext format="html"><text><![CDATA[<p>A post-stroke patient walks with the affected lower limb extended and circumducts it during swing phase. Which neurological lesion is responsible?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Lower motor neuron lesion</text></answer>
+<answer fraction="100" format="html"><text>Upper motor neuron lesion</text></answer>
+<answer fraction="0" format="html"><text>Peripheral neuropathy</text></answer>
+<answer fraction="0" format="html"><text>Cerebellar lesion</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q135</text></name>
+<questiontext format="html"><text><![CDATA[<p>During elbow extension against resistance, the triceps contracts to move the forearm. In this lever system, the elbow joint acts as the:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Axis</text></answer>
+<answer fraction="0" format="html"><text>Effort</text></answer>
+<answer fraction="0" format="html"><text>Resistance</text></answer>
+<answer fraction="0" format="html"><text>Load</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q136</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist suspects that a child&#x27;s injury may be caused by abuse. What is the most appropriate action?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Ignore the suspicion until the child confirms it</text></answer>
+<answer fraction="0" format="html"><text>Investigate the suspected perpetrator personally</text></answer>
+<answer fraction="100" format="html"><text>Follow safeguarding procedures and applicable mandatory reporting requirements</text></answer>
+<answer fraction="0" format="html"><text>Discuss the suspicion on social media</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q137</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient falls during a physiotherapy session. What should the physiotherapist do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Finish the session before assessing the patient</text></answer>
+<answer fraction="100" format="html"><text>Assess and manage immediate safety, escalate when needed, document and report according to policy</text></answer>
+<answer fraction="0" format="html"><text>Leave the patient alone while completing paperwork</text></answer>
+<answer fraction="0" format="html"><text>Avoid documenting the fall if there is no visible injury</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q138</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist notices that a colleague is intoxicated and about to treat patients. What is the best action?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Ignore it because the colleague is experienced</text></answer>
+<answer fraction="0" format="html"><text>Wait until a patient is harmed</text></answer>
+<answer fraction="0" format="html"><text>Post a warning about the colleague online</text></answer>
+<answer fraction="100" format="html"><text>Protect patients immediately and report the concern through the appropriate channel</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q139</text></name>
+<questiontext format="html"><text><![CDATA[<p>You discover an error in a clinical note entered earlier. What should you do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Delete the original entry without a trace</text></answer>
+<answer fraction="0" format="html"><text>Alter the note so nobody notices</text></answer>
+<answer fraction="0" format="html"><text>Ask a colleague to change it under their name</text></answer>
+<answer fraction="100" format="html"><text>Correct it using the approved amendment process while preserving the audit trail</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q140</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist has been asked to perform manipulation on a 45-year-old patient with neck pain. Before the procedure, which side effect should the patient be informed about?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Weakness</text></answer>
+<answer fraction="0" format="html"><text>Increase in or early menses</text></answer>
+<answer fraction="0" format="html"><text>Increase in sweating</text></answer>
+<answer fraction="100" format="html"><text>Increase in neck pain</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q141</text></name>
+<questiontext format="html"><text><![CDATA[<p>A clinical instructor is reviewing principles of documentation with a physiotherapy student. Which of the following statements is LEAST appropriate?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>When a student is treating a patient under the supervision of the therapist, the documentation should only include the name of the therapist since the student does not have a license</text></answer>
+<answer fraction="0" format="html"><text>All entries must be dated and signed with the PT&#x27;s full name and title.</text></answer>
+<answer fraction="0" format="html"><text>Documentation must include therapist&#x27;s decision-making process.</text></answer>
+<answer fraction="0" format="html"><text>Documentation must only include standardized abbreviations</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q142</text></name>
+<questiontext format="html"><text><![CDATA[<p>A teenage football player receives a blow to the head during a match and is examined by the physiotherapist on the sideline. He shows signs of concussion but is oriented and awake. What should the physiotherapist do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Take the patient right away to the emergency room.</text></answer>
+<answer fraction="100" format="html"><text>Disqualify the participant from the game and administer sideline concussion testing.</text></answer>
+<answer fraction="0" format="html"><text>Take the player out of the game and tell his parents to put him to bed as soon as they can.</text></answer>
+<answer fraction="0" format="html"><text>Keep an eye on the patient from the sidelines and let him play again if the symptoms are gone.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q143</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 48-year-old man has had back pain for two months that is steadily increasing. The pain is constant, unrelated to body position, and radiates down both lower limbs, with weakness in the left lower limb. What should the physiotherapist do?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Start a core strengthening programme with a transversus abdominis training emphasis, progressing gradually up to a long-term stabilisation programme.</text></answer>
+<answer fraction="0" format="html"><text>To promote mobility throughout the lumbar spine, begin piriformis stretching as tolerated and teach the patient self-mobilization strategies.</text></answer>
+<answer fraction="100" format="html"><text>Stop administering medication and refer the patient to their primary care physician for further testing.</text></answer>
+<answer fraction="0" format="html"><text>Teach the patient the proper lower extremity exercises to increase leg strength, with a particular emphasis on the right leg.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q144</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist is preparing questions for a follow-up interview with a patient. All of the following are examples of closed-ended questions EXCEPT:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>&quot;Have you met your recovery goals as a result of the physical therapy sessions?&quot;</text></answer>
+<answer fraction="100" format="html"><text>&quot;How have your motor and sensory abilities changed since beginning the treatment?&quot;</text></answer>
+<answer fraction="0" format="html"><text>&quot;Did the interventions address your main concerns?&quot;</text></answer>
+<answer fraction="0" format="html"><text>&quot;Have the exercise sessions reduced your pain?&quot;</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q145</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist screens a patient before applying heat. Which condition requires caution or avoidance of heat modalities?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Chronic muscle tightness</text></answer>
+<answer fraction="100" format="html"><text>Malignancy over tumor area</text></answer>
+<answer fraction="0" format="html"><text>Post-exercise soreness</text></answer>
+<answer fraction="0" format="html"><text>Mild edema</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q146</text></name>
+<questiontext format="html"><text><![CDATA[<p>A patient arrived to the ER with chief complaints of unusual itchy blister rash. Patient reported of having fever, loss of appetite, headache, and feeling of being unwell. The physical therapist would suspect patient to be in this type of isolation unit with or without gown requirement. Which of the following would MOST likely be appropriate for this patient syndrome?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>Airborne plus contact with gown required.</text></answer>
+<answer fraction="0" format="html"><text>Airborne plus contact with no gown required.</text></answer>
+<answer fraction="0" format="html"><text>Contact isolation room with gown required.</text></answer>
+<answer fraction="0" format="html"><text>Droplet precautions with no gown required.</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q147</text></name>
+<questiontext format="html"><text><![CDATA[<p>A diabetic patient is exercising in the clinic. Which symptom during exercise suggests hypoglycemia?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Mild breathlessness</text></answer>
+<answer fraction="0" format="html"><text>Muscle fatigue</text></answer>
+<answer fraction="100" format="html"><text>Shakiness and confusion</text></answer>
+<answer fraction="0" format="html"><text>Joint pain</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q148</text></name>
+<questiontext format="html"><text><![CDATA[<p>A 62-year-old patient on antihypertensive medication has peripheral edema and gingival hyperplasia. These are MOST commonly associated with which drug class?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="100" format="html"><text>L-type calcium channel blockers</text></answer>
+<answer fraction="0" format="html"><text>Beta blockers</text></answer>
+<answer fraction="0" format="html"><text>ACE inhibitors</text></answer>
+<answer fraction="0" format="html"><text>Diuretics</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q149</text></name>
+<questiontext format="html"><text><![CDATA[<p>A physiotherapist plans ultrasound therapy for a patient. Ultrasound therapy should be avoided over the abdomen in:</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Elderly patients</text></answer>
+<answer fraction="0" format="html"><text>Athletes</text></answer>
+<answer fraction="0" format="html"><text>Post-operative patients</text></answer>
+<answer fraction="100" format="html"><text>Pregnant patients</text></answer>
+</question>
+<question type="multichoice">
+<name><text>BUCKET 3 HARD DHA_TEST_3_filled Q150</text></name>
+<questiontext format="html"><text><![CDATA[<p>The healthcare team is completing the continuing education course requirement as mandated by his place of employment. Which of the following is LEAST appropriate regarding safety precautions to be followed during patient care?</p>]]></text>
+</questiontext>
+<defaultgrade>1</defaultgrade><penalty>0</penalty><hidden>0</hidden>
+<single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>ABCD</answernumbering>
+<answer fraction="0" format="html"><text>Maintain 4ft distance for respiratory hygiene</text></answer>
+<answer fraction="0" format="html"><text>Do not apply lip balm in a patient care area</text></answer>
+<answer fraction="100" format="html"><text>Needles must be recapped before disposal</text></answer>
+<answer fraction="0" format="html"><text>Wash your hands before patient care</text></answer>
+</question>
+</quiz>

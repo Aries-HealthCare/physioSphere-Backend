@@ -200,6 +200,49 @@ pathwaysRouter.get(
 );
 
 pathwaysRouter.get(
+  "/me/all",
+  requireAuth,
+  requireAccountType("student"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const result = await pathwaysService.listStudentIsolatedPathways(req.auth!.userId);
+      sendSuccess(req, res, result, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+const additionalPathwaySchema = z.object({
+  countryCode: z.string().trim().min(2).max(5),
+  authorityCode: z.string().trim().min(2).max(20),
+  sourceEntitlementId: z.string().trim().min(10),
+  reason: z.string().trim().min(3).max(300),
+});
+
+pathwaysRouter.post(
+  "/admin/students/:studentUserId/additional",
+  requireAuth,
+  requirePermissions("pathways:write"),
+  validate({ body: additionalPathwaySchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const pathway = await pathwaysService.activateAdditionalPaidPathway({
+        studentUserId: String(req.params.studentUserId),
+        countryCode: req.body.countryCode,
+        authorityCode: req.body.authorityCode,
+        sourceEntitlementId: req.body.sourceEntitlementId,
+        actorUserId: req.auth!.userId,
+        reason: req.body.reason,
+      });
+      sendSuccess(req, res, { pathway }, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+pathwaysRouter.get(
   "/students/:studentId",
   requireAuth,
   requirePermissions("pathways:read"),

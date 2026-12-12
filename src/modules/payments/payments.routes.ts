@@ -398,15 +398,12 @@ entitlementsRouter.post(
   requireAuth,
   requireAccountType("student"),
   validate({ body: claimDiagnosticSchema }),
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const result = await paymentsService.claimFreeDiagnosticEntitlement({
-        studentUserId: req.auth!.userId,
-        packageCode: req.body.packageCode,
-      });
-      sendSuccess(req, res, result, result.alreadyActive ? 200 : 201);
-    } catch (err) {
-      next(err);
-    }
+  async (_req: Request, _res: Response, next: NextFunction) => {
+    next(
+      ForbiddenError(
+        "FREE_MOCK_TESTS_DISABLED",
+        "Free diagnostic mock tests are disabled. Please purchase a paid mock test or bundle."
+      )
+    );
   }
 );

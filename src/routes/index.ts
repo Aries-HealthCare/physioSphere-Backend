@@ -20,6 +20,7 @@ import {
 } from "../modules/exam-engine/examEngine.routes";
 import { examinationsRouter } from "../modules/examinations/examinations.routes";
 import { hcpcRouter } from "../modules/hcpc/hcpc.routes";
+import { importsRouter } from "../modules/imports/imports.routes";
 import { leadsRouter } from "../modules/leads/leads.routes";
 import { mentorsRouter } from "../modules/mentors/mentors.routes";
 import { notificationsRouter } from "../modules/notifications/notifications.routes";
@@ -54,6 +55,7 @@ apiV1Router.use("/consultations", consultationsRouter);
 apiV1Router.use("/pathways", pathwaysRouter);
 apiV1Router.use("/documents", documentsRouter);
 apiV1Router.use("/hcpc", hcpcRouter);
+apiV1Router.use("/imports", importsRouter);
 apiV1Router.use("/coru", coruRouter);
 apiV1Router.use("/services", servicesRouter);
 apiV1Router.use("/packages", packagesRouter);
