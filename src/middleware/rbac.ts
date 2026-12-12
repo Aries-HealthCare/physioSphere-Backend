@@ -1,5 +1,30 @@
 import type { NextFunction, Request, Response } from "express";
+import { recordAuditLog } from "../database/models/auditLog.model";
 import { ForbiddenError, UnauthorizedError } from "../utils/appError";
+
+function logRbacDenial(
+  req: Request,
+  reasonCode: string,
+  requiredPermissions: string[]
+): void {
+  if (!req.auth) return;
+  void recordAuditLog({
+    actorUserId: req.auth.userId,
+    actorAccountType: req.auth.accountType,
+    action: "RBAC_ACCESS_DENIED",
+    resourceType: "rbac_guard",
+    resourceId: `${req.method} ${req.originalUrl}`,
+    requestId: req.requestId,
+    ipAddress: req.ip,
+    metadata: {
+      reasonCode,
+      requiredPermissions,
+      actorRoleKeys: req.auth.roleKeys,
+      method: req.method,
+      path: req.originalUrl,
+    },
+  }).catch(() => {});
+}
 
 export function hasPermission(granted: string[], required: string): boolean {
   if (granted.includes("*")) return true;
@@ -18,6 +43,7 @@ export function requirePermissions(...requiredPermissions: string[]) {
       return;
     }
     if (req.auth.accountType !== "admin") {
+      logRbacDenial(req, "ADMIN_ACCESS_REQUIRED", requiredPermissions);
       next(ForbiddenError("ADMIN_ACCESS_REQUIRED", "Administrator access is required."));
       return;
     }
@@ -26,6 +52,7 @@ export function requirePermissions(...requiredPermissions: string[]) {
       hasPermission(req.auth!.permissions, perm)
     );
     if (!ok) {
+      logRbacDenial(req, "INSUFFICIENT_PERMISSIONS", requiredPermissions);
       next(
         ForbiddenError(
           "INSUFFICIENT_PERMISSIONS",
@@ -65,6 +92,7 @@ export function requireSelfOrPermission(
         next();
         return;
       }
+      logRbacDenial(req, "STUDENT_ISOLATION_DENIED", [adminPermission]);
       next(
         ForbiddenError(
           "STUDENT_ISOLATION_DENIED",
@@ -82,6 +110,7 @@ export function requireSelfOrPermission(
       return;
     }
 
+    logRbacDenial(req, "INSUFFICIENT_PERMISSIONS", [adminPermission]);
     next(
       ForbiddenError(
         "INSUFFICIENT_PERMISSIONS",

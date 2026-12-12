@@ -2,6 +2,7 @@ import { Router, type NextFunction, type Request, type Response } from "express"
 import mongoose from "mongoose";
 import { z } from "zod";
 import { ALL_AUTHORITY_CODES, DESTINATION_COUNTRIES } from "../../constants/destinations";
+import { PRIMARY_EMPLOYEE_ROLE_KEYS } from "../../constants/roles";
 import { AdminProfileModel } from "../../database/models/adminProfile.model";
 import { AuditLogModel, recordAuditLog } from "../../database/models/auditLog.model";
 import { InterventionTaskModel } from "../../database/models/interventionTask.model";
@@ -39,6 +40,7 @@ const paginationQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(20),
   accountType: z.enum(["student", "admin"]).optional(),
   status: z.enum(["pending_verification", "active", "suspended"]).optional(),
+  roleKey: z.string().trim().min(2).max(60).optional(),
 });
 
 const updateUserStatusSchema = z.object({
@@ -66,6 +68,7 @@ const auditQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(25),
   action: z.string().trim().optional(),
   resourceType: z.string().trim().optional(),
+  actorUserId: z.string().trim().optional(),
 });
 
 const createStudentSchema = z.object({
@@ -197,7 +200,12 @@ adminRouter.get(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const roles = await RoleModel.find().sort({ key: 1 }).lean();
-      sendSuccess(req, res, { roles }, 200);
+      sendSuccess(
+        req,
+        res,
+        { roles, primaryRoleKeys: [...PRIMARY_EMPLOYEE_ROLE_KEYS] },
+        200
+      );
     } catch (err) {
       next(err);
     }
@@ -210,15 +218,16 @@ adminRouter.get(
   validate({ query: paginationQuerySchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { page, limit, accountType, status } = req.query as unknown as z.infer<
+      const { page, limit, accountType, status, roleKey } = req.query as unknown as z.infer<
         typeof paginationQuerySchema
       >;
       const filter: Record<string, unknown> = {};
       if (accountType) filter.accountType = accountType;
       if (status) filter.status = status;
+      if (roleKey) filter.roleKeys = roleKey;
 
       const skip = (page - 1) * limit;
-      const [users, total] = await Promise.all([
+      const [usersRaw, total] = await Promise.all([
         UserModel.find(filter)
           .sort({ createdAt: -1 })
           .skip(skip)
@@ -227,6 +236,51 @@ adminRouter.get(
           .lean(),
         UserModel.countDocuments(filter),
       ]);
+
+      const userIds = usersRaw.map((u) => u._id);
+      const adminUserIds = usersRaw
+        .filter((u) => u.accountType === "admin")
+        .map((u) => u._id);
+
+      const [adminProfiles, activeSessionAgg] = await Promise.all([
+        adminUserIds.length > 0
+          ? AdminProfileModel.find({ userId: { $in: adminUserIds } })
+              .select("userId fullName department designation assignedCountryCodes isActive")
+              .lean()
+          : [],
+        userIds.length > 0
+          ? SessionModel.aggregate<{ _id: mongoose.Types.ObjectId; count: number }>([
+              {
+                $match: {
+                  userId: { $in: userIds },
+                  revokedAt: null,
+                  expiresAt: { $gt: new Date() },
+                },
+              },
+              { $group: { _id: "$userId", count: { $sum: 1 } } },
+            ])
+          : [],
+      ]);
+
+      const profileMap = new Map(adminProfiles.map((p) => [String(p.userId), p]));
+      const sessionCountMap = new Map(activeSessionAgg.map((s) => [String(s._id), s.count]));
+
+      const users = usersRaw.map((u) => {
+        const emp = profileMap.get(String(u._id));
+        return {
+          ...u,
+          employeeProfile: emp
+            ? {
+                fullName: emp.fullName,
+                department: emp.department,
+                designation: emp.designation,
+                assignedCountryCodes: emp.assignedCountryCodes ?? [],
+                isActive: emp.isActive,
+              }
+            : null,
+          activeSessionCount: sessionCountMap.get(String(u._id)) ?? 0,
+        };
+      });
 
       sendSuccess(req, res, { users }, 200, {
         page,
@@ -298,11 +352,21 @@ adminRouter.patch(
       }
 
       if (
-        status === "suspended" &&
         existingUser.accountType === "admin" &&
         existingUser.roleKeys.includes("super_admin")
       ) {
-        await assertNotLastActiveSuperAdmin(String(existingUser._id));
+        if (!req.auth!.roleKeys.includes("super_admin")) {
+          next(
+            ForbiddenError(
+              "SUPER_ADMIN_REQUIRED",
+              "Only Super Admin may modify the status of a Super Admin account."
+            )
+          );
+          return;
+        }
+        if (status === "suspended") {
+          await assertNotLastActiveSuperAdmin(String(existingUser._id));
+        }
       }
 
       const user = await UserModel.findByIdAndUpdate(
@@ -350,18 +414,84 @@ adminRouter.patch(
   }
 );
 
+adminRouter.post(
+  "/users/:userId/revoke-sessions",
+  requirePermissions("users:manage"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const target = await UserModel.findById(req.params.userId).lean();
+      if (!target) {
+        next(NotFoundError("USER_NOT_FOUND", "User account not found."));
+        return;
+      }
+
+      if (
+        target.accountType === "admin" &&
+        target.roleKeys.includes("super_admin") &&
+        !req.auth!.roleKeys.includes("super_admin")
+      ) {
+        next(
+          ForbiddenError(
+            "SUPER_ADMIN_REQUIRED",
+            "Only Super Admin may revoke sessions for a Super Admin account."
+          )
+        );
+        return;
+      }
+
+      const reason =
+        typeof req.body?.reason === "string" && req.body.reason.trim()
+          ? req.body.reason.trim()
+          : "admin_revoked";
+
+      const result = await SessionModel.updateMany(
+        { userId: target._id, revokedAt: null },
+        { $set: { revokedAt: new Date(), revokedReason: reason } }
+      );
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "USER_SESSIONS_REVOKED",
+        resourceType: "user",
+        resourceId: String(target._id),
+        requestId: req.requestId,
+        ipAddress: req.ip,
+        metadata: {
+          revokedCount: result.modifiedCount,
+          reason,
+        },
+      });
+
+      sendSuccess(
+        req,
+        res,
+        {
+          userId: String(target._id),
+          revokedCount: result.modifiedCount,
+        },
+        200
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 adminRouter.get(
   "/audit-logs",
   requirePermissions("audit:read"),
   validate({ query: auditQuerySchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { page, limit, action, resourceType } = req.query as unknown as z.infer<
-        typeof auditQuerySchema
-      >;
+      const { page, limit, action, resourceType, actorUserId } =
+        req.query as unknown as z.infer<typeof auditQuerySchema>;
       const filter: Record<string, unknown> = {};
       if (action) filter.action = action;
       if (resourceType) filter.resourceType = resourceType;
+      if (actorUserId && mongoose.Types.ObjectId.isValid(actorUserId)) {
+        filter.actorUserId = new mongoose.Types.ObjectId(actorUserId);
+      }
 
       const skip = (page - 1) * limit;
       const [logs, total] = await Promise.all([

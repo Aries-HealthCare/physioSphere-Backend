@@ -7,6 +7,14 @@ export interface RoleSeedDefinition {
   permissions: string[];
 }
 
+export const PRIMARY_EMPLOYEE_ROLE_KEYS = [
+  "super_admin",
+  "counselor",
+  "teacher",
+  "accountant",
+  "content_manager",
+] as const;
+
 export const ROLE_DEFINITIONS: readonly RoleSeedDefinition[] = [
   {
     key: "super_admin",
@@ -15,6 +23,86 @@ export const ROLE_DEFINITIONS: readonly RoleSeedDefinition[] = [
     requiresMfa: true,
     isSystem: true,
     permissions: ["*"],
+  },
+  {
+    key: "counselor",
+    name: "Counselor",
+    description:
+      "Conducts country selection consultations, manages leads & student onboarding, and advises on international pathways.",
+    requiresMfa: true,
+    isSystem: true,
+    permissions: [
+      "students:read",
+      "students:academics",
+      "pathways:read",
+      "consultations:read",
+      "consultations:write",
+      "leads:read",
+      "leads:write",
+      "guidance:write",
+      "support:read",
+    ],
+  },
+  {
+    key: "teacher",
+    name: "Teacher",
+    description:
+      "Delivers clinical mentorship, study plans, and readiness coaching for assigned students without financial or admin user privileges.",
+    requiresMfa: true,
+    isSystem: true,
+    permissions: [
+      "students:read_assigned",
+      "students:academics",
+      "documents:read_assigned",
+      "guidance:write",
+      "study_planner:write",
+      "questions:read",
+      "clinical_cases:read",
+      "exams:read",
+      "analytics:read",
+    ],
+  },
+  {
+    key: "accountant",
+    name: "Accountant",
+    description:
+      "Manages orders, Razorpay payments, invoices, refunds, and revenue reconciliation without access to confidential student documents or exam authoring.",
+    requiresMfa: true,
+    isSystem: true,
+    permissions: [
+      "finance:read",
+      "finance:write",
+      "finance:refund",
+      "finance:export",
+      "packages:read",
+      "pricing:read",
+      "analytics:revenue",
+      "audit:read",
+    ],
+  },
+  {
+    key: "content_manager",
+    name: "Content Manager",
+    description:
+      "Authors, reviews, approves, and publishes mock exams, clinical cases, question banks, and pathway templates without financial or user-management privileges.",
+    requiresMfa: true,
+    isSystem: true,
+    permissions: [
+      "questions:read",
+      "questions:write",
+      "questions:review",
+      "questions:approve",
+      "questions:publish",
+      "clinical_cases:read",
+      "clinical_cases:write",
+      "clinical_cases:approve",
+      "exams:read",
+      "exams:write",
+      "exams:publish",
+      "pathways:read",
+      "pathways:write",
+      "pathways:publish",
+    ],
   },
   {
     key: "operations_admin",
