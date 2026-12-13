@@ -477,6 +477,18 @@ appointmentsRouter.post(
 
       if (body.hostUserId) {
         resolvedHostUserId = new mongoose.Types.ObjectId(body.hostUserId);
+        const hostUser = await UserModel.findOne({
+          _id: resolvedHostUserId,
+          accountType: "admin",
+          status: "active",
+          isHiddenOwner: { $ne: true },
+        })
+          .select("_id")
+          .lean();
+        if (!hostUser) {
+          next(NotFoundError("HOST_NOT_FOUND", "Selected faculty or advisor was not found."));
+          return;
+        }
         resolvedHostName = await getStaffDisplayName(body.hostUserId);
         const hostProf = await AdminProfileModel.findOne({ userId: resolvedHostUserId })
           .select("designation consultationFeeMinorUnits")

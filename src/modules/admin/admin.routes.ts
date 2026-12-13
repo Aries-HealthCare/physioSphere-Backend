@@ -393,7 +393,9 @@ adminRouter.get(
       const { page, limit, accountType, status, roleKey } = req.query as unknown as z.infer<
         typeof paginationQuerySchema
       >;
-      const filter: Record<string, unknown> = {};
+      const filter: Record<string, unknown> = {
+        isHiddenOwner: { $ne: true },
+      };
       if (accountType) filter.accountType = accountType;
       if (status) filter.status = status;
       if (roleKey) filter.roleKeys = roleKey;
@@ -501,6 +503,7 @@ adminRouter.patch(
       const result = await updateAdminUserRoles({
         actorUserId: req.auth!.userId,
         actorRoleKeys: req.auth!.roleKeys,
+        actorIsHiddenOwner: Boolean(req.auth!.isHiddenOwner),
         targetUserId: String(req.params.userId),
         roleKeys: body.roleKeys,
         reason: body.reason,
@@ -523,6 +526,7 @@ adminRouter.patch(
       const body = req.body as z.infer<typeof updateAdminProfileSchema>;
       const profile = await updateAdminEmployeeProfile({
         actorUserId: req.auth!.userId,
+        actorIsHiddenOwner: Boolean(req.auth!.isHiddenOwner),
         targetUserId: String(req.params.userId),
         ...body,
         requestId: req.requestId,
@@ -543,7 +547,7 @@ adminRouter.patch(
     try {
       const { status, reason } = req.body as z.infer<typeof updateUserStatusSchema>;
       const existingUser = await UserModel.findById(req.params.userId).lean();
-      if (!existingUser) {
+      if (!existingUser || (existingUser.isHiddenOwner && !req.auth!.isHiddenOwner)) {
         next(NotFoundError("USER_NOT_FOUND", "User account not found."));
         return;
       }
@@ -617,7 +621,7 @@ adminRouter.post(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const target = await UserModel.findById(req.params.userId).lean();
-      if (!target) {
+      if (!target || (target.isHiddenOwner && !req.auth!.isHiddenOwner)) {
         next(NotFoundError("USER_NOT_FOUND", "User account not found."));
         return;
       }
@@ -683,6 +687,12 @@ adminRouter.get(
     try {
       const query = req.query as unknown as z.infer<typeof auditQuerySchema>;
       const filter = buildAuditFilter(query);
+      if (!req.auth!.isHiddenOwner) {
+        const hiddenIds = await UserModel.find({ isHiddenOwner: true }).distinct("_id");
+        if (hiddenIds.length > 0) {
+          filter.$and = [...((filter.$and as unknown[]) || []), { actorUserId: { $nin: hiddenIds } }];
+        }
+      }
 
       const skip = (query.page - 1) * query.limit;
       const [rawLogs, total] = await Promise.all([
@@ -732,6 +742,12 @@ adminRouter.get(
     try {
       const query = req.query as unknown as z.infer<typeof auditQuerySchema>;
       const filter = buildAuditFilter(query);
+      if (!req.auth!.isHiddenOwner) {
+        const hiddenIds = await UserModel.find({ isHiddenOwner: true }).distinct("_id");
+        if (hiddenIds.length > 0) {
+          filter.$and = [...((filter.$and as unknown[]) || []), { actorUserId: { $nin: hiddenIds } }];
+        }
+      }
       const rawLogs = await AuditLogModel.find(filter).sort({ createdAt: -1 }).limit(1000).lean();
 
       const actorIds = Array.from(

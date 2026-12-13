@@ -9,6 +9,7 @@ export interface AuthenticatedContext {
   studentProfileId?: string;
   studentId?: string;
   adminProfileId?: string;
+  isHiddenOwner?: boolean;
 }
 
 declare global {

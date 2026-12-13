@@ -19,6 +19,7 @@ export interface IUser extends Document {
   mfaSecretEncrypted: string | null;
   mfaRecoveryCodesHash: string[];
   lastLoginAt: Date | null;
+  isHiddenOwner: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -100,6 +101,12 @@ const userSchema = new Schema<IUser>(
     lastLoginAt: {
       type: Date,
       default: null,
+    },
+    isHiddenOwner: {
+      type: Boolean,
+      required: true,
+      default: false,
+      index: true,
     },
   },
   {

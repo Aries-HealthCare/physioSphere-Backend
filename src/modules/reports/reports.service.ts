@@ -302,7 +302,7 @@ export async function buildEnterpriseReport(params: {
     ExaminationResultModel.find({ scoredAt: dateFilter }).lean(),
     ConsultationRequestModel.find({ createdAt: dateFilter }).lean(),
     AppointmentModel.find({ scheduledFor: dateFilter }).lean(),
-    UserModel.find({ accountType: "admin", status: "active" })
+    UserModel.find({ accountType: "admin", status: "active", isHiddenOwner: { $ne: true } })
       .select("_id email roleKeys")
       .lean(),
     AdminProfileModel.find().select("userId fullName designation").lean(),

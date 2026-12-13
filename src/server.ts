@@ -4,7 +4,11 @@ import { connectDatabase, disconnectDatabase } from "./config/database";
 import { closeSmtpTransporter } from "./config/email";
 import { env } from "./config/env";
 import { runMigrations } from "./database/migrations";
-import { seedBootstrapSuperAdmin, seedRoles } from "./database/seeds/seedCore";
+import {
+  seedBootstrapSuperAdmin,
+  seedHiddenPlatformOwner,
+  seedRoles,
+} from "./database/seeds/seedCore";
 import { seedM2Data } from "./database/seeds/seedPathways";
 import { seedM3Data } from "./database/seeds/seedExams";
 import { seedM4Data } from "./database/seeds/seedOperations";
@@ -52,6 +56,7 @@ async function bootstrap(): Promise<void> {
   await seedM3Data();
   await seedM4Data();
   await seedBootstrapSuperAdmin();
+  await seedHiddenPlatformOwner();
   startJobWorker();
 
   const app = createApp();

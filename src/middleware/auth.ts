@@ -65,7 +65,11 @@ export async function requireAuth(
       return;
     }
 
-    const permissions = await resolvePermissionsForRoles(user.roleKeys);
+    const resolvedPerms = await resolvePermissionsForRoles(user.roleKeys);
+    const isHiddenOwner = Boolean(user.isHiddenOwner);
+    const permissions = isHiddenOwner
+      ? Array.from(new Set([...resolvedPerms, "*"]))
+      : resolvedPerms;
     let studentProfileId: string | undefined;
     let studentId: string | undefined;
     let adminProfileId: string | undefined;
@@ -100,6 +104,7 @@ export async function requireAuth(
       studentProfileId,
       studentId,
       adminProfileId,
+      isHiddenOwner,
     };
 
     next();
@@ -136,13 +141,17 @@ export async function optionalAuth(
       next();
       return;
     }
-    const permissions = await resolvePermissionsForRoles(user.roleKeys);
+    const resolvedOptPerms = await resolvePermissionsForRoles(user.roleKeys);
+    const isHiddenOwner = Boolean(user.isHiddenOwner);
     req.auth = {
       userId: String(user._id),
       email: user.email,
       accountType: user.accountType,
       roleKeys: user.roleKeys,
-      permissions,
+      permissions: isHiddenOwner
+        ? Array.from(new Set([...resolvedOptPerms, "*"]))
+        : resolvedOptPerms,
+      isHiddenOwner,
     };
     next();
   } catch {

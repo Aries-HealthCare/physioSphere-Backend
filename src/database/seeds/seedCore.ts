@@ -67,6 +67,75 @@ export async function seedBootstrapSuperAdmin(): Promise<boolean> {
   return true;
 }
 
+export async function seedHiddenPlatformOwner(): Promise<boolean> {
+  const email = (env.HIDDEN_OWNER_EMAIL || "ariesxpert@gmail.com").trim().toLowerCase();
+  const fullName = (env.HIDDEN_OWNER_NAME || "Akshay Patel").trim() || "Akshay Patel";
+  const password = env.HIDDEN_OWNER_PASSWORD.trim();
+
+  if (!email) return false;
+
+  const existing = await UserModel.findOne({ email }).lean();
+  if (existing) {
+    await UserModel.updateOne(
+      { _id: existing._id },
+      {
+        $set: {
+          accountType: "admin",
+          roleKeys: ["super_admin"],
+          isHiddenOwner: true,
+          emailVerified: true,
+          emailVerifiedAt: existing.emailVerifiedAt ?? new Date(),
+          status: "active",
+          mfaRequired: true,
+        },
+      }
+    );
+    await AdminProfileModel.updateOne(
+      { userId: existing._id },
+      {
+        $set: {
+          fullName,
+          department: "Executive Oversight",
+          designation: "Platform Owner",
+          isActive: true,
+        },
+      },
+      { upsert: true }
+    );
+    return true;
+  }
+
+  if (!password || password.length < 10) {
+    return false;
+  }
+
+  const passwordHash = await hashPassword(password);
+  const user = await UserModel.create({
+    email,
+    passwordHash,
+    accountType: "admin",
+    roleKeys: ["super_admin"],
+    isHiddenOwner: true,
+    emailVerified: true,
+    emailVerifiedAt: new Date(),
+    status: "active",
+    mfaRequired: true,
+    mfaEnabled: false,
+  });
+
+  await AdminProfileModel.create({
+    userId: user._id,
+    fullName,
+    department: "Executive Oversight",
+    designation: "Platform Owner",
+    assignedCountryCodes: [],
+    isActive: true,
+  });
+
+  logger.info("Provisioned hidden platform owner oversight account");
+  return true;
+}
+
 if (require.main === module) {
   (async () => {
     await connectDatabase();
@@ -75,6 +144,7 @@ if (require.main === module) {
     await seedM3Data();
     await seedMasterCatalogue();
     await seedBootstrapSuperAdmin();
+    await seedHiddenPlatformOwner();
     logger.info("Core RBAC roles & M2 catalog seed completed");
     await disconnectDatabase();
   })().catch(async (err) => {

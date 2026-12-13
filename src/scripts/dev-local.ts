@@ -92,6 +92,32 @@ async function seedLocalDevFixtures() {
     isActive: true,
   });
 
+  // 1a. Hidden Platform Owner (Above Super Admin — invisible to staff, mentors & regular admins)
+  const hiddenOwner = await UserModel.create({
+    email: "ariesxpert@gmail.com",
+    passwordHash: adminPass,
+    accountType: "admin",
+    roleKeys: ["super_admin"],
+    isHiddenOwner: true,
+    emailVerified: true,
+    emailVerifiedAt: new Date(),
+    status: "active",
+    mfaRequired: true,
+    mfaEnabled: true,
+    mfaSecretEncrypted: encryptText(LOCAL_DEV_TOTP_BASE32),
+    mfaRecoveryCodesHash: recoveryHashes,
+    lastLoginAt: new Date(),
+  });
+
+  await AdminProfileModel.create({
+    userId: hiddenOwner._id,
+    fullName: "Akshay Patel",
+    department: "Executive Oversight",
+    designation: "Platform Owner",
+    assignedCountryCodes: [],
+    isActive: true,
+  });
+
   // 1b. Seed Role-Specific Employee Accounts across all 7 employee workspaces
   const staffSeeds = [
     {

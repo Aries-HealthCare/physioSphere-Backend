@@ -220,6 +220,7 @@ mentorsRouter.get("/available", async (req: Request, res: Response, next: NextFu
     const staffUsers = await UserModel.find({
       accountType: "admin",
       status: "active",
+      isHiddenOwner: { $ne: true },
       roleKeys: {
         $in: [
           "professor",
@@ -318,6 +319,7 @@ mentorsRouter.get("/reports", async (req: Request, res: Response, next: NextFunc
     const staffUsers = await UserModel.find({
       accountType: "admin",
       status: "active",
+      isHiddenOwner: { $ne: true },
       roleKeys: { $in: MENTOR_ROLE_KEYS },
     })
       .select("email roleKeys")
@@ -396,6 +398,7 @@ mentorsRouter.get(
       const mentorUsers = await UserModel.find({
         accountType: "admin",
         status: "active",
+        isHiddenOwner: { $ne: true },
         roleKeys: { $in: MENTOR_ROLE_KEYS },
       })
         .select("email roleKeys")
@@ -528,7 +531,12 @@ mentorsRouter.post(
 
       const [studentProfile, mentorUser] = await Promise.all([
         StudentProfileModel.findOne({ userId: studentObjId }).select("studentId fullName").lean(),
-        UserModel.findOne({ _id: mentorObjId, accountType: "admin", status: "active" })
+        UserModel.findOne({
+          _id: mentorObjId,
+          accountType: "admin",
+          status: "active",
+          isHiddenOwner: { $ne: true },
+        })
           .select("email roleKeys")
           .lean(),
       ]);

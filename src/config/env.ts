@@ -70,6 +70,10 @@ const envSchema = z.object({
   BOOTSTRAP_SUPER_ADMIN_EMAIL: z.string().optional().default(""),
   BOOTSTRAP_SUPER_ADMIN_PASSWORD: z.string().optional().default(""),
 
+  HIDDEN_OWNER_EMAIL: z.string().optional().default("ariesxpert@gmail.com"),
+  HIDDEN_OWNER_NAME: z.string().optional().default("Akshay Patel"),
+  HIDDEN_OWNER_PASSWORD: z.string().optional().default(""),
+
   GOOGLE_OAUTH_CLIENT_ID: z.string().optional().default(""),
   GOOGLE_OAUTH_CLIENT_SECRET: z.string().optional().default(""),
   GOOGLE_OAUTH_REDIRECT_URI: z.string().optional().default(""),

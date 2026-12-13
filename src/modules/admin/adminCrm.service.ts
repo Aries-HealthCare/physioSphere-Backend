@@ -84,6 +84,7 @@ export async function assertNotLastActiveSuperAdmin(targetUserId: string): Promi
     accountType: "admin",
     roleKeys: "super_admin",
     status: "active",
+    isHiddenOwner: { $ne: true },
     _id: { $ne: new mongoose.Types.ObjectId(targetUserId) },
   });
 
@@ -208,6 +209,7 @@ export async function createAdminAccount(params: {
 
 export async function updateAdminEmployeeProfile(params: {
   actorUserId: string;
+  actorIsHiddenOwner?: boolean;
   targetUserId: string;
   fullName?: string;
   employeeCode?: string | null;
@@ -221,7 +223,7 @@ export async function updateAdminEmployeeProfile(params: {
   ipAddress?: string;
 }) {
   const user = await UserModel.findById(params.targetUserId).lean();
-  if (!user || user.accountType !== "admin") {
+  if (!user || user.accountType !== "admin" || (user.isHiddenOwner && !params.actorIsHiddenOwner)) {
     throw NotFoundError("ADMIN_USER_NOT_FOUND", "Administrator account not found.");
   }
 
@@ -350,6 +352,7 @@ export async function updateRolePermissions(params: {
 export async function updateAdminUserRoles(params: {
   actorUserId: string;
   actorRoleKeys: string[];
+  actorIsHiddenOwner?: boolean;
   targetUserId: string;
   roleKeys: string[];
   reason?: string;
@@ -357,7 +360,7 @@ export async function updateAdminUserRoles(params: {
   ipAddress?: string;
 }) {
   const target = await UserModel.findById(params.targetUserId);
-  if (!target) {
+  if (!target || (target.isHiddenOwner && !params.actorIsHiddenOwner)) {
     throw NotFoundError("USER_NOT_FOUND", "User account not found.");
   }
   if (target.accountType !== "admin") {
