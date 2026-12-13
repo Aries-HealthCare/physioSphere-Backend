@@ -151,6 +151,22 @@ export async function buildFrozenQuestionSnapshots(
 
 export const examinationsRouter = Router();
 
+const updateExamProfileSchema = z.object({
+  displayName: z.string().trim().min(3).max(160).optional(),
+  testingProvider: z.string().trim().min(2).max(160).optional(),
+  officialReferenceUrl: z.string().trim().url().optional(),
+  dateReviewed: z.string().trim().min(4).max(40).optional(),
+  layoutProfile: z.enum(LAYOUT_PROFILES).optional(),
+  defaultQuestionCount: z.coerce.number().int().min(1).max(500).optional(),
+  defaultDurationMinutes: z.coerce.number().int().min(5).max(600).optional(),
+  defaultSectionsCount: z.coerce.number().int().min(1).max(10).optional(),
+  defaultPaperCount: z.coerce.number().int().min(1).max(5).optional(),
+  navigationRules: z.string().trim().min(3).max(500).optional(),
+  breakPolicy: z.string().trim().min(3).max(500).optional(),
+  permittedTools: z.array(z.string().trim().min(1).max(100)).max(20).optional(),
+  scopeNote: z.string().trim().max(1000).optional(),
+});
+
 examinationsRouter.get(
   "/profiles",
   async (req: Request, res: Response, next: NextFunction) => {
@@ -159,6 +175,47 @@ examinationsRouter.get(
         .sort({ examCategory: 1 })
         .lean();
       sendSuccess(req, res, { profiles }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+examinationsRouter.patch(
+  "/profiles/:examCategory",
+  requireAuth,
+  requirePermissions("exams:write"),
+  validate({ body: updateExamProfileSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const examCategory = String(req.params.examCategory || "").trim().toUpperCase();
+      const updated = await ExaminationProfileModel.findOneAndUpdate(
+        { examCategory },
+        { $set: req.body },
+        { new: true }
+      ).lean();
+
+      if (!updated) {
+        next(
+          NotFoundError(
+            "EXAM_PROFILE_NOT_FOUND",
+            `Examination configuration profile '${examCategory}' not found.`
+          )
+        );
+        return;
+      }
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "EXAM_PROFILE_UPDATED",
+        resourceType: "examination_profile",
+        resourceId: examCategory,
+        requestId: req.requestId,
+        metadata: req.body,
+      });
+
+      sendSuccess(req, res, { profile: updated }, 200);
     } catch (err) {
       next(err);
     }

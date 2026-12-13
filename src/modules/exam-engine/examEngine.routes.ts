@@ -1,7 +1,10 @@
 import { Router, type NextFunction, type Request, type Response } from "express";
 import { z } from "zod";
+import { EXAM_CATEGORY_TO_COUNTRY } from "../../database/models/examination.model";
 import { ExaminationAttemptModel } from "../../database/models/examinationAttempt.model";
 import { ExaminationResultModel } from "../../database/models/examinationResult.model";
+import { ServiceItemModel } from "../../database/models/serviceItem.model";
+import { StudentAnswerModel } from "../../database/models/studentAnswer.model";
 import { requireAccountType, requireAuth } from "../../middleware/auth";
 import { requirePermissions } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
@@ -151,6 +154,67 @@ examAttemptsRouter.post(
   }
 );
 
+examAttemptsRouter.get(
+  "/admin/list",
+  requirePermissions("exams:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const docs = await ExaminationAttemptModel.find()
+        .select(
+          "attemptCode studentId examCode examCategory layoutProfile mode status currentSectionIndex startedAt deadlineAt submittedAt"
+        )
+        .sort({ startedAt: -1 })
+        .limit(50)
+        .lean();
+
+      const attemptIds = docs.map((d) => d._id);
+      const answerCountsAgg =
+        attemptIds.length > 0
+          ? await StudentAnswerModel.aggregate<{ _id: unknown; count: number }>([
+              {
+                $match: {
+                  attemptId: { $in: attemptIds },
+                  selectedOptionKey: { $nin: [null, ""] },
+                },
+              },
+              { $group: { _id: "$attemptId", count: { $sum: 1 } } },
+            ])
+          : [];
+
+      const countByAttempt = new Map(
+        answerCountsAgg.map((row) => [String(row._id), row.count])
+      );
+
+      const attempts = docs.map((a) => ({
+        _id: a._id,
+        attemptCode: a.attemptCode,
+        studentId: a.studentId,
+        examCode: a.examCode,
+        examCategory: a.examCategory,
+        layoutProfile: a.layoutProfile,
+        mode: a.mode,
+        status: a.status,
+        currentSectionIndex: a.currentSectionIndex,
+        answeredCount: countByAttempt.get(String(a._id)) ?? 0,
+        startedAt: a.startedAt,
+        deadlineAt: a.deadlineAt,
+        submittedAt: a.submittedAt ?? null,
+      }));
+
+      const summary = {
+        total: attempts.length,
+        inProgress: attempts.filter((a) => a.status === "in_progress").length,
+        submitted: attempts.filter((a) => a.status === "submitted").length,
+        expired: attempts.filter((a) => a.status === "timed_out").length,
+      };
+
+      sendSuccess(req, res, { summary, attempts }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 examAttemptsRouter.post(
   "/admin/reconcile-expired",
   requirePermissions("exams:write"),
@@ -221,7 +285,68 @@ examResultsRouter.get(
         next(NotFoundError("RESULT_NOT_FOUND", "Examination result not found."));
         return;
       }
-      sendSuccess(req, res, { result }, 200);
+
+      const targetCountry = EXAM_CATEGORY_TO_COUNTRY[result.examCategory] || "US";
+      const weakTopics = Array.isArray(result.weakTopics) ? result.weakTopics : [];
+      const needsSupport =
+        weakTopics.length > 0 || result.percentage < result.internalBenchmarkPercent;
+
+      const candidateServices =
+        result.scoredQuestions > 0
+          ? await ServiceItemModel.find({
+              status: "published",
+              $or: [
+                { examCategory: result.examCategory },
+                {
+                  countryCode: targetCountry,
+                  category: {
+                    $in: [
+                      "Coaching",
+                      "Exam Coaching",
+                      "One-on-One Consultation",
+                      "Consultation",
+                      "Mock Examination",
+                      "Mentorship",
+                    ],
+                  },
+                },
+              ],
+            })
+              .select("code name category countryCode prices validityDays")
+              .limit(4)
+              .lean()
+          : [];
+
+      const coachingRecommendations = candidateServices.map((svc) => ({
+        serviceCode: svc.code,
+        name: svc.name,
+        category: svc.category,
+        countryCode: svc.countryCode,
+        prices: svc.prices,
+        validityDays: svc.validityDays,
+        rationale:
+          weakTopics.length > 0
+            ? `Recommended based on weak areas detected in this attempt: ${weakTopics.join(", ")}.`
+            : needsSupport
+            ? `Score (${result.percentage}%) is below internal benchmark (${result.internalBenchmarkPercent}%); targeted practice advised.`
+            : `Follow-up reinforcement aligned with your ${result.examCategory} readiness pathway.`,
+      }));
+
+      const readinessDisclaimer =
+        "Internal practice readiness feedback based solely on your completed PhysioSphere mock attempts; does not guarantee official regulatory examination outcomes.";
+
+      sendSuccess(
+        req,
+        res,
+        {
+          result: {
+            ...result,
+            coachingRecommendations,
+            readinessDisclaimer,
+          },
+        },
+        200
+      );
     } catch (err) {
       next(err);
     }
