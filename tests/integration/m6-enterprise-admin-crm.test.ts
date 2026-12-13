@@ -386,7 +386,7 @@ describe("M6 Enterprise Super Admin CRM Backend APIs & Security", () => {
       .get("/api/v1/dashboard/overview?range=this_month")
       .set("Authorization", `Bearer ${superAdminToken}`);
     expect(overviewRes.status).toBe(200);
-    expect(overviewRes.body.data.charts.conversionFunnel).toHaveLength(4);
+    expect(overviewRes.body.data.charts.conversionFunnel).toHaveLength(5);
 
     const targetsUpdate = await request(app)
       .put("/api/v1/dashboard/admin/revenue/targets")

@@ -11,6 +11,7 @@ import {
 } from "../../constants/destinations";
 import { STUDENT_GOALS } from "../../constants/personalisation";
 import { recordAuditLog } from "../../database/models/auditLog.model";
+import { EntitlementModel } from "../../database/models/entitlement.model";
 import { QuestionModel } from "../../database/models/question.model";
 import { StudentDocumentModel } from "../../database/models/studentDocument.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
@@ -157,6 +158,15 @@ studentsRouter.get(
         ? COUNTRY_TO_DEFAULT_PATHWAY[profile.targetCountryCode]
         : null;
 
+      const latestActiveEntitlement = await EntitlementModel.findOne({
+        studentUserId: req.auth!.userId,
+        status: "active",
+        validUntil: { $gt: new Date() },
+      })
+        .sort({ validUntil: -1 })
+        .select("validUntil")
+        .lean();
+
       sendSuccess(
         req,
         res,
@@ -171,6 +181,7 @@ studentsRouter.get(
                 : "Destination Undecided",
             targetExamination: profile.targetExamCode || "International Pathway",
             memberSince: profile.createdAt,
+            packageValidityUntil: latestActiveEntitlement?.validUntil ?? null,
             accountVerificationStatus: "Email Verified",
             qrVerificationCode: profile.qrVerificationCode,
             verificationUrl: `${env.FRONTEND_URL.replace(/\/$/, "")}/verify-id/?code=${encodeURIComponent(profile.qrVerificationCode)}`,

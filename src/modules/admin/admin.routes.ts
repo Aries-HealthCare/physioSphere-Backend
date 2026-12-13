@@ -19,6 +19,7 @@ import { sendSuccess } from "../../utils/response";
 import {
   assertNotLastActiveSuperAdmin,
   authorisedGlobalSearch,
+  changeStudentDestinationByAdmin,
   createAdminAccount,
   createCustomRole,
   createStudentByAdmin,
@@ -141,6 +142,8 @@ const createStudentSchema = z.object({
 
 const updateStudentSchema = z.object({
   fullName: z.string().trim().min(2).max(120).optional(),
+  age: z.coerce.number().int().min(17).max(100).optional(),
+  gender: z.enum(["female", "male", "non_binary", "prefer_not_to_say"]).optional(),
   residentialAddress: z.string().trim().min(3).max(300).optional(),
   residentialCountry: z.string().trim().min(2).max(80).optional(),
   phoneCountryCode: z.string().trim().min(1).max(10).optional(),
@@ -152,6 +155,15 @@ const updateStudentSchema = z.object({
   archived: z.boolean().optional(),
   academicProfile: createStudentSchema.shape.academicProfile.optional(),
   reason: z.string().trim().max(300).optional(),
+});
+
+const changeDestinationSchema = z.object({
+  destinationDecision: z.enum(["decided", "not_decided"]),
+  targetCountryCode: z.enum(DESTINATION_COUNTRIES).nullable().optional(),
+  targetAuthorityCode: z.enum(ALL_AUTHORITY_CODES).nullable().optional(),
+  targetExamCode: z.string().trim().max(40).nullable().optional(),
+  targetState: z.string().trim().max(80).nullable().optional(),
+  reason: z.string().trim().min(3).max(400),
 });
 
 const updateVerificationsSchema = z.object({
@@ -711,6 +723,27 @@ adminRouter.patch(
         ipAddress: req.ip,
       });
       sendSuccess(req, res, { studentProfile: profile }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.patch(
+  "/students/:userId/destination",
+  requirePermissions("students:write"),
+  validate({ body: changeDestinationSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof changeDestinationSchema>;
+      const result = await changeStudentDestinationByAdmin({
+        actorUserId: req.auth!.userId,
+        studentUserId: String(req.params.userId),
+        ...body,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+      });
+      sendSuccess(req, res, result, 200);
     } catch (err) {
       next(err);
     }

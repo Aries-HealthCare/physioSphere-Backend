@@ -30,6 +30,7 @@ import {
 } from "../../database/models/interventionTask.model";
 import { LeadModel } from "../../database/models/lead.model";
 import { MentorAssignmentModel } from "../../database/models/mentorAssignment.model";
+import { NotificationModel } from "../../database/models/notification.model";
 import { OrderModel } from "../../database/models/order.model";
 import { PackageItemModel } from "../../database/models/packageItem.model";
 import { PasswordResetTokenModel } from "../../database/models/passwordResetToken.model";
@@ -37,8 +38,11 @@ import { PathwayTemplateModel } from "../../database/models/pathwayTemplate.mode
 import { RoleModel } from "../../database/models/role.model";
 import { ServiceItemModel } from "../../database/models/serviceItem.model";
 import { StudentDocumentModel } from "../../database/models/studentDocument.model";
+import { StudentPathwayModel } from "../../database/models/studentPathway.model";
 import {
   StudentProfileModel,
+  type DestinationDecision,
+  type GenderOption,
   type IStudentAcademicProfile,
   type VerificationStatusValue,
 } from "../../database/models/studentProfile.model";
@@ -58,6 +62,7 @@ import {
 } from "../../utils/appError";
 import { hashPassword } from "../../utils/password";
 import { generateOpaqueToken, sha256Hex } from "../../utils/tokens";
+import { instantiateStudentPathway } from "../pathways/pathways.service";
 
 function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -861,6 +866,8 @@ export async function updateStudentByAdmin(params: {
   studentUserId: string;
   updates: {
     fullName?: string;
+    age?: number;
+    gender?: GenderOption;
     residentialAddress?: string;
     residentialCountry?: string;
     phoneCountryCode?: string;
@@ -885,6 +892,8 @@ export async function updateStudentByAdmin(params: {
 
   const u = params.updates;
   if (u.fullName !== undefined) profile.fullName = u.fullName.trim();
+  if (u.age !== undefined) profile.age = u.age;
+  if (u.gender !== undefined) profile.gender = u.gender;
   if (u.residentialAddress !== undefined) profile.residentialAddress = u.residentialAddress.trim();
   if (u.residentialCountry !== undefined) profile.residentialCountry = u.residentialCountry.trim();
   if (u.phoneCountryCode !== undefined) profile.phoneCountryCode = u.phoneCountryCode.trim();
@@ -940,6 +949,147 @@ export async function updateStudentByAdmin(params: {
   });
 
   return profile;
+}
+
+export async function changeStudentDestinationByAdmin(params: {
+  actorUserId: string;
+  studentUserId: string;
+  destinationDecision: DestinationDecision;
+  targetCountryCode?: DestinationCountryCode | null;
+  targetAuthorityCode?: AuthorityCode | null;
+  targetExamCode?: string | null;
+  targetState?: string | null;
+  reason: string;
+  requestId?: string;
+  ipAddress?: string;
+}) {
+  if (!mongoose.Types.ObjectId.isValid(params.studentUserId)) {
+    throw BadRequestError("INVALID_STUDENT_ID", "Invalid student user ID.");
+  }
+  const userObjId = new mongoose.Types.ObjectId(params.studentUserId);
+  const profile = await StudentProfileModel.findOne({ userId: userObjId });
+  if (!profile) {
+    throw NotFoundError("STUDENT_NOT_FOUND", "Student profile not found.");
+  }
+
+  const previousDestination = {
+    destinationDecision: profile.destinationDecision,
+    targetCountryCode: profile.targetCountryCode,
+    targetAuthorityCode: profile.targetAuthorityCode,
+    targetExamCode: profile.targetExamCode,
+    targetState: profile.targetState,
+  };
+
+  let resolvedAuthority: AuthorityCode | null = null;
+  let resolvedExam: string | null = null;
+  let resolvedCountry: DestinationCountryCode | null = null;
+
+  if (params.destinationDecision === "decided") {
+    if (!params.targetCountryCode) {
+      throw BadRequestError("DESTINATION_COUNTRY_REQUIRED", "Select a target country when destination is decided.");
+    }
+    resolvedCountry = params.targetCountryCode;
+    if (resolvedCountry === "AE") {
+      if (
+        !params.targetAuthorityCode ||
+        !UAE_AUTHORITIES.includes(params.targetAuthorityCode as UaeAuthorityCode)
+      ) {
+        throw BadRequestError(
+          "UAE_AUTHORITY_REQUIRED",
+          "Select a UAE licensing authority (DHA, DOH, or MOHAP)."
+        );
+      }
+      resolvedAuthority = params.targetAuthorityCode;
+      resolvedExam =
+        params.targetExamCode?.trim() || UAE_AUTHORITY_EXAMS[resolvedAuthority as UaeAuthorityCode];
+    } else {
+      const defaults = COUNTRY_TO_DEFAULT_PATHWAY[resolvedCountry];
+      resolvedAuthority = params.targetAuthorityCode || defaults.authorityCode;
+      resolvedExam = params.targetExamCode?.trim() || defaults.examCode;
+    }
+  }
+
+  profile.destinationDecision = params.destinationDecision;
+  profile.targetCountryCode = resolvedCountry;
+  profile.targetAuthorityCode = resolvedAuthority;
+  profile.targetExamCode = resolvedExam;
+  profile.targetState =
+    resolvedCountry === "US" ? params.targetState?.trim() || null : null;
+
+  await profile.save();
+
+  // Archive active primary pathways from other countries/authorities without deleting history
+  await StudentPathwayModel.updateMany(
+    {
+      studentUserId: userObjId,
+      pathwayRole: "primary",
+      status: "active",
+      ...(resolvedCountry && resolvedAuthority
+        ? {
+            $or: [
+              { countryCode: { $ne: resolvedCountry } },
+              { authorityCode: { $ne: resolvedAuthority } },
+            ],
+          }
+        : {}),
+    },
+    { $set: { status: "archived" } }
+  );
+
+  let activePathway: unknown = null;
+  if (resolvedCountry && resolvedAuthority) {
+    activePathway = await instantiateStudentPathway({
+      studentUserId: String(userObjId),
+      studentId: profile.studentId,
+      countryCode: resolvedCountry,
+      authorityCode: resolvedAuthority,
+    }).catch(() => null);
+  }
+
+  await Promise.all([
+    recordAuditLog({
+      actorUserId: params.actorUserId,
+      actorAccountType: "admin",
+      action: "ADMIN_STUDENT_DESTINATION_CHANGED",
+      resourceType: "student",
+      resourceId: profile.studentId,
+      requestId: params.requestId,
+      ipAddress: params.ipAddress,
+      metadata: {
+        previousCountryCode: previousDestination.targetCountryCode,
+        newCountryCode: resolvedCountry,
+        previousAuthorityCode: previousDestination.targetAuthorityCode,
+        newAuthorityCode: resolvedAuthority,
+        preservedStudentId: profile.studentId,
+        incompatibleCreditsTransferred: false,
+        reason: params.reason,
+      },
+    }),
+    NotificationModel.create({
+      recipientUserId: userObjId,
+      channel: "in_app",
+      category: "transactional",
+      eventType: "destination_changed",
+      title: resolvedCountry
+        ? `Destination Updated to ${resolvedCountry} (${resolvedAuthority})`
+        : "Destination Reset to Undecided",
+      body: resolvedCountry
+        ? `Your active destination pathway has been updated to ${resolvedCountry} · ${resolvedAuthority}. Your permanent Student ID (${profile.studentId}), historical orders, and prior records remain intact.`
+        : `Your destination preference was updated to Not Decided. Previous records remain preserved under ${profile.studentId}.`,
+      actionUrl: "/student/journey/",
+      deliveryStatus: "sent",
+    }),
+  ]);
+
+  return {
+    profile,
+    previousDestination,
+    activePathway,
+    preservedPolicy: {
+      permanentStudentId: profile.studentId,
+      incompatibleExamCreditsTransferred: false,
+    },
+  };
 }
 
 export async function updateStudentVerificationsByAdmin(params: {
