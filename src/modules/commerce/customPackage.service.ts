@@ -20,6 +20,7 @@ import {
   createOrderForCustomPackage,
   nextSequence,
 } from "../payments/payments.service";
+import { evaluateBestAutomaticDiscount } from "./commerceConfig.service";
 
 export interface CustomPackageLineInput {
   serviceCode: string;
@@ -186,22 +187,44 @@ export async function calculateCustomPackagePricing(params: {
     }
   }
 
-  // Server-enforced bundle discount tiers (never editable by student)
-  const bundleDiscountPercent =
-    requestedCodes.length >= 3 ? 10 : requestedCodes.length === 2 ? 5 : 0;
-  const bundleDiscountMinorUnits = Math.round(
-    (subtotalMinorUnits * bundleDiscountPercent) / 100
-  );
+  // Administrator-configurable automatic threshold & bundle discount engine
+  const discountEval = await evaluateBestAutomaticDiscount({
+    currency: params.currency,
+    countryCode: normCountry,
+    serviceCodes: requestedCodes,
+    subtotalMinorUnits,
+  });
+  const bundleDiscountPercent = discountEval.discountPercent;
+  const bundleDiscountMinorUnits = discountEval.discountMinorUnits;
   const discountedBase = Math.max(0, subtotalMinorUnits - bundleDiscountMinorUnits);
   const taxRatio = subtotalMinorUnits > 0 ? discountedBase / subtotalMinorUnits : 0;
   const taxMinorUnits = Math.round(weightedTaxSum * taxRatio);
   const totalMinorUnits = discountedBase + taxMinorUnits;
 
+  const COUNTRY_ALLOWED_EXAMS: Record<string, string[]> = {
+    CA: ["CPTE_WRITTEN", "CPTE", "MULTI"],
+    AU: ["APC_WRITTEN", "APC", "MULTI"],
+    US: ["NPTE", "MULTI"],
+    AE: ["DHA", "DOH", "MOHAP", "MULTI"],
+    UK: ["HCPC", "MULTI"],
+    IE: ["CORU", "MULTI"],
+  };
+  const allowedExams = normCountry ? COUNTRY_ALLOWED_EXAMS[normCountry] : null;
+
   // Comparison predefined packages for the selected country/authority
   const predefinedComparison = await PackageItemModel.find({
     status: "published",
     isFreeDiagnostic: false,
-    ...(normCountry ? { $or: [{ countryCode: normCountry }, { countryCode: null }] } : {}),
+    ...(normCountry
+      ? {
+          $and: [
+            { $or: [{ countryCode: normCountry }, { countryCode: null }] },
+            ...(allowedExams
+              ? [{ $or: [{ examCategory: { $in: allowedExams } }, { examCategory: null }] }]
+              : []),
+          ],
+        }
+      : {}),
   })
     .select("code name tier examCategory validityDays prices mockCredits deliverables includedServiceCodes")
     .sort({ displayPriority: 1 })
@@ -216,6 +239,7 @@ export async function calculateCustomPackagePricing(params: {
     subtotalMinorUnits,
     bundleDiscountPercent,
     bundleDiscountMinorUnits,
+    appliedDiscountRule: discountEval.appliedRule,
     taxMinorUnits,
     totalMinorUnits,
     dependencyPrompts,

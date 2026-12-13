@@ -15,6 +15,12 @@ import {
   PackageItemModel,
 } from "../../database/models/packageItem.model";
 import { ServiceItemModel } from "../../database/models/serviceItem.model";
+import {
+  getDiscountRules,
+  getPromotions,
+  saveDiscountRules,
+  savePromotions,
+} from "./commerceConfig.service";
 import { requireAuth } from "../../middleware/auth";
 import { hasPermission, requirePermissions } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
@@ -557,8 +563,34 @@ servicesRouter.patch(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { status } = req.body as z.infer<typeof updateServiceStatusSchema>;
+      const code = String(req.params.code).toUpperCase();
+
+      if (status === "published") {
+        const existing = await ServiceItemModel.findOne({ code }).lean();
+        if (!existing) {
+          next(NotFoundError("SERVICE_NOT_FOUND", "Service not found."));
+          return;
+        }
+        if (
+          !existing.validityDays ||
+          existing.validityDays < 1 ||
+          !existing.validityModel ||
+          !existing.validityStartTrigger ||
+          !existing.prices ||
+          existing.prices.length === 0
+        ) {
+          next(
+            BadRequestError(
+              "VALIDITY_POLICY_REQUIRED",
+              "No service may be published without an approved validity period, validity model, trigger, and pricing."
+            )
+          );
+          return;
+        }
+      }
+
       const svc = await ServiceItemModel.findOneAndUpdate(
-        { code: String(req.params.code).toUpperCase() },
+        { code },
         { $set: { status } },
         { new: true }
       ).lean();
@@ -616,6 +648,111 @@ couponsRouter.post(
         validUntil: new Date(req.body.validUntil),
       });
       sendSuccess(req, res, { coupon: created.toObject() }, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+const discountRuleItemSchema = z.object({
+  id: z.string().trim().min(1).max(80),
+  name: z.string().trim().min(2).max(160),
+  isActive: z.boolean(),
+  priority: z.coerce.number().int().min(1).max(100),
+  minSubtotalMinorUnits: z.coerce.number().int().min(0),
+  minDistinctServices: z.coerce.number().int().min(1).max(20),
+  discountType: z.enum(["percentage", "fixed_minor_units"]),
+  discountValue: z.coerce.number().int().min(1),
+  maxDiscountCapMinorUnits: z.coerce.number().int().min(0).nullable().default(null),
+  applicableCurrencies: z.array(z.enum(["INR", "USD"])).default(["INR"]),
+  applicableCountries: z.array(z.string()).default([]),
+  includedServiceCodes: z.array(z.string()).default([]),
+  excludedServiceCodes: z.array(z.string()).default([]),
+  allowCouponStacking: z.boolean().default(true),
+  validFrom: z.string().nullable().default(null),
+  validUntil: z.string().nullable().default(null),
+});
+
+const promotionItemSchema = z.object({
+  id: z.string().trim().min(1).max(80),
+  code: z.string().trim().min(2).max(60),
+  title: z.string().trim().min(3).max(180),
+  subtitle: z.string().trim().min(3).max(400),
+  originalPriceMinorUnits: z.coerce.number().int().min(100),
+  promoPriceMinorUnits: z.coerce.number().int().min(100),
+  currency: z.enum(["INR", "USD"]),
+  eligibility: z.enum(["all", "newly_registered", "undecided_destination"]),
+  targetHref: z.string().trim().min(1).max(200),
+  usageLimitPerStudent: z.coerce.number().int().min(1).max(20).default(1),
+  validFrom: z.string().nullable().default(null),
+  validUntil: z.string().nullable().default(null),
+  isPublished: z.boolean().default(true),
+});
+
+couponsRouter.get(
+  "/promotions",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const promotions = await getPromotions(true);
+      sendSuccess(req, res, { promotions }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+couponsRouter.get(
+  "/admin/discount-rules",
+  requireAuth,
+  requirePermissions("pricing:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const rules = await getDiscountRules();
+      sendSuccess(req, res, { rules }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+couponsRouter.put(
+  "/admin/discount-rules",
+  requireAuth,
+  requirePermissions("pricing:write"),
+  validate({ body: z.object({ rules: z.array(discountRuleItemSchema).min(1).max(30) }) }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const rules = await saveDiscountRules(req.body.rules, req.auth!.userId);
+      sendSuccess(req, res, { rules }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+couponsRouter.get(
+  "/admin/promotions",
+  requireAuth,
+  requirePermissions("pricing:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const promotions = await getPromotions(false);
+      sendSuccess(req, res, { promotions }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+couponsRouter.put(
+  "/admin/promotions",
+  requireAuth,
+  requirePermissions("pricing:write"),
+  validate({ body: z.object({ promotions: z.array(promotionItemSchema).min(1).max(30) }) }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const promotions = await savePromotions(req.body.promotions, req.auth!.userId);
+      sendSuccess(req, res, { promotions }, 200);
     } catch (err) {
       next(err);
     }
