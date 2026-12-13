@@ -1,8 +1,10 @@
 import crypto from "crypto";
+import mongoose from "mongoose";
 import { Router, type NextFunction, type Request, type Response } from "express";
 import { z } from "zod";
 import { recordAuditLog } from "../../database/models/auditLog.model";
 import { ClinicalCaseModel } from "../../database/models/clinicalCase.model";
+import { ExaminationModel } from "../../database/models/examination.model";
 import { EXAM_CATEGORIES } from "../../database/models/packageItem.model";
 import { QuestionModel } from "../../database/models/question.model";
 import { requireAuth } from "../../middleware/auth";
@@ -165,6 +167,34 @@ questionBankRouter.use((_req: Request, res: Response, next: NextFunction) => {
   next();
 });
 
+function escapeRegex(raw: string): string {
+  return raw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+const updateQuestionSchema = z.object({
+  examCategories: z.array(z.enum(EXAM_CATEGORIES)).min(1).optional(),
+  countryCode: z.string().trim().min(2).max(5).optional(),
+  subject: z.string().trim().min(2).max(120).optional(),
+  topic: z.string().trim().min(2).max(160).optional(),
+  subtopic: z.string().trim().max(160).optional(),
+  clinicalSystem: z.string().trim().min(2).max(120).optional(),
+  difficulty: z.enum(["easy", "moderate", "hard"]).optional(),
+  questionText: z.string().trim().min(10).max(4000).optional(),
+  options: z
+    .array(
+      z.object({
+        key: z.string().trim().min(1).max(5),
+        text: z.string().trim().min(1).max(1000),
+      })
+    )
+    .min(2)
+    .max(6)
+    .optional(),
+  correctOptionKey: z.string().trim().min(1).max(5).optional(),
+  correctRationale: z.string().trim().min(5).max(3000).optional(),
+  clinicalReferences: z.array(z.string().trim()).optional(),
+});
+
 questionBankRouter.get(
   "/",
   requirePermissions("questions:read"),
@@ -180,12 +210,167 @@ questionBankRouter.get(
       if (typeof req.query.subject === "string" && req.query.subject) {
         filter.subject = req.query.subject;
       }
+      if (typeof req.query.difficulty === "string" && req.query.difficulty) {
+        filter.difficulty = req.query.difficulty;
+      }
+      if (typeof req.query.search === "string" && req.query.search.trim()) {
+        const re = new RegExp(escapeRegex(req.query.search.trim()), "i");
+        filter.$or = [
+          { questionCode: re },
+          { questionText: re },
+          { subject: re },
+          { topic: re },
+          { "options.text": re },
+        ];
+      }
 
-      const questions = await QuestionModel.find(filter)
-        .sort({ createdAt: -1 })
-        .limit(200)
+      const page = Math.max(1, Number.parseInt(String(req.query.page || "1"), 10) || 1);
+      const limit = Math.min(
+        500,
+        Math.max(1, Number.parseInt(String(req.query.limit || "50"), 10) || 50)
+      );
+
+      const approvedFilter = { ...filter, approvalStatus: "approved" };
+      const [questions, total, approvedTotal] = await Promise.all([
+        QuestionModel.find(filter)
+          .sort({ createdAt: -1 })
+          .skip((page - 1) * limit)
+          .limit(limit)
+          .lean(),
+        QuestionModel.countDocuments(filter),
+        QuestionModel.countDocuments(approvedFilter),
+      ]);
+
+      sendSuccess(
+        req,
+        res,
+        {
+          questions,
+          total,
+          approvedTotal,
+          page,
+          limit,
+          totalPages: Math.max(1, Math.ceil(total / limit)),
+        },
+        200
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+questionBankRouter.get(
+  "/:id",
+  requirePermissions("questions:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const id = String(req.params.id || "");
+      if (!mongoose.isValidObjectId(id)) {
+        next(NotFoundError("QUESTION_NOT_FOUND", "Question not found."));
+        return;
+      }
+      const question = await QuestionModel.findById(id).lean();
+      if (!question) {
+        next(NotFoundError("QUESTION_NOT_FOUND", "Question not found."));
+        return;
+      }
+      sendSuccess(req, res, { question }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+questionBankRouter.patch(
+  "/:id",
+  requirePermissions("questions:write"),
+  validate({ body: updateQuestionSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const id = String(req.params.id || "");
+      if (!mongoose.isValidObjectId(id)) {
+        next(NotFoundError("QUESTION_NOT_FOUND", "Question not found."));
+        return;
+      }
+      const existing = await QuestionModel.findById(id);
+      if (!existing) {
+        next(NotFoundError("QUESTION_NOT_FOUND", "Question not found."));
+        return;
+      }
+
+      const body = req.body as z.infer<typeof updateQuestionSchema>;
+      const nextText = body.questionText ?? existing.questionText;
+      const nextOptions = body.options ?? existing.options;
+      const nextHash = computeContentHash(nextText, nextOptions);
+
+      const dup = await QuestionModel.findOne({
+        contentHash: nextHash,
+        _id: { $ne: existing._id },
+      })
+        .select("questionCode")
         .lean();
-      sendSuccess(req, res, { questions }, 200);
+      if (dup) {
+        next(
+          ConflictError(
+            "DUPLICATE_QUESTION",
+            `Another question with identical stem and options already exists (${dup.questionCode}).`
+          )
+        );
+        return;
+      }
+
+      if (body.examCategories !== undefined) existing.examCategories = body.examCategories;
+      if (body.countryCode !== undefined) existing.countryCode = body.countryCode.toUpperCase();
+      if (body.subject !== undefined) existing.subject = body.subject;
+      if (body.topic !== undefined) existing.topic = body.topic;
+      if (body.subtopic !== undefined) existing.subtopic = body.subtopic;
+      if (body.clinicalSystem !== undefined) existing.clinicalSystem = body.clinicalSystem;
+      if (body.difficulty !== undefined) existing.difficulty = body.difficulty;
+      if (body.questionText !== undefined) existing.questionText = body.questionText;
+      if (body.options !== undefined) existing.options = body.options;
+      if (body.correctOptionKey !== undefined) {
+        existing.correctOptionKey = body.correctOptionKey.trim().toUpperCase();
+      }
+      if (body.correctRationale !== undefined) existing.correctRationale = body.correctRationale;
+      if (body.clinicalReferences !== undefined) {
+        existing.clinicalReferences = body.clinicalReferences;
+      }
+      existing.contentHash = nextHash;
+      existing.version = (existing.version || 1) + 1;
+
+      await existing.save();
+
+      // Keep frozen snapshots on published mock examinations synchronized with edited question content
+      await ExaminationModel.updateMany(
+        { "frozenQuestionsSnapshot.questionId": String(existing._id) },
+        {
+          $set: {
+            "frozenQuestionsSnapshot.$[elem].questionText": existing.questionText,
+            "frozenQuestionsSnapshot.$[elem].options": existing.options,
+            "frozenQuestionsSnapshot.$[elem].correctOptionKey": existing.correctOptionKey,
+            "frozenQuestionsSnapshot.$[elem].correctRationale": existing.correctRationale,
+            "frozenQuestionsSnapshot.$[elem].subject": existing.subject,
+            "frozenQuestionsSnapshot.$[elem].topic": existing.topic,
+            "frozenQuestionsSnapshot.$[elem].clinicalSystem": existing.clinicalSystem,
+            "frozenQuestionsSnapshot.$[elem].difficulty": existing.difficulty,
+            "frozenQuestionsSnapshot.$[elem].clinicalReferences": existing.clinicalReferences,
+          },
+        },
+        { arrayFilters: [{ "elem.questionId": String(existing._id) }] }
+      );
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "QUESTION_UPDATED",
+        resourceType: "question",
+        resourceId: existing.questionCode,
+        requestId: req.requestId,
+        metadata: { version: existing.version },
+      });
+
+      sendSuccess(req, res, { question: existing.toObject() }, 200);
     } catch (err) {
       next(err);
     }

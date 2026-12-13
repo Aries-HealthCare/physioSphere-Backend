@@ -17,6 +17,7 @@ import type { ExamCategory } from "../../database/models/packageItem.model";
 import { QuestionModel } from "../../database/models/question.model";
 import { ServiceItemModel } from "../../database/models/serviceItem.model";
 import { BadRequestError, NotFoundError } from "../../utils/appError";
+import { logger } from "../../utils/logger";
 import { buildFrozenQuestionSnapshots } from "../examinations/examinations.routes";
 import { parseMoodleXml } from "../question-bank/moodleImport";
 import { parseServiceCatalogueWorkbook } from "../../scripts/import-service-catalogue";
@@ -174,24 +175,30 @@ function computeContentHash(text: string, options: { key: string; text: string }
     .digest("hex");
 }
 
-export async function importXmlMockTestDirectory(params: {
-  directoryPath: string;
+export function resolveBundledXmlDir(): string | null {
+  const candidates = [
+    path.resolve(process.cwd(), "imports/mock-tests-xml"),
+    path.resolve(__dirname, "../../../imports/mock-tests-xml"),
+  ];
+  for (const dir of candidates) {
+    if (fs.existsSync(dir)) {
+      const hasXml = fs.readdirSync(dir).some((name) => name.toLowerCase().endsWith(".xml"));
+      if (hasXml) return dir;
+    }
+  }
+  return null;
+}
+
+async function importXmlFileBuffers(params: {
+  files: { fileName: string; rawBuffer: Buffer }[];
+  sourcePath: string;
   triggeredByUserId?: string | null;
   dryRun?: boolean;
   publishExams?: boolean;
 }) {
-  const resolvedDir = path.resolve(params.directoryPath);
-  if (!fs.existsSync(resolvedDir)) {
-    throw new Error(`XML import directory does not exist: ${resolvedDir}`);
-  }
-
   const dryRun = Boolean(params.dryRun);
   const publishExams = params.publishExams !== false;
-
-  const xmlFiles = fs
-    .readdirSync(resolvedDir)
-    .filter((name) => name.toLowerCase().endsWith(".xml"))
-    .sort((a, b) => a.localeCompare(b));
+  const xmlFiles = [...params.files].sort((a, b) => a.fileName.localeCompare(b.fileName));
 
   const batchCode = `${dryRun ? "PREVIEW-XML" : "IMP-XML"}-${Date.now().toString(36).toUpperCase()}`;
   const batchDoc = dryRun
@@ -199,7 +206,7 @@ export async function importXmlMockTestDirectory(params: {
     : await ImportBatchModel.create({
         batchCode,
         importType: "moodle_xml_mock_tests",
-        sourcePath: resolvedDir,
+        sourcePath: params.sourcePath,
         triggeredByUserId: (params.triggeredByUserId as Types.ObjectId | undefined) ?? null,
         status: "completed",
       });
@@ -222,8 +229,7 @@ export async function importXmlMockTestDirectory(params: {
   let totalWarnings = 0;
   let totalErrors = 0;
 
-  for (const fileName of xmlFiles) {
-    const filePath = path.join(resolvedDir, fileName);
+  for (const { fileName, rawBuffer } of xmlFiles) {
     const meta = classifyXmlMockTestFilename(fileName);
     const warnings: string[] = [];
     const errors: string[] = [];
@@ -240,7 +246,6 @@ export async function importXmlMockTestDirectory(params: {
     let servicesUpserted = 0;
 
     try {
-      const rawBuffer = fs.readFileSync(filePath);
       fileChecksum = crypto.createHash("sha256").update(rawBuffer).digest("hex");
       const content = rawBuffer.toString("utf8");
 
@@ -564,7 +569,7 @@ export async function importXmlMockTestDirectory(params: {
     return {
       batchCode,
       importType: "moodle_xml_mock_tests" as const,
-      sourcePath: resolvedDir,
+      sourcePath: params.sourcePath,
       status: "preview" as const,
       summary,
       fileLogs,
@@ -591,6 +596,107 @@ export async function importXmlMockTestDirectory(params: {
   }
 
   return batchDoc!.toObject();
+}
+
+export async function importXmlMockTestDirectory(params: {
+  directoryPath: string;
+  triggeredByUserId?: string | null;
+  dryRun?: boolean;
+  publishExams?: boolean;
+}) {
+  const resolvedDir = path.resolve(params.directoryPath);
+  if (!fs.existsSync(resolvedDir)) {
+    throw BadRequestError(
+      "XML_DIRECTORY_NOT_FOUND",
+      `Server XML folder does not exist (${resolvedDir}). Upload your .xml files directly via the Upload XML Mock Test(s) button.`
+    );
+  }
+
+  const fileNames = fs
+    .readdirSync(resolvedDir)
+    .filter((name) => name.toLowerCase().endsWith(".xml"))
+    .sort((a, b) => a.localeCompare(b));
+
+  return importXmlFileBuffers({
+    files: fileNames.map((fileName) => ({
+      fileName,
+      rawBuffer: fs.readFileSync(path.join(resolvedDir, fileName)),
+    })),
+    sourcePath: resolvedDir,
+    triggeredByUserId: params.triggeredByUserId,
+    dryRun: params.dryRun,
+    publishExams: params.publishExams,
+  });
+}
+
+export async function importUploadedXmlFiles(params: {
+  files: { fileName: string; content: string }[];
+  triggeredByUserId?: string | null;
+  dryRun?: boolean;
+  publishExams?: boolean;
+}) {
+  const sanitized = params.files.map((f) => {
+    if (/<!(?:DOCTYPE|ENTITY)\b/i.test(f.content)) {
+      throw BadRequestError(
+        "UNSAFE_XML_ENTITY_REJECTED",
+        `Unsafe DOCTYPE or ENTITY declaration detected in '${path.basename(f.fileName)}'.`
+      );
+    }
+    return {
+      fileName: path.basename(f.fileName).trim() || "uploaded-mock.xml",
+      rawBuffer: Buffer.from(f.content, "utf8"),
+    };
+  });
+
+  return importXmlFileBuffers({
+    files: sanitized,
+    sourcePath: `browser-upload:${sanitized.length}-files`,
+    triggeredByUserId: params.triggeredByUserId,
+    dryRun: params.dryRun,
+    publishExams: params.publishExams,
+  });
+}
+
+export async function ensureBundledXmlMockTestsImported(): Promise<{
+  skipped: boolean;
+  existingImportedExams: number;
+  batchCode?: string;
+}> {
+  const existingImportedExams = await ExaminationModel.countDocuments({
+    sourceFileName: { $ne: null },
+  });
+  if (existingImportedExams >= 22) {
+    return { skipped: true, existingImportedExams };
+  }
+
+  const xmlDir = resolveBundledXmlDir();
+  if (!xmlDir) {
+    logger.info(
+      { existingImportedExams },
+      "No local imports/mock-tests-xml directory present; admins can upload XMLs directly from the dashboard"
+    );
+    return { skipped: true, existingImportedExams };
+  }
+
+  const batch = await importXmlMockTestDirectory({
+    directoryPath: xmlDir,
+    dryRun: false,
+    publishExams: true,
+  });
+  logger.info(
+    {
+      batchCode: batch.batchCode,
+      filesProcessed: batch.summary.filesProcessed,
+      examsUpserted: batch.summary.examsUpserted,
+      questionsInserted: batch.summary.questionsInserted,
+    },
+    "Auto-imported bundled XML mock tests"
+  );
+  return {
+    skipped: false,
+    existingImportedExams,
+    batchCode: batch.batchCode,
+  };
 }
 
 export async function rollbackImportBatch(params: {

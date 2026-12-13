@@ -12,6 +12,7 @@ import {
 import { seedM2Data } from "./database/seeds/seedPathways";
 import { seedM3Data } from "./database/seeds/seedExams";
 import { seedM4Data } from "./database/seeds/seedOperations";
+import { ensureBundledXmlMockTestsImported } from "./modules/imports/mockTestAndCatalogueImporter.service";
 import { startJobWorker, stopJobWorker } from "./jobs/jobQueue.service";
 import { logger } from "./utils/logger";
 
@@ -69,6 +70,12 @@ async function bootstrap(): Promise<void> {
       },
       "PhysioSphere-Backend server listening"
     );
+    void ensureBundledXmlMockTestsImported().catch((err) => {
+      logger.error(
+        { err: err instanceof Error ? err.message : String(err) },
+        "Auto-import of bundled 22 XML mock tests failed"
+      );
+    });
   });
 
   process.on("SIGTERM", () => void shutdown("SIGTERM"));

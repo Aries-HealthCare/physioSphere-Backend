@@ -1,4 +1,5 @@
 import { Router, type NextFunction, type Request, type Response } from "express";
+import mongoose from "mongoose";
 import { z } from "zod";
 import { recordAuditLog } from "../../database/models/auditLog.model";
 import { ClinicalCaseModel } from "../../database/models/clinicalCase.model";
@@ -7,18 +8,21 @@ import {
   ExaminationModel,
   type IFrozenQuestionSnapshot,
 } from "../../database/models/examination.model";
+import { ExaminationAttemptModel } from "../../database/models/examinationAttempt.model";
 import {
   ExaminationProfileModel,
   LAYOUT_PROFILES,
 } from "../../database/models/examinationProfile.model";
 import { EXAM_CATEGORIES } from "../../database/models/packageItem.model";
 import { QuestionModel } from "../../database/models/question.model";
+import { ServiceItemModel } from "../../database/models/serviceItem.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
 import { optionalAuth, requireAuth } from "../../middleware/auth";
 import { hasPermission, requirePermissions } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
 import {
   BadRequestError,
+  ConflictError,
   ForbiddenError,
   NotFoundError,
   ValidationAppError,
@@ -565,6 +569,391 @@ examinationsRouter.post(
       });
 
       sendSuccess(req, res, { examination: exam.toObject() }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+const updateExamSchema = z.object({
+  examCode: z.string().trim().min(3).max(60).optional(),
+  title: z.string().trim().min(3).max(200).optional(),
+  examCategory: z.enum(EXAM_CATEGORIES).optional(),
+  countryCode: z.string().trim().min(2).max(5).optional(),
+  bucket: z.coerce.number().int().min(1).max(10).optional(),
+  difficultyTier: z.enum(["easy", "moderate", "hard", "hardest"]).optional(),
+  validityDays: z.coerce.number().int().min(1).max(730).optional(),
+  prices: z
+    .array(
+      z.object({
+        currency: z.enum(["INR", "USD"]),
+        amountMinorUnits: z.coerce.number().int().min(100),
+        taxRateBps: z.coerce.number().int().min(0).max(5000).default(1800),
+      })
+    )
+    .min(1)
+    .optional(),
+  layoutProfile: z.enum(LAYOUT_PROFILES).optional(),
+  mode: z.enum(["authentic", "training"]).optional(),
+  isFreeDiagnostic: z.boolean().optional(),
+  status: z.enum(["draft", "published", "archived"]).optional(),
+  sections: z
+    .array(
+      z.object({
+        sectionIndex: z.coerce.number().int().min(0),
+        title: z.string().trim().min(1).max(120),
+        durationSeconds: z.coerce.number().int().min(30),
+        lockOnSubmit: z.boolean().default(false),
+        breakAfterSeconds: z.coerce.number().int().min(0).default(0),
+        questionIds: z.array(z.string().trim()).min(1),
+      })
+    )
+    .min(1)
+    .optional(),
+  allowQuestionTimerVisibility: z.boolean().optional(),
+  allowBackNavigation: z.boolean().optional(),
+  allowFlagging: z.boolean().optional(),
+  allowHighlight: z.boolean().optional(),
+  allowElimination: z.boolean().optional(),
+  allowNotes: z.boolean().optional(),
+  internalBenchmarkPercent: z.coerce.number().min(1).max(100).optional(),
+});
+
+examinationsRouter.get(
+  "/:id",
+  requireAuth,
+  requirePermissions("exams:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const id = String(req.params.id || "");
+      if (!mongoose.isValidObjectId(id)) {
+        next(NotFoundError("EXAMINATION_NOT_FOUND", "Examination not found."));
+        return;
+      }
+
+      const exam = await ExaminationModel.findById(id)
+        .select("-frozenQuestionsSnapshot")
+        .lean();
+      if (!exam) {
+        next(NotFoundError("EXAMINATION_NOT_FOUND", "Examination not found."));
+        return;
+      }
+
+      const allQuestionIds = exam.sections.flatMap((s) =>
+        s.questionIds.map((qid) => String(qid))
+      );
+      const questions =
+        allQuestionIds.length > 0
+          ? await QuestionModel.find({ _id: { $in: allQuestionIds } }).lean()
+          : [];
+      const qMap = new Map(questions.map((q) => [String(q._id), q]));
+
+      const caseIds = questions
+        .map((q) => (q.clinicalCaseId ? String(q.clinicalCaseId) : null))
+        .filter((cid): cid is string => Boolean(cid));
+      const cases =
+        caseIds.length > 0
+          ? await ClinicalCaseModel.find({ _id: { $in: caseIds } }).lean()
+          : [];
+      const caseMap = new Map(cases.map((c) => [String(c._id), c]));
+
+      const resolvedSections = exam.sections.map((sec) => ({
+        sectionIndex: sec.sectionIndex,
+        title: sec.title,
+        durationSeconds: sec.durationSeconds,
+        lockOnSubmit: sec.lockOnSubmit,
+        breakAfterSeconds: sec.breakAfterSeconds,
+        questionIds: sec.questionIds.map((qid) => String(qid)),
+        questions: sec.questionIds
+          .map((qid) => {
+            const q = qMap.get(String(qid));
+            if (!q) return null;
+            const c = q.clinicalCaseId ? caseMap.get(String(q.clinicalCaseId)) : null;
+            return {
+              _id: String(q._id),
+              questionCode: q.questionCode,
+              questionText: q.questionText,
+              options: q.options,
+              correctOptionKey: q.correctOptionKey,
+              correctRationale: q.correctRationale,
+              subject: q.subject,
+              topic: q.topic,
+              clinicalSystem: q.clinicalSystem,
+              difficulty: q.difficulty,
+              questionType: q.questionType,
+              approvalStatus: q.approvalStatus,
+              examCategories: q.examCategories,
+              countryCode: q.countryCode,
+              clinicalCase: c
+                ? {
+                    _id: String(c._id),
+                    caseCode: c.caseCode,
+                    title: c.title,
+                    patientDemographics: c.patientDemographics,
+                    clinicalVignette: c.clinicalVignette,
+                  }
+                : null,
+            };
+          })
+          .filter((item): item is NonNullable<typeof item> => item !== null),
+      }));
+
+      sendSuccess(
+        req,
+        res,
+        {
+          examination: {
+            ...exam,
+            totalQuestions: allQuestionIds.length,
+          },
+          sections: resolvedSections,
+        },
+        200
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+examinationsRouter.patch(
+  "/:id",
+  requireAuth,
+  requirePermissions("exams:write"),
+  validate({ body: updateExamSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const id = String(req.params.id || "");
+      if (!mongoose.isValidObjectId(id)) {
+        next(NotFoundError("EXAMINATION_NOT_FOUND", "Examination not found."));
+        return;
+      }
+
+      const exam = await ExaminationModel.findById(id);
+      if (!exam) {
+        next(NotFoundError("EXAMINATION_NOT_FOUND", "Examination not found."));
+        return;
+      }
+
+      const body = req.body as z.infer<typeof updateExamSchema>;
+      if (body.isFreeDiagnostic) {
+        next(
+          BadRequestError(
+            "FREE_MOCK_TESTS_DISABLED",
+            "All mock tests must remain paid with positive pricing."
+          )
+        );
+        return;
+      }
+      if (body.prices && body.prices.some((p) => p.amountMinorUnits <= 0)) {
+        next(
+          BadRequestError(
+            "PAID_EXAM_PRICING_REQUIRED",
+            "Every mock examination must include positive paid pricing."
+          )
+        );
+        return;
+      }
+
+      const previousExamCode = exam.examCode;
+      if (body.examCode && body.examCode.toUpperCase() !== exam.examCode) {
+        const duplicate = await ExaminationModel.exists({
+          examCode: body.examCode.toUpperCase(),
+          _id: { $ne: exam._id },
+        });
+        if (duplicate) {
+          next(
+            ConflictError(
+              "DUPLICATE_EXAM_CODE",
+              `Examination code '${body.examCode.toUpperCase()}' already exists.`
+            )
+          );
+          return;
+        }
+        exam.examCode = body.examCode.toUpperCase();
+      }
+
+      if (body.title !== undefined) exam.title = body.title;
+      if (body.examCategory !== undefined) {
+        exam.examCategory = body.examCategory;
+        if (!body.countryCode) {
+          exam.countryCode =
+            EXAM_CATEGORY_TO_COUNTRY[body.examCategory] || exam.countryCode;
+        }
+      }
+      if (body.countryCode !== undefined) {
+        exam.countryCode = body.countryCode.toUpperCase();
+      }
+      if (body.bucket !== undefined) exam.bucket = body.bucket;
+      if (body.difficultyTier !== undefined) exam.difficultyTier = body.difficultyTier;
+      if (body.validityDays !== undefined) exam.validityDays = body.validityDays;
+      if (body.prices !== undefined) exam.prices = body.prices;
+      if (body.layoutProfile !== undefined) exam.layoutProfile = body.layoutProfile;
+      if (body.mode !== undefined) exam.mode = body.mode;
+      if (body.allowQuestionTimerVisibility !== undefined) {
+        exam.allowQuestionTimerVisibility = body.allowQuestionTimerVisibility;
+      }
+      if (body.allowBackNavigation !== undefined) {
+        exam.allowBackNavigation = body.allowBackNavigation;
+      }
+      if (body.allowFlagging !== undefined) exam.allowFlagging = body.allowFlagging;
+      if (body.allowHighlight !== undefined) exam.allowHighlight = body.allowHighlight;
+      if (body.allowElimination !== undefined) {
+        exam.allowElimination = body.allowElimination;
+      }
+      if (body.allowNotes !== undefined) exam.allowNotes = body.allowNotes;
+      if (body.internalBenchmarkPercent !== undefined) {
+        exam.internalBenchmarkPercent = body.internalBenchmarkPercent;
+      }
+      if (body.sections !== undefined) {
+        exam.sections = body.sections.map((s) => ({
+          sectionIndex: s.sectionIndex,
+          title: s.title,
+          durationSeconds: s.durationSeconds,
+          lockOnSubmit: s.lockOnSubmit,
+          breakAfterSeconds: s.breakAfterSeconds,
+          questionIds: s.questionIds.map((qid) => new mongoose.Types.ObjectId(qid)),
+        }));
+        exam.totalDurationSeconds = body.sections.reduce(
+          (acc, s) => acc + s.durationSeconds,
+          0
+        );
+      }
+
+      const nextStatus = body.status ?? exam.status;
+      exam.isFreeDiagnostic = false;
+      exam.status = nextStatus;
+
+      if (nextStatus === "published") {
+        if (exam.sections.length === 0 || exam.sections.some((s) => s.questionIds.length === 0)) {
+          next(
+            BadRequestError(
+              "INCOMPLETE_EXAMINATION",
+              "Published examination must contain at least one question per section."
+            )
+          );
+          return;
+        }
+        const unscoredSet = new Set(exam.unscoredQuestionIds.map((uid) => String(uid)));
+        exam.frozenQuestionsSnapshot = await buildFrozenQuestionSnapshots(
+          exam.sections,
+          unscoredSet
+        );
+        exam.publishedSnapshotAt = new Date();
+      }
+
+      await exam.save();
+
+      await ServiceItemModel.updateOne(
+        { code: `MOCK-${previousExamCode}` },
+        {
+          $set: {
+            code: `MOCK-${exam.examCode}`,
+            name: exam.title,
+            countryCode: exam.countryCode,
+            examCategory: exam.examCategory,
+            validityDays: exam.validityDays,
+            prices: exam.prices,
+            status: exam.status === "archived" ? "archived" : exam.status,
+          },
+        }
+      );
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "EXAMINATION_UPDATED",
+        resourceType: "examination",
+        resourceId: exam.examCode,
+        requestId: req.requestId,
+        metadata: {
+          status: exam.status,
+          questionCount: exam.sections.reduce((acc, s) => acc + s.questionIds.length, 0),
+        },
+      });
+
+      const updatedObj = exam.toObject() as unknown as Record<string, unknown>;
+      delete updatedObj.frozenQuestionsSnapshot;
+
+      sendSuccess(
+        req,
+        res,
+        {
+          examination: {
+            ...updatedObj,
+            totalQuestions: exam.sections.reduce((acc, s) => acc + s.questionIds.length, 0),
+          },
+        },
+        200
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+examinationsRouter.delete(
+  "/:id",
+  requireAuth,
+  requirePermissions("exams:write"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const id = String(req.params.id || "");
+      if (!mongoose.isValidObjectId(id)) {
+        next(NotFoundError("EXAMINATION_NOT_FOUND", "Examination not found."));
+        return;
+      }
+
+      const exam = await ExaminationModel.findById(id);
+      if (!exam) {
+        next(NotFoundError("EXAMINATION_NOT_FOUND", "Examination not found."));
+        return;
+      }
+
+      const hasAttempts = await ExaminationAttemptModel.exists({ examinationId: exam._id });
+      const hardRequested = req.query.hard === "true";
+
+      if (hardRequested && !hasAttempts) {
+        const examCode = exam.examCode;
+        await ExaminationModel.deleteOne({ _id: exam._id });
+        await ServiceItemModel.updateOne(
+          { code: `MOCK-${examCode}` },
+          { $set: { status: "archived" } }
+        );
+        await recordAuditLog({
+          actorUserId: req.auth!.userId,
+          actorAccountType: "admin",
+          action: "EXAMINATION_DELETED",
+          resourceType: "examination",
+          resourceId: examCode,
+          requestId: req.requestId,
+        });
+        sendSuccess(req, res, { deleted: true, archived: false, examCode }, 200);
+        return;
+      }
+
+      exam.status = "archived";
+      await exam.save();
+      await ServiceItemModel.updateOne(
+        { code: `MOCK-${exam.examCode}` },
+        { $set: { status: "archived" } }
+      );
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "EXAMINATION_ARCHIVED",
+        resourceType: "examination",
+        resourceId: exam.examCode,
+        requestId: req.requestId,
+      });
+
+      sendSuccess(
+        req,
+        res,
+        { deleted: false, archived: true, examCode: exam.examCode },
+        200
+      );
     } catch (err) {
       next(err);
     }

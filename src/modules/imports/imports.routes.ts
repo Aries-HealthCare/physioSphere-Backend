@@ -8,7 +8,9 @@ import { validate } from "../../middleware/validate";
 import { sendSuccess } from "../../utils/response";
 import {
   importExcelCatalogueWorkbook,
+  importUploadedXmlFiles,
   importXmlMockTestDirectory,
+  resolveBundledXmlDir,
   rollbackImportBatch,
 } from "./mockTestAndCatalogueImporter.service";
 
@@ -46,9 +48,45 @@ importsRouter.post(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { dryRun, publishExams } = (req.body || {}) as z.infer<typeof xmlBatchSchema>;
-      const defaultDir = path.resolve(process.cwd(), "imports/mock-tests-xml");
+      const defaultDir =
+        resolveBundledXmlDir() || path.resolve(process.cwd(), "imports/mock-tests-xml");
       const batch = await importXmlMockTestDirectory({
         directoryPath: defaultDir,
+        triggeredByUserId: req.auth!.userId,
+        dryRun: Boolean(dryRun),
+        publishExams: publishExams !== false,
+      });
+      sendSuccess(req, res, { batch }, dryRun ? 200 : 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+const xmlUploadSchema = z.object({
+  files: z
+    .array(
+      z.object({
+        fileName: z.string().trim().min(1).max(260),
+        content: z.string().min(10).max(5_000_000),
+      })
+    )
+    .min(1)
+    .max(25),
+  dryRun: z.boolean().default(false),
+  publishExams: z.boolean().default(true),
+});
+
+importsRouter.post(
+  "/xml-upload",
+  requireAuth,
+  requirePermissions("questions:write"),
+  validate({ body: xmlUploadSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { files, dryRun, publishExams } = req.body as z.infer<typeof xmlUploadSchema>;
+      const batch = await importUploadedXmlFiles({
+        files,
         triggeredByUserId: req.auth!.userId,
         dryRun: Boolean(dryRun),
         publishExams: publishExams !== false,
