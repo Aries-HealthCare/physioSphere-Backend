@@ -13,10 +13,16 @@ import {
 } from "../../database/models/examinationProfile.model";
 import { EXAM_CATEGORIES } from "../../database/models/packageItem.model";
 import { QuestionModel } from "../../database/models/question.model";
-import { requireAuth } from "../../middleware/auth";
+import { StudentProfileModel } from "../../database/models/studentProfile.model";
+import { optionalAuth, requireAuth } from "../../middleware/auth";
 import { hasPermission, requirePermissions } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
-import { BadRequestError, NotFoundError, ValidationAppError } from "../../utils/appError";
+import {
+  BadRequestError,
+  ForbiddenError,
+  NotFoundError,
+  ValidationAppError,
+} from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
 
 const topicPracticeSetSchema = z.object({
@@ -273,6 +279,17 @@ examinationsRouter.get(
   }
 );
 
+async function resolveStudentAllowedCountry(req: Request): Promise<string | null> {
+  if (!req.auth || req.auth.accountType !== "student") return null;
+  const profile = await StudentProfileModel.findOne({ userId: req.auth.userId })
+    .select("destinationDecision targetCountryCode")
+    .lean();
+  if (!profile || profile.destinationDecision !== "decided" || !profile.targetCountryCode) {
+    return null;
+  }
+  return profile.targetCountryCode.toUpperCase();
+}
+
 examinationsRouter.post(
   "/topics/practice-set",
   requireAuth,
@@ -282,7 +299,22 @@ examinationsRouter.post(
       const { examCategory, subject, topic, clinicalSystem, difficulty, limit } =
         req.body as z.infer<typeof topicPracticeSetSchema>;
 
+      const allowedCountry = await resolveStudentAllowedCountry(req);
+      if (allowedCountry && examCategory) {
+        const mappedCountry = EXAM_CATEGORY_TO_COUNTRY[examCategory];
+        if (mappedCountry && mappedCountry !== allowedCountry) {
+          next(
+            ForbiddenError(
+              "COUNTRY_ISOLATION_VIOLATION",
+              `Cross-country practice access blocked for destination '${allowedCountry}'.`
+            )
+          );
+          return;
+        }
+      }
+
       const filter: Record<string, unknown> = { approvalStatus: "approved" };
+      if (allowedCountry) filter.countryCode = allowedCountry;
       if (examCategory) filter.examCategories = examCategory;
       if (subject) filter.subject = subject;
       if (topic) filter.topic = topic;
@@ -347,7 +379,7 @@ examinationsRouter.post(
   }
 );
 
-examinationsRouter.get("/", async (req: Request, res: Response, next: NextFunction) => {
+examinationsRouter.get("/", optionalAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const includeAll =
       req.query.includeAll === "true" &&
@@ -356,11 +388,46 @@ examinationsRouter.get("/", async (req: Request, res: Response, next: NextFuncti
       ? {}
       : { status: "published", isFreeDiagnostic: false };
 
-    if (typeof req.query.examCategory === "string" && req.query.examCategory) {
-      filter.examCategory = req.query.examCategory.toUpperCase();
+    const reqCategory =
+      typeof req.query.examCategory === "string" && req.query.examCategory
+        ? req.query.examCategory.toUpperCase()
+        : null;
+    const reqCountry =
+      typeof req.query.countryCode === "string" && req.query.countryCode
+        ? req.query.countryCode.toUpperCase()
+        : null;
+
+    const allowedCountry = await resolveStudentAllowedCountry(req);
+    if (allowedCountry) {
+      if (reqCountry && reqCountry !== allowedCountry) {
+        next(
+          ForbiddenError(
+            "COUNTRY_ISOLATION_VIOLATION",
+            `Cross-country examination access is blocked for your active destination (${allowedCountry}).`
+          )
+        );
+        return;
+      }
+      if (reqCategory) {
+        const mappedCountry =
+          EXAM_CATEGORY_TO_COUNTRY[reqCategory as keyof typeof EXAM_CATEGORY_TO_COUNTRY];
+        if (mappedCountry && mappedCountry !== allowedCountry) {
+          next(
+            ForbiddenError(
+              "COUNTRY_ISOLATION_VIOLATION",
+              `Cross-country examination category '${reqCategory}' is blocked for destination '${allowedCountry}'.`
+            )
+          );
+          return;
+        }
+      }
+      filter.countryCode = allowedCountry;
+    } else if (reqCountry) {
+      filter.countryCode = reqCountry;
     }
-    if (typeof req.query.countryCode === "string" && req.query.countryCode) {
-      filter.countryCode = req.query.countryCode.toUpperCase();
+
+    if (reqCategory) {
+      filter.examCategory = reqCategory;
     }
 
     const exams = await ExaminationModel.find(filter)

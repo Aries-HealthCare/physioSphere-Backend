@@ -257,6 +257,18 @@ async function seedLocalDevFixtures() {
       verified: false,
       daysBack: 1,
     },
+    {
+      email: "student.undecided@physiosphere.in",
+      studentId: "PS-2026-0006",
+      fullName: "Meera Nair",
+      country: null,
+      authority: null,
+      exam: null,
+      decision: "not_decided" as const,
+      goal: "country_guidance" as const,
+      verified: true,
+      daysBack: 1,
+    },
   ];
 
   const createdStudents: { userId: typeof adminUser._id; studentId: string; fullName: string }[] = [];
@@ -505,6 +517,27 @@ async function seedLocalDevFixtures() {
       status: "active",
     });
   }
+
+  // Active UK HCPC documentation entitlement for student.uk@physiosphere.in (no mock exams)
+  await EntitlementModel.create({
+    studentUserId: createdStudents[1].userId,
+    studentId: createdStudents[1].studentId,
+    sourceItemCode: "UK-HCPC-SOP-MAPPING",
+    serviceCode: "UK-HCPC-SOP-MAPPING",
+    serviceName: "UK HCPC Standards of Proficiency Mapping",
+    entitlementType: "service",
+    deliveryWorkflowType: "sop_mapping",
+    portalFeatures: ["journey_pathway", "document_vault", "hcpc_sop_workspace"],
+    totalCredits: 1,
+    usedCredits: 0,
+    remainingCredits: 1,
+    purchasedQuantity: 1,
+    validityDays: 120,
+    activatedAt: daysAgo(5),
+    validFrom: daysAgo(5),
+    validUntil: new Date(now.getTime() + 120 * 24 * 60 * 60 * 1000),
+    status: "active",
+  });
 
   // 5. Seed pending document & support ticket for operational queue realism
   await StudentDocumentModel.create({

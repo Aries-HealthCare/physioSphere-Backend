@@ -108,6 +108,48 @@ export async function requireAuth(
   }
 }
 
+export async function optionalAuth(
+  req: Request,
+  _res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    const authHeader = req.header("authorization");
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      next();
+      return;
+    }
+    const token = authHeader.slice(7).trim();
+    if (!token) {
+      next();
+      return;
+    }
+    let decoded;
+    try {
+      decoded = verifyAccessToken(token);
+    } catch {
+      next();
+      return;
+    }
+    const user = await UserModel.findById(decoded.sub).lean();
+    if (!user || user.status === "suspended" || !user.emailVerified) {
+      next();
+      return;
+    }
+    const permissions = await resolvePermissionsForRoles(user.roleKeys);
+    req.auth = {
+      userId: String(user._id),
+      email: user.email,
+      accountType: user.accountType,
+      roleKeys: user.roleKeys,
+      permissions,
+    };
+    next();
+  } catch {
+    next();
+  }
+}
+
 export function requireAccountType(accountType: "student" | "admin") {
   return (req: Request, _res: Response, next: NextFunction): void => {
     if (!req.auth) {

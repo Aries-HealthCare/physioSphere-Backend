@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { recordAuditLog } from "../../database/models/auditLog.model";
 import { EntitlementModel } from "../../database/models/entitlement.model";
 import {
+  EXAM_CATEGORY_TO_COUNTRY,
   ExaminationModel,
   type IFrozenQuestionSnapshot,
 } from "../../database/models/examination.model";
@@ -317,6 +318,19 @@ export async function startExaminationAttempt(params: {
   }).lean();
   if (!profile) {
     throw NotFoundError("STUDENT_PROFILE_NOT_FOUND", "Student profile not found.");
+  }
+
+  const examCountry = EXAM_CATEGORY_TO_COUNTRY[exam.examCategory] || null;
+  if (
+    profile.destinationDecision === "decided" &&
+    profile.targetCountryCode &&
+    examCountry &&
+    profile.targetCountryCode.toUpperCase() !== examCountry.toUpperCase()
+  ) {
+    throw ForbiddenError(
+      "COUNTRY_ISOLATION_VIOLATION",
+      `Cross-country examination '${exam.examCode}' (${examCountry}) is blocked for your active destination (${profile.targetCountryCode}).`
+    );
   }
 
   let consumedEntitlementId = null;

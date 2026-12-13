@@ -48,6 +48,7 @@ export interface PersonalisedStudentExperience {
   targetExamCode: string | null;
   primaryGoal: StudentGoal | null;
   secondaryGoals: StudentGoal[];
+  workspaceMode: "pre_activation" | "consultation_only" | "active_paid";
   dashboardVariant: DashboardVariant;
   activeFeatures: PortalFeatureKey[];
   showExamStats: boolean;
@@ -481,6 +482,13 @@ export async function getStudentPersonalisedExperience(
     }
   );
 
+  const workspaceMode: "pre_activation" | "consultation_only" | "active_paid" =
+    activeEntitlements.length === 0
+      ? "pre_activation"
+      : activeEntitlements.every((e) => e.deliveryWorkflowType === "consultation")
+      ? "consultation_only"
+      : "active_paid";
+
   return {
     studentId: profile.studentId,
     destinationDecision: profile.destinationDecision,
@@ -489,6 +497,7 @@ export async function getStudentPersonalisedExperience(
     targetExamCode: profile.targetExamCode,
     primaryGoal: profile.primaryGoal,
     secondaryGoals: profile.secondaryGoals || [],
+    workspaceMode,
     dashboardVariant,
     activeFeatures: Array.from(features),
     showExamStats,

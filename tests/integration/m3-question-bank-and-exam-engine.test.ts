@@ -11,7 +11,11 @@ import { hashPassword } from "../../src/utils/password";
 import { signAccessToken } from "../../src/utils/tokens";
 import { resetTestDatabase, startTestDatabase, stopTestDatabase } from "../helpers/testDb";
 
-async function createStudent(app: ReturnType<typeof createApp>, email: string) {
+async function createStudent(
+  app: ReturnType<typeof createApp>,
+  email: string,
+  targetCountryCode: "US" | "AE" | "CA" = "US"
+) {
   const reg = await request(app).post("/api/v1/auth/register").send({
     fullName: "Exam Candidate",
     age: 25,
@@ -22,7 +26,8 @@ async function createStudent(app: ReturnType<typeof createApp>, email: string) {
     phoneNumber: "9900112233",
     email,
     destinationDecision: "decided",
-    targetCountryCode: "US",
+    targetCountryCode,
+    ...(targetCountryCode === "AE" ? { targetAuthorityCode: "DHA" } : {}),
     password: "StrongPassword#2026",
     confirmPassword: "StrongPassword#2026",
     termsAccepted: true,
@@ -80,7 +85,7 @@ describe("M3 Question Bank Approval Gate & Server-Authoritative Exam Engine", ()
     const authorToken = await createAdmin("question_author");
     const reviewerToken = await createAdmin("clinical_reviewer");
     const examMgrToken = await createAdmin("examination_manager");
-    const student = await createStudent(app, "exam.gate@example.com");
+    const student = await createStudent(app, "exam.gate@example.com", "AE");
 
     // Author creates draft question -> Reviewer hasn't approved yet
     const qRes = await request(app)
@@ -286,11 +291,26 @@ describe("M3 Question Bank Approval Gate & Server-Authoritative Exam Engine", ()
     expect(sub1.body.data.result.unansweredCount).toBe(1);
     expect(sub1.body.data.result.percentage).toBe(50);
 
-    // Timeout reconciliation finalizes expired attempts cleanly
+    // Timeout reconciliation finalizes expired attempts cleanly (country-isolated DHA student)
+    const dhaStudent = await createStudent(app, "dha.candidate@example.com", "AE");
+    const dhaUser = await UserModel.findOne({ email: "dha.candidate@example.com" }).lean();
+    await EntitlementModel.create({
+      studentUserId: dhaUser!._id,
+      studentId: dhaStudent.studentId,
+      sourceItemCode: "DHA-PAID-TEST",
+      entitlementType: "mock_exam",
+      examCategory: "DHA",
+      totalCredits: 2,
+      usedCredits: 0,
+      remainingCredits: 2,
+      validUntil: new Date(Date.now() + 90 * 86400000),
+      status: "active",
+    });
     const dhaStart = await request(app)
       .post("/api/v1/exam-attempts/start")
-      .set("Authorization", `Bearer ${student.accessToken}`)
+      .set("Authorization", `Bearer ${dhaStudent.accessToken}`)
       .send({ examCode: "DHA-DIAG-01", confirmedAttemptConsumption: true });
+    expect(dhaStart.status).toBe(200);
     const dhaAttemptId = dhaStart.body.data.attempt.id as string;
     const dhaToken = dhaStart.body.data.attempt.activeSessionToken as string;
 
@@ -302,7 +322,7 @@ describe("M3 Question Bank Approval Gate & Server-Authoritative Exam Engine", ()
     // Autosaving after deadline fails with ATTEMPT_EXPIRED and auto-finalizes
     const expiredSave = await request(app)
       .patch(`/api/v1/exam-attempts/${dhaAttemptId}/answers`)
-      .set("Authorization", `Bearer ${student.accessToken}`)
+      .set("Authorization", `Bearer ${dhaStudent.accessToken}`)
       .send({
         sessionToken: dhaToken,
         questionId: dhaStart.body.data.attempt.questions[0].questionId,
@@ -312,11 +332,26 @@ describe("M3 Question Bank Approval Gate & Server-Authoritative Exam Engine", ()
     expect(expiredSave.status).toBe(409);
     expect(expiredSave.body.error.code).toBe("ATTEMPT_EXPIRED");
 
-    // Reconciler also handles unvisited expired attempts
+    // Reconciler also handles unvisited expired attempts (country-isolated CA student)
+    const cpteStudent = await createStudent(app, "cpte.candidate@example.com", "CA");
+    const cpteUser = await UserModel.findOne({ email: "cpte.candidate@example.com" }).lean();
+    await EntitlementModel.create({
+      studentUserId: cpteUser!._id,
+      studentId: cpteStudent.studentId,
+      sourceItemCode: "CPTE_WRITTEN-PAID-TEST",
+      entitlementType: "mock_exam",
+      examCategory: "CPTE_WRITTEN",
+      totalCredits: 2,
+      usedCredits: 0,
+      remainingCredits: 2,
+      validUntil: new Date(Date.now() + 90 * 86400000),
+      status: "active",
+    });
     const cpteStart = await request(app)
       .post("/api/v1/exam-attempts/start")
-      .set("Authorization", `Bearer ${student.accessToken}`)
+      .set("Authorization", `Bearer ${cpteStudent.accessToken}`)
       .send({ examCode: "CPTE-DIAG-01", confirmedAttemptConsumption: true });
+    expect(cpteStart.status).toBe(200);
     await ExaminationAttemptModel.updateOne(
       { _id: cpteStart.body.data.attempt.id },
       { $set: { deadlineAt: new Date(Date.now() - 5000) } }
