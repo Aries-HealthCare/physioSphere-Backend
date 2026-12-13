@@ -8,7 +8,7 @@ import { QuestionModel } from "../../database/models/question.model";
 import { requireAuth } from "../../middleware/auth";
 import { requirePermissions } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
-import { ConflictError, NotFoundError } from "../../utils/appError";
+import { BadRequestError, ConflictError, NotFoundError } from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
 import { parseMoodleGift, parseMoodleXml } from "./moodleImport";
 
@@ -297,6 +297,14 @@ questionBankRouter.post(
               difficulty,
               codePrefix,
             });
+
+      const unsafeError = parsed.errors.find((e) =>
+        e.reason.includes("UNSAFE_XML_ENTITY_REJECTED")
+      );
+      if (unsafeError) {
+        next(BadRequestError("UNSAFE_XML_ENTITY_REJECTED", unsafeError.reason));
+        return;
+      }
 
       const imported: {
         questionCode: string;

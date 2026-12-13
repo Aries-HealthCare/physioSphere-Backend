@@ -247,8 +247,10 @@ export const ROLE_DEFINITIONS: readonly RoleSeedDefinition[] = [
     isSystem: true,
     permissions: [
       "questions:read",
+      "questions:write",
       "questions:publish",
       "clinical_cases:read",
+      "clinical_cases:write",
       "exams:read",
       "exams:write",
       "exams:publish",

@@ -33,6 +33,7 @@ export interface IQuestion extends Document {
   approvalStatus: "draft" | "in_review" | "approved" | "archived" | "retired";
   lastReviewedAt: Date | null;
   blueprintTag: string;
+  importBatchId?: Types.ObjectId | null;
   contentHash: string;
   createdAt: Date;
   updatedAt: Date;
@@ -88,6 +89,7 @@ const questionSchema = new Schema<IQuestion>(
     },
     lastReviewedAt: { type: Date, default: null },
     blueprintTag: { type: String, default: "Core", trim: true },
+    importBatchId: { type: Schema.Types.ObjectId, ref: "ImportBatch", default: null, index: true },
     contentHash: { type: String, required: true, unique: true },
   },
   {

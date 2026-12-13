@@ -2,7 +2,10 @@ import mongoose, { Schema, type Document, type Types } from "mongoose";
 
 export interface IImportFileLog {
   fileName: string;
+  fileChecksum: string | null;
+  detectedFormat: string;
   countryCode: string | null;
+  authorityCode: string | null;
   examCategory: string | null;
   bucket: number | null;
   difficultyTier: string | null;
@@ -10,6 +13,11 @@ export interface IImportFileLog {
   priceInrMinor: number | null;
   validityDays: number | null;
   questionsFound: number;
+  validRecords: number;
+  invalidRecords: number;
+  missingAnswers: number;
+  embeddedImagesCount: number;
+  clinicalCasesUpserted: number;
   questionsInserted: number;
   duplicatesSkipped: number;
   servicesUpserted: number;
@@ -23,7 +31,9 @@ export interface IImportBatch extends Document {
   importType: "moodle_xml_mock_tests" | "excel_service_catalogue";
   sourcePath: string;
   triggeredByUserId: Types.ObjectId | null;
-  status: "completed" | "completed_with_warnings" | "failed";
+  status: "preview" | "completed" | "completed_with_warnings" | "failed" | "rolled_back";
+  rolledBackAt?: Date | null;
+  rolledBackByUserId?: Types.ObjectId | null;
   summary: {
     filesProcessed: number;
     questionsParsed: number;
@@ -43,7 +53,10 @@ export interface IImportBatch extends Document {
 const importFileLogSchema = new Schema<IImportFileLog>(
   {
     fileName: { type: String, required: true },
+    fileChecksum: { type: String, default: null },
+    detectedFormat: { type: String, default: "moodle_xml" },
     countryCode: { type: String, default: null },
+    authorityCode: { type: String, default: null },
     examCategory: { type: String, default: null },
     bucket: { type: Number, default: null },
     difficultyTier: { type: String, default: null },
@@ -51,6 +64,11 @@ const importFileLogSchema = new Schema<IImportFileLog>(
     priceInrMinor: { type: Number, default: null },
     validityDays: { type: Number, default: null },
     questionsFound: { type: Number, default: 0 },
+    validRecords: { type: Number, default: 0 },
+    invalidRecords: { type: Number, default: 0 },
+    missingAnswers: { type: Number, default: 0 },
+    embeddedImagesCount: { type: Number, default: 0 },
+    clinicalCasesUpserted: { type: Number, default: 0 },
     questionsInserted: { type: Number, default: 0 },
     duplicatesSkipped: { type: Number, default: 0 },
     servicesUpserted: { type: Number, default: 0 },
@@ -74,10 +92,12 @@ const importBatchSchema = new Schema<IImportBatch>(
     triggeredByUserId: { type: Schema.Types.ObjectId, ref: "User", default: null },
     status: {
       type: String,
-      enum: ["completed", "completed_with_warnings", "failed"],
+      enum: ["preview", "completed", "completed_with_warnings", "failed", "rolled_back"],
       required: true,
       default: "completed",
     },
+    rolledBackAt: { type: Date, default: null },
+    rolledBackByUserId: { type: Schema.Types.ObjectId, ref: "User", default: null },
     summary: {
       filesProcessed: { type: Number, default: 0 },
       questionsParsed: { type: Number, default: 0 },

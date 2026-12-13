@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import type { Types } from "mongoose";
 import { recordAuditLog } from "../../database/models/auditLog.model";
+import { ClinicalCaseModel } from "../../database/models/clinicalCase.model";
 import {
   ExaminationModel,
   type IExamPriceEntry,
@@ -15,6 +16,7 @@ import {
 import type { ExamCategory } from "../../database/models/packageItem.model";
 import { QuestionModel } from "../../database/models/question.model";
 import { ServiceItemModel } from "../../database/models/serviceItem.model";
+import { BadRequestError, NotFoundError } from "../../utils/appError";
 import { buildFrozenQuestionSnapshots } from "../examinations/examinations.routes";
 import { parseMoodleXml } from "../question-bank/moodleImport";
 import { parseServiceCatalogueWorkbook } from "../../scripts/import-service-catalogue";
@@ -175,25 +177,41 @@ function computeContentHash(text: string, options: { key: string; text: string }
 export async function importXmlMockTestDirectory(params: {
   directoryPath: string;
   triggeredByUserId?: string | null;
+  dryRun?: boolean;
+  publishExams?: boolean;
 }) {
   const resolvedDir = path.resolve(params.directoryPath);
   if (!fs.existsSync(resolvedDir)) {
     throw new Error(`XML import directory does not exist: ${resolvedDir}`);
   }
 
+  const dryRun = Boolean(params.dryRun);
+  const publishExams = params.publishExams !== false;
+
   const xmlFiles = fs
     .readdirSync(resolvedDir)
     .filter((name) => name.toLowerCase().endsWith(".xml"))
     .sort((a, b) => a.localeCompare(b));
 
-  const batchCode = `IMP-XML-${Date.now().toString(36).toUpperCase()}`;
-  const batchDoc = await ImportBatchModel.create({
-    batchCode,
-    importType: "moodle_xml_mock_tests",
-    sourcePath: resolvedDir,
-    triggeredByUserId: (params.triggeredByUserId as Types.ObjectId | undefined) ?? null,
-    status: "completed",
-  });
+  const batchCode = `${dryRun ? "PREVIEW-XML" : "IMP-XML"}-${Date.now().toString(36).toUpperCase()}`;
+  const batchDoc = dryRun
+    ? null
+    : await ImportBatchModel.create({
+        batchCode,
+        importType: "moodle_xml_mock_tests",
+        sourcePath: resolvedDir,
+        triggeredByUserId: (params.triggeredByUserId as Types.ObjectId | undefined) ?? null,
+        status: "completed",
+      });
+
+  // Preload existing contentHash index for fast deduplication in both dry-run and commit modes
+  const existingQuestions = await QuestionModel.find({}, "_id contentHash examCategories").lean();
+  const hashIndex = new Map<string, { _id: Types.ObjectId; examCategories: ExamCategory[] }>(
+    existingQuestions.map((q) => [
+      q.contentHash,
+      { _id: q._id as Types.ObjectId, examCategories: q.examCategories as ExamCategory[] },
+    ])
+  );
 
   const fileLogs: IImportFileLog[] = [];
   let totalQuestionsParsed = 0;
@@ -210,13 +228,22 @@ export async function importXmlMockTestDirectory(params: {
     const warnings: string[] = [];
     const errors: string[] = [];
 
+    let fileChecksum: string | null = null;
     let questionsFound = 0;
+    let validRecords = 0;
+    let invalidRecords = 0;
+    let missingAnswers = 0;
+    let embeddedImagesCount = 0;
+    let clinicalCasesUpserted = 0;
     let questionsInserted = 0;
     let duplicatesSkipped = 0;
     let servicesUpserted = 0;
 
     try {
-      const content = fs.readFileSync(filePath, "utf8");
+      const rawBuffer = fs.readFileSync(filePath);
+      fileChecksum = crypto.createHash("sha256").update(rawBuffer).digest("hex");
+      const content = rawBuffer.toString("utf8");
+
       const parsed = parseMoodleXml(content, {
         examCategories: [meta.examCategory],
         countryCode: meta.countryCode,
@@ -227,32 +254,80 @@ export async function importXmlMockTestDirectory(params: {
         codePrefix: meta.examCode,
       });
 
-      questionsFound = parsed.questions.length;
+      validRecords = parsed.questions.length;
+      invalidRecords = parsed.errors.length;
+      questionsFound = validRecords + invalidRecords;
       totalQuestionsParsed += questionsFound;
 
       for (const parseErr of parsed.errors) {
         errors.push(`Q#${parseErr.index}: ${parseErr.reason}`);
+        if (parseErr.reason.toLowerCase().includes("positive fraction")) {
+          missingAnswers += 1;
+        }
       }
 
       const linkedQuestionIds: Types.ObjectId[] = [];
+      const caseIdByCode = new Map<string, Types.ObjectId>();
+      const pendingNewDocs: Record<string, unknown>[] = [];
+      const seenPendingHashes = new Set<string>();
+      const orderedUniqueHashes: string[] = [];
+      const uniqueCasesSeen = new Set<string>();
 
       for (const q of parsed.questions) {
+        embeddedImagesCount += q.embeddedImagesCount || 0;
         const contentHash = computeContentHash(q.questionText, q.options);
-        const existing = await QuestionModel.findOne({ contentHash })
-          .select("_id examCategories")
-          .lean();
+        if (!orderedUniqueHashes.includes(contentHash)) {
+          orderedUniqueHashes.push(contentHash);
+        }
+        const existing = hashIndex.get(contentHash);
 
-        if (existing) {
+        if (existing || seenPendingHashes.has(contentHash)) {
           duplicatesSkipped += 1;
           totalDeduplicated += 1;
-          linkedQuestionIds.push(existing._id as Types.ObjectId);
-          if (!existing.examCategories.includes(meta.examCategory)) {
+          if (!dryRun && existing && !existing.examCategories.includes(meta.examCategory)) {
+            existing.examCategories.push(meta.examCategory);
             await QuestionModel.updateOne(
               { _id: existing._id },
               { $addToSet: { examCategories: meta.examCategory } }
             );
           }
           continue;
+        }
+
+        seenPendingHashes.add(contentHash);
+
+        let clinicalCaseId: Types.ObjectId | null = null;
+        if (q.detectedCase) {
+          const caseCode = `${meta.examCode}-CASE-${q.detectedCase.caseNumber}`;
+          uniqueCasesSeen.add(caseCode);
+          if (!dryRun) {
+            if (!caseIdByCode.has(caseCode)) {
+              const upsertedCase = await ClinicalCaseModel.findOneAndUpdate(
+                { caseCode },
+                {
+                  $set: {
+                    caseCode,
+                    examCategory: meta.examCategory,
+                    title: q.detectedCase.title.slice(0, 190),
+                    patientDemographics: q.detectedCase.title.slice(0, 480),
+                    clinicalVignette: q.detectedCase.vignette.slice(0, 5900),
+                    approvalStatus: publishExams ? "approved" : "draft",
+                  },
+                  $setOnInsert: {
+                    clinicalFindings: "",
+                    investigations: "",
+                    mediaUrls: q.mediaUrls,
+                    authorId: params.triggeredByUserId ?? null,
+                    clinicalReviewerId: params.triggeredByUserId ?? null,
+                  },
+                },
+                { upsert: true, new: true }
+              ).select("_id");
+              caseIdByCode.set(caseCode, upsertedCase._id as Types.ObjectId);
+              clinicalCasesUpserted += 1;
+            }
+            clinicalCaseId = caseIdByCode.get(caseCode) ?? null;
+          }
         }
 
         const safeCode = `${meta.examCode}-${crypto
@@ -262,136 +337,172 @@ export async function importXmlMockTestDirectory(params: {
           .slice(0, 8)
           .toUpperCase()}`;
 
-        const createdQ = await QuestionModel.create({
-          questionCode: safeCode,
-          examCategories: q.examCategories,
-          countryCode: meta.countryCode,
-          subject: q.subject,
-          topic: q.topic,
-          subtopic: q.subtopic,
-          clinicalSystem: q.clinicalSystem,
-          competency: q.competency,
-          difficulty: meta.questionDifficulty,
-          cognitiveLevel: q.cognitiveLevel,
-          questionType: q.questionType,
-          questionText: q.questionText,
-          options: q.options,
-          correctOptionKey: q.correctOptionKey,
-          correctRationale: q.correctRationale,
-          distractorExplanations: q.distractorExplanations,
-          clinicalReferences: q.clinicalReferences,
-          mediaUrls: q.mediaUrls,
-          isAiDraft: false,
-          approvalStatus: "approved",
-          lastReviewedAt: new Date(),
-          blueprintTag: `Bucket-${meta.bucket}`,
-          contentHash,
-        });
-
-        questionsInserted += 1;
-        totalQuestionsInserted += 1;
-        linkedQuestionIds.push(createdQ._id as Types.ObjectId);
+        if (dryRun) {
+          questionsInserted += 1;
+          totalQuestionsInserted += 1;
+          hashIndex.set(contentHash, {
+            _id: null as unknown as Types.ObjectId,
+            examCategories: [...q.examCategories],
+          });
+        } else {
+          pendingNewDocs.push({
+            questionCode: safeCode,
+            examCategories: q.examCategories,
+            countryCode: meta.countryCode,
+            subject: q.subject,
+            topic: q.topic,
+            subtopic: q.subtopic,
+            clinicalSystem: q.clinicalSystem,
+            competency: q.competency,
+            difficulty: meta.questionDifficulty,
+            cognitiveLevel: q.cognitiveLevel,
+            questionType: clinicalCaseId ? "case_based" : q.questionType,
+            clinicalCaseId,
+            questionText: q.questionText,
+            options: q.options,
+            correctOptionKey: q.correctOptionKey,
+            correctRationale: q.correctRationale,
+            distractorExplanations: q.distractorExplanations,
+            clinicalReferences: q.clinicalReferences,
+            mediaUrls: q.mediaUrls,
+            isAiDraft: false,
+            approvalStatus: publishExams ? "approved" : "draft",
+            lastReviewedAt: publishExams ? new Date() : null,
+            blueprintTag: `Bucket-${meta.bucket}`,
+            importBatchId: batchDoc!._id,
+            contentHash,
+          });
+        }
       }
 
-      if (linkedQuestionIds.length === 0) {
-        errors.push("No valid multiple-choice questions extracted from XML file.");
+      if (dryRun) {
+        clinicalCasesUpserted = uniqueCasesSeen.size;
+        if (validRecords > 0) {
+          totalExamsUpserted += 1;
+          servicesUpserted = 1;
+          totalServicesUpserted += 1;
+        }
       } else {
-        const sections = [
-          {
-            sectionIndex: 0,
-            title: `${meta.title} — Clinical Vignettes`,
-            durationSeconds: Math.max(
-              300,
-              linkedQuestionIds.length * meta.durationPerQuestionSeconds
-            ),
-            lockOnSubmit: false,
-            breakAfterSeconds: 0,
-            questionIds: linkedQuestionIds,
-          },
-        ];
+        if (pendingNewDocs.length > 0) {
+          const insertedDocs = await QuestionModel.insertMany(pendingNewDocs, { ordered: true });
+          for (const doc of insertedDocs) {
+            questionsInserted += 1;
+            totalQuestionsInserted += 1;
+            hashIndex.set(doc.contentHash, {
+              _id: doc._id as Types.ObjectId,
+              examCategories: doc.examCategories as ExamCategory[],
+            });
+          }
+        }
+        for (const h of orderedUniqueHashes) {
+          const found = hashIndex.get(h);
+          if (found?._id) {
+            linkedQuestionIds.push(found._id);
+          }
+        }
 
-        const snapshot = await buildFrozenQuestionSnapshots(sections, new Set());
-        const totalDurationSeconds = sections[0].durationSeconds;
+        if (linkedQuestionIds.length === 0) {
+          errors.push("No valid multiple-choice questions extracted from XML file.");
+        } else {
+          const sections = [
+            {
+              sectionIndex: 0,
+              title: `${meta.title} — Clinical Vignettes`,
+              durationSeconds: Math.max(
+                300,
+                linkedQuestionIds.length * meta.durationPerQuestionSeconds
+              ),
+              lockOnSubmit: false,
+              breakAfterSeconds: 0,
+              questionIds: linkedQuestionIds,
+            },
+          ];
 
-        await ExaminationModel.findOneAndUpdate(
-          { examCode: meta.examCode },
-          {
-            $set: {
-              examCode: meta.examCode,
-              title: meta.title,
-              examCategory: meta.examCategory,
-              countryCode: meta.countryCode,
-              bucket: meta.bucket,
-              difficultyTier: meta.difficultyTier,
-              validityDays: meta.validityDays,
-              prices: meta.prices,
-              sourceFileName: fileName,
-              importBatchId: batchDoc._id,
-              layoutProfile: meta.layoutProfile,
-              mode: "authentic",
-              isFreeDiagnostic: false,
-              status: "published",
-              sections,
-              totalDurationSeconds,
-              publishedSnapshotAt: new Date(),
-              frozenQuestionsSnapshot: snapshot,
-            },
-            $setOnInsert: {
-              version: 1,
-              allowQuestionTimerVisibility: true,
-              allowBackNavigation: true,
-              allowFlagging: true,
-              allowHighlight: true,
-              allowElimination: true,
-              allowNotes: meta.examCategory === "CPTE_WRITTEN",
-              internalBenchmarkPercent: 65,
-            },
-          },
-          { upsert: true, new: true }
-        );
-        totalExamsUpserted += 1;
+          const snapshot = publishExams
+            ? await buildFrozenQuestionSnapshots(sections, new Set())
+            : [];
+          const totalDurationSeconds = sections[0].durationSeconds;
 
-        const svcCode = `MOCK-${meta.examCode}`;
-        await ServiceItemModel.findOneAndUpdate(
-          { code: svcCode },
-          {
-            $set: {
-              code: svcCode,
-              name: meta.title,
-              category: "Mock Examination",
-              countryCode: meta.countryCode,
-              authorityCode: meta.authorityCode,
-              examCategory: meta.examCategory,
-              applicableGoals: ["mock_exams_only", "complete_licensing", "custom_package"],
-              description: `Paid CBT mock simulation (${linkedQuestionIds.length} clinical questions, Bucket ${meta.bucket}, ${meta.difficultyTier.toUpperCase()}). Valid for ${meta.validityDays} days.`,
-              deliverables: [
-                `1 credit for ${meta.title}`,
-                `${linkedQuestionIds.length} clinical reasoning MCQs with server timer & detailed review`,
-              ],
-              exclusions: ["Official regulatory examination booking fees excluded."],
-              validityDays: meta.validityDays,
-              validityModel: "attempt_based",
-              validityStartTrigger: "confirmed_payment",
-              serviceDeliveryDurationDays: meta.validityDays,
-              usageLimit: 1,
-              minQuantity: 1,
-              maxQuantity: 3,
-              allowRenewal: true,
-              allowExtension: true,
-              eligibleForIndividualPurchase: true,
-              eligibleForCustomPackage: true,
-              eligibleForPredefinedPackage: true,
-              portalFeatures: ["exam_centre", "performance_analytics"],
-              deliveryWorkflowType: "mock_exam",
-              assignedDepartment: "Assessment & Examination Engine",
-              prices: meta.prices,
-              status: "published",
+          await ExaminationModel.findOneAndUpdate(
+            { examCode: meta.examCode },
+            {
+              $set: {
+                examCode: meta.examCode,
+                title: meta.title,
+                examCategory: meta.examCategory,
+                countryCode: meta.countryCode,
+                bucket: meta.bucket,
+                difficultyTier: meta.difficultyTier,
+                validityDays: meta.validityDays,
+                prices: meta.prices,
+                sourceFileName: fileName,
+                importBatchId: batchDoc!._id,
+                layoutProfile: meta.layoutProfile,
+                mode: "authentic",
+                isFreeDiagnostic: false,
+                status: publishExams ? "published" : "draft",
+                sections,
+                totalDurationSeconds,
+                publishedSnapshotAt: publishExams ? new Date() : null,
+                frozenQuestionsSnapshot: snapshot,
+              },
+              $setOnInsert: {
+                version: 1,
+                allowQuestionTimerVisibility: true,
+                allowBackNavigation: true,
+                allowFlagging: true,
+                allowHighlight: true,
+                allowElimination: true,
+                allowNotes: meta.examCategory === "CPTE_WRITTEN",
+                internalBenchmarkPercent: 65,
+              },
             },
-          },
-          { upsert: true, new: true }
-        );
-        servicesUpserted = 1;
-        totalServicesUpserted += 1;
+            { upsert: true, new: true }
+          );
+          totalExamsUpserted += 1;
+
+          const svcCode = `MOCK-${meta.examCode}`;
+          await ServiceItemModel.findOneAndUpdate(
+            { code: svcCode },
+            {
+              $set: {
+                code: svcCode,
+                name: meta.title,
+                category: "Mock Examination",
+                countryCode: meta.countryCode,
+                authorityCode: meta.authorityCode,
+                examCategory: meta.examCategory,
+                applicableGoals: ["mock_exams_only", "complete_licensing", "custom_package"],
+                description: `Paid CBT mock simulation (${linkedQuestionIds.length} clinical questions, Bucket ${meta.bucket}, ${meta.difficultyTier.toUpperCase()}). Valid for ${meta.validityDays} days.`,
+                deliverables: [
+                  `1 credit for ${meta.title}`,
+                  `${linkedQuestionIds.length} clinical reasoning MCQs with server timer & detailed review`,
+                ],
+                exclusions: ["Official regulatory examination booking fees excluded."],
+                validityDays: meta.validityDays,
+                validityModel: "attempt_based",
+                validityStartTrigger: "confirmed_payment",
+                serviceDeliveryDurationDays: meta.validityDays,
+                usageLimit: 1,
+                minQuantity: 1,
+                maxQuantity: 3,
+                allowRenewal: true,
+                allowExtension: true,
+                eligibleForIndividualPurchase: true,
+                eligibleForCustomPackage: true,
+                eligibleForPredefinedPackage: true,
+                portalFeatures: ["exam_centre", "performance_analytics"],
+                deliveryWorkflowType: "mock_exam",
+                assignedDepartment: "Assessment & Examination Engine",
+                prices: meta.prices,
+                status: publishExams ? "published" : "draft",
+              },
+            },
+            { upsert: true, new: true }
+          );
+          servicesUpserted = 1;
+          totalServicesUpserted += 1;
+        }
       }
 
       if (duplicatesSkipped > 0) {
@@ -408,7 +519,10 @@ export async function importXmlMockTestDirectory(params: {
 
     fileLogs.push({
       fileName,
+      fileChecksum,
+      detectedFormat: "moodle_xml",
       countryCode: meta.countryCode,
+      authorityCode: meta.authorityCode,
       examCategory: meta.examCategory,
       bucket: meta.bucket,
       difficultyTier: meta.difficultyTier,
@@ -416,13 +530,18 @@ export async function importXmlMockTestDirectory(params: {
       priceInrMinor: meta.prices[0]?.amountMinorUnits ?? null,
       validityDays: meta.validityDays,
       questionsFound,
+      validRecords,
+      invalidRecords,
+      missingAnswers,
+      embeddedImagesCount,
+      clinicalCasesUpserted,
       questionsInserted,
       duplicatesSkipped,
       servicesUpserted,
       warnings,
       errors,
       status:
-        errors.length > 0 && questionsFound === 0
+        errors.length > 0 && validRecords === 0
           ? "failed"
           : errors.length > 0 || warnings.length > 0
           ? "partial"
@@ -430,7 +549,7 @@ export async function importXmlMockTestDirectory(params: {
     });
   }
 
-  batchDoc.summary = {
+  const summary = {
     filesProcessed: xmlFiles.length,
     questionsParsed: totalQuestionsParsed,
     questionsInserted: totalQuestionsInserted,
@@ -440,11 +559,25 @@ export async function importXmlMockTestDirectory(params: {
     warningCount: totalWarnings,
     errorCount: totalErrors,
   };
-  batchDoc.fileLogs = fileLogs;
-  batchDoc.status =
+
+  if (dryRun) {
+    return {
+      batchCode,
+      importType: "moodle_xml_mock_tests" as const,
+      sourcePath: resolvedDir,
+      status: "preview" as const,
+      summary,
+      fileLogs,
+      completedAt: new Date().toISOString(),
+    };
+  }
+
+  batchDoc!.summary = summary;
+  batchDoc!.fileLogs = fileLogs;
+  batchDoc!.status =
     totalErrors > 0 || totalWarnings > 0 ? "completed_with_warnings" : "completed";
-  batchDoc.completedAt = new Date();
-  await batchDoc.save();
+  batchDoc!.completedAt = new Date();
+  await batchDoc!.save();
 
   if (params.triggeredByUserId) {
     await recordAuditLog({
@@ -452,12 +585,57 @@ export async function importXmlMockTestDirectory(params: {
       actorAccountType: "admin",
       action: "XML_MOCK_BATCH_IMPORTED",
       resourceType: "import_batch",
-      resourceId: batchDoc.batchCode,
-      metadata: batchDoc.summary,
+      resourceId: batchDoc!.batchCode,
+      metadata: { ...batchDoc!.summary, publishExams },
     });
   }
 
-  return batchDoc.toObject();
+  return batchDoc!.toObject();
+}
+
+export async function rollbackImportBatch(params: {
+  batchCode: string;
+  actorUserId: string;
+}) {
+  const code = params.batchCode.trim().toUpperCase();
+  const batch = await ImportBatchModel.findOne({ batchCode: code });
+  if (!batch) {
+    throw NotFoundError("IMPORT_BATCH_NOT_FOUND", `Import batch '${code}' was not found.`);
+  }
+  if (batch.status === "rolled_back") {
+    throw BadRequestError(
+      "IMPORT_BATCH_ALREADY_ROLLED_BACK",
+      `Import batch '${code}' was already rolled back.`
+    );
+  }
+
+  const deletedExams = await ExaminationModel.deleteMany({ importBatchId: batch._id });
+  const deletedQuestions = await QuestionModel.deleteMany({ importBatchId: batch._id });
+
+  batch.status = "rolled_back";
+  batch.rolledBackAt = new Date();
+  batch.rolledBackByUserId = params.actorUserId as unknown as Types.ObjectId;
+  await batch.save();
+
+  await recordAuditLog({
+    actorUserId: params.actorUserId,
+    actorAccountType: "admin",
+    action: "XML_IMPORT_BATCH_ROLLED_BACK",
+    resourceType: "import_batch",
+    resourceId: batch.batchCode,
+    metadata: {
+      deletedExams: deletedExams.deletedCount ?? 0,
+      deletedQuestions: deletedQuestions.deletedCount ?? 0,
+    },
+  });
+
+  return {
+    batchCode: batch.batchCode,
+    status: batch.status,
+    deletedExams: deletedExams.deletedCount ?? 0,
+    deletedQuestions: deletedQuestions.deletedCount ?? 0,
+    rolledBackAt: batch.rolledBackAt,
+  };
 }
 
 export async function importExcelCatalogueWorkbook(params: {
@@ -558,7 +736,10 @@ export async function importExcelCatalogueWorkbook(params: {
   batchDoc.fileLogs = [
     {
       fileName: path.basename(params.filePath),
+      fileChecksum: null,
+      detectedFormat: "excel_workbook",
       countryCode: null,
+      authorityCode: null,
       examCategory: null,
       bucket: null,
       difficultyTier: null,
@@ -566,6 +747,11 @@ export async function importExcelCatalogueWorkbook(params: {
       priceInrMinor: 999900,
       validityDays: 120,
       questionsFound: parsed.rows.length,
+      validRecords: parsed.rows.length,
+      invalidRecords: parsed.rawRowCount - parsed.rows.length,
+      missingAnswers: 0,
+      embeddedImagesCount: 0,
+      clinicalCasesUpserted: 0,
       questionsInserted: 0,
       duplicatesSkipped: 0,
       servicesUpserted,

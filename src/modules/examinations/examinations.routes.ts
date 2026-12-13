@@ -344,6 +344,19 @@ examinationsRouter.post(
         );
         return;
       }
+      if (
+        !body.prices ||
+        body.prices.length === 0 ||
+        body.prices.some((p) => p.amountMinorUnits <= 0)
+      ) {
+        next(
+          BadRequestError(
+            "PAID_EXAM_PRICING_REQUIRED",
+            "Every mock examination must include positive paid pricing."
+          )
+        );
+        return;
+      }
 
       const resolvedCountry = (
         body.countryCode ||
@@ -381,6 +394,21 @@ examinationsRouter.post(
       const exam = await ExaminationModel.findById(req.params.id);
       if (!exam) {
         next(NotFoundError("EXAMINATION_NOT_FOUND", "Examination not found."));
+        return;
+      }
+
+      if (
+        exam.isFreeDiagnostic ||
+        !exam.prices ||
+        exam.prices.length === 0 ||
+        exam.prices.some((p) => p.amountMinorUnits <= 0)
+      ) {
+        next(
+          BadRequestError(
+            "PAID_EXAM_PRICING_REQUIRED",
+            "Every mock examination must have positive paid pricing before publication."
+          )
+        );
         return;
       }
 

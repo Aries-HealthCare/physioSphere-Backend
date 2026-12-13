@@ -9,6 +9,7 @@ import { sendSuccess } from "../../utils/response";
 import {
   importExcelCatalogueWorkbook,
   importXmlMockTestDirectory,
+  rollbackImportBatch,
 } from "./mockTestAndCatalogueImporter.service";
 
 export const importsRouter = Router();
@@ -30,18 +31,46 @@ importsRouter.get(
   }
 );
 
+const xmlBatchSchema = z
+  .object({
+    dryRun: z.boolean().default(false),
+    publishExams: z.boolean().default(true),
+  })
+  .default({ dryRun: false, publishExams: true });
+
 importsRouter.post(
   "/xml-batch",
   requireAuth,
   requirePermissions("questions:write"),
+  validate({ body: xmlBatchSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
+      const { dryRun, publishExams } = (req.body || {}) as z.infer<typeof xmlBatchSchema>;
       const defaultDir = path.resolve(process.cwd(), "imports/mock-tests-xml");
       const batch = await importXmlMockTestDirectory({
         directoryPath: defaultDir,
         triggeredByUserId: req.auth!.userId,
+        dryRun: Boolean(dryRun),
+        publishExams: publishExams !== false,
       });
-      sendSuccess(req, res, { batch }, 201);
+      sendSuccess(req, res, { batch }, dryRun ? 200 : 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+importsRouter.post(
+  "/batches/:batchCode/rollback",
+  requireAuth,
+  requirePermissions("questions:write"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const result = await rollbackImportBatch({
+        batchCode: String(req.params.batchCode || ""),
+        actorUserId: req.auth!.userId,
+      });
+      sendSuccess(req, res, { rollback: result }, 200);
     } catch (err) {
       next(err);
     }

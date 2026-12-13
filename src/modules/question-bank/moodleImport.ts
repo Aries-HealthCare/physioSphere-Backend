@@ -22,6 +22,12 @@ export interface ParsedMoodleQuestion {
   difficulty: "easy" | "moderate" | "hard";
   cognitiveLevel: "recall" | "application" | "clinical_reasoning";
   questionType: "standalone" | "case_based" | "media_enhanced";
+  detectedCase?: {
+    caseNumber: string;
+    title: string;
+    vignette: string;
+  } | null;
+  embeddedImagesCount: number;
   questionText: string;
   options: { key: string; text: string }[];
   correctOptionKey: string;
@@ -121,9 +127,109 @@ function parseCategoryLabel(rawCategory: string, fallbackSubject: string, fallba
   return { subject: fallbackSubject, topic: fallbackTopic };
 }
 
+function extractQuestionStemAndCase(body: string): {
+  stem: string;
+  detectedCase: { caseNumber: string; title: string; vignette: string } | null;
+} {
+  const outerMatch = body.match(/<questiontext\b[^>]*>([\s\S]*?)<\/questiontext>/i);
+  if (!outerMatch) return { stem: "", detectedCase: null };
+  const innerTextMatch = outerMatch[1].match(/<text\b[^>]*>([\s\S]*?)<\/text>/i);
+  let raw = (innerTextMatch ? innerTextMatch[1] : outerMatch[1]).trim();
+  const cdataMatch = raw.match(/^<!\[CDATA\[([\s\S]*?)\]\]>$/i);
+  if (cdataMatch) {
+    raw = cdataMatch[1];
+  } else {
+    raw = raw.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, "$1");
+  }
+
+  const caseMatch = raw.match(
+    /^\s*(?:<p[^>]*>)?\s*<b>\s*Case\s*(\d+)\s*:\s*([^<]+?)\s*<\/b>\s*(?:<\/p>)?([\s\S]*?)<hr\s*\/?>([\s\S]*)$/i
+  );
+  if (caseMatch) {
+    const caseNumber = caseMatch[1].trim();
+    const title = decodeXmlEntities(caseMatch[2]).trim();
+    const vignette = unwrapCdataAndCleanText(caseMatch[3]);
+    const postHrStem = unwrapCdataAndCleanText(caseMatch[4]);
+    if (title && vignette.length >= 10 && postHrStem.length >= 10) {
+      return {
+        stem: postHrStem,
+        detectedCase: { caseNumber, title, vignette },
+      };
+    }
+  }
+
+  return {
+    stem: unwrapCdataAndCleanText(raw),
+    detectedCase: null,
+  };
+}
+
+const ALLOWED_IMAGE_MIMES: Record<string, string> = {
+  png: "png",
+  jpg: "jpeg",
+  jpeg: "jpeg",
+  gif: "gif",
+  webp: "webp",
+};
+
+function extractEmbeddedMedia(body: string): {
+  mediaUrls: string[];
+  mediaWarnings: string[];
+} {
+  const mediaUrls: string[] = [];
+  const mediaWarnings: string[] = [];
+  const fileMatches = Array.from(body.matchAll(/<file\b([^>]*)>([\s\S]*?)<\/file>/gi));
+
+  for (const m of fileMatches) {
+    const attrs = m[1] || "";
+    const rawContent = (m[2] || "").replace(/\s+/g, "");
+    if (!rawContent) continue;
+
+    const encodingMatch = attrs.match(/\bencoding\s*=\s*["']([^"']+)["']/i);
+    const encoding = (encodingMatch?.[1] || "base64").toLowerCase();
+    if (encoding !== "base64") {
+      mediaWarnings.push(`Skipped non-base64 embedded file (encoding=${encoding}).`);
+      continue;
+    }
+
+    const nameMatch = attrs.match(/\bname\s*=\s*["']([^"']+)["']/i);
+    const fileName = nameMatch?.[1] || "";
+    const ext = fileName.split(".").pop()?.toLowerCase() || "";
+    const mime = ALLOWED_IMAGE_MIMES[ext];
+    if (!mime) {
+      mediaWarnings.push(
+        `Rejected unsupported/unsafe embedded file '${fileName || "unnamed"}'; only raster PNG/JPEG/GIF/WEBP allowed.`
+      );
+      continue;
+    }
+
+    const approxBytes = Math.floor((rawContent.length * 3) / 4);
+    if (approxBytes > 256 * 1024) {
+      mediaWarnings.push(
+        `Skipped oversized embedded asset '${fileName}' (${Math.round(approxBytes / 1024)} KB > 256 KB limit).`
+      );
+      continue;
+    }
+
+    mediaUrls.push(`data:image/${mime};base64,${rawContent}`);
+  }
+
+  return { mediaUrls, mediaWarnings };
+}
+
 export function parseMoodleXml(xmlContent: string, defaults: MoodleParseDefaults): MoodleParseResult {
   const questions: ParsedMoodleQuestion[] = [];
   const errors: MoodleImportErrorItem[] = [];
+
+  if (/<!(?:DOCTYPE|ENTITY)\b/i.test(xmlContent)) {
+    errors.push({
+      index: 0,
+      reason:
+        "UNSAFE_XML_ENTITY_REJECTED: DOCTYPE and ENTITY declarations are forbidden for XXE security.",
+      snippet: xmlContent.slice(0, 120),
+    });
+    return { questions, errors };
+  }
 
   const questionBlocks = Array.from(
     xmlContent.matchAll(/<question\b([^>]*)>([\s\S]*?)<\/question>/gi)
@@ -166,7 +272,8 @@ export function parseMoodleXml(xmlContent: string, defaults: MoodleParseDefaults
     }
 
     const name = extractFirstTagText(body, "name");
-    const stem = extractFirstTagText(body, "questiontext");
+    const { stem, detectedCase } = extractQuestionStemAndCase(body);
+    const { mediaUrls, mediaWarnings } = extractEmbeddedMedia(body);
     if (!stem || stem.length < 10) {
       errors.push({
         index: i + 1,
@@ -235,7 +342,7 @@ export function parseMoodleXml(xmlContent: string, defaults: MoodleParseDefaults
     }
 
     const generalFeedback = extractFirstTagText(body, "generalfeedback");
-    const warnings: string[] = [];
+    const warnings: string[] = [...mediaWarnings];
     let rationale = generalFeedback;
     if (!rationale || rationale.length < 5) {
       rationale = distractorExplanations[bestCorrectKey] || NO_RATIONALE_NOTICE;
@@ -249,6 +356,12 @@ export function parseMoodleXml(xmlContent: string, defaults: MoodleParseDefaults
     const suffix = sanitizeCodePart(name || `Q${seq}`, `Q${seq}`);
     const questionCode = `${prefix}-${String(seq).padStart(3, "0")}-${suffix}`.slice(0, 56);
 
+    const inferredQuestionType: ParsedMoodleQuestion["questionType"] = detectedCase
+      ? "case_based"
+      : mediaUrls.length > 0
+      ? "media_enhanced"
+      : "standalone";
+
     questions.push({
       questionCode,
       examCategories: defaults.examCategories,
@@ -260,14 +373,16 @@ export function parseMoodleXml(xmlContent: string, defaults: MoodleParseDefaults
       competency: "Clinical Reasoning",
       difficulty: defaults.difficulty || "moderate",
       cognitiveLevel: "clinical_reasoning",
-      questionType: "standalone",
+      questionType: inferredQuestionType,
+      detectedCase,
+      embeddedImagesCount: mediaUrls.length,
       questionText: stem.slice(0, 3900),
       options,
       correctOptionKey: bestCorrectKey,
       correctRationale: rationale.slice(0, 2900),
       distractorExplanations,
       clinicalReferences: [],
-      mediaUrls: [],
+      mediaUrls,
       isAiDraft: false,
       blueprintTag: "Moodle XML Import",
       sourceFormat: "moodle_xml",
@@ -462,6 +577,8 @@ export function parseMoodleGift(
       difficulty: defaults.difficulty || "moderate",
       cognitiveLevel: "clinical_reasoning",
       questionType: "standalone",
+      detectedCase: null,
+      embeddedImagesCount: 0,
       questionText: stem.slice(0, 3900),
       options,
       correctOptionKey,
