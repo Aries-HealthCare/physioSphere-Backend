@@ -102,6 +102,9 @@ export const ROLE_DEFINITIONS: readonly RoleSeedDefinition[] = [
       "pathways:read",
       "pathways:write",
       "pathways:publish",
+      "content:read",
+      "content:write",
+      "content:publish",
     ],
   },
   {

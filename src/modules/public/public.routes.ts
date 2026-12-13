@@ -1,5 +1,9 @@
 import { Router, type NextFunction, type Request, type Response } from "express";
 import { COUNTRY_TO_DEFAULT_PATHWAY } from "../../constants/destinations";
+import {
+  CONTENT_TYPES,
+  ContentItemModel,
+} from "../../database/models/contentItem.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
 import { UserModel } from "../../database/models/user.model";
 import { NotFoundError } from "../../utils/appError";
@@ -77,3 +81,43 @@ publicRouter.get(
     }
   }
 );
+
+publicRouter.get("/content", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const now = new Date();
+    const filter: Record<string, unknown> = {
+      status: "published",
+      $and: [
+        { $or: [{ startsAt: null }, { startsAt: { $lte: now } }] },
+        { $or: [{ endsAt: null }, { endsAt: { $gte: now } }] },
+      ],
+    };
+    if (
+      typeof req.query.contentType === "string" &&
+      CONTENT_TYPES.includes(req.query.contentType as never)
+    ) {
+      filter.contentType = req.query.contentType;
+    }
+    if (typeof req.query.category === "string" && req.query.category.trim()) {
+      filter.category = req.query.category.trim();
+    }
+    if (typeof req.query.country === "string" && req.query.country.trim()) {
+      const code = req.query.country.trim().toUpperCase();
+      (filter.$and as Record<string, unknown>[]).push({
+        $or: [{ targetCountries: { $size: 0 } }, { targetCountries: code }],
+      });
+    }
+
+    const items = await ContentItemModel.find(filter)
+      .sort({ displayOrder: 1, publishedAt: -1 })
+      .limit(100)
+      .select(
+        "contentType title slug category summary body badgeText ctaLabel ctaHref seoTitle seoDescription targetCountries publishedAt"
+      )
+      .lean();
+
+    sendSuccess(req, res, { items }, 200);
+  } catch (err) {
+    next(err);
+  }
+});

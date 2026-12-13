@@ -20,6 +20,7 @@ import { runMigrations } from "../database/migrations";
 import { AdminProfileModel } from "../database/models/adminProfile.model";
 import { AppointmentModel } from "../database/models/appointment.model";
 import { CoachingProgrammeModel } from "../database/models/coachingProgramme.model";
+import { ContentItemModel } from "../database/models/contentItem.model";
 import { EntitlementModel } from "../database/models/entitlement.model";
 import { ExaminationModel } from "../database/models/examination.model";
 import { ExaminationAttemptModel } from "../database/models/examinationAttempt.model";
@@ -845,6 +846,70 @@ async function seedLocalDevFixtures() {
     },
     { upsert: true, new: true }
   );
+
+  // Seed Website Content CMS items (Module 17)
+  await ContentItemModel.deleteMany({});
+  await ContentItemModel.insertMany([
+    {
+      contentType: "blog",
+      title: "CPTE Written Exam Strategy 2026: Vignette Prioritisation & Red Flags",
+      slug: "cpte-written-exam-strategy-2026",
+      category: "Exam Tips",
+      summary:
+        "How internationally educated physiotherapists tackle multi-system CPTE case clusters with time-boxed differential reasoning.",
+      body: "## CPTE Written Blueprint Overview\n\nFocus on safety-critical red flags, ICF cardiorespiratory precautions, and provincial jurisprudence standards before selecting best-initial intervention options.",
+      badgeText: "Updated 2026",
+      ctaLabel: "Explore Canada CPTE Prep",
+      ctaHref: "/cpte-canada-physiotherapy-exam/",
+      seoTitle: "CPTE Written Exam Strategy 2026 | PhysioSphere",
+      seoDescription:
+        "Evidence-based CPTE written vignette strategy for international physiotherapists.",
+      targetCountries: ["CA"],
+      displayOrder: 1,
+      status: "published",
+      publishedAt: daysAgo(3),
+      createdBy: adminUser._id,
+      updatedBy: adminUser._id,
+    },
+    {
+      contentType: "featured_offer",
+      title: "Introductory 1-on-1 Licensing Consultation — ₹999 (Save ₹600)",
+      slug: "intro-consultation-999-offer",
+      category: "Promotions",
+      summary:
+        "Eligible newly registered physiotherapists unlock a dedicated 1-on-1 country pathway and eligibility review for ₹999 (regularly ₹1,599).",
+      body: "Book directly from your Student Portal consultation workspace or click below to schedule with a PhysioSphere Advisor.",
+      badgeText: "Intro Offer",
+      ctaLabel: "Book ₹999 Consultation",
+      ctaHref: "/student/consultation/",
+      seoTitle: "Introductory Physiotherapy Licensing Consultation",
+      seoDescription: "₹999 introductory 1-on-1 international career consultation.",
+      targetCountries: [],
+      displayOrder: 2,
+      status: "published",
+      publishedAt: daysAgo(1),
+      createdBy: adminUser._id,
+      updatedBy: adminUser._id,
+    },
+    {
+      contentType: "banner",
+      title: "Australia APC Written Simulation Cohort Opening Next Month",
+      slug: "australia-apc-cohort-draft-banner",
+      category: "Platform Updates",
+      summary:
+        "Scheduled banner draft for the upcoming Australian Physiotherapy Council written assessment cohort.",
+      body: "Includes 3 timed paper-split mock simulations and AHPRA competency review.",
+      badgeText: "Upcoming",
+      ctaLabel: "View Australia Pathway",
+      ctaHref: "/apc-australia-physiotherapy/",
+      targetCountries: ["AU"],
+      displayOrder: 3,
+      status: "draft",
+      publishedAt: null,
+      createdBy: adminUser._id,
+      updatedBy: adminUser._id,
+    },
+  ]);
 }
 
 async function main() {

@@ -64,6 +64,23 @@ const auditLogSchema = new Schema<IAuditLog>(
 auditLogSchema.index({ createdAt: -1 });
 auditLogSchema.index({ action: 1, createdAt: -1 });
 
+// Enforce append-only immutability on Mongoose mutation queries
+const IMMUTABLE_MUTATION_OPS = [
+  "updateOne",
+  "updateMany",
+  "findOneAndUpdate",
+  "replaceOne",
+  "deleteOne",
+  "deleteMany",
+  "findOneAndDelete",
+] as const;
+
+for (const op of IMMUTABLE_MUTATION_OPS) {
+  auditLogSchema.pre(op, function preventAuditMutation() {
+    throw new Error("Audit logs are append-only and cannot be modified or deleted.");
+  });
+}
+
 export const AuditLogModel =
   (mongoose.models.AuditLog as mongoose.Model<IAuditLog>) ||
   mongoose.model<IAuditLog>("AuditLog", auditLogSchema);

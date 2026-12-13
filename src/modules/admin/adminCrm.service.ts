@@ -16,7 +16,9 @@ import {
   type UaeAuthorityCode,
 } from "../../constants/destinations";
 import { AdminProfileModel } from "../../database/models/adminProfile.model";
-import { recordAuditLog } from "../../database/models/auditLog.model";
+import { AuditLogModel, recordAuditLog } from "../../database/models/auditLog.model";
+import { isGoogleCalendarConfigured } from "../../services/googleCalendar.service";
+import { isWhatsAppConfigured } from "../../services/whatsapp.service";
 import { BackgroundJobModel } from "../../database/models/backgroundJob.model";
 import { getNextStudentId } from "../../database/models/counter.model";
 import { ExaminationModel } from "../../database/models/examination.model";
@@ -528,13 +530,42 @@ export async function getLiveSystemHealth() {
   const dbConnected = await checkDatabasePing();
   const dbLatencyMs = Date.now() - pingStart;
   const email = getEmailDiagnostics();
+  const googleConfigured = isGoogleCalendarConfigured();
+  const whatsappConfigured = isWhatsAppConfigured();
+  const last24h = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
-  const [jobStats, activeExamAttempts, openInterventions] = await Promise.all([
+  const [
+    jobStats,
+    activeExamAttempts,
+    openInterventions,
+    connectedCalendarFaculty,
+    failedNotifications,
+    queuedNotifications,
+    recentFailureLogs,
+    webhookSuccessLogs,
+    webhookFailureLogs,
+  ] = await Promise.all([
     BackgroundJobModel.aggregate<{ _id: string; count: number }>([
       { $group: { _id: "$status", count: { $sum: 1 } } },
     ]),
     ExaminationAttemptModel.countDocuments({ status: "in_progress" }),
     InterventionTaskModel.countDocuments({ status: { $in: ["open", "in_progress"] } }),
+    AdminProfileModel.countDocuments({ "googleCalendar.connected": true }),
+    NotificationModel.countDocuments({ status: "failed" }),
+    NotificationModel.countDocuments({ status: { $in: ["pending", "queued"] } }),
+    AuditLogModel.find({ action: /_FAILED$/i })
+      .sort({ createdAt: -1 })
+      .limit(8)
+      .select("action resourceType resourceId createdAt metadata")
+      .lean(),
+    AuditLogModel.countDocuments({
+      createdAt: { $gte: last24h },
+      action: { $in: ["PAYMENT_WEBHOOK_PROCESSED", "PAYMENT_VERIFIED"] },
+    }),
+    AuditLogModel.countDocuments({
+      createdAt: { $gte: last24h },
+      action: { $in: ["PAYMENT_WEBHOOK_FAILED", "PAYMENT_SIGNATURE_FAILED"] },
+    }),
   ]);
 
   const counts = Object.fromEntries(jobStats.map((j) => [j._id, j.count]));
@@ -563,6 +594,12 @@ export async function getLiveSystemHealth() {
   if (!storageConfigured) {
     issues.push("Private object storage credentials (Backblaze B2 / S3) are not configured.");
   }
+  if (!googleConfigured) {
+    issues.push("Google Calendar / Meet OAuth credentials are not configured.");
+  }
+  if (!whatsappConfigured) {
+    issues.push("WhatsApp Business Cloud API credentials are not configured.");
+  }
 
   const criticalDegraded =
     !dbConnected ||
@@ -570,27 +607,51 @@ export async function getLiveSystemHealth() {
     email.provider === "console" ||
     (email.provider === "smtp" && email.warnings.length > 0);
 
+  const mem = process.memoryUsage();
+
   return {
     checkedAt: new Date().toISOString(),
     overallStatus: criticalDegraded ? ("degraded" as const) : ("operational" as const),
     issues,
+    frontend: {
+      configuredOrigin: env.CORS_ALLOWED_ORIGINS.split(",")[0]?.trim() || "http://localhost:3000",
+    },
     api: {
       status: "online",
       environment: env.NODE_ENV,
       apiVersion: env.API_VERSION,
       nodeVersion: process.version,
       uptimeSeconds: Math.round(process.uptime()),
+      probeLatencyMs: Date.now() - pingStart,
+      memoryRssMb: Math.round((mem.rss / (1024 * 1024)) * 10) / 10,
+      heapUsedMb: Math.round((mem.heapUsed / (1024 * 1024)) * 10) / 10,
     },
     database: {
       connected: dbConnected,
       latencyMs: dbLatencyMs,
-      databaseName: env.MONGODB_DB_NAME,
+      databaseName:
+        mongoose.connection.db?.databaseName || mongoose.connection.name || env.MONGODB_DB_NAME,
     },
     email,
     payments: {
       provider: "razorpay",
       configured: paymentConfigured,
       webhookConfigured,
+    },
+    googleCalendar: {
+      configured: googleConfigured,
+      connectedFacultyCount: connectedCalendarFaculty,
+    },
+    whatsapp: {
+      configured: whatsappConfigured,
+    },
+    notifications: {
+      failedCount: failedNotifications,
+      queuedCount: queuedNotifications,
+    },
+    webhooks: {
+      recentProcessed24h: webhookSuccessLogs,
+      recentFailed24h: webhookFailureLogs,
     },
     storage: {
       provider: env.STORAGE_PROVIDER || "not_configured",
@@ -607,6 +668,16 @@ export async function getLiveSystemHealth() {
       activeInProgressAttempts: activeExamAttempts,
       openInterventions,
     },
+    recentErrors: recentFailureLogs.map((log) => ({
+      action: log.action,
+      resourceType: log.resourceType,
+      resourceId: log.resourceId,
+      createdAt: log.createdAt,
+      message:
+        typeof (log.metadata as Record<string, unknown> | undefined)?.error === "string"
+          ? String((log.metadata as Record<string, unknown>).error).slice(0, 220)
+          : "Recorded failure event",
+    })),
   };
 }
 

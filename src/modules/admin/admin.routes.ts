@@ -103,7 +103,72 @@ const auditQuerySchema = z.object({
   action: z.string().trim().optional(),
   resourceType: z.string().trim().optional(),
   actorUserId: z.string().trim().optional(),
+  actorAccountType: z.enum(["admin", "student", "system"]).optional(),
+  search: z.string().trim().max(120).optional(),
+  from: z.string().optional(),
+  to: z.string().optional(),
 });
+
+const AUDIT_SECRET_KEY_PATTERN = /(password|secret|token|authorization|hash|private_key|api_key)/i;
+
+function escapeAuditRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function sanitizeAuditMetadata(val: unknown): unknown {
+  if (val === null || val === undefined) return val;
+  if (Array.isArray(val)) return val.map(sanitizeAuditMetadata);
+  if (typeof val === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+      out[k] = AUDIT_SECRET_KEY_PATTERN.test(k) ? "[REDACTED]" : sanitizeAuditMetadata(v);
+    }
+    return out;
+  }
+  return val;
+}
+
+function sanitizeCsvCell(raw: unknown): string {
+  const s = raw === null || raw === undefined ? "" : String(raw);
+  const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
+function buildAuditFilter(params: z.infer<typeof auditQuerySchema>): Record<string, unknown> {
+  const filter: Record<string, unknown> = {};
+  if (params.action) filter.action = { $regex: escapeAuditRegex(params.action), $options: "i" };
+  if (params.resourceType) {
+    filter.resourceType = { $regex: escapeAuditRegex(params.resourceType), $options: "i" };
+  }
+  if (params.actorUserId && mongoose.Types.ObjectId.isValid(params.actorUserId)) {
+    filter.actorUserId = new mongoose.Types.ObjectId(params.actorUserId);
+  }
+  if (params.actorAccountType) {
+    filter.actorAccountType = params.actorAccountType;
+  }
+  if (params.search) {
+    const rx = new RegExp(escapeAuditRegex(params.search), "i");
+    filter.$or = [{ action: rx }, { resourceType: rx }, { resourceId: rx }];
+  }
+  if (params.from || params.to) {
+    const dateRange: Record<string, Date> = {};
+    if (params.from) {
+      const d = new Date(params.from);
+      if (!Number.isNaN(d.getTime())) dateRange.$gte = d;
+    }
+    if (params.to) {
+      const d = new Date(params.to);
+      if (!Number.isNaN(d.getTime())) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(params.to.trim())) {
+          d.setUTCHours(23, 59, 59, 999);
+        }
+        dateRange.$lte = d;
+      }
+    }
+    if (Object.keys(dateRange).length > 0) filter.createdAt = dateRange;
+  }
+  return filter;
+}
 
 const createStudentSchema = z.object({
   fullName: z.string().trim().min(2).max(120),
@@ -616,27 +681,101 @@ adminRouter.get(
   validate({ query: auditQuerySchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { page, limit, action, resourceType, actorUserId } =
-        req.query as unknown as z.infer<typeof auditQuerySchema>;
-      const filter: Record<string, unknown> = {};
-      if (action) filter.action = action;
-      if (resourceType) filter.resourceType = resourceType;
-      if (actorUserId && mongoose.Types.ObjectId.isValid(actorUserId)) {
-        filter.actorUserId = new mongoose.Types.ObjectId(actorUserId);
-      }
+      const query = req.query as unknown as z.infer<typeof auditQuerySchema>;
+      const filter = buildAuditFilter(query);
 
-      const skip = (page - 1) * limit;
-      const [logs, total] = await Promise.all([
-        AuditLogModel.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+      const skip = (query.page - 1) * query.limit;
+      const [rawLogs, total] = await Promise.all([
+        AuditLogModel.find(filter).sort({ createdAt: -1 }).skip(skip).limit(query.limit).lean(),
         AuditLogModel.countDocuments(filter),
       ]);
 
+      const actorIds = Array.from(
+        new Set(
+          rawLogs
+            .map((l) => (l.actorUserId ? String(l.actorUserId) : ""))
+            .filter((id) => mongoose.Types.ObjectId.isValid(id))
+        )
+      ).map((id) => new mongoose.Types.ObjectId(id));
+
+      const users =
+        actorIds.length > 0
+          ? await UserModel.find({ _id: { $in: actorIds } })
+              .select("email accountType")
+              .lean()
+          : [];
+      const userEmailById = Object.fromEntries(users.map((u) => [String(u._id), u.email]));
+
+      const logs = rawLogs.map((l) => ({
+        ...l,
+        actorEmail: l.actorUserId ? userEmailById[String(l.actorUserId)] || null : null,
+        metadata: sanitizeAuditMetadata(l.metadata),
+      }));
+
       sendSuccess(req, res, { logs }, 200, {
-        page,
-        limit,
+        page: query.page,
+        limit: query.limit,
         total,
-        totalPages: Math.ceil(total / limit),
+        totalPages: Math.ceil(total / query.limit),
       });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.get(
+  "/audit-logs/export",
+  requirePermissions("audit:read"),
+  validate({ query: auditQuerySchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const query = req.query as unknown as z.infer<typeof auditQuerySchema>;
+      const filter = buildAuditFilter(query);
+      const rawLogs = await AuditLogModel.find(filter).sort({ createdAt: -1 }).limit(1000).lean();
+
+      const actorIds = Array.from(
+        new Set(
+          rawLogs
+            .map((l) => (l.actorUserId ? String(l.actorUserId) : ""))
+            .filter((id) => mongoose.Types.ObjectId.isValid(id))
+        )
+      ).map((id) => new mongoose.Types.ObjectId(id));
+
+      const users =
+        actorIds.length > 0
+          ? await UserModel.find({ _id: { $in: actorIds } }).select("email").lean()
+          : [];
+      const userEmailById = Object.fromEntries(users.map((u) => [String(u._id), u.email]));
+
+      const headers = [
+        "Timestamp (UTC)",
+        "Action",
+        "Resource Type",
+        "Resource ID",
+        "Actor Type",
+        "Actor Email",
+        "Request ID",
+        "Metadata",
+      ];
+      const rows = rawLogs.map((l) =>
+        [
+          new Date(l.createdAt).toISOString(),
+          l.action,
+          l.resourceType,
+          l.resourceId || "",
+          l.actorAccountType,
+          l.actorUserId ? userEmailById[String(l.actorUserId)] || "" : "system",
+          l.requestId || "",
+          JSON.stringify(sanitizeAuditMetadata(l.metadata)),
+        ]
+          .map(sanitizeCsvCell)
+          .join(",")
+      );
+
+      res.setHeader("Content-Type", "text/csv; charset=utf-8");
+      res.setHeader("Content-Disposition", 'attachment; filename="physiosphere-audit-logs.csv"');
+      res.status(200).send([headers.map(sanitizeCsvCell).join(","), ...rows].join("\n"));
     } catch (err) {
       next(err);
     }

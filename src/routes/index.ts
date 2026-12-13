@@ -10,6 +10,7 @@ import {
 } from "../modules/commerce/commerce.routes";
 import { customPackagesRouter } from "../modules/commerce/customPackage.routes";
 import { consultationsRouter } from "../modules/consultations/consultations.routes";
+import { contentRouter } from "../modules/content/content.routes";
 import { coruRouter } from "../modules/coru/coru.routes";
 import { countriesRouter } from "../modules/countries/countries.routes";
 import { dashboardRouter } from "../modules/dashboard/dashboard.routes";
@@ -81,4 +82,5 @@ apiV1Router.use("/dashboard", dashboardRouter);
 apiV1Router.use("/notifications", notificationsRouter);
 apiV1Router.use("/support", supportRouter);
 apiV1Router.use("/reports", reportsRouter);
+apiV1Router.use("/content", contentRouter);
 apiV1Router.use("/settings", settingsRouter);

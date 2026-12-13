@@ -6,6 +6,12 @@ import {
   sendTransactionalEmail,
 } from "../../config/email";
 import { env } from "../../config/env";
+import { BadRequestError, ForbiddenError, NotFoundError } from "../../utils/appError";
+import {
+  getGoogleRedirectUri,
+  isGoogleCalendarConfigured,
+} from "../../services/googleCalendar.service";
+import { isWhatsAppConfigured } from "../../services/whatsapp.service";
 import { recordAuditLog } from "../../database/models/auditLog.model";
 import { BackgroundJobModel } from "../../database/models/backgroundJob.model";
 import { SystemSettingModel } from "../../database/models/systemSetting.model";
@@ -13,11 +19,31 @@ import { processDueJobs } from "../../jobs/jobQueue.service";
 import { requireAuth } from "../../middleware/auth";
 import { hasPermission } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
-import { ForbiddenError, NotFoundError } from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
 
+const SECRET_KEY_PATTERN = /(secret|password|token|private_key|api_key|passphrase)/i;
+
+function sanitizeSettingValue(val: unknown): unknown {
+  if (val === null || val === undefined) return val;
+  if (Array.isArray(val)) return val.map(sanitizeSettingValue);
+  if (typeof val === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+      out[k] = SECRET_KEY_PATTERN.test(k) ? "[REDACTED]" : sanitizeSettingValue(v);
+    }
+    return out;
+  }
+  return val;
+}
+
 const upsertSettingSchema = z.object({
-  value: z.union([z.string(), z.number(), z.boolean()]),
+  value: z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.record(z.string(), z.unknown()),
+    z.array(z.unknown()),
+  ]),
   description: z.string().trim().min(3).max(300).optional(),
 });
 
@@ -45,12 +71,78 @@ settingsRouter.get("/", async (req: Request, res: Response, next: NextFunction) 
       return;
     }
 
-    const settings = await SystemSettingModel.find().sort({ key: 1 }).lean();
+    const rawSettings = await SystemSettingModel.find().sort({ key: 1 }).lean();
+    const settings = rawSettings
+      .filter((s) => !SECRET_KEY_PATTERN.test(s.key))
+      .map((s) => ({
+        ...s,
+        value: sanitizeSettingValue(s.value),
+      }));
     sendSuccess(req, res, { settings }, 200);
   } catch (err) {
     next(err);
   }
 });
+
+settingsRouter.get(
+  "/integrations-summary",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (
+        req.auth!.accountType !== "admin" ||
+        (!hasPermission(req.auth!.permissions, "*") &&
+          !hasPermission(req.auth!.permissions, "users:manage") &&
+          !hasPermission(req.auth!.permissions, "audit:read"))
+      ) {
+        next(
+          ForbiddenError(
+            "INSUFFICIENT_PERMISSIONS",
+            "Administrator privileges required to view integration diagnostics."
+          )
+        );
+        return;
+      }
+
+      const storageConfigured = Boolean(
+        env.STORAGE_BUCKET && env.STORAGE_ACCESS_KEY_ID && env.STORAGE_SECRET_ACCESS_KEY
+      );
+      const razorpayConfigured = Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET);
+
+      sendSuccess(
+        req,
+        res,
+        {
+          razorpay: {
+            configured: razorpayConfigured,
+            webhookConfigured: Boolean(env.RAZORPAY_WEBHOOK_SECRET),
+            keyIdMasked: env.RAZORPAY_KEY_ID
+              ? `${env.RAZORPAY_KEY_ID.slice(0, 8)}••••`
+              : null,
+          },
+          email: getEmailDiagnostics(),
+          googleCalendar: {
+            configured: isGoogleCalendarConfigured(),
+            redirectUri: getGoogleRedirectUri(),
+          },
+          whatsapp: {
+            configured: isWhatsAppConfigured(),
+            phoneNumberIdMasked: env.WHATSAPP_PHONE_NUMBER_ID
+              ? `••••${env.WHATSAPP_PHONE_NUMBER_ID.slice(-4)}`
+              : null,
+          },
+          storage: {
+            provider: env.STORAGE_PROVIDER || "not_configured",
+            configured: storageConfigured,
+            bucket: env.STORAGE_BUCKET || null,
+          },
+        },
+        200
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
 
 settingsRouter.get(
   "/email-status",
@@ -230,14 +322,26 @@ settingsRouter.put(
         return;
       }
 
-      const settingKey = String(req.params.key);
+      const settingKey = String(req.params.key || "").trim();
+      if (!settingKey || SECRET_KEY_PATTERN.test(settingKey)) {
+        next(
+          BadRequestError(
+            "SECRET_SETTING_FORBIDDEN",
+            "Secret credentials must be managed via host environment variables, not system settings."
+          )
+        );
+        return;
+      }
+
       const body = req.body as z.infer<typeof upsertSettingSchema>;
+      const existing = await SystemSettingModel.findOne({ key: settingKey }).lean();
       const updated = await SystemSettingModel.findOneAndUpdate(
         { key: settingKey },
         {
           $set: {
             value: body.value,
-            description: body.description ?? `Configured setting ${settingKey}`,
+            description:
+              body.description ?? existing?.description ?? `Configured setting ${settingKey}`,
             updatedBy: req.auth!.userId,
           },
         },
@@ -252,7 +356,10 @@ settingsRouter.put(
         resourceId: settingKey,
         requestId: req.requestId,
         ipAddress: req.ip,
-        metadata: { value: body.value },
+        metadata: {
+          before: sanitizeSettingValue(existing?.value ?? null),
+          after: sanitizeSettingValue(body.value),
+        },
       });
 
       sendSuccess(req, res, { setting: updated }, 200);
