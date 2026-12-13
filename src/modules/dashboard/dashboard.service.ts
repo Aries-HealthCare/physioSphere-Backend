@@ -7,6 +7,7 @@ import { ExaminationAttemptModel } from "../../database/models/examinationAttemp
 import { ExaminationResultModel } from "../../database/models/examinationResult.model";
 import { InternalNoteModel } from "../../database/models/internalNote.model";
 import { InterventionTaskModel } from "../../database/models/interventionTask.model";
+import { LeadModel } from "../../database/models/lead.model";
 import { MentorAssignmentModel } from "../../database/models/mentorAssignment.model";
 import { NotificationModel } from "../../database/models/notification.model";
 import { OrderModel } from "../../database/models/order.model";
@@ -161,6 +162,26 @@ export async function getAdminCounters() {
   };
 }
 
+export interface BusinessTargetsConfig {
+  monthlyRevenueTargetInr: number;
+  weeklyLeadTarget: number;
+  monthlyRegistrationTarget: number;
+  monthlyConsultationTarget: number;
+  monthlyMockExamSalesTarget: number;
+  monthlyPackageSalesTarget: number;
+  monthlyOperatingExpensesInr: number;
+}
+
+export const DEFAULT_BUSINESS_TARGETS: BusinessTargetsConfig = {
+  monthlyRevenueTargetInr: 1_000_000, // ₹10,00,000 initial configurable target
+  weeklyLeadTarget: 50,
+  monthlyRegistrationTarget: 100,
+  monthlyConsultationTarget: 30,
+  monthlyMockExamSalesTarget: 40,
+  monthlyPackageSalesTarget: 20,
+  monthlyOperatingExpensesInr: 0,
+};
+
 export async function getAdminOverviewKpis(
   permissions: string[],
   filters?: {
@@ -168,11 +189,18 @@ export async function getAdminOverviewKpis(
     from?: string;
     to?: string;
     countryCode?: string;
+    residenceCountry?: string;
+    authorityCode?: string;
     examCategory?: string;
+    leadSource?: string;
+    currency?: "ALL" | "INR" | "USD";
   }
 ) {
   const { range, fromDate, toDate } = resolveDateWindow(filters);
-  const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+  const now = new Date();
+  const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+  const twoHoursAgo = new Date(now.getTime() - 2 * 60 * 60 * 1000);
+  const sevenDaysAhead = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
   const canReadFinance =
     hasPermission(permissions, "*") ||
     hasPermission(permissions, "analytics:revenue") ||
@@ -183,29 +211,73 @@ export async function getAdminOverviewKpis(
     profileFilter.targetCountryCode =
       filters.countryCode === "UNDECIDED" ? null : filters.countryCode;
   }
-  const matchedProfileUsers =
-    filters?.countryCode
-      ? await StudentProfileModel.find(profileFilter).select("userId").lean()
-      : null;
+  if (filters?.authorityCode) {
+    profileFilter.targetAuthorityCode = filters.authorityCode;
+  }
+  if (filters?.residenceCountry) {
+    profileFilter.residentialCountry = new RegExp(
+      `^${escapeRegex(filters.residenceCountry.trim())}$`,
+      "i"
+    );
+  }
+  const hasProfileScope =
+    Boolean(filters?.countryCode) ||
+    Boolean(filters?.authorityCode) ||
+    Boolean(filters?.residenceCountry);
+
+  const matchedProfileUsers = hasProfileScope
+    ? await StudentProfileModel.find(profileFilter).select("userId").lean()
+    : null;
   const scopedUserIds = matchedProfileUsers ? matchedProfileUsers.map((p) => p.userId) : null;
+
+  const dateBounds =
+    fromDate || toDate
+      ? {
+          ...(fromDate ? { $gte: fromDate } : {}),
+          ...(toDate ? { $lte: toDate } : {}),
+        }
+      : null;
 
   const userDateFilter: Record<string, unknown> = { accountType: "student" };
   if (scopedUserIds) userDateFilter._id = { $in: scopedUserIds };
   const rangeUserFilter = { ...userDateFilter };
-  if (fromDate || toDate) {
-    rangeUserFilter.createdAt = {
-      ...(fromDate ? { $gte: fromDate } : {}),
-      ...(toDate ? { $lte: toDate } : {}),
-    };
+  if (dateBounds) {
+    rangeUserFilter.createdAt = dateBounds;
   }
 
   const attemptFilter: Record<string, unknown> = {};
   if (filters?.examCategory) attemptFilter.examCategory = filters.examCategory;
   if (scopedUserIds) attemptFilter.studentUserId = { $in: scopedUserIds };
+  if (dateBounds) attemptFilter.startedAt = dateBounds;
 
   const resultFilter: Record<string, unknown> = {};
   if (filters?.examCategory) resultFilter.examCategory = filters.examCategory;
   if (scopedUserIds) resultFilter.studentUserId = { $in: scopedUserIds };
+  if (dateBounds) resultFilter.scoredAt = dateBounds;
+
+  const leadFilter: Record<string, unknown> = {};
+  if (filters?.leadSource) leadFilter.leadSource = filters.leadSource;
+  if (dateBounds) leadFilter.createdAt = dateBounds;
+  if (filters?.countryCode && filters.countryCode !== "UNDECIDED") {
+    leadFilter.preferredPathway = new RegExp(escapeRegex(filters.countryCode), "i");
+  }
+
+  const paidOrderFilter: Record<string, unknown> = {
+    status: { $in: ["paid", "partially_refunded"] },
+  };
+  if (scopedUserIds) paidOrderFilter.studentUserId = { $in: scopedUserIds };
+  if (dateBounds) paidOrderFilter.paidAt = dateBounds;
+  if (filters?.currency && filters.currency !== "ALL") {
+    paidOrderFilter.currency = filters.currency;
+  }
+
+  const pendingOrderFilter: Record<string, unknown> = {
+    status: { $in: ["created", "payment_pending"] },
+  };
+  if (scopedUserIds) pendingOrderFilter.studentUserId = { $in: scopedUserIds };
+  if (filters?.currency && filters.currency !== "ALL") {
+    pendingOrderFilter.currency = filters.currency;
+  }
 
   const [
     totalStudents,
@@ -214,6 +286,7 @@ export async function getAdminOverviewKpis(
     decidedStudents,
     undecidedStudents,
     countryDistribution,
+    residenceDistribution,
     pendingDocuments,
     correctionDocuments,
     pendingProfileVerifications,
@@ -225,12 +298,28 @@ export async function getAdminOverviewKpis(
     readinessDistribution,
     openTickets,
     pendingConsultations,
+    upcomingAppointmentsCount,
     activeInterventions,
     deadLetterJobs,
-    paidOrdersCount,
+    expiringServicesCount,
+    blockedMilestonesCount,
+    paidStudentIds,
     activePathwaysCount,
     pathwayStagesAgg,
     registrationTrendAgg,
+    totalLeads,
+    newLeads,
+    qualifiedLeads,
+    followUpLeads,
+    convertedLeads,
+    leadsBySourceAgg,
+    attemptsByCategoryAgg,
+    paidOrdersList,
+    pendingOrdersList,
+    businessTargetsConfig,
+    weeklyLeadsCount,
+    monthlyRegistrationsCount,
+    monthlyConsultationsCount,
   ] = await Promise.all([
     UserModel.countDocuments(userDateFilter),
     UserModel.countDocuments(
@@ -245,10 +334,20 @@ export async function getAdminOverviewKpis(
       { $match: profileFilter },
       { $group: { _id: "$targetCountryCode", count: { $sum: 1 } } },
     ]),
+    StudentProfileModel.aggregate<{ _id: string | null; count: number }>([
+      { $match: profileFilter },
+      { $group: { _id: "$residentialCountry", count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+      { $limit: 8 },
+    ]),
     StudentDocumentModel.countDocuments({
+      ...(scopedUserIds ? { studentUserId: { $in: scopedUserIds } } : {}),
       status: { $in: ["uploaded", "pending_scan", "under_review"] },
     }),
-    StudentDocumentModel.countDocuments({ status: "correction_required" }),
+    StudentDocumentModel.countDocuments({
+      ...(scopedUserIds ? { studentUserId: { $in: scopedUserIds } } : {}),
+      status: "correction_required",
+    }),
     StudentProfileModel.countDocuments({
       ...profileFilter,
       profileVerificationStatus: "pending",
@@ -274,24 +373,50 @@ export async function getAdminOverviewKpis(
       { $group: { _id: "$classification", count: { $sum: 1 } } },
     ]),
     SupportTicketModel.countDocuments({
+      ...(scopedUserIds ? { studentUserId: { $in: scopedUserIds } } : {}),
       status: { $in: ["open", "in_progress", "waiting_on_student"] },
     }),
     ConsultationRequestModel.countDocuments({
+      ...(scopedUserIds ? { studentUserId: { $in: scopedUserIds } } : {}),
       status: { $in: ["submitted", "assigned", "scheduled"] },
     }),
-    InterventionTaskModel.countDocuments({ status: { $in: ["open", "in_progress"] } }),
+    AppointmentModel.countDocuments({
+      ...(scopedUserIds ? { studentUserId: { $in: scopedUserIds } } : {}),
+      status: { $in: ["scheduled", "confirmed"] },
+      scheduledFor: { $gte: now },
+    }),
+    InterventionTaskModel.countDocuments({
+      ...(scopedUserIds ? { studentUserId: { $in: scopedUserIds } } : {}),
+      status: { $in: ["open", "in_progress"] },
+    }),
     BackgroundJobModel.countDocuments({ status: "dead_letter" }),
-    OrderModel.distinct("studentUserId", { status: { $in: ["paid", "partially_refunded"] } }),
-    StudentPathwayModel.countDocuments({ status: "active" }),
+    EntitlementModel.countDocuments({
+      ...(scopedUserIds ? { studentUserId: { $in: scopedUserIds } } : {}),
+      status: "active",
+      validUntil: { $gte: now, $lte: sevenDaysAhead },
+    }),
+    StudentPathwayModel.countDocuments({
+      ...(scopedUserIds ? { studentUserId: { $in: scopedUserIds } } : {}),
+      "stages.status": "blocked",
+    }),
+    OrderModel.distinct("studentUserId", paidOrderFilter),
+    StudentPathwayModel.countDocuments({
+      ...(scopedUserIds ? { studentUserId: { $in: scopedUserIds } } : {}),
+      status: "active",
+    }),
     StudentPathwayModel.aggregate<{ _id: string; count: number }>([
+      ...(scopedUserIds ? [{ $match: { studentUserId: { $in: scopedUserIds } } }] : []),
       { $unwind: "$stages" },
       { $group: { _id: "$stages.status", count: { $sum: 1 } } },
     ]),
     UserModel.aggregate<{ _id: string; count: number }>([
       {
         $match: {
-          accountType: "student",
-          createdAt: { $gte: new Date(Date.now() - 30 * 86_400_000) },
+          ...userDateFilter,
+          createdAt: {
+            $gte: fromDate ?? new Date(Date.now() - 30 * 86_400_000),
+            ...(toDate ? { $lte: toDate } : {}),
+          },
         },
       },
       {
@@ -302,12 +427,53 @@ export async function getAdminOverviewKpis(
       },
       { $sort: { _id: 1 } },
     ]),
+    LeadModel.countDocuments(leadFilter),
+    LeadModel.countDocuments({ ...leadFilter, status: "New" }),
+    LeadModel.countDocuments({ ...leadFilter, status: "Qualified" }),
+    LeadModel.countDocuments({ ...leadFilter, status: "FollowUp" }),
+    LeadModel.countDocuments({ ...leadFilter, status: "Converted" }),
+    LeadModel.aggregate<{ _id: string; count: number }>([
+      { $match: leadFilter },
+      { $group: { _id: "$leadSource", count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+    ]),
+    ExaminationAttemptModel.aggregate<{ _id: string; count: number }>([
+      { $match: attemptFilter },
+      { $group: { _id: "$examCategory", count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+    ]),
+    canReadFinance
+      ? OrderModel.find(paidOrderFilter)
+          .select("studentUserId currency totalMinorUnits items paidAt createdAt")
+          .lean()
+      : Promise.resolve([]),
+    canReadFinance
+      ? OrderModel.find(pendingOrderFilter)
+          .select("currency totalMinorUnits createdAt")
+          .lean()
+      : Promise.resolve([]),
+    getBusinessTargetsConfig(),
+    LeadModel.countDocuments({ createdAt: { $gte: sevenDaysAgo } }),
+    UserModel.countDocuments({
+      accountType: "student",
+      createdAt: { $gte: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)) },
+    }),
+    ConsultationRequestModel.countDocuments({
+      createdAt: { $gte: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)) },
+    }),
   ]);
 
   let financialSummary: Record<string, unknown> | null = null;
-  let revenueTrend: { month: string; grossInrMinorUnits: number }[] = [];
+  let revenueTrend: { month: string; grossInrMinorUnits: number; ordersCount?: number }[] = [];
   let servicePerformance: { itemCode: string; inrMinorUnits: number }[] = [];
   let recentPayments: unknown[] = [];
+  let revenueByDestination: { countryCode: string; inrEquivalentMinorUnits: number; orderCount: number }[] = [];
+  let examSalesByCategory: { category: string; attempts: number; revenueInrMinorUnits: number }[] = [];
+  let pendingPaymentAgeing: { bucket: string; count: number; amountMinorUnits: number }[] = [];
+  let revenueVsExpenses: { label: string; revenueInr: number; expensesInr: number }[] = [];
+  let usdToInrRate = DEFAULT_USD_TO_INR_RATE;
+  let mockExamSalesCount = 0;
+  let packageSalesCount = 0;
 
   if (canReadFinance) {
     const [rev, latestPays] = await Promise.all([
@@ -318,6 +484,127 @@ export async function getAdminOverviewKpis(
         .select("orderId studentId amountMinorUnits currency gatewayPaymentId status capturedAt createdAt")
         .lean(),
     ]);
+    usdToInrRate = rev.usdToInrReferenceRate;
+
+    // Pending payments & ageing buckets (real OrderModel)
+    const buckets: Record<"0-7d" | "8-30d" | "30d+", { count: number; amountMinorUnits: number }> = {
+      "0-7d": { count: 0, amountMinorUnits: 0 },
+      "8-30d": { count: 0, amountMinorUnits: 0 },
+      "30d+": { count: 0, amountMinorUnits: 0 },
+    };
+    let pendingPaymentsMinorUnits = 0;
+    let abandonedCheckoutsCount = 0;
+    for (const po of pendingOrdersList) {
+      const fx = po.currency === "USD" ? usdToInrRate : 1;
+      const inrEq = Math.round((po.totalMinorUnits || 0) * fx);
+      pendingPaymentsMinorUnits += inrEq;
+      const ageMs = now.getTime() - new Date(po.createdAt).getTime();
+      if (po.createdAt <= twoHoursAgo) abandonedCheckoutsCount += 1;
+      const ageDays = ageMs / 86_400_000;
+      const key = ageDays <= 7 ? "0-7d" : ageDays <= 30 ? "8-30d" : "30d+";
+      buckets[key].count += 1;
+      buckets[key].amountMinorUnits += inrEq;
+    }
+    pendingPaymentAgeing = [
+      { bucket: "0–7 days", ...buckets["0-7d"] },
+      { bucket: "8–30 days", ...buckets["8-30d"] },
+      { bucket: "30+ days", ...buckets["30d+"] },
+    ];
+
+    // Paid orders commerce breakdown + destination revenue (joining StudentProfile targetCountryCode)
+    const paidStudentUserObjs = Array.from(
+      new Set(paidOrdersList.map((o) => String(o.studentUserId)))
+    ).map((id) => new mongoose.Types.ObjectId(id));
+    const destProfiles =
+      paidStudentUserObjs.length > 0
+        ? await StudentProfileModel.find({ userId: { $in: paidStudentUserObjs } })
+            .select("userId targetCountryCode")
+            .lean()
+        : [];
+    const destMap = new Map(
+      destProfiles.map((p) => [String(p.userId), p.targetCountryCode || "UNDECIDED"])
+    );
+    const revByDestMap = new Map<string, { inr: number; count: number }>();
+    const revByCatMap = new Map<string, number>();
+
+    for (const ord of paidOrdersList) {
+      const fx = ord.currency === "USD" ? usdToInrRate : 1;
+      const destCode = destMap.get(String(ord.studentUserId)) || "UNDECIDED";
+      const curDest = revByDestMap.get(destCode) || { inr: 0, count: 0 };
+      curDest.inr += Math.round((ord.totalMinorUnits || 0) * fx);
+      curDest.count += 1;
+      revByDestMap.set(destCode, curDest);
+
+      for (const item of ord.items || []) {
+        if (item.itemType === "package") {
+          packageSalesCount += item.quantity || 1;
+        }
+        if ((item.mockCredits || 0) > 0 || item.examCategory) {
+          mockExamSalesCount += item.quantity || 1;
+        }
+        if (item.examCategory) {
+          revByCatMap.set(
+            item.examCategory,
+            (revByCatMap.get(item.examCategory) ?? 0) +
+              Math.round((item.unitAmountMinorUnits || 0) * (item.quantity || 1) * fx)
+          );
+        }
+      }
+    }
+
+    revenueByDestination = Array.from(revByDestMap.entries()).map(([countryCode, v]) => ({
+      countryCode,
+      inrEquivalentMinorUnits: v.inr,
+      orderCount: v.count,
+    }));
+
+    const catAttemptMap = new Map(attemptsByCategoryAgg.map((a) => [a._id, a.count]));
+    const allCats = new Set([...catAttemptMap.keys(), ...revByCatMap.keys()]);
+    examSalesByCategory = Array.from(allCats).map((category) => ({
+      category,
+      attempts: catAttemptMap.get(category) ?? 0,
+      revenueInrMinorUnits: revByCatMap.get(category) ?? 0,
+    }));
+
+    const operatingExpensesMinor = Math.round(
+      (businessTargetsConfig.monthlyOperatingExpensesInr || 0) * 100
+    );
+    const estimatedOperatingProfitMinor = Math.max(
+      0,
+      rev.netCollectionsInrMinorUnits - rev.gatewayChargesInrMinorUnits - operatingExpensesMinor
+    );
+
+    const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+    const ordersMonthlyAgg = await OrderModel.aggregate<{ _id: string; count: number }>([
+      {
+        $match: {
+          status: { $in: ["paid", "partially_refunded", "refunded"] },
+          paidAt: { $gte: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 5, 1)) },
+        },
+      },
+      {
+        $group: {
+          _id: { $dateToString: { format: "%Y-%m", date: "$paidAt" } },
+          count: { $sum: 1 },
+        },
+      },
+    ]);
+    const ordersCountMap = new Map(ordersMonthlyAgg.map((o) => [o._id, o.count]));
+    revenueTrend = rev.historicalMonthlyTrend.map((t) => ({
+      ...t,
+      ordersCount: ordersCountMap.get(t.month) ?? (t.grossInrMinorUnits > 0 ? 1 : 0),
+    }));
+
+    const curMonthKey = `${monthStart.getUTCFullYear()}-${String(monthStart.getUTCMonth() + 1).padStart(2, "0")}`;
+    revenueVsExpenses = revenueTrend.slice(-3).map((t) => ({
+      label: t.month,
+      revenueInr: Math.round(t.grossInrMinorUnits / 100),
+      expensesInr:
+        t.month === curMonthKey
+          ? Math.round((operatingExpensesMinor + rev.gatewayChargesInrMinorUnits) / 100)
+          : Math.round(operatingExpensesMinor / 100),
+    }));
+
     financialSummary = {
       monthlyTargetInrMinorUnits: rev.monthlyTargetInrMinorUnits,
       actualGrossCollectionsInrMinorUnits: rev.actualGrossCollectionsInrMinorUnits,
@@ -325,14 +612,111 @@ export async function getAdminOverviewKpis(
       combinedInrEquivalentGrossMinorUnits: rev.combinedInrEquivalentGrossMinorUnits,
       netCollectionsInrMinorUnits: rev.netCollectionsInrMinorUnits,
       refundsInrMinorUnits: rev.refundsInrMinorUnits,
+      gatewayChargesInrMinorUnits: rev.gatewayChargesInrMinorUnits,
+      operatingExpensesInrMinorUnits: operatingExpensesMinor,
+      estimatedOperatingProfitInrMinorUnits: estimatedOperatingProfitMinor,
+      pendingPaymentsCount: pendingOrdersList.length,
+      pendingPaymentsMinorUnits,
+      abandonedCheckoutsCount,
+      mockExamSalesCount,
+      packageSalesCount,
+      consultationBookingsCount: pendingConsultations + upcomingAppointmentsCount,
       targetAchievementPercent: rev.targetAchievementPercent,
       averageOrderValueMinorUnits: rev.averageOrderValueMinorUnits,
       registrationToPurchaseConversionPercent: rev.registrationToPurchaseConversionPercent,
     };
-    revenueTrend = rev.historicalMonthlyTrend;
     servicePerformance = rev.revenueByPackage;
     recentPayments = latestPays;
   }
+
+  // Remaining days in current UTC month for pace projections
+  const daysInMonth = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0)
+  ).getUTCDate();
+  const remainingDaysInMonth = Math.max(1, daysInMonth - now.getUTCDate() + 1);
+
+  const buildTargetRow = (
+    key: string,
+    label: string,
+    unit: "INR" | "count",
+    actual: number,
+    target: number,
+    daysLeft: number
+  ) => {
+    const safeTarget = Math.max(1, target);
+    const remaining = Math.max(0, target - actual);
+    return {
+      key,
+      label,
+      unit,
+      actual,
+      target,
+      achievementPercent: Math.round((actual / safeTarget) * 1000) / 10,
+      remaining,
+      requiredDailyPace: Math.ceil(remaining / Math.max(1, daysLeft)),
+    };
+  };
+
+  const actualMonthlyRevInr =
+    financialSummary && typeof financialSummary.combinedInrEquivalentGrossMinorUnits === "number"
+      ? Math.round(financialSummary.combinedInrEquivalentGrossMinorUnits / 100)
+      : 0;
+
+  const businessTargets = [
+    buildTargetRow(
+      "monthlyRevenueTargetInr",
+      "Monthly Revenue (INR)",
+      "INR",
+      actualMonthlyRevInr,
+      businessTargetsConfig.monthlyRevenueTargetInr,
+      remainingDaysInMonth
+    ),
+    buildTargetRow(
+      "weeklyLeadTarget",
+      "Weekly Leads",
+      "count",
+      weeklyLeadsCount,
+      businessTargetsConfig.weeklyLeadTarget,
+      7
+    ),
+    buildTargetRow(
+      "monthlyRegistrationTarget",
+      "Monthly Registrations",
+      "count",
+      monthlyRegistrationsCount,
+      businessTargetsConfig.monthlyRegistrationTarget,
+      remainingDaysInMonth
+    ),
+    buildTargetRow(
+      "monthlyConsultationTarget",
+      "Monthly Consultations",
+      "count",
+      monthlyConsultationsCount,
+      businessTargetsConfig.monthlyConsultationTarget,
+      remainingDaysInMonth
+    ),
+    buildTargetRow(
+      "monthlyMockExamSalesTarget",
+      "Mock Exam Sales",
+      "count",
+      mockExamSalesCount,
+      businessTargetsConfig.monthlyMockExamSalesTarget,
+      remainingDaysInMonth
+    ),
+    buildTargetRow(
+      "monthlyPackageSalesTarget",
+      "Package Sales",
+      "count",
+      packageSalesCount,
+      businessTargetsConfig.monthlyPackageSalesTarget,
+      remainingDaysInMonth
+    ),
+  ];
+
+  const abandonedCount =
+    financialSummary && typeof financialSummary.abandonedCheckoutsCount === "number"
+      ? financialSummary.abandonedCheckoutsCount
+      : 0;
 
   return {
     generatedAt: new Date().toISOString(),
@@ -341,7 +725,21 @@ export async function getAdminOverviewKpis(
       from: fromDate ? fromDate.toISOString() : null,
       to: toDate ? toDate.toISOString() : null,
       countryCode: filters?.countryCode ?? null,
+      residenceCountry: filters?.residenceCountry ?? null,
+      authorityCode: filters?.authorityCode ?? null,
       examCategory: filters?.examCategory ?? null,
+      leadSource: filters?.leadSource ?? null,
+      currency: filters?.currency ?? "ALL",
+    },
+    leads: {
+      totalLeads,
+      newLeads,
+      qualifiedLeads,
+      followUpLeads,
+      convertedLeads,
+      leadConversionRatePercent:
+        totalLeads > 0 ? Math.round((convertedLeads / totalLeads) * 1000) / 10 : 0,
+      leadsBySource: leadsBySourceAgg.map((l) => ({ source: l._id || "other", count: l.count })),
     },
     students: {
       totalRegistrations: totalStudents,
@@ -350,14 +748,31 @@ export async function getAdminOverviewKpis(
       unverifiedStudents: Math.max(0, totalStudents - verifiedStudents),
       decidedStudents,
       undecidedStudents,
-      payingStudents: paidOrdersCount.length,
-      nonPayingStudents: Math.max(0, totalStudents - paidOrdersCount.length),
+      payingStudents: paidStudentIds.length,
+      nonPayingStudents: Math.max(0, totalStudents - paidStudentIds.length),
       activePathways: activePathwaysCount,
       interventionRequired: activeInterventions,
       countryDistribution: countryDistribution.map((c) => ({
         countryCode: c._id ?? "UNDECIDED",
         count: c.count,
       })),
+    },
+    geo: {
+      byResidenceCountry: residenceDistribution.map((r) => ({
+        country: r._id || "Not Specified",
+        count: r.count,
+      })),
+      byDestinationCountry: countryDistribution.map((c) => ({
+        countryCode: c._id ?? "UNDECIDED",
+        count: c.count,
+      })),
+      revenueByDestination,
+      fxMethodology: {
+        reportingCurrency: "INR",
+        usdToInrRate,
+        currencyFilter: filters?.currency ?? "ALL",
+        note: `Original INR and USD collections preserved separately; INR equivalent converts USD at configured 1 USD = ₹${usdToInrRate} reference rate.`,
+      },
     },
     examinations: {
       attemptsStarted,
@@ -384,25 +799,35 @@ export async function getAdminOverviewKpis(
       pendingAcademicVerifications,
       openSupportTickets: openTickets,
       activeConsultationRequests: pendingConsultations,
+      upcomingConsultationsCount: pendingConsultations + upcomingAppointmentsCount,
       activeInterventions,
+      abandonedCheckoutsCount: abandonedCount,
+      expiringServicesCount,
+      blockedMilestonesCount,
       deadLetterJobs,
     },
     financial: financialSummary,
+    businessTargets,
+    businessTargetsConfig,
     recentPayments,
     charts: {
       registrationTrend: registrationTrendAgg.map((r) => ({ date: r._id, count: r.count })),
       revenueTrend,
       conversionFunnel: [
+        { stage: "Leads", count: totalLeads },
         { stage: "Registered", count: totalStudents },
         { stage: "Email Verified", count: verifiedStudents },
         { stage: "Destination Decided", count: decidedStudents },
-        { stage: "Paid Customers", count: paidOrdersCount.length },
+        { stage: "Paid Customers", count: paidStudentIds.length },
       ],
       pathwayProgressDistribution: pathwayStagesAgg.map((s) => ({
         status: s._id,
         count: s.count,
       })),
       servicePerformance,
+      examSalesByCategory,
+      pendingPaymentAgeing,
+      revenueVsExpenses,
     },
   };
 }
@@ -634,6 +1059,104 @@ export async function getRevenueTargetsConfig() {
         ? (extra.examTargetsInr as Record<string, number>)
         : {},
   };
+}
+
+export async function getBusinessTargetsConfig(): Promise<BusinessTargetsConfig> {
+  const [monthlyRevSetting, businessSetting, expenseSetting] = await Promise.all([
+    SystemSettingModel.findOne({ key: "monthly_revenue_target_inr_minor" }).lean(),
+    SystemSettingModel.findOne({ key: "business_targets_config" }).lean(),
+    SystemSettingModel.findOne({ key: "monthly_operating_expenses_inr_minor" }).lean(),
+  ]);
+
+  const raw =
+    typeof businessSetting?.value === "object" && businessSetting.value !== null
+      ? (businessSetting.value as Partial<BusinessTargetsConfig>)
+      : {};
+
+  const monthlyRevenueTargetInr =
+    typeof raw.monthlyRevenueTargetInr === "number" && raw.monthlyRevenueTargetInr > 0
+      ? raw.monthlyRevenueTargetInr
+      : typeof monthlyRevSetting?.value === "number" && monthlyRevSetting.value > 0
+      ? Math.round(monthlyRevSetting.value / 100)
+      : DEFAULT_BUSINESS_TARGETS.monthlyRevenueTargetInr;
+
+  const monthlyOperatingExpensesInr =
+    typeof raw.monthlyOperatingExpensesInr === "number" && raw.monthlyOperatingExpensesInr >= 0
+      ? raw.monthlyOperatingExpensesInr
+      : typeof expenseSetting?.value === "number" && expenseSetting.value >= 0
+      ? Math.round(expenseSetting.value / 100)
+      : DEFAULT_BUSINESS_TARGETS.monthlyOperatingExpensesInr;
+
+  return {
+    monthlyRevenueTargetInr,
+    weeklyLeadTarget:
+      typeof raw.weeklyLeadTarget === "number" && raw.weeklyLeadTarget > 0
+        ? raw.weeklyLeadTarget
+        : DEFAULT_BUSINESS_TARGETS.weeklyLeadTarget,
+    monthlyRegistrationTarget:
+      typeof raw.monthlyRegistrationTarget === "number" && raw.monthlyRegistrationTarget > 0
+        ? raw.monthlyRegistrationTarget
+        : DEFAULT_BUSINESS_TARGETS.monthlyRegistrationTarget,
+    monthlyConsultationTarget:
+      typeof raw.monthlyConsultationTarget === "number" && raw.monthlyConsultationTarget > 0
+        ? raw.monthlyConsultationTarget
+        : DEFAULT_BUSINESS_TARGETS.monthlyConsultationTarget,
+    monthlyMockExamSalesTarget:
+      typeof raw.monthlyMockExamSalesTarget === "number" && raw.monthlyMockExamSalesTarget > 0
+        ? raw.monthlyMockExamSalesTarget
+        : DEFAULT_BUSINESS_TARGETS.monthlyMockExamSalesTarget,
+    monthlyPackageSalesTarget:
+      typeof raw.monthlyPackageSalesTarget === "number" && raw.monthlyPackageSalesTarget > 0
+        ? raw.monthlyPackageSalesTarget
+        : DEFAULT_BUSINESS_TARGETS.monthlyPackageSalesTarget,
+    monthlyOperatingExpensesInr,
+  };
+}
+
+export async function updateBusinessTargetsConfig(
+  actorUserId: string,
+  payload: BusinessTargetsConfig
+): Promise<BusinessTargetsConfig> {
+  const revMinorUnits = Math.round(payload.monthlyRevenueTargetInr * 100);
+  const expMinorUnits = Math.round(payload.monthlyOperatingExpensesInr * 100);
+
+  await Promise.all([
+    SystemSettingModel.findOneAndUpdate(
+      { key: "business_targets_config" },
+      {
+        $set: {
+          value: payload,
+          description: "Configurable multi-KPI monthly/weekly business targets.",
+          updatedBy: actorUserId,
+        },
+      },
+      { upsert: true, new: true }
+    ),
+    SystemSettingModel.findOneAndUpdate(
+      { key: "monthly_revenue_target_inr_minor" },
+      {
+        $set: {
+          value: revMinorUnits,
+          description: "Monthly gross revenue target in INR minor currency units (paise).",
+          updatedBy: actorUserId,
+        },
+      },
+      { upsert: true, new: true }
+    ),
+    SystemSettingModel.findOneAndUpdate(
+      { key: "monthly_operating_expenses_inr_minor" },
+      {
+        $set: {
+          value: expMinorUnits,
+          description: "Monthly operating expenses in INR minor currency units (paise).",
+          updatedBy: actorUserId,
+        },
+      },
+      { upsert: true, new: true }
+    ),
+  ]);
+
+  return payload;
 }
 
 export async function getCrmStudentList(params: {

@@ -11,10 +11,12 @@ import { assertStaffCanAccessStudent } from "../../utils/studentAccess";
 import {
   getAdminCounters,
   getAdminOverviewKpis,
+  getBusinessTargetsConfig,
   getCrmStudentList,
   getRevenueCommandCentreData,
   getRevenueTargetsConfig,
   getStudent360CrmProfile,
+  updateBusinessTargetsConfig,
   type OverviewDateRange,
 } from "./dashboard.service";
 
@@ -46,6 +48,16 @@ const revenueTargetsConfigSchema = z.object({
   annualTargetInr: z.number().min(10_000).max(20_000_000_000).optional(),
   countryTargetsInr: z.record(z.string(), z.number().min(0)).optional(),
   examTargetsInr: z.record(z.string(), z.number().min(0)).optional(),
+});
+
+const businessTargetsConfigSchema = z.object({
+  monthlyRevenueTargetInr: z.number().min(10_000).max(1_000_000_000),
+  weeklyLeadTarget: z.number().int().min(1).max(100_000),
+  monthlyRegistrationTarget: z.number().int().min(1).max(100_000),
+  monthlyConsultationTarget: z.number().int().min(1).max(100_000),
+  monthlyMockExamSalesTarget: z.number().int().min(1).max(100_000),
+  monthlyPackageSalesTarget: z.number().int().min(1).max(100_000),
+  monthlyOperatingExpensesInr: z.number().min(0).max(1_000_000_000).default(0),
 });
 
 const crmSearchSchema = z.object({
@@ -120,8 +132,18 @@ const overviewHandler = async (req: Request, res: Response, next: NextFunction) 
       to: typeof req.query.to === "string" ? req.query.to : undefined,
       countryCode:
         typeof req.query.countryCode === "string" ? req.query.countryCode : undefined,
+      residenceCountry:
+        typeof req.query.residenceCountry === "string" ? req.query.residenceCountry : undefined,
+      authorityCode:
+        typeof req.query.authorityCode === "string" ? req.query.authorityCode : undefined,
       examCategory:
         typeof req.query.examCategory === "string" ? req.query.examCategory : undefined,
+      leadSource:
+        typeof req.query.leadSource === "string" ? req.query.leadSource : undefined,
+      currency:
+        req.query.currency === "INR" || req.query.currency === "USD" || req.query.currency === "ALL"
+          ? req.query.currency
+          : undefined,
     });
     sendSuccess(req, res, overview, 200);
   } catch (err) {
@@ -367,6 +389,79 @@ dashboardRouter.put(
       });
 
       sendSuccess(req, res, targetsConfig, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+dashboardRouter.get(
+  "/business-targets",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (req.auth!.accountType !== "admin") {
+        next(ForbiddenError("ADMIN_ACCESS_REQUIRED", "Administrator access is required."));
+        return;
+      }
+      if (
+        !hasPermission(req.auth!.permissions, "*") &&
+        !hasPermission(req.auth!.permissions, "analytics:revenue") &&
+        !hasPermission(req.auth!.permissions, "analytics:read")
+      ) {
+        next(
+          ForbiddenError(
+            "INSUFFICIENT_PERMISSIONS",
+            "Analytics or revenue permission required to view business targets."
+          )
+        );
+        return;
+      }
+      const config = await getBusinessTargetsConfig();
+      sendSuccess(req, res, config, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+dashboardRouter.put(
+  "/business-targets",
+  validate({ body: businessTargetsConfigSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (req.auth!.accountType !== "admin") {
+        next(ForbiddenError("ADMIN_ACCESS_REQUIRED", "Administrator access is required."));
+        return;
+      }
+      if (
+        !hasPermission(req.auth!.permissions, "*") &&
+        !hasPermission(req.auth!.permissions, "analytics:revenue") &&
+        !hasPermission(req.auth!.permissions, "finance:write")
+      ) {
+        next(
+          ForbiddenError(
+            "INSUFFICIENT_PERMISSIONS",
+            "Revenue or finance write permission required to update business targets."
+          )
+        );
+        return;
+      }
+
+      const body = req.body as z.infer<typeof businessTargetsConfigSchema>;
+      const saved = await updateBusinessTargetsConfig(req.auth!.userId, body);
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "BUSINESS_TARGETS_UPDATED",
+        resourceType: "system_setting",
+        resourceId: "business_targets_config",
+        requestId: req.requestId,
+        ipAddress: req.ip,
+        metadata: { ...saved },
+      });
+
+      sendSuccess(req, res, saved, 200);
     } catch (err) {
       next(err);
     }
