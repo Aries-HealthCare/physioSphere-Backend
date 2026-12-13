@@ -1,0 +1,528 @@
+/**
+ * Safe ephemeral local development/staging server using MongoMemoryReplSet.
+ * NEVER connects to MongoDB Atlas production or processes live Razorpay transactions.
+ */
+process.env.NODE_ENV = "development";
+process.env.EMAIL_PROVIDER = "memory";
+process.env.PORT = process.env.PORT || "4000";
+process.env.CORS_ALLOWED_ORIGINS =
+  process.env.CORS_ALLOWED_ORIGINS || "http://localhost:3000,http://127.0.0.1:3000";
+process.env.FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:3000";
+process.env.STUDENT_PORTAL_URL = process.env.STUDENT_PORTAL_URL || "http://localhost:3000/student";
+process.env.ADMIN_PORTAL_URL = process.env.ADMIN_PORTAL_URL || "http://localhost:3000/admin";
+process.env.PUBLIC_API_URL = process.env.PUBLIC_API_URL || "http://localhost:4000";
+
+import { MongoMemoryReplSet } from "mongodb-memory-server";
+import * as OTPAuth from "otpauth";
+import { createApp } from "../app";
+import { connectDatabase, disconnectDatabase } from "../config/database";
+import { runMigrations } from "../database/migrations";
+import { AdminProfileModel } from "../database/models/adminProfile.model";
+import { EntitlementModel } from "../database/models/entitlement.model";
+import { ExaminationModel } from "../database/models/examination.model";
+import { ExaminationAttemptModel } from "../database/models/examinationAttempt.model";
+import { ExaminationResultModel } from "../database/models/examinationResult.model";
+import { InvoiceModel } from "../database/models/invoice.model";
+import { LeadModel } from "../database/models/lead.model";
+import { OrderModel } from "../database/models/order.model";
+import { PaymentModel } from "../database/models/payment.model";
+import { StudentDocumentModel } from "../database/models/studentDocument.model";
+import { StudentProfileModel } from "../database/models/studentProfile.model";
+import { SupportTicketModel } from "../database/models/supportTicket.model";
+import { UserModel } from "../database/models/user.model";
+import { seedRoles } from "../database/seeds/seedCore";
+import { seedM3Data } from "../database/seeds/seedExams";
+import { seedM4Data } from "../database/seeds/seedOperations";
+import { seedM2Data } from "../database/seeds/seedPathways";
+import { instantiateStudentPathway } from "../modules/pathways/pathways.service";
+import { encryptText } from "../utils/crypto";
+import { logger } from "../utils/logger";
+import { hashPassword } from "../utils/password";
+
+const LOCAL_DEV_TOTP_BASE32 = "JBSWY3DPEHPK3PXP";
+
+async function seedLocalDevFixtures() {
+  const existingAdmin = await UserModel.findOne({ email: "superadmin@physiosphere.in" }).lean();
+  if (existingAdmin) return;
+
+  const adminPass = await hashPassword("Admin@123456");
+  const studentPass = await hashPassword("Student@123456");
+
+  // 1. Super Admin (with real encrypted local TOTP secret for testing MFA flow)
+  const adminUser = await UserModel.create({
+    email: "superadmin@physiosphere.in",
+    passwordHash: adminPass,
+    accountType: "admin",
+    roleKeys: ["super_admin"],
+    emailVerified: true,
+    emailVerifiedAt: new Date(),
+    status: "active",
+    mfaRequired: true,
+    mfaEnabled: true,
+    mfaSecretEncrypted: encryptText(LOCAL_DEV_TOTP_BASE32),
+    lastLoginAt: new Date(),
+  });
+
+  await AdminProfileModel.create({
+    userId: adminUser._id,
+    fullName: "Dr. Khyati M. Shah",
+    department: "Executive",
+    designation: "Founder & Super Administrator",
+    assignedCountryCodes: ["UK", "US", "CA", "AU", "IE", "AE"],
+    isActive: true,
+  });
+
+  // 2. Representative Students across countries
+  const now = new Date();
+  const daysAgo = (d: number) => new Date(now.getTime() - d * 24 * 60 * 60 * 1000);
+
+  const studentFixtures = [
+    {
+      email: "student.ca@physiosphere.in",
+      studentId: "PS-2026-0001",
+      fullName: "Aarav Mehta",
+      country: "CA" as const,
+      authority: "CAPR" as const,
+      exam: "CPTE_WRITTEN",
+      decision: "decided" as const,
+      goal: "complete_licensing" as const,
+      verified: true,
+      daysBack: 2,
+    },
+    {
+      email: "student.uk@physiosphere.in",
+      studentId: "PS-2026-0002",
+      fullName: "Priya Sharma",
+      country: "UK" as const,
+      authority: "HCPC" as const,
+      exam: null,
+      decision: "decided" as const,
+      goal: "documentation_only" as const,
+      verified: true,
+      daysBack: 5,
+    },
+    {
+      email: "student.au@physiosphere.in",
+      studentId: "PS-2026-0003",
+      fullName: "Liam Carter",
+      country: "AU" as const,
+      authority: "APC" as const,
+      exam: "APC_WRITTEN",
+      decision: "decided" as const,
+      goal: "exam_coaching" as const,
+      verified: true,
+      daysBack: 9,
+    },
+    {
+      email: "student.ae@physiosphere.in",
+      studentId: "PS-2026-0004",
+      fullName: "Aisha Khan",
+      country: "AE" as const,
+      authority: "DHA" as const,
+      exam: "DHA",
+      decision: "decided" as const,
+      goal: "mock_exams_only" as const,
+      verified: true,
+      daysBack: 14,
+    },
+    {
+      email: "student.new@physiosphere.in",
+      studentId: "PS-2026-0005",
+      fullName: "Rohan Verma",
+      country: null,
+      authority: null,
+      exam: null,
+      decision: "not_decided" as const,
+      goal: "country_guidance" as const,
+      verified: false,
+      daysBack: 1,
+    },
+  ];
+
+  const createdStudents: { userId: typeof adminUser._id; studentId: string; fullName: string }[] = [];
+
+  for (let i = 0; i < studentFixtures.length; i += 1) {
+    const f = studentFixtures[i];
+    const sUser = await UserModel.create({
+      email: f.email,
+      passwordHash: studentPass,
+      accountType: "student",
+      roleKeys: ["student"],
+      emailVerified: f.verified,
+      emailVerifiedAt: f.verified ? daysAgo(f.daysBack) : null,
+      status: f.verified ? "active" : "pending_verification",
+      createdAt: daysAgo(f.daysBack),
+    });
+
+    await StudentProfileModel.create({
+      userId: sUser._id,
+      studentId: f.studentId,
+      fullName: f.fullName,
+      age: 25 + i,
+      gender: i % 2 === 0 ? "male" : "female",
+      residentialAddress: "14 Residency Road, Navrangpura",
+      residentialCountry: "India",
+      phoneCountryCode: "+91",
+      phoneNumber: `987654321${i}`,
+      destinationDecision: f.decision,
+      targetCountryCode: f.country,
+      targetAuthorityCode: f.authority,
+      targetExamCode: f.exam,
+      primaryGoal: f.goal,
+      qrVerificationCode: `QR-${f.studentId}-LOCAL`,
+      termsAcceptedAt: daysAgo(f.daysBack),
+      privacyAcceptedAt: daysAgo(f.daysBack),
+      marketingConsent: true,
+      firstLoginCompleted: f.verified,
+      profileVerificationStatus: f.verified ? "verified" : "pending",
+      academicVerificationStatus: i < 2 ? "verified" : "pending",
+      createdAt: daysAgo(f.daysBack),
+    });
+
+    if (f.country && f.authority) {
+      await instantiateStudentPathway({
+        studentUserId: sUser._id,
+        studentId: f.studentId,
+        countryCode: f.country,
+        authorityCode: f.authority,
+      }).catch(() => {});
+    }
+
+    createdStudents.push({ userId: sUser._id, studentId: f.studentId, fullName: f.fullName });
+  }
+
+  // 3. Seed Leads across stages
+  const leadSeeds = [
+    {
+      leadId: "LD-2026-001",
+      status: "New" as const,
+      priority: "high" as const,
+      leadSource: "organic_search" as const,
+      fullName: "Neha Kulkarni",
+      normalizedPhone: "+919820112233",
+      email: "neha.k@example.in",
+      qualification: "BPT",
+      preferredPathway: "Canada CPTE",
+      fingerprint: "local-fp-1",
+    },
+    {
+      leadId: "LD-2026-002",
+      status: "Contacted" as const,
+      priority: "medium" as const,
+      leadSource: "paid_ads" as const,
+      fullName: "Siddharth Rao",
+      normalizedPhone: "+919820112234",
+      email: "siddharth.r@example.in",
+      qualification: "MPT Ortho",
+      preferredPathway: "Australia APC",
+      fingerprint: "local-fp-2",
+    },
+    {
+      leadId: "LD-2026-003",
+      status: "Qualified" as const,
+      priority: "high" as const,
+      leadSource: "referral" as const,
+      fullName: "Meera Nair",
+      normalizedPhone: "+919820112235",
+      email: "meera.n@example.in",
+      qualification: "BPT",
+      preferredPathway: "UK HCPC",
+      fingerprint: "local-fp-3",
+    },
+    {
+      leadId: "LD-2026-004",
+      status: "Converted" as const,
+      priority: "high" as const,
+      leadSource: "direct_website" as const,
+      fullName: "Aarav Mehta",
+      normalizedPhone: "+919876543210",
+      email: "student.ca@physiosphere.in",
+      qualification: "BPT",
+      preferredPathway: "Canada CPTE",
+      fingerprint: "local-fp-4",
+    },
+  ];
+  await LeadModel.insertMany(leadSeeds);
+
+  // 4. Seed Paid Orders, Payments, Invoices & Entitlements (Test staging figures)
+  const orderConfigs = [
+    {
+      student: createdStudents[0],
+      orderNumber: "ORD-LOCAL-001",
+      invoiceNumber: "INV-LOCAL-001",
+      itemCode: "CA-PKG-PREMIUM",
+      itemName: "Canada CPTE Complete Licensing Package",
+      amountMinor: 1450000, // ₹14,500
+      examCategory: "CPTE_WRITTEN",
+      daysBack: 2,
+    },
+    {
+      student: createdStudents[2],
+      orderNumber: "ORD-LOCAL-002",
+      invoiceNumber: "INV-LOCAL-002",
+      itemCode: "AU-PKG-ADVANCED",
+      itemName: "Australia APC Written + Coaching Bundle",
+      amountMinor: 1850000, // ₹18,500
+      examCategory: "APC_WRITTEN",
+      daysBack: 7,
+    },
+    {
+      student: createdStudents[3],
+      orderNumber: "ORD-LOCAL-003",
+      invoiceNumber: "INV-LOCAL-003",
+      itemCode: "AE-DHA-MOCK-3",
+      itemName: "Dubai DHA Mock Exam Pack (3 Attempts)",
+      amountMinor: 499900, // ₹4,999
+      examCategory: "DHA",
+      daysBack: 12,
+    },
+  ];
+
+  for (const cfg of orderConfigs) {
+    const order = await OrderModel.create({
+      orderNumber: cfg.orderNumber,
+      studentUserId: cfg.student.userId,
+      studentId: cfg.student.studentId,
+      currency: "INR",
+      purchaseModel: "predefined_package",
+      items: [
+        {
+          itemType: "package",
+          itemCode: cfg.itemCode,
+          itemName: cfg.itemName,
+          quantity: 1,
+          unitAmountMinorUnits: cfg.amountMinor,
+          taxRateBps: 0,
+          examCategory: cfg.examCategory,
+          mockCredits: 3,
+          validityDays: 180,
+        },
+      ],
+      subtotalMinorUnits: cfg.amountMinor,
+      discountMinorUnits: 0,
+      taxMinorUnits: 0,
+      totalMinorUnits: cfg.amountMinor,
+      gatewayProvider: "razorpay",
+      gatewayOrderId: `order_local_${cfg.orderNumber}`,
+      status: "paid",
+      paidAt: daysAgo(cfg.daysBack),
+      createdAt: daysAgo(cfg.daysBack),
+    });
+
+    await PaymentModel.create({
+      gatewayPaymentId: `pay_local_${cfg.orderNumber}`,
+      orderId: order._id,
+      orderNumber: cfg.orderNumber,
+      studentUserId: cfg.student.userId,
+      amountMinorUnits: cfg.amountMinor,
+      currency: "INR",
+      method: "upi",
+      status: "captured",
+      gatewayFeeMinorUnits: Math.round(cfg.amountMinor * 0.02),
+      capturedAt: daysAgo(cfg.daysBack),
+      createdAt: daysAgo(cfg.daysBack),
+    });
+
+    await InvoiceModel.create({
+      invoiceNumber: cfg.invoiceNumber,
+      orderId: order._id,
+      studentUserId: cfg.student.userId,
+      studentId: cfg.student.studentId,
+      studentName: cfg.student.fullName,
+      currency: "INR",
+      lineItems: [
+        {
+          description: cfg.itemName,
+          quantity: 1,
+          unitAmountMinorUnits: cfg.amountMinor,
+          taxRateBps: 0,
+        },
+      ],
+      subtotalMinorUnits: cfg.amountMinor,
+      discountMinorUnits: 0,
+      taxMinorUnits: 0,
+      totalMinorUnits: cfg.amountMinor,
+      issuedAt: daysAgo(cfg.daysBack),
+    });
+
+    await EntitlementModel.create({
+      studentUserId: cfg.student.userId,
+      studentId: cfg.student.studentId,
+      sourceOrderId: order._id,
+      sourceItemCode: cfg.itemCode,
+      serviceCode: cfg.itemCode,
+      serviceName: cfg.itemName,
+      entitlementType: "mock_exam",
+      examCategory: cfg.examCategory,
+      totalCredits: 3,
+      usedCredits: 1,
+      remainingCredits: 2,
+      purchasedQuantity: 1,
+      validityDays: 180,
+      activatedAt: daysAgo(cfg.daysBack),
+      validFrom: daysAgo(cfg.daysBack),
+      validUntil: new Date(now.getTime() + 165 * 24 * 60 * 60 * 1000),
+      status: "active",
+    });
+  }
+
+  // 5. Seed pending document & support ticket for operational queue realism
+  await StudentDocumentModel.create({
+    studentUserId: createdStudents[1].userId,
+    studentId: createdStudents[1].studentId,
+    category: "academic_transcripts",
+    title: "BPT Official University Transcript",
+    status: "under_review",
+    currentVersion: 1,
+    versions: [
+      {
+        versionNumber: 1,
+        fileName: "bpt-transcript.pdf",
+        mimeType: "application/pdf",
+        sizeBytes: 248120,
+        sha256Checksum: "local-dev-sha256-sample",
+        storageProvider: "local",
+        storageKey: "local/bpt-transcript.pdf",
+        scanStatus: "clean",
+        uploadedBy: createdStudents[1].userId,
+        uploadedAt: daysAgo(3),
+      },
+    ],
+  });
+
+  await SupportTicketModel.create({
+    ticketNumber: "TKT-LOCAL-001",
+    studentUserId: createdStudents[0].userId,
+    studentId: createdStudents[0].studentId,
+    category: "pathway",
+    priority: "high",
+    subject: "CAPR Credential Verification Timeline Question",
+    messages: [
+      {
+        senderUserId: createdStudents[0].userId,
+        senderAccountType: "student",
+        senderName: createdStudents[0].fullName,
+        body: "Could you confirm whether my university syllabus attestation is required before CPTE booking?",
+        isInternal: false,
+        createdAt: daysAgo(1),
+      },
+    ],
+    status: "open",
+  });
+
+  // 6. Seed 1 completed ExaminationAttempt + ExaminationResult if an examination exists
+  const sampleExam = await ExaminationModel.findOne().lean();
+  if (sampleExam) {
+    const attempt = await ExaminationAttemptModel.create({
+      attemptCode: "ATT-LOCAL-001",
+      studentUserId: createdStudents[0].userId,
+      studentId: createdStudents[0].studentId,
+      examinationId: sampleExam._id,
+      examCode: sampleExam.examCode,
+      examCategory: sampleExam.examCategory,
+      layoutProfile: sampleExam.layoutProfile,
+      mode: "authentic",
+      activeSessionToken: "local-session-tok-1",
+      status: "submitted",
+      startedAt: daysAgo(1),
+      deadlineAt: new Date(daysAgo(1).getTime() + 7200 * 1000),
+      submittedAt: new Date(daysAgo(1).getTime() + 3600 * 1000),
+      sectionsState: [
+        {
+          sectionIndex: 0,
+          title: "Section 1",
+          durationSeconds: 3600,
+          lockOnSubmit: false,
+          startedAt: daysAgo(1),
+          deadlineAt: new Date(daysAgo(1).getTime() + 3600 * 1000),
+          lockedAt: new Date(daysAgo(1).getTime() + 3600 * 1000),
+          status: "locked",
+        },
+      ],
+      frozenQuestionsSnapshot: [],
+    });
+
+    await ExaminationResultModel.create({
+      attemptId: attempt._id,
+      studentUserId: createdStudents[0].userId,
+      studentId: createdStudents[0].studentId,
+      examCode: sampleExam.examCode,
+      examTitle: sampleExam.title,
+      examCategory: sampleExam.examCategory,
+      mode: "authentic",
+      totalQuestions: 20,
+      scoredQuestions: 20,
+      correctCount: 15,
+      incorrectCount: 5,
+      unansweredCount: 0,
+      rawScore: 15,
+      percentage: 75,
+      internalBenchmarkPercent: 65,
+      meetsInternalBenchmark: true,
+      totalDurationSeconds: 3600,
+      averageQuestionTimeSec: 180,
+      fastestQuestionTimeSec: 45,
+      slowestQuestionTimeSec: 310,
+      subjectBreakdown: [{ label: "Musculoskeletal", total: 10, correct: 8, accuracyPercent: 80 }],
+      clinicalSystemBreakdown: [{ label: "Orthopaedics", total: 10, correct: 7, accuracyPercent: 70 }],
+      difficultyBreakdown: [{ label: "moderate", total: 20, correct: 15, accuracyPercent: 75 }],
+      sectionBreakdown: [{ label: "Section 1", total: 20, correct: 15, accuracyPercent: 75 }],
+      answerChangeStats: { totalAnswerChanges: 2, changedToCorrect: 2, changedToIncorrect: 0 },
+      weakTopics: ["Cardiopulmonary ICU"],
+      questionReviews: [],
+      scoredAt: daysAgo(1),
+    });
+  }
+}
+
+async function main() {
+  const replSet = await MongoMemoryReplSet.create({
+    replSet: { count: 1, storageEngine: "wiredTiger" },
+  });
+  const uri = replSet.getUri();
+
+  await connectDatabase(uri, "physiosphere_dev_local");
+  await runMigrations();
+  await seedRoles();
+  await seedM2Data();
+  await seedM3Data();
+  await seedM4Data();
+  await seedLocalDevFixtures();
+
+  const app = createApp();
+  const port = Number(process.env.PORT || 4000);
+  const server = app.listen(port, () => {
+    const totp = new OTPAuth.TOTP({
+      issuer: "PhysioSphere Admin",
+      algorithm: "SHA1",
+      digits: 6,
+      period: 30,
+      secret: OTPAuth.Secret.fromBase32(LOCAL_DEV_TOTP_BASE32),
+    });
+    logger.info(
+      {
+        port,
+        db: "physiosphere_dev_local (in-memory)",
+        adminEmail: "superadmin@physiosphere.in",
+        totpHint: totp.generate(),
+      },
+      "PhysioSphere local staging backend listening"
+    );
+  });
+
+  const shutdown = async () => {
+    server.close(async () => {
+      await disconnectDatabase();
+      await replSet.stop();
+      process.exit(0);
+    });
+  };
+
+  process.on("SIGINT", shutdown);
+  process.on("SIGTERM", shutdown);
+}
+
+void main().catch((err) => {
+  console.error("Failed to start local staging backend:", err);
+  process.exit(1);
+});
