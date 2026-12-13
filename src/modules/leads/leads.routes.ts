@@ -10,6 +10,9 @@ import {
   LeadModel,
   type LeadSource,
 } from "../../database/models/lead.model";
+import { OrderModel } from "../../database/models/order.model";
+import { StudentProfileModel } from "../../database/models/studentProfile.model";
+import { UserModel } from "../../database/models/user.model";
 import { requireAuth } from "../../middleware/auth";
 import { requirePermissions } from "../../middleware/rbac";
 import { apiRateLimiter } from "../../middleware/rateLimiter";
@@ -112,6 +115,7 @@ const listLeadsQuerySchema = z.object({
   priority: z.enum(["low", "medium", "high"]).optional(),
   assignedToUserId: z.string().trim().optional(),
   followUp: z.enum(["overdue", "due_today", "upcoming"]).optional(),
+  futureProspectsOnly: z.coerce.boolean().optional(),
   q: z.string().trim().max(120).optional(),
 });
 
@@ -129,8 +133,86 @@ const updateLeadSchema = z.object({
   assignedToUserId: z.string().trim().nullable().optional(),
   nextFollowUpAt: z.string().trim().nullable().optional(),
   lastContactedAt: z.string().trim().nullable().optional(),
+  interestedServices: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
+  recommendedPackageCode: z.string().trim().max(80).nullable().optional(),
+  expectedPurchaseAmountInr: z.number().min(0).max(50_000_000).nullable().optional(),
+  isFutureProspect: z.boolean().optional(),
+  nonConversionReason: z.string().trim().max(400).nullable().optional(),
   reason: z.string().trim().max(400).optional(),
 });
+
+const adminCreateLeadSchema = z.object({
+  fullName: z.string().trim().min(2).max(120),
+  email: z.string().trim().toLowerCase().email().max(160),
+  normalizedPhone: z.string().trim().min(7).max(30),
+  cityState: z.string().trim().max(120).optional().default(""),
+  qualification: z.string().trim().min(2).max(100),
+  preferredPathway: z.string().trim().min(2).max(100),
+  leadSource: z.enum(LEAD_SOURCES).default("manual_entry"),
+  priority: z.enum(["low", "medium", "high"]).default("medium"),
+  status: z.enum(LEAD_STAGES).default("New"),
+  message: z.string().trim().max(1000).optional().default(""),
+  interestedServices: z.array(z.string().trim().min(1).max(80)).max(20).optional().default([]),
+  recommendedPackageCode: z.string().trim().max(80).nullable().optional(),
+  expectedPurchaseAmountInr: z.number().min(0).max(50_000_000).nullable().optional(),
+  isFutureProspect: z.boolean().optional().default(false),
+  nonConversionReason: z.string().trim().max(400).nullable().optional(),
+  nextFollowUpAt: z.string().trim().nullable().optional(),
+  assignedToUserId: z.string().trim().nullable().optional(),
+});
+
+const importLeadRowSchema = z.object({
+  fullName: z.string().trim().min(2).max(120),
+  email: z.string().trim().toLowerCase().email().max(160),
+  normalizedPhone: z.string().trim().min(7).max(30),
+  qualification: z.string().trim().min(2).max(100).optional().default("BPT"),
+  preferredPathway: z.string().trim().min(2).max(100).optional().default("Undecided"),
+  cityState: z.string().trim().max(120).optional().default(""),
+  leadSource: z.enum(LEAD_SOURCES).optional(),
+  message: z.string().trim().max(1000).optional().default(""),
+  expectedPurchaseAmountInr: z.number().min(0).max(50_000_000).nullable().optional(),
+  interestedServices: z.array(z.string().trim().min(1).max(80)).optional(),
+});
+
+const bulkImportLeadsSchema = z
+  .object({
+    rows: z.array(importLeadRowSchema).max(200).optional(),
+    csvText: z.string().trim().max(150_000).optional(),
+  })
+  .refine((v) => (v.rows && v.rows.length > 0) || Boolean(v.csvText), {
+    message: "Provide either non-empty rows array or csvText.",
+  });
+
+function sanitizeCsvField(val: string, allowLeadingPlus = false): string {
+  const trimmed = val.trim().replace(/^"(.*)"$/, "$1").trim();
+  if (!trimmed) return "";
+  if (trimmed.startsWith("=") || trimmed.startsWith("@") || trimmed.startsWith("-")) {
+    return trimmed.slice(1).trim();
+  }
+  if (!allowLeadingPlus && trimmed.startsWith("+")) {
+    return trimmed.slice(1).trim();
+  }
+  return trimmed;
+}
+
+function parseCsvLine(line: string): string[] {
+  const result: string[] = [];
+  let current = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i += 1) {
+    const ch = line[i];
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+    } else if (ch === "," && !inQuotes) {
+      result.push(current);
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  result.push(current);
+  return result;
+}
 
 const addLeadNoteSchema = z.object({
   body: z.string().trim().min(2, "Note cannot be empty.").max(2000),
@@ -234,12 +316,15 @@ leadsRouter.get(
   validate({ query: listLeadsQuerySchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { page, limit, status, leadSource, priority, assignedToUserId, followUp, q } =
+      const { page, limit, status, leadSource, priority, assignedToUserId, followUp, futureProspectsOnly, q } =
         req.query as unknown as z.infer<typeof listLeadsQuerySchema>;
       const filter: Record<string, unknown> = {};
       if (status) filter.status = status;
       if (leadSource) filter.leadSource = leadSource;
       if (priority) filter.priority = priority;
+      if (futureProspectsOnly) {
+        filter.$or = [{ isFutureProspect: true }, { status: "FutureProspect" }];
+      }
       if (assignedToUserId && mongoose.Types.ObjectId.isValid(assignedToUserId)) {
         filter.assignedToUserId = new mongoose.Types.ObjectId(assignedToUserId);
       }
@@ -476,6 +561,368 @@ leadsRouter.get(
   }
 );
 
+leadsRouter.post(
+  "/admin",
+  requireAuth,
+  requirePermissions("leads:write"),
+  validate({ body: adminCreateLeadSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const payload = req.body as z.infer<typeof adminCreateLeadSchema>;
+      const existingDup = await LeadModel.findOne({
+        status: { $ne: "Archived" },
+        $or: [{ email: payload.email }, { normalizedPhone: payload.normalizedPhone }],
+      }).lean();
+
+      if (existingDup) {
+        next(
+          ConflictError(
+            "DUPLICATE_LEAD",
+            `Active lead ${existingDup.leadId} already exists for this email or phone number.`
+          )
+        );
+        return;
+      }
+
+      const actorName = await getStaffDisplayName(req.auth!.userId);
+      const actorObjId = new mongoose.Types.ObjectId(req.auth!.userId);
+      let assignedObjId: mongoose.Types.ObjectId | null = null;
+      let assignedName: string | null = null;
+      if (payload.assignedToUserId && mongoose.Types.ObjectId.isValid(payload.assignedToUserId)) {
+        assignedObjId = new mongoose.Types.ObjectId(payload.assignedToUserId);
+        assignedName = await getStaffDisplayName(payload.assignedToUserId);
+      }
+
+      let parsedFollowUp: Date | null = null;
+      if (payload.nextFollowUpAt) {
+        const d = new Date(payload.nextFollowUpAt);
+        if (Number.isNaN(d.getTime())) {
+          next(BadRequestError("INVALID_FOLLOWUP_DATE", "Invalid nextFollowUpAt date."));
+          return;
+        }
+        parsedFollowUp = d;
+      }
+
+      const matchedStudent = await UserModel.findOne({
+        accountType: "student",
+        email: payload.email,
+      })
+        .select("_id")
+        .lean();
+      const matchedProfile = matchedStudent
+        ? await StudentProfileModel.findOne({ userId: matchedStudent._id }).select("studentId").lean()
+        : null;
+
+      const leadId = `PS-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+      const fingerprint = crypto
+        .createHash("sha256")
+        .update(`${payload.normalizedPhone}|${payload.email}|${payload.preferredPathway.toLowerCase()}`)
+        .digest("hex");
+
+      const initialTasks = parsedFollowUp
+        ? [
+            {
+              title: "Scheduled follow-up call",
+              taskType: "call" as const,
+              dueAt: parsedFollowUp,
+              status: "open" as const,
+              assignedToUserId: assignedObjId ?? actorObjId,
+              assignedToName: assignedName ?? actorName,
+              createdByUserId: actorObjId,
+              createdAt: new Date(),
+            },
+          ]
+        : [];
+
+      const lead = await LeadModel.create({
+        leadId,
+        fullName: payload.fullName,
+        email: payload.email,
+        normalizedPhone: payload.normalizedPhone,
+        cityState: payload.cityState,
+        qualification: payload.qualification,
+        preferredPathway: payload.preferredPathway,
+        leadSource: payload.leadSource,
+        priority: payload.priority,
+        status: payload.status,
+        message: payload.message,
+        interestedServices: payload.interestedServices,
+        recommendedPackageCode: payload.recommendedPackageCode ?? null,
+        expectedPurchaseAmountInr: payload.expectedPurchaseAmountInr ?? null,
+        isFutureProspect: payload.isFutureProspect || payload.status === "FutureProspect",
+        nonConversionReason: payload.nonConversionReason ?? null,
+        linkedStudentUserId: matchedStudent?._id ?? null,
+        linkedStudentId: matchedProfile?.studentId ?? null,
+        convertedAt: payload.status === "Converted" ? new Date() : null,
+        assignedToUserId: assignedObjId,
+        assignedToName: assignedName,
+        nextFollowUpAt: parsedFollowUp,
+        tasks: initialTasks,
+        fingerprint,
+        sourcePage: "/admin/leads",
+        landingPage: "/admin/leads",
+        referrer: "staff_crm_entry",
+        formId: "admin_manual_entry",
+        submittedAt: new Date(),
+        stageHistory: [
+          {
+            fromStage: null,
+            toStage: payload.status,
+            changedByUserId: actorObjId,
+            changedByName: actorName,
+            reason: `Created manually by ${actorName} (${payload.leadSource})`,
+            changedAt: new Date(),
+          },
+        ],
+      });
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "LEAD_CREATED_BY_ADMIN",
+        resourceType: "lead",
+        resourceId: lead.leadId,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+        metadata: { leadSource: lead.leadSource, status: lead.status },
+      });
+
+      sendSuccess(req, res, { lead }, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+leadsRouter.post(
+  "/admin/import",
+  requireAuth,
+  requirePermissions("leads:write"),
+  validate({ body: bulkImportLeadsSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof bulkImportLeadsSchema>;
+      let candidateRows: Record<string, unknown>[] = [];
+
+      if (body.rows && body.rows.length > 0) {
+        candidateRows = body.rows;
+      } else if (body.csvText) {
+        const lines = body.csvText
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean);
+        if (lines.length < 2) {
+          next(BadRequestError("INVALID_CSV", "CSV must contain a header row and at least one data row."));
+          return;
+        }
+        const headers = parseCsvLine(lines[0]).map((h) => sanitizeCsvField(h).toLowerCase());
+        for (const rawLine of lines.slice(1, 201)) {
+          const cols = parseCsvLine(rawLine);
+          const obj: Record<string, unknown> = {};
+          headers.forEach((h, idx) => {
+            const val = cols[idx] ?? "";
+            if (h === "fullname" || h === "name" || h === "full_name") obj.fullName = sanitizeCsvField(val);
+            else if (h === "email") obj.email = sanitizeCsvField(val).toLowerCase();
+            else if (h === "normalizedphone" || h === "phone" || h === "mobile")
+              obj.normalizedPhone = sanitizeCsvField(val, true);
+            else if (h === "qualification") obj.qualification = sanitizeCsvField(val) || "BPT";
+            else if (h === "preferredpathway" || h === "destination" || h === "pathway")
+              obj.preferredPathway = sanitizeCsvField(val) || "Undecided";
+            else if (h === "citystate" || h === "city") obj.cityState = sanitizeCsvField(val);
+            else if (h === "message" || h === "query") obj.message = sanitizeCsvField(val);
+            else if (h === "leadsource" || h === "source") {
+              const s = sanitizeCsvField(val) as LeadSource;
+              if (LEAD_SOURCES.includes(s)) obj.leadSource = s;
+            }
+          });
+          candidateRows.push(obj);
+        }
+      }
+
+      const actorName = await getStaffDisplayName(req.auth!.userId);
+      const actorObjId = new mongoose.Types.ObjectId(req.auth!.userId);
+
+      let importedCount = 0;
+      let duplicateCount = 0;
+      let invalidCount = 0;
+      const createdLeadIds: string[] = [];
+      const errors: string[] = [];
+      const seenEmails = new Set<string>();
+      const seenPhones = new Set<string>();
+
+      for (let i = 0; i < candidateRows.length; i += 1) {
+        const parsed = importLeadRowSchema.safeParse(candidateRows[i]);
+        if (!parsed.success) {
+          invalidCount += 1;
+          errors.push(`Row ${i + 1}: invalid email, name, or phone.`);
+          continue;
+        }
+        const row = parsed.data;
+        if (seenEmails.has(row.email) || seenPhones.has(row.normalizedPhone)) {
+          duplicateCount += 1;
+          continue;
+        }
+        seenEmails.add(row.email);
+        seenPhones.add(row.normalizedPhone);
+
+        const existing = await LeadModel.findOne({
+          status: { $ne: "Archived" },
+          $or: [{ email: row.email }, { normalizedPhone: row.normalizedPhone }],
+        })
+          .select("leadId")
+          .lean();
+        if (existing) {
+          duplicateCount += 1;
+          continue;
+        }
+
+        const leadId = `PS-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+        const fingerprint = crypto
+          .createHash("sha256")
+          .update(`${row.normalizedPhone}|${row.email}|${row.preferredPathway.toLowerCase()}`)
+          .digest("hex");
+
+        await LeadModel.create({
+          leadId,
+          fullName: row.fullName,
+          email: row.email,
+          normalizedPhone: row.normalizedPhone,
+          cityState: row.cityState,
+          qualification: row.qualification,
+          preferredPathway: row.preferredPathway,
+          leadSource: row.leadSource ?? "csv_import",
+          message: row.message,
+          expectedPurchaseAmountInr: row.expectedPurchaseAmountInr ?? null,
+          interestedServices: row.interestedServices ?? [],
+          status: "New",
+          fingerprint,
+          sourcePage: "/admin/leads/import",
+          landingPage: "/admin/leads/import",
+          referrer: "bulk_csv_import",
+          formId: "admin_csv_import",
+          submittedAt: new Date(),
+          stageHistory: [
+            {
+              fromStage: null,
+              toStage: "New",
+              changedByUserId: actorObjId,
+              changedByName: actorName,
+              reason: `Imported via CSV batch by ${actorName}`,
+              changedAt: new Date(),
+            },
+          ],
+        });
+        importedCount += 1;
+        createdLeadIds.push(leadId);
+      }
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "LEADS_BULK_IMPORTED",
+        resourceType: "lead",
+        resourceId: "csv_import",
+        requestId: req.requestId,
+        ipAddress: req.ip,
+        metadata: { importedCount, duplicateCount, invalidCount },
+      });
+
+      sendSuccess(
+        req,
+        res,
+        { importedCount, duplicateCount, invalidCount, createdLeadIds, errors: errors.slice(0, 20) },
+        201
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+leadsRouter.get(
+  "/prospects/unconverted",
+  requireAuth,
+  requirePermissions("leads:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const paidStudentIds = await OrderModel.distinct("studentUserId", {
+        status: { $in: ["paid", "partially_refunded"] },
+      });
+
+      const unconvertedProfiles = await StudentProfileModel.find({
+        userId: { $nin: paidStudentIds },
+      })
+        .sort({ createdAt: -1 })
+        .limit(80)
+        .select("userId studentId fullName destinationDecision targetCountryCode targetAuthorityCode createdAt")
+        .lean();
+
+      const userIds = unconvertedProfiles.map((p) => p.userId);
+      const users =
+        userIds.length > 0
+          ? await UserModel.find({ _id: { $in: userIds }, accountType: "student" })
+              .select("_id email emailVerified status")
+              .lean()
+          : [];
+      const userMap = new Map(users.map((u) => [String(u._id), u]));
+
+      const emails = users.map((u) => u.email.toLowerCase());
+      const matchingLeads =
+        emails.length > 0
+          ? await LeadModel.find({
+              $or: [{ linkedStudentUserId: { $in: userIds } }, { email: { $in: emails } }],
+            })
+              .select("leadId email status nonConversionReason isFutureProspect linkedStudentUserId")
+              .lean()
+          : [];
+      const leadByUserOrEmail = new Map<string, (typeof matchingLeads)[number]>();
+      for (const l of matchingLeads) {
+        if (l.linkedStudentUserId) leadByUserOrEmail.set(String(l.linkedStudentUserId), l);
+        leadByUserOrEmail.set(l.email.toLowerCase(), l);
+      }
+
+      const futureProspectsCount = await LeadModel.countDocuments({
+        $or: [{ isFutureProspect: true }, { status: "FutureProspect" }],
+      });
+
+      const unconvertedStudents = unconvertedProfiles
+        .map((p) => {
+          const u = userMap.get(String(p.userId));
+          if (!u) return null;
+          const linkedLead =
+            leadByUserOrEmail.get(String(p.userId)) || leadByUserOrEmail.get(u.email.toLowerCase());
+          return {
+            studentUserId: String(p.userId),
+            studentId: p.studentId,
+            fullName: p.fullName,
+            email: u.email,
+            emailVerified: u.emailVerified,
+            targetCountryCode: p.targetCountryCode,
+            destinationDecision: p.destinationDecision,
+            registeredAt: p.createdAt,
+            linkedLeadId: linkedLead?.leadId ?? null,
+            leadStatus: linkedLead?.status ?? null,
+            nonConversionReason: linkedLead?.nonConversionReason ?? null,
+          };
+        })
+        .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+      sendSuccess(
+        req,
+        res,
+        {
+          unconvertedStudents,
+          futureProspectsCount,
+          totalUnconvertedStudents: unconvertedStudents.length,
+        },
+        200
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 leadsRouter.get(
   "/:leadId",
   requireAuth,
@@ -526,10 +973,23 @@ leadsRouter.patch(
         if (["Contacted", "Qualified", "FollowUp"].includes(body.status) && !body.lastContactedAt) {
           lead.lastContactedAt = new Date();
         }
+        if (body.status === "Converted" && !lead.convertedAt) {
+          lead.convertedAt = new Date();
+        }
+        if (body.status === "FutureProspect") {
+          lead.isFutureProspect = true;
+        }
       }
 
       if (body.priority) lead.priority = body.priority;
       if (body.leadSource) lead.leadSource = body.leadSource;
+      if (body.interestedServices !== undefined) lead.interestedServices = body.interestedServices;
+      if (body.recommendedPackageCode !== undefined)
+        lead.recommendedPackageCode = body.recommendedPackageCode;
+      if (body.expectedPurchaseAmountInr !== undefined)
+        lead.expectedPurchaseAmountInr = body.expectedPurchaseAmountInr;
+      if (body.isFutureProspect !== undefined) lead.isFutureProspect = body.isFutureProspect;
+      if (body.nonConversionReason !== undefined) lead.nonConversionReason = body.nonConversionReason;
 
       if (body.assignedToUserId !== undefined) {
         if (body.assignedToUserId === null || body.assignedToUserId === "") {
@@ -555,6 +1015,29 @@ leadsRouter.patch(
             return;
           }
           lead.nextFollowUpAt = parsedDate;
+          const alreadyScheduled = lead.tasks.some(
+            (t) =>
+              t.status === "open" &&
+              Math.abs(new Date(t.dueAt).getTime() - parsedDate.getTime()) < 60_000
+          );
+          if (
+            !alreadyScheduled &&
+            parsedDate.getTime() > Date.now() &&
+            !["Converted", "Lost", "Archived"].includes(lead.status)
+          ) {
+            lead.tasks.push({
+              title: "Scheduled follow-up call",
+              taskType: "call",
+              dueAt: parsedDate,
+              status: "open",
+              assignedToUserId: lead.assignedToUserId ?? new mongoose.Types.ObjectId(req.auth!.userId),
+              assignedToName: lead.assignedToName ?? actorName,
+              createdByUserId: new mongoose.Types.ObjectId(req.auth!.userId),
+              completedAt: null,
+              completionNote: null,
+              createdAt: new Date(),
+            });
+          }
         }
       }
 

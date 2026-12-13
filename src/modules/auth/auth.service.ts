@@ -18,6 +18,7 @@ import { PRIVILEGED_ADMIN_ROLES } from "../../constants/roles";
 import { AdminProfileModel } from "../../database/models/adminProfile.model";
 import { recordAuditLog } from "../../database/models/auditLog.model";
 import { getNextStudentId } from "../../database/models/counter.model";
+import { LeadModel } from "../../database/models/lead.model";
 import { PasswordResetTokenModel } from "../../database/models/passwordResetToken.model";
 import { SessionModel } from "../../database/models/session.model";
 import { StudentProfileModel, type IStudentProfile } from "../../database/models/studentProfile.model";
@@ -312,6 +313,30 @@ export async function registerStudent(
   });
 
   const verificationUrl = `${env.FRONTEND_URL.replace(/\/$/, "")}/verify-email/?token=${encodeURIComponent(rawVerificationToken)}`;
+
+  try {
+    await LeadModel.updateMany(
+      { email: user.email.toLowerCase(), linkedStudentUserId: null },
+      {
+        $set: {
+          linkedStudentUserId: user._id,
+          linkedStudentId: studentId,
+        },
+        $push: {
+          stageHistory: {
+            fromStage: null,
+            toStage: "Registered",
+            changedByUserId: null,
+            changedByName: "Student Registration",
+            reason: `Auto-linked on free registration (${studentId})`,
+            changedAt: new Date(),
+          },
+        },
+      }
+    );
+  } catch {
+    // Non-blocking: lead linkage never impedes free registration
+  }
 
   await sendTransactionalEmail(
     buildVerificationEmail({

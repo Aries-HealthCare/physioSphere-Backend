@@ -9,6 +9,10 @@ export const LEAD_SOURCES = [
   "direct_website",
   "partner_university",
   "offline_event",
+  "cold_calling",
+  "email_enquiry",
+  "manual_entry",
+  "csv_import",
   "other",
 ] as const;
 
@@ -19,6 +23,7 @@ export const LEAD_STAGES = [
   "Contacted",
   "Qualified",
   "FollowUp",
+  "FutureProspect",
   "Converted",
   "Lost",
   "Archived",
@@ -96,6 +101,14 @@ export interface ILead extends Document {
   assignedToName: string | null;
   nextFollowUpAt: Date | null;
   lastContactedAt: Date | null;
+  interestedServices: string[];
+  recommendedPackageCode: string | null;
+  expectedPurchaseAmountInr: number | null;
+  isFutureProspect: boolean;
+  nonConversionReason: string | null;
+  linkedStudentUserId: Types.ObjectId | null;
+  linkedStudentId: string | null;
+  convertedAt: Date | null;
   notes: ILeadNote[];
   tasks: ILeadTask[];
   stageHistory: ILeadStageHistoryEntry[];
@@ -194,6 +207,14 @@ const leadSchema = new Schema<ILead>(
     assignedToName: { type: String, default: null, trim: true, maxlength: 120 },
     nextFollowUpAt: { type: Date, default: null, index: true },
     lastContactedAt: { type: Date, default: null },
+    interestedServices: { type: [String], default: [] },
+    recommendedPackageCode: { type: String, default: null, trim: true, maxlength: 80 },
+    expectedPurchaseAmountInr: { type: Number, default: null, min: 0 },
+    isFutureProspect: { type: Boolean, default: false, index: true },
+    nonConversionReason: { type: String, default: null, trim: true, maxlength: 400 },
+    linkedStudentUserId: { type: Schema.Types.ObjectId, ref: "User", default: null, index: true },
+    linkedStudentId: { type: String, default: null, trim: true, maxlength: 60 },
+    convertedAt: { type: Date, default: null },
     notes: { type: [leadNoteSchema], default: [] },
     tasks: { type: [leadTaskSchema], default: [] },
     stageHistory: { type: [leadStageHistorySchema], default: [] },
