@@ -457,6 +457,7 @@ function buildClientAttemptPayload(
   return {
     id: String(attempt._id),
     attemptCode: attempt.attemptCode,
+    studentId: attempt.studentId,
     examCode: attempt.examCode,
     examCategory: attempt.examCategory,
     layoutProfile: attempt.layoutProfile,
@@ -548,6 +549,31 @@ export async function autosaveAttemptAnswer(params: {
   }
 
   if (attempt.activeSessionToken !== params.sessionToken) {
+    const nextConcurrent = (attempt.integritySummary?.concurrentSessionCount ?? 0) + 1;
+    await ExaminationAttemptModel.updateOne(
+      { _id: attempt._id },
+      {
+        $push: {
+          securityEvents: {
+            $each: [
+              {
+                eventType: "concurrent_session_blocked",
+                occurredAt: new Date(),
+                detail: "Stale or competing browser session attempted autosave.",
+              },
+            ],
+            $slice: -100,
+          },
+        },
+        $inc: {
+          "integritySummary.concurrentSessionCount": 1,
+          "integritySummary.warningCount": 1,
+        },
+        ...(nextConcurrent >= 2
+          ? { $set: { "integritySummary.flaggedForReview": true } }
+          : {}),
+      }
+    );
     throw ConflictError(
       "SESSION_SUPERSEDED",
       "Another active examination tab or session is currently open."

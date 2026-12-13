@@ -91,6 +91,12 @@ export const questionBankRouter = Router();
 export const clinicalCasesRouter = Router();
 
 clinicalCasesRouter.use(requireAuth);
+clinicalCasesRouter.use((_req: Request, res: Response, next: NextFunction) => {
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, private");
+  res.setHeader("Pragma", "no-cache");
+  res.setHeader("X-Frame-Options", "DENY");
+  next();
+});
 
 clinicalCasesRouter.get(
   "/",
@@ -152,6 +158,12 @@ clinicalCasesRouter.patch(
 );
 
 questionBankRouter.use(requireAuth);
+questionBankRouter.use((_req: Request, res: Response, next: NextFunction) => {
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, private");
+  res.setHeader("Pragma", "no-cache");
+  res.setHeader("X-Frame-Options", "DENY");
+  next();
+});
 
 questionBankRouter.get(
   "/",

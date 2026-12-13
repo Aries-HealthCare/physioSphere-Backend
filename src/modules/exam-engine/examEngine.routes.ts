@@ -1,14 +1,19 @@
 import { Router, type NextFunction, type Request, type Response } from "express";
+import mongoose from "mongoose";
 import { z } from "zod";
+import { recordAuditLog } from "../../database/models/auditLog.model";
 import { EXAM_CATEGORY_TO_COUNTRY } from "../../database/models/examination.model";
-import { ExaminationAttemptModel } from "../../database/models/examinationAttempt.model";
+import {
+  EXAM_SECURITY_EVENT_TYPES,
+  ExaminationAttemptModel,
+} from "../../database/models/examinationAttempt.model";
 import { ExaminationResultModel } from "../../database/models/examinationResult.model";
 import { ServiceItemModel } from "../../database/models/serviceItem.model";
 import { StudentAnswerModel } from "../../database/models/studentAnswer.model";
 import { requireAccountType, requireAuth } from "../../middleware/auth";
 import { requirePermissions } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
-import { ForbiddenError, NotFoundError } from "../../utils/appError";
+import { ConflictError, ForbiddenError, NotFoundError } from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
 import * as examEngineService from "./examEngine.service";
 
@@ -36,10 +41,28 @@ const lockSectionSchema = z.object({
   sessionToken: z.string().trim().min(8),
 });
 
+const securityEventSchema = z.object({
+  sessionToken: z.string().trim().min(8),
+  eventType: z.enum(EXAM_SECURITY_EVENT_TYPES),
+  detail: z.string().trim().max(300).optional().default(""),
+});
+
+const integrityReviewSchema = z.object({
+  reviewStatus: z.enum(["cleared", "under_review", "flagged", "invalidated"]),
+  reviewerNotes: z.string().trim().min(2).max(2000),
+});
+
 export const examAttemptsRouter = Router();
 export const examResultsRouter = Router();
 
 examAttemptsRouter.use(requireAuth);
+examAttemptsRouter.use((_req: Request, res: Response, next: NextFunction) => {
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, private");
+  res.setHeader("Pragma", "no-cache");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  next();
+});
 
 examAttemptsRouter.post(
   "/start",
@@ -154,6 +177,87 @@ examAttemptsRouter.post(
   }
 );
 
+examAttemptsRouter.post(
+  "/:attemptId/security-event",
+  requireAccountType("student"),
+  validate({ body: securityEventSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const attempt = await ExaminationAttemptModel.findOne({
+        _id: req.params.attemptId,
+        studentUserId: req.auth!.userId,
+      });
+      if (!attempt) {
+        next(NotFoundError("ATTEMPT_NOT_FOUND", "Examination attempt not found."));
+        return;
+      }
+      if (attempt.status !== "in_progress") {
+        next(ConflictError("ATTEMPT_ALREADY_FINALIZED", "Attempt has already finalized."));
+        return;
+      }
+
+      const body = req.body as z.infer<typeof securityEventSchema>;
+      if (attempt.activeSessionToken !== body.sessionToken) {
+        next(ConflictError("SESSION_SUPERSEDED", "Session token superseded by another tab."));
+        return;
+      }
+
+      const summary = attempt.integritySummary ?? {
+        tabSwitchCount: 0,
+        focusLossCount: 0,
+        fullscreenExitCount: 0,
+        contentProtectionTriggers: 0,
+        concurrentSessionCount: 0,
+        warningCount: 0,
+        flaggedForReview: false,
+        reviewStatus: "unreviewed" as const,
+        reviewerNotes: null,
+        reviewedBy: null,
+        reviewedAt: null,
+      };
+
+      if (body.eventType === "tab_switch") summary.tabSwitchCount += 1;
+      else if (body.eventType === "window_blur") summary.focusLossCount += 1;
+      else if (body.eventType === "fullscreen_exit") summary.fullscreenExitCount += 1;
+      else if (body.eventType === "concurrent_session_blocked") summary.concurrentSessionCount += 1;
+      else summary.contentProtectionTriggers += 1;
+
+      summary.warningCount += 1;
+      // Single ordinary focus loss or fullscreen exit is NEVER auto-classified as cheating.
+      if (summary.warningCount >= 5 || summary.concurrentSessionCount >= 2) {
+        summary.flaggedForReview = true;
+      }
+
+      attempt.securityEvents.push({
+        eventType: body.eventType,
+        occurredAt: new Date(),
+        detail: body.detail || "",
+      });
+      if (attempt.securityEvents.length > 100) {
+        attempt.securityEvents = attempt.securityEvents.slice(-100);
+      }
+      attempt.integritySummary = summary;
+      await attempt.save();
+
+      sendSuccess(
+        req,
+        res,
+        {
+          warningCount: summary.warningCount,
+          flaggedForReview: summary.flaggedForReview,
+          reviewStatus: summary.reviewStatus,
+          advisoryNotice: summary.flaggedForReview
+            ? "Multiple focus/protection events recorded for administrative review."
+            : "Security event logged neutrally without penalising your timer or answers.",
+        },
+        200
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 examAttemptsRouter.get(
   "/admin/list",
   requirePermissions("exams:read"),
@@ -161,7 +265,7 @@ examAttemptsRouter.get(
     try {
       const docs = await ExaminationAttemptModel.find()
         .select(
-          "attemptCode studentId examCode examCategory layoutProfile mode status currentSectionIndex startedAt deadlineAt submittedAt"
+          "attemptCode studentId examCode examCategory layoutProfile mode status currentSectionIndex startedAt deadlineAt submittedAt integritySummary securityEvents"
         )
         .sort({ startedAt: -1 })
         .limit(50)
@@ -199,6 +303,20 @@ examAttemptsRouter.get(
         startedAt: a.startedAt,
         deadlineAt: a.deadlineAt,
         submittedAt: a.submittedAt ?? null,
+        securityEventsCount: a.securityEvents?.length ?? 0,
+        integritySummary: a.integritySummary ?? {
+          tabSwitchCount: 0,
+          focusLossCount: 0,
+          fullscreenExitCount: 0,
+          contentProtectionTriggers: 0,
+          concurrentSessionCount: 0,
+          warningCount: 0,
+          flaggedForReview: false,
+          reviewStatus: "unreviewed",
+          reviewerNotes: null,
+          reviewedBy: null,
+          reviewedAt: null,
+        },
       }));
 
       const summary = {
@@ -206,9 +324,74 @@ examAttemptsRouter.get(
         inProgress: attempts.filter((a) => a.status === "in_progress").length,
         submitted: attempts.filter((a) => a.status === "submitted").length,
         expired: attempts.filter((a) => a.status === "timed_out").length,
+        flaggedCount: attempts.filter((a) => a.integritySummary.flaggedForReview).length,
+        totalWarnings: attempts.reduce((acc, a) => acc + (a.integritySummary.warningCount || 0), 0),
       };
 
       sendSuccess(req, res, { summary, attempts }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+examAttemptsRouter.post(
+  "/admin/:attemptId/integrity-review",
+  requirePermissions("exams:write"),
+  validate({ body: integrityReviewSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const attempt = await ExaminationAttemptModel.findById(req.params.attemptId);
+      if (!attempt) {
+        next(NotFoundError("ATTEMPT_NOT_FOUND", "Examination attempt not found."));
+        return;
+      }
+
+      const body = req.body as z.infer<typeof integrityReviewSchema>;
+      attempt.integritySummary = {
+        ...(attempt.integritySummary ?? {
+          tabSwitchCount: 0,
+          focusLossCount: 0,
+          fullscreenExitCount: 0,
+          contentProtectionTriggers: 0,
+          concurrentSessionCount: 0,
+          warningCount: 0,
+          flaggedForReview: false,
+          reviewStatus: "unreviewed",
+          reviewerNotes: null,
+          reviewedBy: null,
+          reviewedAt: null,
+        }),
+        reviewStatus: body.reviewStatus,
+        reviewerNotes: body.reviewerNotes,
+        reviewedBy: new mongoose.Types.ObjectId(req.auth!.userId),
+        reviewedAt: new Date(),
+        flaggedForReview: body.reviewStatus === "flagged" || body.reviewStatus === "invalidated",
+      };
+      await attempt.save();
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "EXAM_INTEGRITY_REVIEWED",
+        resourceType: "examination_attempt",
+        resourceId: attempt.attemptCode,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+        metadata: {
+          reviewStatus: body.reviewStatus,
+        },
+      });
+
+      sendSuccess(
+        req,
+        res,
+        {
+          attemptCode: attempt.attemptCode,
+          integritySummary: attempt.integritySummary,
+        },
+        200
+      );
     } catch (err) {
       next(err);
     }

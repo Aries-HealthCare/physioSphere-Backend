@@ -655,6 +655,31 @@ async function seedLocalDevFixtures() {
           status: "locked",
         },
       ],
+      securityEvents: [
+        {
+          eventType: "tab_switch",
+          occurredAt: daysAgo(1),
+          detail: "Brief browser tab focus switch during Section 1",
+        },
+        {
+          eventType: "fullscreen_exit",
+          occurredAt: daysAgo(1),
+          detail: "Exited fullscreen via Escape key",
+        },
+      ],
+      integritySummary: {
+        tabSwitchCount: 1,
+        focusLossCount: 0,
+        fullscreenExitCount: 1,
+        contentProtectionTriggers: 0,
+        concurrentSessionCount: 0,
+        warningCount: 2,
+        flaggedForReview: false,
+        reviewStatus: "unreviewed",
+        reviewerNotes: null,
+        reviewedBy: null,
+        reviewedAt: null,
+      },
       frozenQuestionsSnapshot: [],
     });
 

@@ -3,6 +3,41 @@ import type { IFrozenQuestionSnapshot } from "./examination.model";
 import { LAYOUT_PROFILES, type ExamLayoutProfile } from "./examinationProfile.model";
 import { EXAM_CATEGORIES, type ExamCategory } from "./packageItem.model";
 
+export const EXAM_SECURITY_EVENT_TYPES = [
+  "tab_switch",
+  "window_blur",
+  "fullscreen_exit",
+  "copy_attempt",
+  "cut_attempt",
+  "paste_attempt",
+  "context_menu",
+  "print_attempt",
+  "screenshot_shortcut",
+  "concurrent_session_blocked",
+] as const;
+
+export type ExamSecurityEventType = (typeof EXAM_SECURITY_EVENT_TYPES)[number];
+
+export interface IExamSecurityEvent {
+  eventType: ExamSecurityEventType;
+  occurredAt: Date;
+  detail: string;
+}
+
+export interface IExamIntegritySummary {
+  tabSwitchCount: number;
+  focusLossCount: number;
+  fullscreenExitCount: number;
+  contentProtectionTriggers: number;
+  concurrentSessionCount: number;
+  warningCount: number;
+  flaggedForReview: boolean;
+  reviewStatus: "unreviewed" | "cleared" | "under_review" | "flagged" | "invalidated";
+  reviewerNotes: string | null;
+  reviewedBy: Types.ObjectId | null;
+  reviewedAt: Date | null;
+}
+
 export interface IAttemptSectionState {
   sectionIndex: number;
   title: string;
@@ -41,6 +76,8 @@ export interface IExaminationAttempt extends Document {
   allowElimination: boolean;
   allowNotes: boolean;
   internalBenchmarkPercent: number;
+  securityEvents: IExamSecurityEvent[];
+  integritySummary: IExamIntegritySummary;
   frozenQuestionsSnapshot: IFrozenQuestionSnapshot[];
   createdAt: Date;
   updatedAt: Date;
@@ -94,6 +131,33 @@ const examinationAttemptSchema = new Schema<IExaminationAttempt>(
     allowElimination: { type: Boolean, default: true },
     allowNotes: { type: Boolean, default: false },
     internalBenchmarkPercent: { type: Number, default: 65 },
+    securityEvents: {
+      type: [
+        {
+          eventType: { type: String, enum: EXAM_SECURITY_EVENT_TYPES, required: true },
+          occurredAt: { type: Date, required: true, default: () => new Date() },
+          detail: { type: String, default: "", trim: true, maxlength: 300 },
+        },
+      ],
+      default: [],
+    },
+    integritySummary: {
+      tabSwitchCount: { type: Number, default: 0, min: 0 },
+      focusLossCount: { type: Number, default: 0, min: 0 },
+      fullscreenExitCount: { type: Number, default: 0, min: 0 },
+      contentProtectionTriggers: { type: Number, default: 0, min: 0 },
+      concurrentSessionCount: { type: Number, default: 0, min: 0 },
+      warningCount: { type: Number, default: 0, min: 0 },
+      flaggedForReview: { type: Boolean, default: false, index: true },
+      reviewStatus: {
+        type: String,
+        enum: ["unreviewed", "cleared", "under_review", "flagged", "invalidated"],
+        default: "unreviewed",
+      },
+      reviewerNotes: { type: String, default: null, trim: true, maxlength: 2000 },
+      reviewedBy: { type: Schema.Types.ObjectId, ref: "User", default: null },
+      reviewedAt: { type: Date, default: null },
+    },
     frozenQuestionsSnapshot: { type: Schema.Types.Mixed, required: true },
   },
   {
