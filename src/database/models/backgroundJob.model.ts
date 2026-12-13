@@ -2,6 +2,8 @@ import mongoose, { Schema, type Document } from "mongoose";
 
 export const JOB_TYPES = [
   "send_email_notification",
+  "send_whatsapp_notification",
+  "sync_google_meet_conference",
   "reconcile_expired_exams",
   "expire_entitlements",
   "study_missed_task_reminders",

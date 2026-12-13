@@ -12,6 +12,8 @@ import { OrderModel } from "../database/models/order.model";
 import { StudyPlanModel } from "../database/models/studyPlan.model";
 import { UserModel } from "../database/models/user.model";
 import { reconcileExpiredAttempts } from "../modules/exam-engine/examEngine.service";
+import { syncGoogleMeetEventConference } from "../services/googleCalendar.service";
+import { sendWhatsAppTemplateMessage } from "../services/whatsapp.service";
 import { logger } from "../utils/logger";
 
 const WORKER_ID = `worker-${process.pid}-${crypto.randomBytes(3).toString("hex")}`;
@@ -264,6 +266,30 @@ async function executeJobHandler(job: IBackgroundJob): Promise<void> {
         { status: "payment_pending", updatedAt: { $lt: cutoff } },
         { $set: { status: "failed" } }
       );
+      return;
+    }
+
+    case "send_whatsapp_notification": {
+      const payload = job.payload as {
+        recipientPhoneE164?: string | null;
+        hasConsent?: boolean;
+        templateName?: string;
+        bodyParameters?: string[];
+      };
+      await sendWhatsAppTemplateMessage({
+        recipientPhoneE164: payload.recipientPhoneE164 ?? null,
+        hasMessagingConsent: Boolean(payload.hasConsent),
+        templateName: payload.templateName,
+        bodyParameters: Array.isArray(payload.bodyParameters) ? payload.bodyParameters : [],
+      });
+      return;
+    }
+
+    case "sync_google_meet_conference": {
+      const appointmentId = String(job.payload?.appointmentId ?? "");
+      if (appointmentId) {
+        await syncGoogleMeetEventConference(appointmentId);
+      }
       return;
     }
 

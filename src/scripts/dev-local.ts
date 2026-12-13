@@ -18,6 +18,8 @@ import { createApp } from "../app";
 import { connectDatabase, disconnectDatabase } from "../config/database";
 import { runMigrations } from "../database/migrations";
 import { AdminProfileModel } from "../database/models/adminProfile.model";
+import { AppointmentModel } from "../database/models/appointment.model";
+import { CoachingProgrammeModel } from "../database/models/coachingProgramme.model";
 import { EntitlementModel } from "../database/models/entitlement.model";
 import { ExaminationModel } from "../database/models/examination.model";
 import { ExaminationAttemptModel } from "../database/models/examinationAttempt.model";
@@ -100,6 +102,18 @@ async function seedLocalDevFixtures() {
       department: "Academics & Coaching",
       designation: "Senior Physiotherapy Professor",
       assignedCountryCodes: ["CA", "US", "AU"],
+      qualifications: "MPT Musculoskeletal, PhD Rehab Science",
+      experienceYears: 12,
+      specialisations: ["CPTE Case Reasoning", "NPTE Spine & Ortho", "APC Written Prep"],
+      supportedExamCategories: ["CPTE_WRITTEN", "NPTE", "APC_WRITTEN"],
+      subjects: ["Musculoskeletal", "Neurological", "Clinical Reasoning"],
+      consultationFeeMinorUnits: 99900,
+      timezone: "Asia/Kolkata",
+      availabilitySlots: [
+        { dayOfWeek: 1, startTime: "10:00", endTime: "13:00", isActive: true },
+        { dayOfWeek: 3, startTime: "14:00", endTime: "18:00", isActive: true },
+        { dayOfWeek: 5, startTime: "11:00", endTime: "15:00", isActive: true },
+      ],
     },
     {
       email: "mentor@physiosphere.in",
@@ -110,6 +124,17 @@ async function seedLocalDevFixtures() {
       department: "Mentorship & Pathways",
       designation: "Lead International Career Mentor",
       assignedCountryCodes: ["CA", "UK", "AU"],
+      qualifications: "MPT Cardiopulmonary & ICU Rehab",
+      experienceYears: 9,
+      specialisations: ["Credentialing Strategy", "Study Planning", "Cardiopulmonary Prep"],
+      supportedExamCategories: ["CPTE_WRITTEN", "APC_WRITTEN", "DHA"],
+      subjects: ["Cardiopulmonary", "Ethics & Jurisprudence"],
+      consultationFeeMinorUnits: 99900,
+      timezone: "Asia/Kolkata",
+      availabilitySlots: [
+        { dayOfWeek: 2, startTime: "09:30", endTime: "13:30", isActive: true },
+        { dayOfWeek: 4, startTime: "15:00", endTime: "19:00", isActive: true },
+      ],
     },
     {
       email: "counsellor@physiosphere.in",
@@ -187,6 +212,24 @@ async function seedLocalDevFixtures() {
       department: s.department,
       designation: s.designation,
       assignedCountryCodes: s.assignedCountryCodes,
+      qualifications: (s as { qualifications?: string }).qualifications ?? "",
+      experienceYears: (s as { experienceYears?: number }).experienceYears ?? 0,
+      specialisations: (s as { specialisations?: string[] }).specialisations ?? [],
+      supportedExamCategories:
+        (s as { supportedExamCategories?: string[] }).supportedExamCategories ?? [],
+      subjects: (s as { subjects?: string[] }).subjects ?? [],
+      consultationFeeMinorUnits:
+        (s as { consultationFeeMinorUnits?: number }).consultationFeeMinorUnits ?? 99900,
+      timezone: (s as { timezone?: string }).timezone ?? "Asia/Kolkata",
+      availabilitySlots:
+        (s as {
+          availabilitySlots?: Array<{
+            dayOfWeek: number;
+            startTime: string;
+            endTime: string;
+            isActive: boolean;
+          }>;
+        }).availabilitySlots ?? [],
       isActive: true,
     });
     createdStaffByRole[s.roleKey] = u._id;
@@ -646,6 +689,137 @@ async function seedLocalDevFixtures() {
       scoredAt: daysAgo(1),
     });
   }
+
+  // 7. Seed Module 13 Appointments, Consultation Reports & Coaching Cohort Classes
+  const profUserId = createdStaffByRole.professor;
+  const mentorUserId = createdStaffByRole.mentor;
+  await AppointmentModel.create({
+    studentUserId: createdStudents[0].userId,
+    studentId: createdStudents[0].studentId,
+    hostUserId: profUserId,
+    hostName: "Dr. Arjun Mehta",
+    hostRole: "Senior Physiotherapy Professor",
+    consultationType: "exam_strategy",
+    topic: "CPTE Musculoskeletal Case Vignette Workshop",
+    scheduledFor: new Date(now.getTime() + 48 * 60 * 60 * 1000),
+    durationMinutes: 45,
+    timezone: "Asia/Kolkata",
+    feeMinorUnits: 99900,
+    currency: "INR",
+    billingStatus: "credit_applied",
+    meetingUrl: "",
+    googleMeetStatus: "not_configured",
+    googleMeetError: "Google Calendar OAuth credentials not configured in local sandbox.",
+    status: "scheduled",
+    studentNotes: "Reviewing lumbar radiculopathy differential criteria.",
+    notificationDelivery: {
+      emailStatus: "sent",
+      whatsappStatus: "skipped_unconfigured",
+      providerMessageId: null,
+      lastError: null,
+    },
+  });
+
+  await AppointmentModel.create({
+    studentUserId: createdStudents[0].userId,
+    studentId: createdStudents[0].studentId,
+    hostUserId: mentorUserId,
+    hostName: "Dr. Neha Kapoor",
+    hostRole: "Lead International Career Mentor",
+    consultationType: "clinical_mentorship",
+    topic: "Diagnostic Performance & Readiness Calibration",
+    scheduledFor: daysAgo(3),
+    durationMinutes: 60,
+    timezone: "Asia/Kolkata",
+    feeMinorUnits: 99900,
+    currency: "INR",
+    billingStatus: "credit_applied",
+    meetingUrl: "",
+    googleMeetStatus: "not_configured",
+    status: "completed",
+    studentNotes: "Need weak topic triage plan for Cardiopulmonary ICU.",
+    summaryNotes:
+      "Focus on ABG acid-base balance algorithms and red-flag exercise termination criteria over the next 2 weeks.",
+    consultationReport: {
+      published: true,
+      publishedAt: daysAgo(2),
+      studentVisibleRecommendations:
+        "Focus on ABG acid-base balance algorithms, pulmonary function test interpretation, and red-flag exercise termination criteria over the next 2 weeks.",
+      weakSubjects: ["Cardiopulmonary ICU", "Differential Screening"],
+      assignedTasks: [
+        "Complete 25 Cardiopulmonary ICU Practice Questions",
+        "Review ACSM Exercise Contraindication Matrix",
+      ],
+      recommendedServiceCodes: ["CA-CPTE-MOCK-PACK"],
+      updatedMilestoneTitle: "Exam Readiness Calibration",
+    },
+    internalNotes:
+      "CONFIDENTIAL_INTERNAL_NOTE: Candidate tends to rush stems under time pressure; monitor speed in Section 2.",
+  });
+
+  await CoachingProgrammeModel.findOneAndUpdate(
+    { code: "CPTE-COHORT-LOCAL" },
+    {
+      $setOnInsert: {
+        code: "CPTE-COHORT-LOCAL",
+        title: "CPTE Written Intensive Clinical Cohort",
+        examCategory: "CPTE_WRITTEN",
+        description:
+          "Live professor-led workshops covering Canadian physiotherapy safety, ethics, musculoskeletal triage, and cardiopulmonary reasoning.",
+        mentorUserId: profUserId,
+        scheduleSummary: "Mon & Thu 7:00 PM IST (Live Faculty Cohort)",
+        status: "active",
+      },
+      $addToSet: { enrolledStudentUserIds: createdStudents[0].userId },
+      $set: {
+        sessions: [
+          {
+            title: "Week 1: Cardiopulmonary ABG & ICU Triage Workshop",
+            scheduledAt: new Date(now.getTime() + 36 * 60 * 60 * 1000),
+            durationMinutes: 90,
+            topic: "Ventilator weaning parameters & mobilization contraindications",
+            meetingUrl: "",
+            status: "upcoming",
+          },
+          {
+            title: "Week 2: MSK Lumbar Spine & Cauda Equina Red Flags",
+            scheduledAt: new Date(now.getTime() + 108 * 60 * 60 * 1000),
+            durationMinutes: 90,
+            topic: "Dermatomal/myotomal testing and urgent surgical referral criteria",
+            meetingUrl: "",
+            status: "upcoming",
+          },
+        ],
+        materials: [
+          {
+            title: "CAPR Ethics & Jurisprudence Quick Reference Handbook",
+            resourceType: "pdf",
+            url: "https://physiosphere.example.com/study/cpte-ethics-handbook.pdf",
+            description: "Summary of provincial regulatory duties, consent, and supervision rules.",
+            uploadedAt: daysAgo(4),
+          },
+          {
+            title: "Cardiopulmonary ICU Auscultation & ABG Algorithm Slides",
+            resourceType: "slides",
+            url: "https://physiosphere.example.com/study/cardiopulm-abg-slides.pdf",
+            description: "High-yield flowcharts for written vignette triage.",
+            uploadedAt: daysAgo(2),
+          },
+        ],
+        assignments: [
+          {
+            title: "Case Study Critique: Acute Post-CABG Mobilisation Plan",
+            instructions:
+              "List 4 sternal precautions, vital-sign stop criteria, and phase 1 ambulation progressions.",
+            dueDate: new Date(now.getTime() + 5 * 24 * 60 * 60 * 1000),
+            maxScore: 50,
+            createdAt: daysAgo(1),
+          },
+        ],
+      },
+    },
+    { upsert: true, new: true }
+  );
 }
 
 async function main() {

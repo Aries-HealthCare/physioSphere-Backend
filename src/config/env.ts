@@ -69,6 +69,15 @@ const envSchema = z.object({
 
   BOOTSTRAP_SUPER_ADMIN_EMAIL: z.string().optional().default(""),
   BOOTSTRAP_SUPER_ADMIN_PASSWORD: z.string().optional().default(""),
+
+  GOOGLE_OAUTH_CLIENT_ID: z.string().optional().default(""),
+  GOOGLE_OAUTH_CLIENT_SECRET: z.string().optional().default(""),
+  GOOGLE_OAUTH_REDIRECT_URI: z.string().optional().default(""),
+
+  WHATSAPP_CLOUD_API_TOKEN: z.string().optional().default(""),
+  WHATSAPP_PHONE_NUMBER_ID: z.string().optional().default(""),
+  WHATSAPP_API_VERSION: z.string().optional().default("v21.0"),
+  WHATSAPP_TEMPLATE_APPOINTMENT: z.string().optional().default("appointment_confirmation"),
 });
 
 export type EnvConfig = z.infer<typeof envSchema> & {

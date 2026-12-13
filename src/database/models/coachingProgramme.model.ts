@@ -6,7 +6,25 @@ export interface ICoachingSessionItem {
   scheduledAt: Date;
   durationMinutes: number;
   topic: string;
+  meetingUrl?: string;
+  googleCalendarEventId?: string | null;
   status: "upcoming" | "completed" | "cancelled";
+}
+
+export interface ICoachingMaterialItem {
+  title: string;
+  resourceType: "pdf" | "slides" | "video" | "reference_link";
+  url: string;
+  description: string;
+  uploadedAt: Date;
+}
+
+export interface ICoachingAssignmentItem {
+  title: string;
+  instructions: string;
+  dueDate: Date;
+  maxScore: number;
+  createdAt: Date;
 }
 
 export interface ICoachingProgramme extends Document {
@@ -17,6 +35,8 @@ export interface ICoachingProgramme extends Document {
   mentorUserId: Types.ObjectId | null;
   scheduleSummary: string;
   sessions: ICoachingSessionItem[];
+  materials: ICoachingMaterialItem[];
+  assignments: ICoachingAssignmentItem[];
   enrolledStudentUserIds: Types.ObjectId[];
   status: "draft" | "active" | "completed" | "archived";
   createdAt: Date;
@@ -29,11 +49,39 @@ const sessionItemSchema = new Schema<ICoachingSessionItem>(
     scheduledAt: { type: Date, required: true },
     durationMinutes: { type: Number, required: true, min: 15, default: 60 },
     topic: { type: String, required: true, trim: true },
+    meetingUrl: { type: String, default: "", trim: true },
+    googleCalendarEventId: { type: String, default: null, trim: true },
     status: {
       type: String,
       enum: ["upcoming", "completed", "cancelled"],
       default: "upcoming",
     },
+  },
+  { _id: true }
+);
+
+const materialItemSchema = new Schema<ICoachingMaterialItem>(
+  {
+    title: { type: String, required: true, trim: true, maxlength: 200 },
+    resourceType: {
+      type: String,
+      enum: ["pdf", "slides", "video", "reference_link"],
+      default: "pdf",
+    },
+    url: { type: String, required: true, trim: true, maxlength: 500 },
+    description: { type: String, default: "", trim: true, maxlength: 1000 },
+    uploadedAt: { type: Date, default: () => new Date() },
+  },
+  { _id: true }
+);
+
+const assignmentItemSchema = new Schema<ICoachingAssignmentItem>(
+  {
+    title: { type: String, required: true, trim: true, maxlength: 200 },
+    instructions: { type: String, required: true, trim: true, maxlength: 2000 },
+    dueDate: { type: Date, required: true },
+    maxScore: { type: Number, min: 1, max: 1000, default: 100 },
+    createdAt: { type: Date, default: () => new Date() },
   },
   { _id: true }
 );
@@ -47,6 +95,8 @@ const coachingProgrammeSchema = new Schema<ICoachingProgramme>(
     mentorUserId: { type: Schema.Types.ObjectId, ref: "User", default: null },
     scheduleSummary: { type: String, required: true, trim: true },
     sessions: { type: [sessionItemSchema], default: [] },
+    materials: { type: [materialItemSchema], default: [] },
+    assignments: { type: [assignmentItemSchema], default: [] },
     enrolledStudentUserIds: { type: [Schema.Types.ObjectId], ref: "User", default: [] },
     status: {
       type: String,
