@@ -30,8 +30,18 @@ settingsRouter.use(requireAuth);
 
 settingsRouter.get("/", async (req: Request, res: Response, next: NextFunction) => {
   try {
-    if (req.auth!.accountType !== "admin") {
-      next(ForbiddenError("ADMIN_ACCESS_REQUIRED", "Administrator access required."));
+    if (
+      req.auth!.accountType !== "admin" ||
+      (!hasPermission(req.auth!.permissions, "*") &&
+        !hasPermission(req.auth!.permissions, "users:manage") &&
+        !hasPermission(req.auth!.permissions, "audit:read"))
+    ) {
+      next(
+        ForbiddenError(
+          "INSUFFICIENT_PERMISSIONS",
+          "Administrator privileges required to view system settings."
+        )
+      );
       return;
     }
 

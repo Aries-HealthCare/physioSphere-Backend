@@ -24,6 +24,7 @@ import { ExaminationAttemptModel } from "../database/models/examinationAttempt.m
 import { ExaminationResultModel } from "../database/models/examinationResult.model";
 import { InvoiceModel } from "../database/models/invoice.model";
 import { LeadModel } from "../database/models/lead.model";
+import { MentorAssignmentModel } from "../database/models/mentorAssignment.model";
 import { OrderModel } from "../database/models/order.model";
 import { PaymentModel } from "../database/models/payment.model";
 import { StudentDocumentModel } from "../database/models/studentDocument.model";
@@ -38,8 +39,20 @@ import { instantiateStudentPathway } from "../modules/pathways/pathways.service"
 import { encryptText } from "../utils/crypto";
 import { logger } from "../utils/logger";
 import { hashPassword } from "../utils/password";
+import { sha256Hex } from "../utils/tokens";
 
 const LOCAL_DEV_TOTP_BASE32 = "JBSWY3DPEHPK3PXP";
+const LOCAL_RECOVERY_CODES = [
+  "LOCAL-11111",
+  "LOCAL-22222",
+  "LOCAL-33333",
+  "LOCAL-44444",
+  "LOCAL-55555",
+  "LOCAL-66666",
+  "LOCAL-77777",
+  "LOCAL-88888",
+  "LOCAL-99999",
+];
 
 async function seedLocalDevFixtures() {
   const existingAdmin = await UserModel.findOne({ email: "superadmin@physiosphere.in" }).lean();
@@ -47,8 +60,9 @@ async function seedLocalDevFixtures() {
 
   const adminPass = await hashPassword("Admin@123456");
   const studentPass = await hashPassword("Student@123456");
+  const recoveryHashes = LOCAL_RECOVERY_CODES.map((c) => sha256Hex(c));
 
-  // 1. Super Admin (with real encrypted local TOTP secret for testing MFA flow)
+  // 1. Super Admin (with real encrypted local TOTP secret + single-use recovery hashes)
   const adminUser = await UserModel.create({
     email: "superadmin@physiosphere.in",
     passwordHash: adminPass,
@@ -60,17 +74,123 @@ async function seedLocalDevFixtures() {
     mfaRequired: true,
     mfaEnabled: true,
     mfaSecretEncrypted: encryptText(LOCAL_DEV_TOTP_BASE32),
+    mfaRecoveryCodesHash: recoveryHashes,
     lastLoginAt: new Date(),
   });
 
   await AdminProfileModel.create({
     userId: adminUser._id,
+    employeeCode: "EMP-0001",
+    username: "superadmin",
     fullName: "Dr. Khyati M. Shah",
     department: "Executive",
     designation: "Founder & Super Administrator",
     assignedCountryCodes: ["UK", "US", "CA", "AU", "IE", "AE"],
     isActive: true,
   });
+
+  // 1b. Seed Role-Specific Employee Accounts across all 7 employee workspaces
+  const staffSeeds = [
+    {
+      email: "professor@physiosphere.in",
+      roleKey: "professor",
+      employeeCode: "EMP-0002",
+      username: "prof.arjun",
+      fullName: "Dr. Arjun Mehta",
+      department: "Academics & Coaching",
+      designation: "Senior Physiotherapy Professor",
+      assignedCountryCodes: ["CA", "US", "AU"],
+    },
+    {
+      email: "mentor@physiosphere.in",
+      roleKey: "mentor",
+      employeeCode: "EMP-0003",
+      username: "mentor.neha",
+      fullName: "Dr. Neha Kapoor",
+      department: "Mentorship & Pathways",
+      designation: "Lead International Career Mentor",
+      assignedCountryCodes: ["CA", "UK", "AU"],
+    },
+    {
+      email: "counsellor@physiosphere.in",
+      roleKey: "counselor",
+      employeeCode: "EMP-0004",
+      username: "rohan.admissions",
+      fullName: "Rohan Verma",
+      department: "Admissions & Counselling",
+      designation: "Senior Career Counsellor",
+      assignedCountryCodes: [] as string[],
+    },
+    {
+      email: "finance@physiosphere.in",
+      roleKey: "finance_manager",
+      employeeCode: "EMP-0005",
+      username: "priya.finance",
+      fullName: "Priya Nair",
+      department: "Finance & Accounts",
+      designation: "Finance Manager",
+      assignedCountryCodes: [] as string[],
+    },
+    {
+      email: "exammanager@physiosphere.in",
+      roleKey: "examination_manager",
+      employeeCode: "EMP-0006",
+      username: "vikram.exams",
+      fullName: "Dr. Vikram Deshmukh",
+      department: "Assessment & Question Bank",
+      designation: "Examination Manager",
+      assignedCountryCodes: [] as string[],
+    },
+    {
+      email: "docs@physiosphere.in",
+      roleKey: "documentation_executive",
+      employeeCode: "EMP-0007",
+      username: "meera.docs",
+      fullName: "Meera Iyer",
+      department: "Compliance & Licensing Docs",
+      designation: "Documentation Executive",
+      assignedCountryCodes: ["UK", "IE"],
+    },
+    {
+      email: "support@physiosphere.in",
+      roleKey: "support_executive",
+      employeeCode: "EMP-0008",
+      username: "kabir.support",
+      fullName: "Kabir Sharma",
+      department: "Student Success & Helpdesk",
+      designation: "Support Executive",
+      assignedCountryCodes: [] as string[],
+    },
+  ];
+
+  const createdStaffByRole: Record<string, typeof adminUser._id> = {};
+  for (const s of staffSeeds) {
+    const u = await UserModel.create({
+      email: s.email,
+      passwordHash: adminPass,
+      accountType: "admin",
+      roleKeys: [s.roleKey],
+      emailVerified: true,
+      emailVerifiedAt: new Date(),
+      status: "active",
+      mfaRequired: true,
+      mfaEnabled: true,
+      mfaSecretEncrypted: encryptText(LOCAL_DEV_TOTP_BASE32),
+      mfaRecoveryCodesHash: recoveryHashes,
+      lastLoginAt: new Date(),
+    });
+    await AdminProfileModel.create({
+      userId: u._id,
+      employeeCode: s.employeeCode,
+      username: s.username,
+      fullName: s.fullName,
+      department: s.department,
+      designation: s.designation,
+      assignedCountryCodes: s.assignedCountryCodes,
+      isActive: true,
+    });
+    createdStaffByRole[s.roleKey] = u._id;
+  }
 
   // 2. Representative Students across countries
   const now = new Date();
@@ -189,6 +309,26 @@ async function seedLocalDevFixtures() {
     }
 
     createdStudents.push({ userId: sUser._id, studentId: f.studentId, fullName: f.fullName });
+  }
+
+  // Link Aarav Mehta (idx 0) and Liam Carter (idx 2) to Professor & Mentor rosters
+  const assignedStudentIds = [createdStudents[0]?.userId, createdStudents[2]?.userId].filter(Boolean);
+  for (const roleKey of ["professor", "mentor"] as const) {
+    const staffUserId = createdStaffByRole[roleKey];
+    if (!staffUserId || assignedStudentIds.length === 0) continue;
+    await AdminProfileModel.updateOne(
+      { userId: staffUserId },
+      { $set: { assignedStudentUserIds: assignedStudentIds } }
+    );
+    for (const sId of assignedStudentIds) {
+      await MentorAssignmentModel.create({
+        studentUserId: sId,
+        mentorUserId: staffUserId,
+        assignmentRole: "clinical_mentor",
+        status: "active",
+        assignedBy: adminUser._id,
+      }).catch(() => {});
+    }
   }
 
   // 3. Seed Leads across stages

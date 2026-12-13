@@ -94,10 +94,14 @@ export async function createAdminAccount(params: {
   email: string;
   password: string;
   fullName: string;
+  employeeCode?: string | null;
+  username?: string | null;
+  phone?: string | null;
   department: string;
   designation: string;
   roleKeys: string[];
   assignedCountryCodes?: string[];
+  assignedStudentUserIds?: string[];
   requestId?: string;
   ipAddress?: string;
 }) {
@@ -120,6 +124,10 @@ export async function createAdminAccount(params: {
   if (validRoles.length !== params.roleKeys.length) {
     throw BadRequestError("INVALID_ROLE_KEYS", "One or more role keys are invalid.");
   }
+
+  const studentObjectIds = (params.assignedStudentUserIds ?? [])
+    .filter((id) => mongoose.Types.ObjectId.isValid(id))
+    .map((id) => new mongoose.Types.ObjectId(id));
 
   const passwordHash = await hashPassword(params.password);
   const user = await withTransaction(async (session) => {
@@ -144,10 +152,14 @@ export async function createAdminAccount(params: {
       [
         {
           userId: created._id,
+          employeeCode: params.employeeCode?.trim() || null,
+          username: params.username?.trim().toLowerCase() || null,
           fullName: params.fullName.trim(),
+          phone: params.phone?.trim() || null,
           department: params.department.trim(),
           designation: params.designation.trim(),
           assignedCountryCodes: params.assignedCountryCodes ?? [],
+          assignedStudentUserIds: studentObjectIds,
           isActive: true,
         },
       ],
@@ -163,7 +175,12 @@ export async function createAdminAccount(params: {
         resourceId: String(created._id),
         requestId: params.requestId,
         ipAddress: params.ipAddress,
-        metadata: { email, roleKeys: params.roleKeys, department: params.department },
+        metadata: {
+          email,
+          roleKeys: params.roleKeys,
+          department: params.department,
+          employeeCode: params.employeeCode ?? null,
+        },
       },
       session
     );
@@ -176,9 +193,151 @@ export async function createAdminAccount(params: {
     email: user.email,
     roleKeys: user.roleKeys,
     fullName: params.fullName,
+    employeeCode: params.employeeCode?.trim() || null,
     department: params.department,
     designation: params.designation,
   };
+}
+
+export async function updateAdminEmployeeProfile(params: {
+  actorUserId: string;
+  targetUserId: string;
+  fullName?: string;
+  employeeCode?: string | null;
+  username?: string | null;
+  phone?: string | null;
+  department?: string;
+  designation?: string;
+  assignedCountryCodes?: string[];
+  assignedStudentUserIds?: string[];
+  requestId?: string;
+  ipAddress?: string;
+}) {
+  const user = await UserModel.findById(params.targetUserId).lean();
+  if (!user || user.accountType !== "admin") {
+    throw NotFoundError("ADMIN_USER_NOT_FOUND", "Administrator account not found.");
+  }
+
+  const updateFields: Record<string, unknown> = {};
+  if (params.fullName !== undefined) updateFields.fullName = params.fullName.trim();
+  if (params.employeeCode !== undefined) updateFields.employeeCode = params.employeeCode?.trim() || null;
+  if (params.username !== undefined) updateFields.username = params.username?.trim().toLowerCase() || null;
+  if (params.phone !== undefined) updateFields.phone = params.phone?.trim() || null;
+  if (params.department !== undefined) updateFields.department = params.department.trim();
+  if (params.designation !== undefined) updateFields.designation = params.designation.trim();
+  if (params.assignedCountryCodes !== undefined) {
+    updateFields.assignedCountryCodes = params.assignedCountryCodes.map((c) => c.toUpperCase());
+  }
+  if (params.assignedStudentUserIds !== undefined) {
+    updateFields.assignedStudentUserIds = params.assignedStudentUserIds
+      .filter((id) => mongoose.Types.ObjectId.isValid(id))
+      .map((id) => new mongoose.Types.ObjectId(id));
+  }
+
+  const profile = await AdminProfileModel.findOneAndUpdate(
+    { userId: user._id },
+    { $set: updateFields },
+    { new: true, upsert: true }
+  ).lean();
+
+  await recordAuditLog({
+    actorUserId: params.actorUserId,
+    actorAccountType: "admin",
+    action: "ADMIN_PROFILE_UPDATED",
+    resourceType: "admin_profile",
+    resourceId: String(user._id),
+    requestId: params.requestId,
+    ipAddress: params.ipAddress,
+    metadata: updateFields,
+  });
+
+  return profile;
+}
+
+export async function createCustomRole(params: {
+  actorUserId: string;
+  key: string;
+  name: string;
+  description: string;
+  requiresMfa: boolean;
+  permissions: string[];
+  requestId?: string;
+  ipAddress?: string;
+}) {
+  const normalizedKey = params.key.trim().toLowerCase().replace(/[^a-z0-9_]+/g, "_");
+  if (!normalizedKey || normalizedKey.length < 2) {
+    throw BadRequestError("INVALID_ROLE_KEY", "Role key must contain at least 2 alphanumeric characters.");
+  }
+  const existing = await RoleModel.findOne({ key: normalizedKey }).lean();
+  if (existing) {
+    throw ConflictError("ROLE_KEY_EXISTS", `Role '${normalizedKey}' already exists.`);
+  }
+  if (params.permissions.includes("*")) {
+    throw ForbiddenError("WILDCARD_RESTRICTED", "Custom roles cannot be granted unrestricted '*' wildcard.");
+  }
+
+  const role = await RoleModel.create({
+    key: normalizedKey,
+    name: params.name.trim(),
+    description: params.description.trim(),
+    requiresMfa: params.requiresMfa,
+    isSystem: false,
+    permissions: Array.from(new Set(params.permissions)),
+  });
+
+  await recordAuditLog({
+    actorUserId: params.actorUserId,
+    actorAccountType: "admin",
+    action: "CUSTOM_ROLE_CREATED",
+    resourceType: "role",
+    resourceId: normalizedKey,
+    requestId: params.requestId,
+    ipAddress: params.ipAddress,
+    metadata: { name: role.name, permissions: role.permissions, requiresMfa: role.requiresMfa },
+  });
+
+  return role.toObject();
+}
+
+export async function updateRolePermissions(params: {
+  actorUserId: string;
+  key: string;
+  name?: string;
+  description?: string;
+  permissions: string[];
+  requestId?: string;
+  ipAddress?: string;
+}) {
+  const normalizedKey = params.key.trim().toLowerCase();
+  const role = await RoleModel.findOne({ key: normalizedKey });
+  if (!role) {
+    throw NotFoundError("ROLE_NOT_FOUND", `Role '${normalizedKey}' was not found.`);
+  }
+  if (role.key === "super_admin") {
+    throw ForbiddenError("SUPER_ADMIN_ROLE_LOCKED", "Super Admin role permissions cannot be modified.");
+  }
+  if (params.permissions.includes("*")) {
+    throw ForbiddenError("WILDCARD_RESTRICTED", "Wildcard '*' cannot be assigned via role update.");
+  }
+
+  const previousPermissions = [...role.permissions];
+  if (params.name !== undefined) role.name = params.name.trim();
+  if (params.description !== undefined) role.description = params.description.trim();
+  role.permissions = Array.from(new Set(params.permissions));
+  await role.save();
+
+  await recordAuditLog({
+    actorUserId: params.actorUserId,
+    actorAccountType: "admin",
+    action: "ROLE_PERMISSIONS_UPDATED",
+    resourceType: "role",
+    resourceId: normalizedKey,
+    requestId: params.requestId,
+    ipAddress: params.ipAddress,
+    metadata: { previousPermissions, updatedPermissions: role.permissions },
+  });
+
+  return role.toObject();
 }
 
 export async function updateAdminUserRoles(params: {

@@ -2,7 +2,7 @@ import { Router, type NextFunction, type Request, type Response } from "express"
 import mongoose from "mongoose";
 import { z } from "zod";
 import { ALL_AUTHORITY_CODES, DESTINATION_COUNTRIES } from "../../constants/destinations";
-import { PRIMARY_EMPLOYEE_ROLE_KEYS } from "../../constants/roles";
+import { GRANULAR_PERMISSION_CATALOG, PRIMARY_EMPLOYEE_ROLE_KEYS } from "../../constants/roles";
 import { AdminProfileModel } from "../../database/models/adminProfile.model";
 import { AuditLogModel, recordAuditLog } from "../../database/models/auditLog.model";
 import { InterventionTaskModel } from "../../database/models/interventionTask.model";
@@ -20,6 +20,7 @@ import {
   assertNotLastActiveSuperAdmin,
   authorisedGlobalSearch,
   createAdminAccount,
+  createCustomRole,
   createStudentByAdmin,
   createTag,
   deleteTagById,
@@ -30,10 +31,13 @@ import {
   listTagsWithCounts,
   previewBulkAction,
   scanAndCreateInterventions,
+  updateAdminEmployeeProfile,
   updateAdminUserRoles,
+  updateRolePermissions,
   updateStudentByAdmin,
   updateStudentVerificationsByAdmin,
 } from "./adminCrm.service";
+import { getEmployeeWorkspacePayload } from "./workspace.service";
 
 const paginationQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
@@ -52,10 +56,39 @@ const createAdminUserSchema = z.object({
   email: z.string().trim().email(),
   password: z.string().min(10).max(128),
   fullName: z.string().trim().min(2).max(120),
+  employeeCode: z.string().trim().max(40).optional().nullable(),
+  username: z.string().trim().max(60).optional().nullable(),
+  phone: z.string().trim().max(30).optional().nullable(),
   department: z.string().trim().min(2).max(80).default("Operations"),
   designation: z.string().trim().min(2).max(80).default("Administrator"),
   roleKeys: z.array(z.string().trim().min(2)).min(1),
   assignedCountryCodes: z.array(z.string().trim().max(10)).optional(),
+  assignedStudentUserIds: z.array(z.string().trim()).optional(),
+});
+
+const updateAdminProfileSchema = z.object({
+  fullName: z.string().trim().min(2).max(120).optional(),
+  employeeCode: z.string().trim().max(40).nullable().optional(),
+  username: z.string().trim().max(60).nullable().optional(),
+  phone: z.string().trim().max(30).nullable().optional(),
+  department: z.string().trim().min(2).max(80).optional(),
+  designation: z.string().trim().min(2).max(80).optional(),
+  assignedCountryCodes: z.array(z.string().trim().max(10)).optional(),
+  assignedStudentUserIds: z.array(z.string().trim()).optional(),
+});
+
+const createCustomRoleSchema = z.object({
+  key: z.string().trim().min(2).max(60),
+  name: z.string().trim().min(2).max(80),
+  description: z.string().trim().min(5).max(300),
+  requiresMfa: z.boolean().default(true),
+  permissions: z.array(z.string().trim().min(2)).min(1),
+});
+
+const updateRolePermissionsSchema = z.object({
+  name: z.string().trim().min(2).max(80).optional(),
+  description: z.string().trim().min(5).max(300).optional(),
+  permissions: z.array(z.string().trim().min(2)).min(1),
 });
 
 const updateUserRolesSchema = z.object({
@@ -194,6 +227,23 @@ const updateInterventionSchema = z.object({
 export const adminRouter = Router();
 adminRouter.use(requireAuth);
 
+adminRouter.get("/me/workspace", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    if (req.auth!.accountType !== "admin") {
+      next(ForbiddenError("ADMIN_ACCESS_REQUIRED", "Administrator or employee access is required."));
+      return;
+    }
+    const workspace = await getEmployeeWorkspacePayload({
+      userId: req.auth!.userId,
+      roleKeys: req.auth!.roleKeys,
+      permissions: req.auth!.permissions,
+    });
+    sendSuccess(req, res, workspace, 200);
+  } catch (err) {
+    next(err);
+  }
+});
+
 adminRouter.get(
   "/roles",
   requirePermissions("roles:read"),
@@ -203,9 +253,54 @@ adminRouter.get(
       sendSuccess(
         req,
         res,
-        { roles, primaryRoleKeys: [...PRIMARY_EMPLOYEE_ROLE_KEYS] },
+        {
+          roles,
+          primaryRoleKeys: [...PRIMARY_EMPLOYEE_ROLE_KEYS],
+          permissionCatalog: GRANULAR_PERMISSION_CATALOG,
+        },
         200
       );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.post(
+  "/roles",
+  requirePermissions("roles:manage"),
+  validate({ body: createCustomRoleSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof createCustomRoleSchema>;
+      const role = await createCustomRole({
+        actorUserId: req.auth!.userId,
+        ...body,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+      });
+      sendSuccess(req, res, { role }, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.patch(
+  "/roles/:key",
+  requirePermissions("roles:manage"),
+  validate({ body: updateRolePermissionsSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof updateRolePermissionsSchema>;
+      const role = await updateRolePermissions({
+        actorUserId: req.auth!.userId,
+        key: String(req.params.key),
+        ...body,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+      });
+      sendSuccess(req, res, { role }, 200);
     } catch (err) {
       next(err);
     }
@@ -245,7 +340,7 @@ adminRouter.get(
       const [adminProfiles, activeSessionAgg] = await Promise.all([
         adminUserIds.length > 0
           ? AdminProfileModel.find({ userId: { $in: adminUserIds } })
-              .select("userId fullName department designation assignedCountryCodes isActive")
+              .select("userId employeeCode username fullName phone department designation assignedCountryCodes assignedStudentUserIds isActive")
               .lean()
           : [],
         userIds.length > 0
@@ -271,10 +366,14 @@ adminRouter.get(
           ...u,
           employeeProfile: emp
             ? {
+                employeeCode: emp.employeeCode ?? null,
+                username: emp.username ?? null,
                 fullName: emp.fullName,
+                phone: emp.phone ?? null,
                 department: emp.department,
                 designation: emp.designation,
                 assignedCountryCodes: emp.assignedCountryCodes ?? [],
+                assignedStudentUserIds: (emp.assignedStudentUserIds ?? []).map((id) => String(id)),
                 isActive: emp.isActive,
               }
             : null,
@@ -332,6 +431,27 @@ adminRouter.patch(
         ipAddress: req.ip,
       });
       sendSuccess(req, res, result, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.patch(
+  "/users/:userId/profile",
+  requirePermissions("users:manage"),
+  validate({ body: updateAdminProfileSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof updateAdminProfileSchema>;
+      const profile = await updateAdminEmployeeProfile({
+        actorUserId: req.auth!.userId,
+        targetUserId: String(req.params.userId),
+        ...body,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+      });
+      sendSuccess(req, res, { profile }, 200);
     } catch (err) {
       next(err);
     }
