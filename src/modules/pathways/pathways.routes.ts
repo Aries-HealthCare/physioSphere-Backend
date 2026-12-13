@@ -243,6 +243,25 @@ pathwaysRouter.post(
 );
 
 pathwaysRouter.get(
+  "/admin/student-pathways",
+  requireAuth,
+  requirePermissions("pathways:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const result = await pathwaysService.listAdminStudentPathways({
+        countryCode: typeof req.query.countryCode === "string" ? req.query.countryCode : undefined,
+        status: typeof req.query.status === "string" ? req.query.status : undefined,
+        overdueOnly: req.query.overdueOnly === "true",
+        search: typeof req.query.search === "string" ? req.query.search : undefined,
+      });
+      sendSuccess(req, res, result, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+pathwaysRouter.get(
   "/students/:studentId",
   requireAuth,
   requirePermissions("pathways:read"),

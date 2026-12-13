@@ -12,7 +12,9 @@ import {
   type StageStatus,
 } from "../../database/models/studentPathway.model";
 import { EntitlementModel } from "../../database/models/entitlement.model";
+import { NotificationModel } from "../../database/models/notification.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
+import { UserModel } from "../../database/models/user.model";
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError } from "../../utils/appError";
 import {
   computeSeparateProgress,
@@ -272,6 +274,142 @@ export async function getStudentPathwayForAdmin(studentId: string) {
   };
 }
 
+const BLOCKED_STAGE_STATUSES = new Set([
+  "Correction Required",
+  "Prerequisite Pending",
+  "On Hold",
+  "Documents Required",
+  "Payment Required",
+]);
+
+export async function listAdminStudentPathways(filters?: {
+  countryCode?: string;
+  status?: string;
+  overdueOnly?: boolean;
+  search?: string;
+}) {
+  const query: Record<string, unknown> = {};
+  if (filters?.countryCode) {
+    query.countryCode = filters.countryCode.trim().toUpperCase();
+  }
+  if (filters?.status && filters.status !== "all") {
+    query.status = filters.status;
+  }
+
+  const rawPathways = await StudentPathwayModel.find(query)
+    .sort({ updatedAt: -1 })
+    .limit(100)
+    .lean();
+
+  const userIds = Array.from(
+    new Set(rawPathways.map((p) => String(p.studentUserId)).filter(Boolean))
+  );
+  const [profiles, users] = await Promise.all([
+    userIds.length > 0
+      ? StudentProfileModel.find({ userId: { $in: userIds } })
+          .select("userId studentId fullName")
+          .lean()
+      : [],
+    userIds.length > 0
+      ? UserModel.find({ _id: { $in: userIds } })
+          .select("_id email")
+          .lean()
+      : [],
+  ]);
+
+  const profileMap = new Map(profiles.map((pr) => [String(pr.userId), pr]));
+  const userMap = new Map(users.map((u) => [String(u._id), u]));
+  const nowMs = Date.now();
+  const q = filters?.search?.trim().toLowerCase() ?? "";
+
+  const enriched = rawPathways
+    .map((pw) => {
+      const stages = pw.stages ?? [];
+      const totalStages = stages.length;
+      const completedStages = stages.filter(
+        (s) => s.stageStatus === "Completed" || s.stageStatus === "Verified"
+      ).length;
+      const progressPercent =
+        totalStages > 0 ? Math.round((completedStages / totalStages) * 100) : 0;
+      const nextStage = stages.find(
+        (s) => s.stageStatus !== "Completed" && s.stageStatus !== "Verified"
+      );
+      const blockedStagesCount = stages.filter((s) =>
+        BLOCKED_STAGE_STATUSES.has(s.stageStatus)
+      ).length;
+      const overdueStages = stages
+        .filter(
+          (s) =>
+            s.stageStatus !== "Completed" &&
+            s.stageStatus !== "Verified" &&
+            s.deadlineAt &&
+            new Date(s.deadlineAt).getTime() < nowMs
+        )
+        .map((s) => ({
+          stageKey: s.stageKey,
+          name: s.name,
+          stageStatus: s.stageStatus,
+          deadlineAt: s.deadlineAt,
+        }));
+
+      const prof = profileMap.get(String(pw.studentUserId));
+      const usr = userMap.get(String(pw.studentUserId));
+
+      return {
+        _id: String(pw._id),
+        studentUserId: String(pw.studentUserId),
+        studentId: pw.studentId,
+        fullName: prof?.fullName ?? pw.studentId,
+        email: usr?.email ?? "",
+        countryCode: pw.countryCode,
+        authorityCode: pw.authorityCode,
+        name: pw.name,
+        status: pw.status,
+        pathwayRole: pw.pathwayRole,
+        templateVersion: pw.templateVersion,
+        totalStages,
+        completedStages,
+        progressPercent,
+        currentStageName: nextStage?.name ?? "All Milestones Completed",
+        blockedStagesCount,
+        overdueStagesCount: overdueStages.length,
+        overdueStages,
+        stages,
+        updatedAt: pw.updatedAt,
+      };
+    })
+    .filter((item) => {
+      if (filters?.overdueOnly && item.overdueStagesCount === 0) {
+        return false;
+      }
+      if (q) {
+        const hay = `${item.studentId} ${item.fullName} ${item.email} ${item.name} ${item.countryCode} ${item.authorityCode}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+  const totalPathways = enriched.length;
+  const activeCount = enriched.filter((p) => p.status === "active").length;
+  const totalOverdueStages = enriched.reduce((sum, p) => sum + p.overdueStagesCount, 0);
+  const totalBlockedStages = enriched.reduce((sum, p) => sum + p.blockedStagesCount, 0);
+  const averageProgressPercent =
+    totalPathways > 0
+      ? Math.round(enriched.reduce((sum, p) => sum + p.progressPercent, 0) / totalPathways)
+      : 0;
+
+  return {
+    pathways: enriched,
+    summary: {
+      totalPathways,
+      activeCount,
+      totalOverdueStages,
+      totalBlockedStages,
+      averageProgressPercent,
+    },
+  };
+}
+
 export async function addCustomStageToStudentPathway(params: {
   studentId: string;
   stage: IPathwayStageDef;
@@ -394,6 +532,18 @@ export async function updateStudentPathwayStage(params: {
     resourceType: "student_pathway",
     resourceId: `${params.studentId}:${params.stageKey}`,
     metadata: { reason: params.reason, updates: params.updates },
+  });
+
+  await NotificationModel.create({
+    recipientUserId: pathway.studentUserId,
+    channel: "in_app",
+    category: "transactional",
+    eventType: "pathway_milestone_updated",
+    dedupeKey: `milestone:${pathway.studentId}:${stage.stageKey}:${stage.stageStatus}:${Date.now()}`,
+    title: `Milestone Updated: ${stage.name}`,
+    body: `Status updated to ${stage.stageStatus}. ${params.reason}`,
+    actionUrl: "/student/journey/",
+    deliveryStatus: "sent",
   });
 
   return pathway.toObject();

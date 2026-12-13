@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { Router, type NextFunction, type Request, type Response } from "express";
 import { z } from "zod";
 import { recordAuditLog } from "../../database/models/auditLog.model";
+import { NotificationModel } from "../../database/models/notification.model";
 import {
   DOCUMENT_CATEGORIES,
   StudentDocumentModel,
@@ -350,6 +351,28 @@ documentsRouter.patch(
         resourceId: String(updated._id),
         requestId: req.requestId,
         metadata: { status, studentId: updated.studentId },
+      });
+
+      const statusLabel =
+        status === "approved"
+          ? "Approved"
+          : status === "correction_required"
+          ? "Correction Requested"
+          : "Reviewed";
+
+      await NotificationModel.create({
+        recipientUserId: updated.studentUserId,
+        channel: "in_app",
+        category: "transactional",
+        eventType: "document_reviewed",
+        dedupeKey: `doc_review:${updated._id}:v${updated.currentVersion}:${status}:${Date.now()}`,
+        title: `Document ${statusLabel}: ${updated.title}`,
+        body:
+          updated.correctionRequestReason ||
+          updated.reviewerComments ||
+          `Your document status is now ${status}.`,
+        actionUrl: "/student/documents/",
+        deliveryStatus: "sent",
       });
 
       sendSuccess(req, res, { document: updated }, 200);
