@@ -2,6 +2,7 @@ import crypto from "crypto";
 import mongoose, { type ClientSession } from "mongoose";
 import type { PortalFeatureKey } from "../../constants/personalisation";
 import { withTransaction } from "../../config/database";
+import { env } from "../../config/env";
 import { paymentConfig } from "../../config/payment";
 import { recordAuditLog } from "../../database/models/auditLog.model";
 import { CoachingProgrammeModel } from "../../database/models/coachingProgramme.model";
@@ -16,6 +17,8 @@ import { PaymentEventModel, PaymentModel } from "../../database/models/payment.m
 import { RefundModel } from "../../database/models/refund.model";
 import { ServiceItemModel } from "../../database/models/serviceItem.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
+import { SystemSettingModel } from "../../database/models/systemSetting.model";
+import { hasPermission } from "../../middleware/rbac";
 import {
   BadRequestError,
   ConflictError,
@@ -1311,4 +1314,254 @@ export async function cancelPendingOrder(studentUserId: string, orderNumber: str
   order.status = "cancelled";
   await order.save();
   return order.toObject();
+}
+
+export async function getFinancialReconciliationReport() {
+  const [orders, payments, invoices, entitlements, refunds] = await Promise.all([
+    OrderModel.find().sort({ createdAt: -1 }).limit(200).lean(),
+    PaymentModel.find().sort({ createdAt: -1 }).limit(400).lean(),
+    InvoiceModel.find().sort({ issuedAt: -1 }).limit(200).lean(),
+    EntitlementModel.find().limit(500).lean(),
+    RefundModel.find().sort({ processedAt: -1 }).limit(200).lean(),
+  ]);
+
+  const paymentsByOrderId = new Map<string, typeof payments>();
+  for (const p of payments) {
+    const key = String(p.orderId);
+    const list = paymentsByOrderId.get(key) ?? [];
+    list.push(p);
+    paymentsByOrderId.set(key, list);
+  }
+
+  const invoiceByOrderId = new Map(invoices.map((i) => [String(i.orderId), i]));
+  const entitlementsByOrderId = new Map<string, number>();
+  for (const e of entitlements) {
+    if (e.sourceOrderId) {
+      const k = String(e.sourceOrderId);
+      entitlementsByOrderId.set(k, (entitlementsByOrderId.get(k) ?? 0) + 1);
+    }
+  }
+
+  const refundsByOrderId = new Map<string, typeof refunds>();
+  for (const r of refunds) {
+    const key = String(r.orderId);
+    const list = refundsByOrderId.get(key) ?? [];
+    list.push(r);
+    refundsByOrderId.set(key, list);
+  }
+
+  let paidOrders = 0;
+  let pendingOrders = 0;
+  let cleanMatchedOrders = 0;
+  let discrepantOrders = 0;
+  let grossCollectedInrMinorUnits = 0;
+  let grossCollectedUsdMinorUnits = 0;
+  let totalRefundedInrMinorUnits = 0;
+  let totalRefundedUsdMinorUnits = 0;
+  let gatewayFeeInrMinorUnits = 0;
+
+  const PAID_STATUS_SET = new Set(["paid", "partially_refunded", "refunded"]);
+
+  const items = orders.map((ord) => {
+    const oid = String(ord._id);
+    const ordPayments = paymentsByOrderId.get(oid) ?? [];
+    const capturedPayments = ordPayments.filter(
+      (p) => p.status === "captured" || p.status === "refunded"
+    );
+    const capturedTotal = capturedPayments.reduce((s, p) => s + p.amountMinorUnits, 0);
+    const ordInvoice = invoiceByOrderId.get(oid) ?? null;
+    const entCount = entitlementsByOrderId.get(oid) ?? 0;
+    const ordRefunds = refundsByOrderId.get(oid) ?? [];
+    const refundedTotal = ordRefunds
+      .filter((r) => r.status === "processed")
+      .reduce((s, r) => s + r.amountMinorUnits, 0);
+
+    const flags: string[] = [];
+    const isSettledOrder = PAID_STATUS_SET.has(ord.status);
+
+    if (isSettledOrder) {
+      paidOrders += 1;
+      if (ord.currency === "INR") {
+        grossCollectedInrMinorUnits += capturedTotal || ord.totalMinorUnits;
+        totalRefundedInrMinorUnits += refundedTotal;
+      } else {
+        grossCollectedUsdMinorUnits += capturedTotal || ord.totalMinorUnits;
+        totalRefundedUsdMinorUnits += refundedTotal;
+      }
+      gatewayFeeInrMinorUnits += capturedPayments.reduce(
+        (s, p) => s + (p.gatewayFeeMinorUnits || 0),
+        0
+      );
+
+      if (capturedPayments.length === 0) {
+        flags.push("PAID_ORDER_MISSING_PAYMENT");
+      } else if (capturedTotal !== ord.totalMinorUnits) {
+        flags.push("AMOUNT_MISMATCH");
+      }
+      if (!ordInvoice) {
+        flags.push("PAID_ORDER_MISSING_INVOICE");
+      }
+      if (entCount === 0) {
+        flags.push("PAID_ORDER_MISSING_ENTITLEMENT");
+      }
+      if (capturedPayments.length > 0 && refundedTotal > capturedTotal) {
+        flags.push("REFUND_EXCEEDS_CAPTURE");
+      }
+
+      if (flags.length === 0) {
+        cleanMatchedOrders += 1;
+      } else {
+        discrepantOrders += 1;
+      }
+    } else if (ord.status === "created" || ord.status === "payment_pending") {
+      pendingOrders += 1;
+    }
+
+    const reconciliationStatus = isSettledOrder
+      ? flags.length === 0
+        ? "matched"
+        : "discrepancy"
+      : ord.status === "cancelled" || ord.status === "failed"
+      ? "closed_unpaid"
+      : "pending_gateway";
+
+    return {
+      orderId: oid,
+      orderNumber: ord.orderNumber,
+      studentId: ord.studentId,
+      currency: ord.currency,
+      orderStatus: ord.status,
+      orderTotalMinorUnits: ord.totalMinorUnits,
+      capturedTotalMinorUnits: capturedTotal,
+      refundedTotalMinorUnits: refundedTotal,
+      invoiceNumber: ordInvoice?.invoiceNumber ?? null,
+      entitlementsCount: entCount,
+      gatewayOrderId: ord.gatewayOrderId ?? null,
+      reconciliationStatus,
+      flags,
+      createdAt: ord.createdAt,
+    };
+  });
+
+  const razorpayKeyConfigured = Boolean(
+    (process.env.RAZORPAY_KEY_ID || env.RAZORPAY_KEY_ID) &&
+      (process.env.RAZORPAY_KEY_SECRET || env.RAZORPAY_KEY_SECRET)
+  );
+  const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || env.RAZORPAY_WEBHOOK_SECRET || "";
+  const webhookSecretConfigured = Boolean(webhookSecret.trim().length > 0);
+
+  return {
+    summary: {
+      totalOrders: orders.length,
+      paidOrders,
+      pendingOrders,
+      cleanMatchedOrders,
+      discrepantOrders,
+      grossCollectedInrMinorUnits,
+      grossCollectedUsdMinorUnits,
+      totalRefundedInrMinorUnits,
+      totalRefundedUsdMinorUnits,
+      netCollectedInrMinorUnits: Math.max(0, grossCollectedInrMinorUnits - totalRefundedInrMinorUnits),
+      netCollectedUsdMinorUnits: Math.max(0, grossCollectedUsdMinorUnits - totalRefundedUsdMinorUnits),
+      gatewayFeeInrMinorUnits,
+    },
+    gatewayStatus: {
+      provider: "razorpay",
+      razorpayKeyConfigured,
+      webhookSecretConfigured,
+      mode: razorpayKeyConfigured ? "configured" : "sandbox_local_signature",
+    },
+    items,
+  };
+}
+
+export async function getBrandedInvoiceDocument(
+  invoiceNumber: string,
+  requester: { userId: string; accountType: "student" | "admin"; permissions: string[] }
+) {
+  const invoice = await InvoiceModel.findOne({ invoiceNumber: invoiceNumber.trim() }).lean();
+  if (!invoice) {
+    throw NotFoundError("INVOICE_NOT_FOUND", `Invoice '${invoiceNumber}' not found.`);
+  }
+
+  const isOwner =
+    requester.accountType === "student" &&
+    String(invoice.studentUserId) === requester.userId;
+  const isFinanceAdmin =
+    requester.accountType === "admin" && hasPermission(requester.permissions, "finance:read");
+
+  if (!isOwner && !isFinanceAdmin) {
+    throw ForbiddenError(
+      "INVOICE_ACCESS_DENIED",
+      "You are not authorised to view this invoice document."
+    );
+  }
+
+  const [order, payment, refunds, companySetting] = await Promise.all([
+    OrderModel.findById(invoice.orderId).lean(),
+    PaymentModel.findOne({ orderId: invoice.orderId, status: { $in: ["captured", "refunded"] } })
+      .sort({ capturedAt: -1 })
+      .lean(),
+    RefundModel.find({ orderId: invoice.orderId, status: "processed" })
+      .sort({ processedAt: 1 })
+      .lean(),
+    SystemSettingModel.findOne({ key: "company.profile" }).lean(),
+  ]);
+
+  const creditNoteMinorUnits = refunds.reduce((sum, r) => sum + r.amountMinorUnits, 0);
+  const netPaidMinorUnits = Math.max(0, invoice.totalMinorUnits - creditNoteMinorUnits);
+
+  const companyRaw =
+    companySetting && typeof companySetting.value === "object" && companySetting.value !== null
+      ? (companySetting.value as Record<string, unknown>)
+      : {};
+
+  return {
+    invoice,
+    order: order
+      ? {
+          orderNumber: order.orderNumber,
+          status: order.status,
+          gatewayOrderId: order.gatewayOrderId ?? null,
+          couponCode: order.couponCode ?? null,
+          paidAt: order.paidAt,
+        }
+      : null,
+    payment: payment
+      ? {
+          gatewayPaymentId: payment.gatewayPaymentId,
+          method: payment.method,
+          status: payment.status,
+          capturedAt: payment.capturedAt,
+        }
+      : null,
+    refunds: refunds.map((r) => ({
+      refundNumber: r.refundNumber,
+      type: r.type,
+      amountMinorUnits: r.amountMinorUnits,
+      currency: r.currency,
+      reason: r.reason,
+      processedAt: r.processedAt,
+    })),
+    creditNoteMinorUnits,
+    netPaidMinorUnits,
+    company: {
+      legalName:
+        typeof companyRaw.legalName === "string" && companyRaw.legalName.trim()
+          ? companyRaw.legalName.trim()
+          : "PhysioSphere International",
+      supportEmail:
+        typeof companyRaw.supportEmail === "string" && companyRaw.supportEmail.trim()
+          ? companyRaw.supportEmail.trim()
+          : "Physiosphereinc@gmail.com",
+      website:
+        typeof companyRaw.website === "string" && companyRaw.website.trim()
+          ? companyRaw.website.trim()
+          : "https://www.physiosphere.in",
+      taxRegistrationNote:
+        typeof companyRaw.taxRegistrationNumber === "string" && companyRaw.taxRegistrationNumber.trim()
+          ? `Tax Registration: ${companyRaw.taxRegistrationNumber.trim()}`
+          : "Tax registration details configurable by Super Admin in System Settings.",
+    },
+  };
 }

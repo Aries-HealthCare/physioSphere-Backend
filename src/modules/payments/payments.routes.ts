@@ -118,19 +118,6 @@ ordersRouter.get(
   }
 );
 
-ordersRouter.get(
-  "/admin/all",
-  requirePermissions("finance:read"),
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const orders = await OrderModel.find().sort({ createdAt: -1 }).limit(100).lean();
-      sendSuccess(req, res, { orders }, 200);
-    } catch (err) {
-      next(err);
-    }
-  }
-);
-
 ordersRouter.post(
   "/:orderNumber/cancel",
   requireAccountType("student"),
@@ -164,6 +151,20 @@ paymentsRouter.post(
         payload: req.body,
       });
       sendSuccess(req, res, result, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+paymentsRouter.get(
+  "/admin/reconciliation",
+  requireAuth,
+  requirePermissions("finance:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const report = await paymentsService.getFinancialReconciliationReport();
+      sendSuccess(req, res, report, 200);
     } catch (err) {
       next(err);
     }
@@ -245,6 +246,26 @@ invoicesRouter.get(
         .sort({ issuedAt: -1 })
         .lean();
       sendSuccess(req, res, { invoices }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+invoicesRouter.get(
+  "/:invoiceNumber/document",
+  requireAuth,
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const doc = await paymentsService.getBrandedInvoiceDocument(
+        String(req.params.invoiceNumber),
+        {
+          userId: req.auth!.userId,
+          accountType: req.auth!.accountType,
+          permissions: req.auth!.permissions,
+        }
+      );
+      sendSuccess(req, res, doc, 200);
     } catch (err) {
       next(err);
     }
