@@ -10,6 +10,14 @@ export interface ISupportMessage {
   createdAt: Date;
 }
 
+export interface ISupportAttachment {
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  url: string;
+  uploadedAt: Date;
+}
+
 export interface ISupportTicket extends Document {
   ticketNumber: string;
   studentUserId: Types.ObjectId;
@@ -19,6 +27,15 @@ export interface ISupportTicket extends Document {
   subject: string;
   status: "open" | "in_progress" | "waiting_on_student" | "resolved" | "closed";
   assignedToUserId: Types.ObjectId | null;
+  assignedToName: string | null;
+  slaResponseDueAt: Date | null;
+  firstRespondedAt: Date | null;
+  escalated: boolean;
+  escalatedAt: Date | null;
+  escalationReason: string | null;
+  resolvedAt: Date | null;
+  resolutionSummary: string | null;
+  attachments: ISupportAttachment[];
   messages: Types.DocumentArray<ISupportMessage>;
   createdAt: Date;
   updatedAt: Date;
@@ -62,6 +79,26 @@ const supportTicketSchema = new Schema<ISupportTicket>(
       index: true,
     },
     assignedToUserId: { type: Schema.Types.ObjectId, ref: "User", default: null },
+    assignedToName: { type: String, default: null, trim: true },
+    slaResponseDueAt: { type: Date, default: null },
+    firstRespondedAt: { type: Date, default: null },
+    escalated: { type: Boolean, default: false },
+    escalatedAt: { type: Date, default: null },
+    escalationReason: { type: String, default: null, trim: true, maxlength: 500 },
+    resolvedAt: { type: Date, default: null },
+    resolutionSummary: { type: String, default: null, trim: true, maxlength: 1000 },
+    attachments: {
+      type: [
+        {
+          fileName: { type: String, required: true, trim: true },
+          mimeType: { type: String, default: "application/octet-stream", trim: true },
+          sizeBytes: { type: Number, default: 0, min: 0 },
+          url: { type: String, required: true, trim: true },
+          uploadedAt: { type: Date, default: () => new Date() },
+        },
+      ],
+      default: [],
+    },
     messages: { type: [supportMessageSchema], default: [] },
   },
   {
