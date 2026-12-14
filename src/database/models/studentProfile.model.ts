@@ -44,6 +44,11 @@ export interface IStudentProfile extends Document {
   age: number;
   gender: GenderOption;
   residentialAddress: string;
+  addressLine1?: string | null;
+  streetAddress?: string | null;
+  city?: string | null;
+  state?: string | null;
+  pinCode?: string | null;
   residentialCountry: string;
   billingCountry?: string | null;
   phoneCountryCode: string;
@@ -113,7 +118,37 @@ const studentProfileSchema = new Schema<IStudentProfile>(
       type: String,
       required: true,
       trim: true,
-      maxlength: 300,
+      maxlength: 500,
+    },
+    addressLine1: {
+      type: String,
+      default: null,
+      trim: true,
+      maxlength: 200,
+    },
+    streetAddress: {
+      type: String,
+      default: null,
+      trim: true,
+      maxlength: 200,
+    },
+    city: {
+      type: String,
+      default: null,
+      trim: true,
+      maxlength: 100,
+    },
+    state: {
+      type: String,
+      default: null,
+      trim: true,
+      maxlength: 100,
+    },
+    pinCode: {
+      type: String,
+      default: null,
+      trim: true,
+      maxlength: 20,
     },
     residentialCountry: {
       type: String,
@@ -305,6 +340,29 @@ studentProfileSchema.index({
   "registrationAttribution.component": 1,
   "registrationAttribution.originatingPage": 1,
 });
+
+export function composeResidentialAddress(parts: {
+  addressLine1?: string | null;
+  streetAddress?: string | null;
+  city?: string | null;
+  state?: string | null;
+  pinCode?: string | null;
+  fallback?: string | null;
+}): string {
+  const ordered = [
+    parts.addressLine1,
+    parts.streetAddress,
+    parts.city,
+    parts.state,
+    parts.pinCode,
+  ]
+    .map((v) => (typeof v === "string" ? v.trim() : ""))
+    .filter(Boolean);
+  if (ordered.length > 0) {
+    return ordered.join(", ").slice(0, 500);
+  }
+  return (parts.fallback ?? "").trim().slice(0, 500);
+}
 
 export const StudentProfileModel =
   (mongoose.models.StudentProfile as mongoose.Model<IStudentProfile>) ||

@@ -14,7 +14,10 @@ import { recordAuditLog } from "../../database/models/auditLog.model";
 import { EntitlementModel } from "../../database/models/entitlement.model";
 import { QuestionModel } from "../../database/models/question.model";
 import { StudentDocumentModel } from "../../database/models/studentDocument.model";
-import { StudentProfileModel } from "../../database/models/studentProfile.model";
+import {
+  composeResidentialAddress,
+  StudentProfileModel,
+} from "../../database/models/studentProfile.model";
 import { requireAccountType, requireAuth } from "../../middleware/auth";
 import { requireSelfOrPermission } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
@@ -29,7 +32,12 @@ const updateProfileSchema = z.object({
   fullName: z.string().trim().min(2).max(120).optional(),
   age: z.coerce.number().int().min(17).max(100).optional(),
   gender: z.enum(["female", "male", "non_binary", "prefer_not_to_say"]).optional(),
-  residentialAddress: z.string().trim().min(5).max(300).optional(),
+  residentialAddress: z.string().trim().min(5).max(500).optional(),
+  addressLine1: z.string().trim().max(200).optional().nullable(),
+  streetAddress: z.string().trim().max(200).optional().nullable(),
+  city: z.string().trim().max(100).optional().nullable(),
+  state: z.string().trim().max(100).optional().nullable(),
+  pinCode: z.string().trim().max(20).optional().nullable(),
   residentialCountry: z.string().trim().min(2).max(80).optional(),
   phoneCountryCode: z.string().trim().regex(/^\+\d{1,4}$/).optional(),
   phoneNumber: z.string().trim().regex(/^[0-9\s-]{6,20}$/).optional(),
@@ -116,9 +124,51 @@ studentsRouter.patch(
   validate({ body: updateProfileSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
+      const existing = await StudentProfileModel.findOne({
+        userId: req.auth!.userId,
+      }).lean();
+      if (!existing) {
+        next(NotFoundError("STUDENT_PROFILE_NOT_FOUND", "Student profile not found."));
+        return;
+      }
+
+      const updates = { ...req.body } as Record<string, unknown>;
+      const touchesStructured =
+        "addressLine1" in updates ||
+        "streetAddress" in updates ||
+        "city" in updates ||
+        "state" in updates ||
+        "pinCode" in updates;
+
+      if (touchesStructured) {
+        const mergedAddress = composeResidentialAddress({
+          addressLine1:
+            updates.addressLine1 !== undefined
+              ? (updates.addressLine1 as string | null)
+              : existing.addressLine1,
+          streetAddress:
+            updates.streetAddress !== undefined
+              ? (updates.streetAddress as string | null)
+              : existing.streetAddress,
+          city: updates.city !== undefined ? (updates.city as string | null) : existing.city,
+          state: updates.state !== undefined ? (updates.state as string | null) : existing.state,
+          pinCode:
+            updates.pinCode !== undefined
+              ? (updates.pinCode as string | null)
+              : existing.pinCode,
+          fallback:
+            typeof updates.residentialAddress === "string"
+              ? updates.residentialAddress
+              : existing.residentialAddress,
+        });
+        if (mergedAddress) {
+          updates.residentialAddress = mergedAddress;
+        }
+      }
+
       const updated = await StudentProfileModel.findOneAndUpdate(
         { userId: req.auth!.userId },
-        { $set: req.body },
+        { $set: updates },
         { new: true }
       ).lean();
       if (!updated) {

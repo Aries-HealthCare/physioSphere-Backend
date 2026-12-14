@@ -21,7 +21,11 @@ import { getNextStudentId } from "../../database/models/counter.model";
 import { LeadModel } from "../../database/models/lead.model";
 import { PasswordResetTokenModel } from "../../database/models/passwordResetToken.model";
 import { SessionModel } from "../../database/models/session.model";
-import { StudentProfileModel, type IStudentProfile } from "../../database/models/studentProfile.model";
+import {
+  composeResidentialAddress,
+  StudentProfileModel,
+  type IStudentProfile,
+} from "../../database/models/studentProfile.model";
 import { UserModel, type IUser } from "../../database/models/user.model";
 import { VerificationTokenModel } from "../../database/models/verificationToken.model";
 import { resolvePermissionsForRoles } from "../../middleware/auth";
@@ -113,6 +117,11 @@ function sanitizeStudentProfileResponse(profile: IStudentProfile) {
     age: profile.age,
     gender: profile.gender,
     residentialAddress: profile.residentialAddress,
+    addressLine1: profile.addressLine1 ?? null,
+    streetAddress: profile.streetAddress ?? null,
+    city: profile.city ?? null,
+    state: profile.state ?? null,
+    pinCode: profile.pinCode ?? null,
     residentialCountry: profile.residentialCountry,
     phoneCountryCode: profile.phoneCountryCode,
     phoneNumber: profile.phoneNumber,
@@ -242,6 +251,24 @@ export async function registerStudent(
   const qrVerificationCode = `PSV-${generateOpaqueToken(12).toUpperCase()}`;
   const now = new Date();
 
+  const hasStructuredAddress = Boolean(
+    input.addressLine1 ||
+      input.streetAddress ||
+      input.city ||
+      input.state ||
+      input.pinCode
+  );
+  const resolvedResidentialAddress = hasStructuredAddress
+    ? composeResidentialAddress({
+        addressLine1: input.addressLine1,
+        streetAddress: input.streetAddress,
+        city: input.city,
+        state: input.state,
+        pinCode: input.pinCode,
+        fallback: input.residentialAddress,
+      })
+    : (input.residentialAddress ?? "").trim();
+
   const { user, rawVerificationToken } = await withTransaction(async (session) => {
     const [createdUser] = await UserModel.create(
       [
@@ -267,7 +294,12 @@ export async function registerStudent(
           fullName: input.fullName,
           age: input.age,
           gender: input.gender,
-          residentialAddress: input.residentialAddress,
+          residentialAddress: resolvedResidentialAddress,
+          addressLine1: input.addressLine1?.trim() || null,
+          streetAddress: input.streetAddress?.trim() || null,
+          city: input.city?.trim() || null,
+          state: input.state?.trim() || null,
+          pinCode: input.pinCode?.trim() || null,
           residentialCountry: input.residentialCountry,
           phoneCountryCode: input.phoneCountryCode,
           phoneNumber: input.phoneNumber.replace(/\s+/g, " ").trim(),

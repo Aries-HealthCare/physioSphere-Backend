@@ -17,8 +17,33 @@ export const registerStudentBodySchema = z
     residentialAddress: z
       .string()
       .trim()
-      .min(5, "Residential address is required.")
-      .max(300),
+      .max(500)
+      .optional(),
+    addressLine1: z
+      .string()
+      .trim()
+      .max(200, "Address must not exceed 200 characters.")
+      .optional(),
+    streetAddress: z
+      .string()
+      .trim()
+      .max(200, "Street address must not exceed 200 characters.")
+      .optional(),
+    city: z
+      .string()
+      .trim()
+      .max(100, "City must not exceed 100 characters.")
+      .optional(),
+    state: z
+      .string()
+      .trim()
+      .max(100, "State / Province must not exceed 100 characters.")
+      .optional(),
+    pinCode: z
+      .string()
+      .trim()
+      .max(20, "PIN / Postal code must not exceed 20 characters.")
+      .optional(),
     residentialCountry: z
       .string()
       .trim()
@@ -75,6 +100,65 @@ export const registerStudentBodySchema = z
       .nullable(),
   })
   .superRefine((data, ctx) => {
+    const hasStructured = Boolean(
+      data.addressLine1 || data.streetAddress || data.city || data.state || data.pinCode
+    );
+    if (hasStructured || !data.residentialAddress) {
+      if (!data.addressLine1 || data.addressLine1.trim().length < 2) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["addressLine1"],
+          message: "Address (flat, house no., building) is required.",
+        });
+      }
+      if (!data.streetAddress || data.streetAddress.trim().length < 2) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["streetAddress"],
+          message: "Street address is required.",
+        });
+      }
+      if (!data.state || data.state.trim().length < 2) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["state"],
+          message: "State / Province is required.",
+        });
+      }
+      if (!data.city || data.city.trim().length < 2) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["city"],
+          message: "City is required.",
+        });
+      }
+      if (!data.pinCode || !/^[A-Za-z0-9\s-]{3,12}$/.test(data.pinCode.trim())) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["pinCode"],
+          message: "Enter a valid PIN / Postal code.",
+        });
+      }
+    } else if (data.residentialAddress.trim().length < 5) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["residentialAddress"],
+        message: "Residential address is required.",
+      });
+    }
+
+    if (
+      data.pinCode &&
+      data.residentialCountry.trim().toLowerCase() === "india" &&
+      !/^\d{6}$/.test(data.pinCode.trim())
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["pinCode"],
+        message: "Enter a valid 6-digit Indian PIN code.",
+      });
+    }
+
     if (data.password !== data.confirmPassword) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

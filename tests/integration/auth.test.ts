@@ -339,4 +339,126 @@ describe("Authentication, Registration, Verification, Sessions & Admin MFA", () 
     expect(res2.status).toBe(409);
     expect(res2.body.error.code).toBe("DUPLICATE_LEAD");
   });
+
+  it("validates and persists structured full address fields on student registration and login", async () => {
+    // Rejects invalid 4-digit Indian PIN code and missing structured fields
+    const badIndianPin = await request(app)
+      .post("/api/v1/auth/register")
+      .send({
+        fullName: "Dr. Rohan Joshi",
+        age: 26,
+        gender: "male",
+        addressLine1: "Flat 301, Sapphire Towers",
+        streetAddress: "FC Road, Shivajinagar",
+        city: "Pune",
+        state: "Maharashtra",
+        pinCode: "1234",
+        residentialCountry: "India",
+        phoneCountryCode: "+91",
+        phoneNumber: "9876543210",
+        email: "rohan.badpin@example.com",
+        destinationDecision: "decided",
+        targetCountryCode: "CA",
+        password: "StrongPassword#2026",
+        confirmPassword: "StrongPassword#2026",
+        termsAccepted: true,
+        privacyAccepted: true,
+      });
+    expect(badIndianPin.status).toBe(422);
+
+    // Rejects missing streetAddress when submitting structured fields
+    const missingStreet = await request(app)
+      .post("/api/v1/auth/register")
+      .send({
+        fullName: "Dr. Rohan Joshi",
+        age: 26,
+        gender: "male",
+        addressLine1: "Flat 301, Sapphire Towers",
+        city: "Pune",
+        state: "Maharashtra",
+        pinCode: "411004",
+        residentialCountry: "India",
+        phoneCountryCode: "+91",
+        phoneNumber: "9876543210",
+        email: "rohan.missingstreet@example.com",
+        destinationDecision: "decided",
+        targetCountryCode: "CA",
+        password: "StrongPassword#2026",
+        confirmPassword: "StrongPassword#2026",
+        termsAccepted: true,
+        privacyAccepted: true,
+      });
+    expect(missingStreet.status).toBe(422);
+
+    // Valid Indian registration with all 6 address fields
+    const indiaReg = await request(app)
+      .post("/api/v1/auth/register")
+      .send({
+        fullName: "Dr. Meera Iyer",
+        age: 24,
+        gender: "female",
+        addressLine1: "Flat 301, Sapphire Towers",
+        streetAddress: "FC Road, Shivajinagar",
+        city: "Pune",
+        state: "Maharashtra",
+        pinCode: "411004",
+        residentialCountry: "India",
+        phoneCountryCode: "+91",
+        phoneNumber: "9876500001",
+        email: "meera.fulladdr@example.com",
+        destinationDecision: "decided",
+        targetCountryCode: "CA",
+        password: "StrongPassword#2026",
+        confirmPassword: "StrongPassword#2026",
+        termsAccepted: true,
+        privacyAccepted: true,
+      });
+    expect(indiaReg.status).toBe(201);
+
+    const verificationToken = getSentEmails()[0].metadata!.token as string;
+    const verifyRes = await request(app)
+      .post("/api/v1/auth/verify-email")
+      .send({ token: verificationToken });
+    expect(verifyRes.status).toBe(200);
+
+    const loginRes = await request(app).post("/api/v1/auth/login").send({
+      email: "meera.fulladdr@example.com",
+      password: "StrongPassword#2026",
+    });
+    expect(loginRes.status).toBe(200);
+    expect(loginRes.body.data.studentProfile).toMatchObject({
+      addressLine1: "Flat 301, Sapphire Towers",
+      streetAddress: "FC Road, Shivajinagar",
+      city: "Pune",
+      state: "Maharashtra",
+      pinCode: "411004",
+      residentialCountry: "India",
+      residentialAddress:
+        "Flat 301, Sapphire Towers, FC Road, Shivajinagar, Pune, Maharashtra, 411004",
+    });
+
+    // Valid Canadian registration with alphanumeric postal code
+    const canadaReg = await request(app)
+      .post("/api/v1/auth/register")
+      .send({
+        fullName: "Liam Patel",
+        age: 27,
+        gender: "male",
+        addressLine1: "Unit 1408, Harbourview Condos",
+        streetAddress: "215 Queens Quay W",
+        city: "Toronto",
+        state: "Ontario",
+        pinCode: "M5V 2T6",
+        residentialCountry: "Canada",
+        phoneCountryCode: "+1",
+        phoneNumber: "4165550199",
+        email: "liam.fulladdr@example.com",
+        destinationDecision: "not_decided",
+        password: "StrongPassword#2026",
+        confirmPassword: "StrongPassword#2026",
+        termsAccepted: true,
+        privacyAccepted: true,
+      });
+    expect(canadaReg.status).toBe(201);
+  });
 });

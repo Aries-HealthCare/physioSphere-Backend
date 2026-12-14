@@ -42,6 +42,7 @@ import { ServiceItemModel } from "../../database/models/serviceItem.model";
 import { StudentDocumentModel } from "../../database/models/studentDocument.model";
 import { StudentPathwayModel } from "../../database/models/studentPathway.model";
 import {
+  composeResidentialAddress,
   StudentProfileModel,
   type DestinationDecision,
   type GenderOption,
@@ -692,6 +693,11 @@ export async function createStudentByAdmin(params: {
   age: number;
   gender: "female" | "male" | "non_binary" | "prefer_not_to_say";
   residentialAddress: string;
+  addressLine1?: string | null;
+  streetAddress?: string | null;
+  city?: string | null;
+  state?: string | null;
+  pinCode?: string | null;
   residentialCountry: string;
   phoneCountryCode: string;
   phoneNumber: string;
@@ -791,7 +797,19 @@ export async function createStudentByAdmin(params: {
           fullName: params.fullName.trim(),
           age: params.age,
           gender: params.gender,
-          residentialAddress: params.residentialAddress.trim(),
+          residentialAddress: composeResidentialAddress({
+            addressLine1: params.addressLine1,
+            streetAddress: params.streetAddress,
+            city: params.city,
+            state: params.state,
+            pinCode: params.pinCode,
+            fallback: params.residentialAddress,
+          }),
+          addressLine1: params.addressLine1?.trim() || null,
+          streetAddress: params.streetAddress?.trim() || null,
+          city: params.city?.trim() || null,
+          state: params.state?.trim() || null,
+          pinCode: params.pinCode?.trim() || null,
           residentialCountry: params.residentialCountry.trim(),
           phoneCountryCode: params.phoneCountryCode.trim(),
           phoneNumber: params.phoneNumber.trim(),
@@ -943,6 +961,11 @@ export async function updateStudentByAdmin(params: {
     age?: number;
     gender?: GenderOption;
     residentialAddress?: string;
+    addressLine1?: string | null;
+    streetAddress?: string | null;
+    city?: string | null;
+    state?: string | null;
+    pinCode?: string | null;
     residentialCountry?: string;
     phoneCountryCode?: string;
     phoneNumber?: string;
@@ -968,7 +991,29 @@ export async function updateStudentByAdmin(params: {
   if (u.fullName !== undefined) profile.fullName = u.fullName.trim();
   if (u.age !== undefined) profile.age = u.age;
   if (u.gender !== undefined) profile.gender = u.gender;
-  if (u.residentialAddress !== undefined) profile.residentialAddress = u.residentialAddress.trim();
+  if (u.addressLine1 !== undefined) profile.addressLine1 = u.addressLine1 ? u.addressLine1.trim() : null;
+  if (u.streetAddress !== undefined) profile.streetAddress = u.streetAddress ? u.streetAddress.trim() : null;
+  if (u.city !== undefined) profile.city = u.city ? u.city.trim() : null;
+  if (u.state !== undefined) profile.state = u.state ? u.state.trim() : null;
+  if (u.pinCode !== undefined) profile.pinCode = u.pinCode ? u.pinCode.trim() : null;
+  if (
+    u.addressLine1 !== undefined ||
+    u.streetAddress !== undefined ||
+    u.city !== undefined ||
+    u.state !== undefined ||
+    u.pinCode !== undefined
+  ) {
+    profile.residentialAddress = composeResidentialAddress({
+      addressLine1: profile.addressLine1,
+      streetAddress: profile.streetAddress,
+      city: profile.city,
+      state: profile.state,
+      pinCode: profile.pinCode,
+      fallback: u.residentialAddress ?? profile.residentialAddress,
+    });
+  } else if (u.residentialAddress !== undefined) {
+    profile.residentialAddress = u.residentialAddress.trim();
+  }
   if (u.residentialCountry !== undefined) profile.residentialCountry = u.residentialCountry.trim();
   if (u.phoneCountryCode !== undefined) profile.phoneCountryCode = u.phoneCountryCode.trim();
   if (u.phoneNumber !== undefined) profile.phoneNumber = u.phoneNumber.trim();
