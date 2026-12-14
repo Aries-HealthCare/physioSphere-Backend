@@ -1,0 +1,5445 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PhysioSphere Enterprise Platform API",
+    "version": "1.0.0",
+    "description": "Authoritative REST API specification across all 28 PhysioSphere backend modules (Auth, RBAC, Leads, Student CRM, Pathways, Commerce, Payments, Exam Engine, Mentorship, Analytics, Communications, Support, CMS, Settings)."
+  },
+  "servers": [
+    {
+      "url": "https://api.physiosphere.in",
+      "description": "Production API Server (Render)"
+    },
+    {
+      "url": "http://localhost:4000",
+      "description": "Local Development Server (dev-local)"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/health/live": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "GET /health/live",
+        "description": "Source: src/app.ts",
+        "operationId": "health_get__health_live",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "GET /health/ready",
+        "description": "Source: src/app.ts",
+        "operationId": "health_get__health_ready",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/docs.json": {
+      "get": {
+        "tags": [
+          "docs"
+        ],
+        "summary": "GET /api/docs.json",
+        "description": "Source: src/app.ts",
+        "operationId": "docs_get__api_docs_json",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/me/workspace": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "GET /api/v1/admin/me/workspace",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_get__api_v1_admin_me_workspace",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/roles": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "POST /api/v1/admin/roles",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_post__api_v1_admin_roles",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/roles/{key}": {
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "PATCH /api/v1/admin/roles/{key}",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_patch__api_v1_admin_roles_key_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/users": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "GET /api/v1/admin/users",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_get__api_v1_admin_users",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "POST /api/v1/admin/users",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_post__api_v1_admin_users",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users/{userId}/roles": {
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "PATCH /api/v1/admin/users/{userId}/roles",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_patch__api_v1_admin_users_userId_roles",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/users/{userId}/profile": {
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "PATCH /api/v1/admin/users/{userId}/profile",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_patch__api_v1_admin_users_userId_profile",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/users/{userId}/status": {
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "PATCH /api/v1/admin/users/{userId}/status",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_patch__api_v1_admin_users_userId_status",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/users/{userId}/revoke-sessions": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "POST /api/v1/admin/users/{userId}/revoke-sessions",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_post__api_v1_admin_users_userId_revoke_sessions",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/audit-logs": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "GET /api/v1/admin/audit-logs",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_get__api_v1_admin_audit_logs",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/audit-logs/export": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "GET /api/v1/admin/audit-logs/export",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_get__api_v1_admin_audit_logs_export",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/search": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "GET /api/v1/admin/search",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_get__api_v1_admin_search",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/students/{userId}": {
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "PATCH /api/v1/admin/students/{userId}",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_patch__api_v1_admin_students_userId_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/students/{userId}/destination": {
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "PATCH /api/v1/admin/students/{userId}/destination",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_patch__api_v1_admin_students_userId_destination",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/students/{userId}/verifications": {
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "PATCH /api/v1/admin/students/{userId}/verifications",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_patch__api_v1_admin_students_userId_verifications",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/students/bulk/preview": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "POST /api/v1/admin/students/bulk/preview",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_post__api_v1_admin_students_bulk_preview",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/students/bulk/execute": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "POST /api/v1/admin/students/bulk/execute",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_post__api_v1_admin_students_bulk_execute",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/tags": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "GET /api/v1/admin/tags",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_get__api_v1_admin_tags",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "POST /api/v1/admin/tags",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_post__api_v1_admin_tags",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/tags/{tagId}": {
+      "delete": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "DELETE /api/v1/admin/tags/{tagId}",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_delete__api_v1_admin_tags_tagId_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "tagId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/segments": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "GET /api/v1/admin/segments",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_get__api_v1_admin_segments",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "POST /api/v1/admin/segments",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_post__api_v1_admin_segments",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/segments/{segmentId}": {
+      "delete": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "DELETE /api/v1/admin/segments/{segmentId}",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_delete__api_v1_admin_segments_segmentId_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "segmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/segments/evaluate": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "POST /api/v1/admin/segments/evaluate",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_post__api_v1_admin_segments_evaluate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/interventions": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "GET /api/v1/admin/interventions",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_get__api_v1_admin_interventions",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/interventions/{id}": {
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "PATCH /api/v1/admin/interventions/{id}",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_patch__api_v1_admin_interventions_id_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/questions/publish": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "POST /api/v1/admin/questions/publish",
+        "description": "Source: src/modules/admin/admin.routes.ts",
+        "operationId": "admin_post__api_v1_admin_questions_publish",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/me": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "GET /api/v1/analytics/me",
+        "description": "Source: src/modules/analytics/analytics.routes.ts",
+        "operationId": "analytics_get__api_v1_analytics_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/examinations": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "GET /api/v1/analytics/examinations",
+        "description": "Source: src/modules/analytics/analytics.routes.ts",
+        "operationId": "analytics_get__api_v1_analytics_examinations",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/examinations/{examCode}/regrade": {
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "POST /api/v1/analytics/examinations/{examCode}/regrade",
+        "description": "Source: src/modules/analytics/analytics.routes.ts",
+        "operationId": "analytics_post__api_v1_analytics_examinations_examCode_regrade",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "examCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/readiness/me": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "GET /api/v1/readiness/me",
+        "description": "Source: src/modules/analytics/analytics.routes.ts",
+        "operationId": "analytics_get__api_v1_readiness_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/readiness/evaluate": {
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "POST /api/v1/readiness/evaluate",
+        "description": "Source: src/modules/analytics/analytics.routes.ts",
+        "operationId": "analytics_post__api_v1_readiness_evaluate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/readiness/{studentUserId}/mentor-assessment": {
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "POST /api/v1/readiness/{studentUserId}/mentor-assessment",
+        "description": "Source: src/modules/analytics/analytics.routes.ts",
+        "operationId": "analytics_post__api_v1_readiness_studentUserId_mentor_assessment",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "studentUserId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/v1/auth/register",
+        "description": "Source: src/modules/auth/auth.routes.ts",
+        "operationId": "auth_post__api_v1_auth_register",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/verify-email": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/v1/auth/verify-email",
+        "description": "Source: src/modules/auth/auth.routes.ts",
+        "operationId": "auth_post__api_v1_auth_verify_email",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "GET /api/v1/auth/verify-email",
+        "description": "Source: src/modules/auth/auth.routes.ts",
+        "operationId": "auth_get__api_v1_auth_verify_email",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/v1/auth/login",
+        "description": "Source: src/modules/auth/auth.routes.ts",
+        "operationId": "auth_post__api_v1_auth_login",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/mfa/setup": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/v1/auth/mfa/setup",
+        "description": "Source: src/modules/auth/auth.routes.ts",
+        "operationId": "auth_post__api_v1_auth_mfa_setup",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/mfa/verify-setup": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/v1/auth/mfa/verify-setup",
+        "description": "Source: src/modules/auth/auth.routes.ts",
+        "operationId": "auth_post__api_v1_auth_mfa_verify_setup",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/mfa/verify-login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/v1/auth/mfa/verify-login",
+        "description": "Source: src/modules/auth/auth.routes.ts",
+        "operationId": "auth_post__api_v1_auth_mfa_verify_login",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/v1/auth/refresh",
+        "description": "Source: src/modules/auth/auth.routes.ts",
+        "operationId": "auth_post__api_v1_auth_refresh",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/reset-password": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/v1/auth/reset-password",
+        "description": "Source: src/modules/auth/auth.routes.ts",
+        "operationId": "auth_post__api_v1_auth_reset_password",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/coaching": {
+      "get": {
+        "tags": [
+          "coaching"
+        ],
+        "summary": "GET /api/v1/coaching",
+        "description": "Source: src/modules/coaching/coaching.routes.ts",
+        "operationId": "coaching_get__api_v1_coaching",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/coaching/{id}/enroll": {
+      "post": {
+        "tags": [
+          "coaching"
+        ],
+        "summary": "POST /api/v1/coaching/{id}/enroll",
+        "description": "Source: src/modules/coaching/coaching.routes.ts",
+        "operationId": "coaching_post__api_v1_coaching_id_enroll",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/coaching/{id}/sessions": {
+      "post": {
+        "tags": [
+          "coaching"
+        ],
+        "summary": "POST /api/v1/coaching/{id}/sessions",
+        "description": "Source: src/modules/coaching/coaching.routes.ts",
+        "operationId": "coaching_post__api_v1_coaching_id_sessions",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/coaching/{id}/materials": {
+      "post": {
+        "tags": [
+          "coaching"
+        ],
+        "summary": "POST /api/v1/coaching/{id}/materials",
+        "description": "Source: src/modules/coaching/coaching.routes.ts",
+        "operationId": "coaching_post__api_v1_coaching_id_materials",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/coaching/{id}/assignments": {
+      "post": {
+        "tags": [
+          "coaching"
+        ],
+        "summary": "POST /api/v1/coaching/{id}/assignments",
+        "description": "Source: src/modules/coaching/coaching.routes.ts",
+        "operationId": "coaching_post__api_v1_coaching_id_assignments",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/appointments": {
+      "get": {
+        "tags": [
+          "coaching"
+        ],
+        "summary": "GET /api/v1/appointments",
+        "description": "Source: src/modules/coaching/coaching.routes.ts",
+        "operationId": "coaching_get__api_v1_appointments",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/appointments/{id}/reschedule": {
+      "patch": {
+        "tags": [
+          "coaching"
+        ],
+        "summary": "PATCH /api/v1/appointments/{id}/reschedule",
+        "description": "Source: src/modules/coaching/coaching.routes.ts",
+        "operationId": "coaching_patch__api_v1_appointments_id_reschedule",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/appointments/{id}/report": {
+      "post": {
+        "tags": [
+          "coaching"
+        ],
+        "summary": "POST /api/v1/appointments/{id}/report",
+        "description": "Source: src/modules/coaching/coaching.routes.ts",
+        "operationId": "coaching_post__api_v1_appointments_id_report",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/appointments/{id}": {
+      "patch": {
+        "tags": [
+          "coaching"
+        ],
+        "summary": "PATCH /api/v1/appointments/{id}",
+        "description": "Source: src/modules/coaching/coaching.routes.ts",
+        "operationId": "coaching_patch__api_v1_appointments_id_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/packages": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /api/v1/packages",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_get__api_v1_packages",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "POST /api/v1/packages",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_post__api_v1_packages",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/packages/{code}": {
+      "patch": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "PATCH /api/v1/packages/{code}",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_patch__api_v1_packages_code_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/packages/calculate-value": {
+      "post": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "POST /api/v1/packages/calculate-value",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_post__api_v1_packages_calculate_value",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/packages/{code}/duplicate": {
+      "post": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "POST /api/v1/packages/{code}/duplicate",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_post__api_v1_packages_code_duplicate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/packages/admin/analytics": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /api/v1/packages/admin/analytics",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_get__api_v1_packages_admin_analytics",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/services": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /api/v1/services",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_get__api_v1_services",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "POST /api/v1/services",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_post__api_v1_services",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/services/admin/all": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /api/v1/services/admin/all",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_get__api_v1_services_admin_all",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/services/admin/content-catalog": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /api/v1/services/admin/content-catalog",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_get__api_v1_services_admin_content_catalog",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/services/preview-pricing": {
+      "post": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "POST /api/v1/services/preview-pricing",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_post__api_v1_services_preview_pricing",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/services/{code}/quote": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /api/v1/services/{code}/quote",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_get__api_v1_services_code_quote",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/services/{code}/duplicate": {
+      "post": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "POST /api/v1/services/{code}/duplicate",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_post__api_v1_services_code_duplicate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/services/{code}": {
+      "patch": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "PATCH /api/v1/services/{code}",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_patch__api_v1_services_code_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/services/{code}/status": {
+      "patch": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "PATCH /api/v1/services/{code}/status",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_patch__api_v1_services_code_status",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/coupons": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /api/v1/coupons",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_get__api_v1_coupons",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "POST /api/v1/coupons",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_post__api_v1_coupons",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/coupons/promotions": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /api/v1/coupons/promotions",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_get__api_v1_coupons_promotions",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/coupons/admin/discount-rules": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /api/v1/coupons/admin/discount-rules",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_get__api_v1_coupons_admin_discount_rules",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "PUT /api/v1/coupons/admin/discount-rules",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_put__api_v1_coupons_admin_discount_rules",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/coupons/admin/promotions": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /api/v1/coupons/admin/promotions",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_get__api_v1_coupons_admin_promotions",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "PUT /api/v1/coupons/admin/promotions",
+        "description": "Source: src/modules/commerce/commerce.routes.ts",
+        "operationId": "commerce_put__api_v1_coupons_admin_promotions",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/custom-packages/calculate": {
+      "post": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "POST /api/v1/custom-packages/calculate",
+        "description": "Source: src/modules/commerce/customPackage.routes.ts",
+        "operationId": "commerce_post__api_v1_custom_packages_calculate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/custom-packages/me": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /api/v1/custom-packages/me",
+        "description": "Source: src/modules/commerce/customPackage.routes.ts",
+        "operationId": "commerce_get__api_v1_custom_packages_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/custom-packages": {
+      "post": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "POST /api/v1/custom-packages",
+        "description": "Source: src/modules/commerce/customPackage.routes.ts",
+        "operationId": "commerce_post__api_v1_custom_packages",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/custom-packages/{packageCode}": {
+      "patch": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "PATCH /api/v1/custom-packages/{packageCode}",
+        "description": "Source: src/modules/commerce/customPackage.routes.ts",
+        "operationId": "commerce_patch__api_v1_custom_packages_packageCode_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "packageCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/custom-packages/{packageCode}/checkout": {
+      "post": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "POST /api/v1/custom-packages/{packageCode}/checkout",
+        "description": "Source: src/modules/commerce/customPackage.routes.ts",
+        "operationId": "commerce_post__api_v1_custom_packages_packageCode_checkout",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "packageCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/custom-packages/admin/all": {
+      "get": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "GET /api/v1/custom-packages/admin/all",
+        "description": "Source: src/modules/commerce/customPackage.routes.ts",
+        "operationId": "commerce_get__api_v1_custom_packages_admin_all",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/custom-packages/admin/quote": {
+      "post": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "POST /api/v1/custom-packages/admin/quote",
+        "description": "Source: src/modules/commerce/customPackage.routes.ts",
+        "operationId": "commerce_post__api_v1_custom_packages_admin_quote",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/custom-packages/admin/{packageCode}": {
+      "patch": {
+        "tags": [
+          "commerce"
+        ],
+        "summary": "PATCH /api/v1/custom-packages/admin/{packageCode}",
+        "description": "Source: src/modules/commerce/customPackage.routes.ts",
+        "operationId": "commerce_patch__api_v1_custom_packages_admin_packageCode_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "packageCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/consultations/config": {
+      "get": {
+        "tags": [
+          "consultations"
+        ],
+        "summary": "GET /api/v1/consultations/config",
+        "description": "Source: src/modules/consultations/consultations.routes.ts",
+        "operationId": "consultations_get__api_v1_consultations_config",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/consultations": {
+      "post": {
+        "tags": [
+          "consultations"
+        ],
+        "summary": "POST /api/v1/consultations",
+        "description": "Source: src/modules/consultations/consultations.routes.ts",
+        "operationId": "consultations_post__api_v1_consultations",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/consultations/me": {
+      "get": {
+        "tags": [
+          "consultations"
+        ],
+        "summary": "GET /api/v1/consultations/me",
+        "description": "Source: src/modules/consultations/consultations.routes.ts",
+        "operationId": "consultations_get__api_v1_consultations_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/consultations/{requestId}/schedule": {
+      "patch": {
+        "tags": [
+          "consultations"
+        ],
+        "summary": "PATCH /api/v1/consultations/{requestId}/schedule",
+        "description": "Source: src/modules/consultations/consultations.routes.ts",
+        "operationId": "consultations_patch__api_v1_consultations_requestId_schedule",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/consultations/admin/list": {
+      "get": {
+        "tags": [
+          "consultations"
+        ],
+        "summary": "GET /api/v1/consultations/admin/list",
+        "description": "Source: src/modules/consultations/consultations.routes.ts",
+        "operationId": "consultations_get__api_v1_consultations_admin_list",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/consultations/admin/{requestId}": {
+      "patch": {
+        "tags": [
+          "consultations"
+        ],
+        "summary": "PATCH /api/v1/consultations/admin/{requestId}",
+        "description": "Source: src/modules/consultations/consultations.routes.ts",
+        "operationId": "consultations_patch__api_v1_consultations_admin_requestId_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/content": {
+      "get": {
+        "tags": [
+          "content"
+        ],
+        "summary": "GET /api/v1/content",
+        "description": "Source: src/modules/content/content.routes.ts",
+        "operationId": "content_get__api_v1_content",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/content/{id}": {
+      "patch": {
+        "tags": [
+          "content"
+        ],
+        "summary": "PATCH /api/v1/content/{id}",
+        "description": "Source: src/modules/content/content.routes.ts",
+        "operationId": "content_patch__api_v1_content_id_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/coru/me": {
+      "get": {
+        "tags": [
+          "coru"
+        ],
+        "summary": "GET /api/v1/coru/me",
+        "description": "Source: src/modules/coru/coru.routes.ts",
+        "operationId": "coru_get__api_v1_coru_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "coru"
+        ],
+        "summary": "PATCH /api/v1/coru/me",
+        "description": "Source: src/modules/coru/coru.routes.ts",
+        "operationId": "coru_patch__api_v1_coru_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/coru/admin/list": {
+      "get": {
+        "tags": [
+          "coru"
+        ],
+        "summary": "GET /api/v1/coru/admin/list",
+        "description": "Source: src/modules/coru/coru.routes.ts",
+        "operationId": "coru_get__api_v1_coru_admin_list",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/coru/admin/{studentId}": {
+      "patch": {
+        "tags": [
+          "coru"
+        ],
+        "summary": "PATCH /api/v1/coru/admin/{studentId}",
+        "description": "Source: src/modules/coru/coru.routes.ts",
+        "operationId": "coru_patch__api_v1_coru_admin_studentId_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/dashboard/admin/counters": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "GET /api/v1/dashboard/admin/counters",
+        "description": "Source: src/modules/dashboard/dashboard.routes.ts",
+        "operationId": "dashboard_get__api_v1_dashboard_admin_counters",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/revenue-command-centre/scenario": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "POST /api/v1/dashboard/revenue-command-centre/scenario",
+        "description": "Source: src/modules/dashboard/dashboard.routes.ts",
+        "operationId": "dashboard_post__api_v1_dashboard_revenue_command_centre_scenario",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/revenue-command-centre/target": {
+      "patch": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "PATCH /api/v1/dashboard/revenue-command-centre/target",
+        "description": "Source: src/modules/dashboard/dashboard.routes.ts",
+        "operationId": "dashboard_patch__api_v1_dashboard_revenue_command_centre_target",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/admin/revenue/targets": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "GET /api/v1/dashboard/admin/revenue/targets",
+        "description": "Source: src/modules/dashboard/dashboard.routes.ts",
+        "operationId": "dashboard_get__api_v1_dashboard_admin_revenue_targets",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/business-targets": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "GET /api/v1/dashboard/business-targets",
+        "description": "Source: src/modules/dashboard/dashboard.routes.ts",
+        "operationId": "dashboard_get__api_v1_dashboard_business_targets",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "PUT /api/v1/dashboard/business-targets",
+        "description": "Source: src/modules/dashboard/dashboard.routes.ts",
+        "operationId": "dashboard_put__api_v1_dashboard_business_targets",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/crm/students": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "GET /api/v1/dashboard/crm/students",
+        "description": "Source: src/modules/dashboard/dashboard.routes.ts",
+        "operationId": "dashboard_get__api_v1_dashboard_crm_students",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/crm/students/{studentUserId}": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "GET /api/v1/dashboard/crm/students/{studentUserId}",
+        "description": "Source: src/modules/dashboard/dashboard.routes.ts",
+        "operationId": "dashboard_get__api_v1_dashboard_crm_students_studentUserId_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "studentUserId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/documents/upload-intent": {
+      "post": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "POST /api/v1/documents/upload-intent",
+        "description": "Source: src/modules/documents/documents.routes.ts",
+        "operationId": "documents_post__api_v1_documents_upload_intent",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/documents": {
+      "post": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "POST /api/v1/documents",
+        "description": "Source: src/modules/documents/documents.routes.ts",
+        "operationId": "documents_post__api_v1_documents",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/me": {
+      "get": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "GET /api/v1/documents/me",
+        "description": "Source: src/modules/documents/documents.routes.ts",
+        "operationId": "documents_get__api_v1_documents_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/admin/all": {
+      "get": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "GET /api/v1/documents/admin/all",
+        "description": "Source: src/modules/documents/documents.routes.ts",
+        "operationId": "documents_get__api_v1_documents_admin_all",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/documents/student/{studentId}": {
+      "get": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "GET /api/v1/documents/student/{studentId}",
+        "description": "Source: src/modules/documents/documents.routes.ts",
+        "operationId": "documents_get__api_v1_documents_student_studentId_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/documents/{docId}/download-url": {
+      "get": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "GET /api/v1/documents/{docId}/download-url",
+        "description": "Source: src/modules/documents/documents.routes.ts",
+        "operationId": "documents_get__api_v1_documents_docId_download_url",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "docId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/documents/{docId}/review": {
+      "patch": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "PATCH /api/v1/documents/{docId}/review",
+        "description": "Source: src/modules/documents/documents.routes.ts",
+        "operationId": "documents_patch__api_v1_documents_docId_review",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "docId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/exam-attempts/start": {
+      "post": {
+        "tags": [
+          "exam-engine"
+        ],
+        "summary": "POST /api/v1/exam-attempts/start",
+        "description": "Source: src/modules/exam-engine/examEngine.routes.ts",
+        "operationId": "exam-engine_post__api_v1_exam_attempts_start",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/exam-attempts/{attemptId}/state": {
+      "get": {
+        "tags": [
+          "exam-engine"
+        ],
+        "summary": "GET /api/v1/exam-attempts/{attemptId}/state",
+        "description": "Source: src/modules/exam-engine/examEngine.routes.ts",
+        "operationId": "exam-engine_get__api_v1_exam_attempts_attemptId_state",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/exam-attempts/{attemptId}/answers": {
+      "patch": {
+        "tags": [
+          "exam-engine"
+        ],
+        "summary": "PATCH /api/v1/exam-attempts/{attemptId}/answers",
+        "description": "Source: src/modules/exam-engine/examEngine.routes.ts",
+        "operationId": "exam-engine_patch__api_v1_exam_attempts_attemptId_answers",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/exam-attempts/{attemptId}/takeover-session": {
+      "post": {
+        "tags": [
+          "exam-engine"
+        ],
+        "summary": "POST /api/v1/exam-attempts/{attemptId}/takeover-session",
+        "description": "Source: src/modules/exam-engine/examEngine.routes.ts",
+        "operationId": "exam-engine_post__api_v1_exam_attempts_attemptId_takeover_session",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/exam-attempts/{attemptId}/sections/{sectionIndex}/lock": {
+      "post": {
+        "tags": [
+          "exam-engine"
+        ],
+        "summary": "POST /api/v1/exam-attempts/{attemptId}/sections/{sectionIndex}/lock",
+        "description": "Source: src/modules/exam-engine/examEngine.routes.ts",
+        "operationId": "exam-engine_post__api_v1_exam_attempts_attemptId_sections_sectionIndex_lock",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sectionIndex",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/exam-attempts/{attemptId}/submit": {
+      "post": {
+        "tags": [
+          "exam-engine"
+        ],
+        "summary": "POST /api/v1/exam-attempts/{attemptId}/submit",
+        "description": "Source: src/modules/exam-engine/examEngine.routes.ts",
+        "operationId": "exam-engine_post__api_v1_exam_attempts_attemptId_submit",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/exam-attempts/{attemptId}/security-event": {
+      "post": {
+        "tags": [
+          "exam-engine"
+        ],
+        "summary": "POST /api/v1/exam-attempts/{attemptId}/security-event",
+        "description": "Source: src/modules/exam-engine/examEngine.routes.ts",
+        "operationId": "exam-engine_post__api_v1_exam_attempts_attemptId_security_event",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/exam-attempts/admin/list": {
+      "get": {
+        "tags": [
+          "exam-engine"
+        ],
+        "summary": "GET /api/v1/exam-attempts/admin/list",
+        "description": "Source: src/modules/exam-engine/examEngine.routes.ts",
+        "operationId": "exam-engine_get__api_v1_exam_attempts_admin_list",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/exam-attempts/admin/{attemptId}/integrity-review": {
+      "post": {
+        "tags": [
+          "exam-engine"
+        ],
+        "summary": "POST /api/v1/exam-attempts/admin/{attemptId}/integrity-review",
+        "description": "Source: src/modules/exam-engine/examEngine.routes.ts",
+        "operationId": "exam-engine_post__api_v1_exam_attempts_admin_attemptId_integrity_review",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/exam-attempts/admin/reconcile-expired": {
+      "post": {
+        "tags": [
+          "exam-engine"
+        ],
+        "summary": "POST /api/v1/exam-attempts/admin/reconcile-expired",
+        "description": "Source: src/modules/exam-engine/examEngine.routes.ts",
+        "operationId": "exam-engine_post__api_v1_exam_attempts_admin_reconcile_expired",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/exam-results/me": {
+      "get": {
+        "tags": [
+          "exam-engine"
+        ],
+        "summary": "GET /api/v1/exam-results/me",
+        "description": "Source: src/modules/exam-engine/examEngine.routes.ts",
+        "operationId": "exam-engine_get__api_v1_exam_results_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/exam-results/{attemptId}": {
+      "get": {
+        "tags": [
+          "exam-engine"
+        ],
+        "summary": "GET /api/v1/exam-results/{attemptId}",
+        "description": "Source: src/modules/exam-engine/examEngine.routes.ts",
+        "operationId": "exam-engine_get__api_v1_exam_results_attemptId_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/examinations/profiles": {
+      "get": {
+        "tags": [
+          "examinations"
+        ],
+        "summary": "GET /api/v1/examinations/profiles",
+        "description": "Source: src/modules/examinations/examinations.routes.ts",
+        "operationId": "examinations_get__api_v1_examinations_profiles",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/examinations/profiles/{examCategory}": {
+      "patch": {
+        "tags": [
+          "examinations"
+        ],
+        "summary": "PATCH /api/v1/examinations/profiles/{examCategory}",
+        "description": "Source: src/modules/examinations/examinations.routes.ts",
+        "operationId": "examinations_patch__api_v1_examinations_profiles_examCategory_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "examCategory",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/examinations/topics/summary": {
+      "get": {
+        "tags": [
+          "examinations"
+        ],
+        "summary": "GET /api/v1/examinations/topics/summary",
+        "description": "Source: src/modules/examinations/examinations.routes.ts",
+        "operationId": "examinations_get__api_v1_examinations_topics_summary",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/examinations/topics/practice-set": {
+      "post": {
+        "tags": [
+          "examinations"
+        ],
+        "summary": "POST /api/v1/examinations/topics/practice-set",
+        "description": "Source: src/modules/examinations/examinations.routes.ts",
+        "operationId": "examinations_post__api_v1_examinations_topics_practice_set",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/examinations/topics/practice-check": {
+      "post": {
+        "tags": [
+          "examinations"
+        ],
+        "summary": "POST /api/v1/examinations/topics/practice-check",
+        "description": "Source: src/modules/examinations/examinations.routes.ts",
+        "operationId": "examinations_post__api_v1_examinations_topics_practice_check",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/examinations": {
+      "get": {
+        "tags": [
+          "examinations"
+        ],
+        "summary": "GET /api/v1/examinations",
+        "description": "Source: src/modules/examinations/examinations.routes.ts",
+        "operationId": "examinations_get__api_v1_examinations",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/examinations/{id}/publish": {
+      "post": {
+        "tags": [
+          "examinations"
+        ],
+        "summary": "POST /api/v1/examinations/{id}/publish",
+        "description": "Source: src/modules/examinations/examinations.routes.ts",
+        "operationId": "examinations_post__api_v1_examinations_id_publish",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/examinations/{id}": {
+      "get": {
+        "tags": [
+          "examinations"
+        ],
+        "summary": "GET /api/v1/examinations/{id}",
+        "description": "Source: src/modules/examinations/examinations.routes.ts",
+        "operationId": "examinations_get__api_v1_examinations_id_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "examinations"
+        ],
+        "summary": "PATCH /api/v1/examinations/{id}",
+        "description": "Source: src/modules/examinations/examinations.routes.ts",
+        "operationId": "examinations_patch__api_v1_examinations_id_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "examinations"
+        ],
+        "summary": "DELETE /api/v1/examinations/{id}",
+        "description": "Source: src/modules/examinations/examinations.routes.ts",
+        "operationId": "examinations_delete__api_v1_examinations_id_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/hcpc/standards": {
+      "get": {
+        "tags": [
+          "hcpc"
+        ],
+        "summary": "GET /api/v1/hcpc/standards",
+        "description": "Source: src/modules/hcpc/hcpc.routes.ts",
+        "operationId": "hcpc_get__api_v1_hcpc_standards",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/hcpc/me/entries/{standardCode}": {
+      "put": {
+        "tags": [
+          "hcpc"
+        ],
+        "summary": "PUT /api/v1/hcpc/me/entries/{standardCode}",
+        "description": "Source: src/modules/hcpc/hcpc.routes.ts",
+        "operationId": "hcpc_put__api_v1_hcpc_me_entries_standardCode_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "standardCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/hcpc/me/submit": {
+      "post": {
+        "tags": [
+          "hcpc"
+        ],
+        "summary": "POST /api/v1/hcpc/me/submit",
+        "description": "Source: src/modules/hcpc/hcpc.routes.ts",
+        "operationId": "hcpc_post__api_v1_hcpc_me_submit",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/hcpc/me/export": {
+      "get": {
+        "tags": [
+          "hcpc"
+        ],
+        "summary": "GET /api/v1/hcpc/me/export",
+        "description": "Source: src/modules/hcpc/hcpc.routes.ts",
+        "operationId": "hcpc_get__api_v1_hcpc_me_export",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/hcpc/admin/list": {
+      "get": {
+        "tags": [
+          "hcpc"
+        ],
+        "summary": "GET /api/v1/hcpc/admin/list",
+        "description": "Source: src/modules/hcpc/hcpc.routes.ts",
+        "operationId": "hcpc_get__api_v1_hcpc_admin_list",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/hcpc/admin/{studentId}/entries/{standardCode}/review": {
+      "patch": {
+        "tags": [
+          "hcpc"
+        ],
+        "summary": "PATCH /api/v1/hcpc/admin/{studentId}/entries/{standardCode}/review",
+        "description": "Source: src/modules/hcpc/hcpc.routes.ts",
+        "operationId": "hcpc_patch__api_v1_hcpc_admin_studentId_entries_standardCode_review",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "standardCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/imports/batches": {
+      "get": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "GET /api/v1/imports/batches",
+        "description": "Source: src/modules/imports/imports.routes.ts",
+        "operationId": "imports_get__api_v1_imports_batches",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/imports/xml-batch": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "POST /api/v1/imports/xml-batch",
+        "description": "Source: src/modules/imports/imports.routes.ts",
+        "operationId": "imports_post__api_v1_imports_xml_batch",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/imports/xml-upload": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "POST /api/v1/imports/xml-upload",
+        "description": "Source: src/modules/imports/imports.routes.ts",
+        "operationId": "imports_post__api_v1_imports_xml_upload",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/imports/batches/{batchCode}/rollback": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "POST /api/v1/imports/batches/{batchCode}/rollback",
+        "description": "Source: src/modules/imports/imports.routes.ts",
+        "operationId": "imports_post__api_v1_imports_batches_batchCode_rollback",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "batchCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/imports/excel-catalogue": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "POST /api/v1/imports/excel-catalogue",
+        "description": "Source: src/modules/imports/imports.routes.ts",
+        "operationId": "imports_post__api_v1_imports_excel_catalogue",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/leads": {
+      "post": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "POST /api/v1/leads",
+        "description": "Source: src/modules/leads/leads.routes.ts",
+        "operationId": "leads_post__api_v1_leads",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "GET /api/v1/leads",
+        "description": "Source: src/modules/leads/leads.routes.ts",
+        "operationId": "leads_get__api_v1_leads",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/leads/reports/summary": {
+      "get": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "GET /api/v1/leads/reports/summary",
+        "description": "Source: src/modules/leads/leads.routes.ts",
+        "operationId": "leads_get__api_v1_leads_reports_summary",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/leads/admin": {
+      "post": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "POST /api/v1/leads/admin",
+        "description": "Source: src/modules/leads/leads.routes.ts",
+        "operationId": "leads_post__api_v1_leads_admin",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/leads/admin/import": {
+      "post": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "POST /api/v1/leads/admin/import",
+        "description": "Source: src/modules/leads/leads.routes.ts",
+        "operationId": "leads_post__api_v1_leads_admin_import",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/leads/prospects/unconverted": {
+      "get": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "GET /api/v1/leads/prospects/unconverted",
+        "description": "Source: src/modules/leads/leads.routes.ts",
+        "operationId": "leads_get__api_v1_leads_prospects_unconverted",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/leads/{leadId}": {
+      "get": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "GET /api/v1/leads/{leadId}",
+        "description": "Source: src/modules/leads/leads.routes.ts",
+        "operationId": "leads_get__api_v1_leads_leadId_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "leadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "PATCH /api/v1/leads/{leadId}",
+        "description": "Source: src/modules/leads/leads.routes.ts",
+        "operationId": "leads_patch__api_v1_leads_leadId_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "leadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/leads/{leadId}/notes": {
+      "post": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "POST /api/v1/leads/{leadId}/notes",
+        "description": "Source: src/modules/leads/leads.routes.ts",
+        "operationId": "leads_post__api_v1_leads_leadId_notes",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "leadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/leads/{leadId}/tasks": {
+      "post": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "POST /api/v1/leads/{leadId}/tasks",
+        "description": "Source: src/modules/leads/leads.routes.ts",
+        "operationId": "leads_post__api_v1_leads_leadId_tasks",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "leadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/leads/{leadId}/tasks/{taskId}": {
+      "patch": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "PATCH /api/v1/leads/{leadId}/tasks/{taskId}",
+        "description": "Source: src/modules/leads/leads.routes.ts",
+        "operationId": "leads_patch__api_v1_leads_leadId_tasks_taskId_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "leadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/mentors/google-calendar/callback": {
+      "get": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "GET /api/v1/mentors/google-calendar/callback",
+        "description": "Source: src/modules/mentors/mentors.routes.ts",
+        "operationId": "mentors_get__api_v1_mentors_google_calendar_callback",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/mentors/google-calendar/status": {
+      "get": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "GET /api/v1/mentors/google-calendar/status",
+        "description": "Source: src/modules/mentors/mentors.routes.ts",
+        "operationId": "mentors_get__api_v1_mentors_google_calendar_status",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/mentors/google-calendar/auth-url": {
+      "get": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "GET /api/v1/mentors/google-calendar/auth-url",
+        "description": "Source: src/modules/mentors/mentors.routes.ts",
+        "operationId": "mentors_get__api_v1_mentors_google_calendar_auth_url",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/mentors/google-calendar/disconnect": {
+      "delete": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "DELETE /api/v1/mentors/google-calendar/disconnect",
+        "description": "Source: src/modules/mentors/mentors.routes.ts",
+        "operationId": "mentors_delete__api_v1_mentors_google_calendar_disconnect",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/mentors/available": {
+      "get": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "GET /api/v1/mentors/available",
+        "description": "Source: src/modules/mentors/mentors.routes.ts",
+        "operationId": "mentors_get__api_v1_mentors_available",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/mentors/{userId}/profile": {
+      "patch": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "PATCH /api/v1/mentors/{userId}/profile",
+        "description": "Source: src/modules/mentors/mentors.routes.ts",
+        "operationId": "mentors_patch__api_v1_mentors_userId_profile",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/mentors/assignments": {
+      "post": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "POST /api/v1/mentors/assignments",
+        "description": "Source: src/modules/mentors/mentors.routes.ts",
+        "operationId": "mentors_post__api_v1_mentors_assignments",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/mentors/my-students": {
+      "get": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "GET /api/v1/mentors/my-students",
+        "description": "Source: src/modules/mentors/mentors.routes.ts",
+        "operationId": "mentors_get__api_v1_mentors_my_students",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/mentors/students/{studentUserId}/guidance": {
+      "post": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "POST /api/v1/mentors/students/{studentUserId}/guidance",
+        "description": "Source: src/modules/mentors/mentors.routes.ts",
+        "operationId": "mentors_post__api_v1_mentors_students_studentUserId_guidance",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "studentUserId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/mentors/students/{studentUserId}/internal-notes": {
+      "get": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "GET /api/v1/mentors/students/{studentUserId}/internal-notes",
+        "description": "Source: src/modules/mentors/mentors.routes.ts",
+        "operationId": "mentors_get__api_v1_mentors_students_studentUserId_internal_notes",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "studentUserId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "POST /api/v1/mentors/students/{studentUserId}/internal-notes",
+        "description": "Source: src/modules/mentors/mentors.routes.ts",
+        "operationId": "mentors_post__api_v1_mentors_students_studentUserId_internal_notes",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "studentUserId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/notifications/me": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "GET /api/v1/notifications/me",
+        "description": "Source: src/modules/notifications/notifications.routes.ts",
+        "operationId": "notifications_get__api_v1_notifications_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/read-all": {
+      "patch": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "PATCH /api/v1/notifications/read-all",
+        "description": "Source: src/modules/notifications/notifications.routes.ts",
+        "operationId": "notifications_patch__api_v1_notifications_read_all",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/admin/overview": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "GET /api/v1/notifications/admin/overview",
+        "description": "Source: src/modules/notifications/notifications.routes.ts",
+        "operationId": "notifications_get__api_v1_notifications_admin_overview",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/admin/templates": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "GET /api/v1/notifications/admin/templates",
+        "description": "Source: src/modules/notifications/notifications.routes.ts",
+        "operationId": "notifications_get__api_v1_notifications_admin_templates",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "POST /api/v1/notifications/admin/templates",
+        "description": "Source: src/modules/notifications/notifications.routes.ts",
+        "operationId": "notifications_post__api_v1_notifications_admin_templates",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/admin/{id}/retry": {
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "POST /api/v1/notifications/admin/{id}/retry",
+        "description": "Source: src/modules/notifications/notifications.routes.ts",
+        "operationId": "notifications_post__api_v1_notifications_admin_id_retry",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/pathways/templates": {
+      "get": {
+        "tags": [
+          "pathways"
+        ],
+        "summary": "GET /api/v1/pathways/templates",
+        "description": "Source: src/modules/pathways/pathways.routes.ts",
+        "operationId": "pathways_get__api_v1_pathways_templates",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "pathways"
+        ],
+        "summary": "POST /api/v1/pathways/templates",
+        "description": "Source: src/modules/pathways/pathways.routes.ts",
+        "operationId": "pathways_post__api_v1_pathways_templates",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pathways/templates/{id}": {
+      "patch": {
+        "tags": [
+          "pathways"
+        ],
+        "summary": "PATCH /api/v1/pathways/templates/{id}",
+        "description": "Source: src/modules/pathways/pathways.routes.ts",
+        "operationId": "pathways_patch__api_v1_pathways_templates_id_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/pathways/templates/{id}/publish": {
+      "post": {
+        "tags": [
+          "pathways"
+        ],
+        "summary": "POST /api/v1/pathways/templates/{id}/publish",
+        "description": "Source: src/modules/pathways/pathways.routes.ts",
+        "operationId": "pathways_post__api_v1_pathways_templates_id_publish",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/pathways/templates/{id}/archive": {
+      "post": {
+        "tags": [
+          "pathways"
+        ],
+        "summary": "POST /api/v1/pathways/templates/{id}/archive",
+        "description": "Source: src/modules/pathways/pathways.routes.ts",
+        "operationId": "pathways_post__api_v1_pathways_templates_id_archive",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/pathways/me": {
+      "get": {
+        "tags": [
+          "pathways"
+        ],
+        "summary": "GET /api/v1/pathways/me",
+        "description": "Source: src/modules/pathways/pathways.routes.ts",
+        "operationId": "pathways_get__api_v1_pathways_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pathways/me/all": {
+      "get": {
+        "tags": [
+          "pathways"
+        ],
+        "summary": "GET /api/v1/pathways/me/all",
+        "description": "Source: src/modules/pathways/pathways.routes.ts",
+        "operationId": "pathways_get__api_v1_pathways_me_all",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pathways/admin/students/{studentUserId}/additional": {
+      "post": {
+        "tags": [
+          "pathways"
+        ],
+        "summary": "POST /api/v1/pathways/admin/students/{studentUserId}/additional",
+        "description": "Source: src/modules/pathways/pathways.routes.ts",
+        "operationId": "pathways_post__api_v1_pathways_admin_students_studentUserId_additional",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "studentUserId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/pathways/admin/student-pathways": {
+      "get": {
+        "tags": [
+          "pathways"
+        ],
+        "summary": "GET /api/v1/pathways/admin/student-pathways",
+        "description": "Source: src/modules/pathways/pathways.routes.ts",
+        "operationId": "pathways_get__api_v1_pathways_admin_student_pathways",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pathways/students/{studentId}": {
+      "get": {
+        "tags": [
+          "pathways"
+        ],
+        "summary": "GET /api/v1/pathways/students/{studentId}",
+        "description": "Source: src/modules/pathways/pathways.routes.ts",
+        "operationId": "pathways_get__api_v1_pathways_students_studentId_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/pathways/students/{studentId}/stages": {
+      "post": {
+        "tags": [
+          "pathways"
+        ],
+        "summary": "POST /api/v1/pathways/students/{studentId}/stages",
+        "description": "Source: src/modules/pathways/pathways.routes.ts",
+        "operationId": "pathways_post__api_v1_pathways_students_studentId_stages",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/pathways/students/{studentId}/stages/{stageKey}": {
+      "patch": {
+        "tags": [
+          "pathways"
+        ],
+        "summary": "PATCH /api/v1/pathways/students/{studentId}/stages/{stageKey}",
+        "description": "Source: src/modules/pathways/pathways.routes.ts",
+        "operationId": "pathways_patch__api_v1_pathways_students_studentId_stages_stageKey_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stageKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/orders/admin/all": {
+      "get": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "GET /api/v1/orders/admin/all",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_get__api_v1_orders_admin_all",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/orders": {
+      "post": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "POST /api/v1/orders",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_post__api_v1_orders",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/me": {
+      "get": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "GET /api/v1/orders/me",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_get__api_v1_orders_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderNumber}/cancel": {
+      "post": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "POST /api/v1/orders/{orderNumber}/cancel",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_post__api_v1_orders_orderNumber_cancel",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "orderNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/payments/webhook/razorpay": {
+      "post": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "POST /api/v1/payments/webhook/razorpay",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_post__api_v1_payments_webhook_razorpay",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/payments/admin/reconciliation": {
+      "get": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "GET /api/v1/payments/admin/reconciliation",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_get__api_v1_payments_admin_reconciliation",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/payments/reconcile/{orderNumber}": {
+      "post": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "POST /api/v1/payments/reconcile/{orderNumber}",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_post__api_v1_payments_reconcile_orderNumber_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "orderNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/refunds/admin/all": {
+      "get": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "GET /api/v1/refunds/admin/all",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_get__api_v1_refunds_admin_all",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/refunds": {
+      "post": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "POST /api/v1/refunds",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_post__api_v1_refunds",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/invoices/admin/all": {
+      "get": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "GET /api/v1/invoices/admin/all",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_get__api_v1_invoices_admin_all",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/invoices/me": {
+      "get": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "GET /api/v1/invoices/me",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_get__api_v1_invoices_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/invoices/{invoiceNumber}/document": {
+      "get": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "GET /api/v1/invoices/{invoiceNumber}/document",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_get__api_v1_invoices_invoiceNumber_document",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "invoiceNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/entitlements/me": {
+      "get": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "GET /api/v1/entitlements/me",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_get__api_v1_entitlements_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/entitlements/me/{id}/renew": {
+      "post": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "POST /api/v1/entitlements/me/{id}/renew",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_post__api_v1_entitlements_me_id_renew",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/entitlements/admin/all": {
+      "get": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "GET /api/v1/entitlements/admin/all",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_get__api_v1_entitlements_admin_all",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/entitlements/admin/{id}/activate": {
+      "post": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "POST /api/v1/entitlements/admin/{id}/activate",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_post__api_v1_entitlements_admin_id_activate",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/entitlements/admin/{id}/extend": {
+      "patch": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "PATCH /api/v1/entitlements/admin/{id}/extend",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_patch__api_v1_entitlements_admin_id_extend",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/entitlements/admin/{id}/delivery": {
+      "patch": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "PATCH /api/v1/entitlements/admin/{id}/delivery",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_patch__api_v1_entitlements_admin_id_delivery",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/entitlements/claim-diagnostic": {
+      "post": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "POST /api/v1/entitlements/claim-diagnostic",
+        "description": "Source: src/modules/payments/payments.routes.ts",
+        "operationId": "payments_post__api_v1_entitlements_claim_diagnostic",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/public/verify-student-id/{code}": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "GET /api/v1/public/verify-student-id/{code}",
+        "description": "Source: src/modules/public/public.routes.ts",
+        "operationId": "public_get__api_v1_public_verify_student_id_code_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/clinical-cases": {
+      "get": {
+        "tags": [
+          "question-bank"
+        ],
+        "summary": "GET /api/v1/clinical-cases",
+        "description": "Source: src/modules/question-bank/questionBank.routes.ts",
+        "operationId": "question-bank_get__api_v1_clinical_cases",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "question-bank"
+        ],
+        "summary": "POST /api/v1/clinical-cases",
+        "description": "Source: src/modules/question-bank/questionBank.routes.ts",
+        "operationId": "question-bank_post__api_v1_clinical_cases",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/clinical-cases/{id}/approve": {
+      "patch": {
+        "tags": [
+          "question-bank"
+        ],
+        "summary": "PATCH /api/v1/clinical-cases/{id}/approve",
+        "description": "Source: src/modules/question-bank/questionBank.routes.ts",
+        "operationId": "question-bank_patch__api_v1_clinical_cases_id_approve",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/question-bank": {
+      "get": {
+        "tags": [
+          "question-bank"
+        ],
+        "summary": "GET /api/v1/question-bank",
+        "description": "Source: src/modules/question-bank/questionBank.routes.ts",
+        "operationId": "question-bank_get__api_v1_question_bank",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "question-bank"
+        ],
+        "summary": "POST /api/v1/question-bank",
+        "description": "Source: src/modules/question-bank/questionBank.routes.ts",
+        "operationId": "question-bank_post__api_v1_question_bank",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/question-bank/{id}": {
+      "get": {
+        "tags": [
+          "question-bank"
+        ],
+        "summary": "GET /api/v1/question-bank/{id}",
+        "description": "Source: src/modules/question-bank/questionBank.routes.ts",
+        "operationId": "question-bank_get__api_v1_question_bank_id_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "question-bank"
+        ],
+        "summary": "PATCH /api/v1/question-bank/{id}",
+        "description": "Source: src/modules/question-bank/questionBank.routes.ts",
+        "operationId": "question-bank_patch__api_v1_question_bank_id_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/question-bank/bulk-import": {
+      "post": {
+        "tags": [
+          "question-bank"
+        ],
+        "summary": "POST /api/v1/question-bank/bulk-import",
+        "description": "Source: src/modules/question-bank/questionBank.routes.ts",
+        "operationId": "question-bank_post__api_v1_question_bank_bulk_import",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/question-bank/import/moodle": {
+      "post": {
+        "tags": [
+          "question-bank"
+        ],
+        "summary": "POST /api/v1/question-bank/import/moodle",
+        "description": "Source: src/modules/question-bank/questionBank.routes.ts",
+        "operationId": "question-bank_post__api_v1_question_bank_import_moodle",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/question-bank/{id}/review": {
+      "patch": {
+        "tags": [
+          "question-bank"
+        ],
+        "summary": "PATCH /api/v1/question-bank/{id}/review",
+        "description": "Source: src/modules/question-bank/questionBank.routes.ts",
+        "operationId": "question-bank_patch__api_v1_question_bank_id_review",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/reports/enterprise": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "GET /api/v1/reports/enterprise",
+        "description": "Source: src/modules/reports/reports.routes.ts",
+        "operationId": "reports_get__api_v1_reports_enterprise",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/reports/export": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "GET /api/v1/reports/export",
+        "description": "Source: src/modules/reports/reports.routes.ts",
+        "operationId": "reports_get__api_v1_reports_export",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/reports/revenue.csv": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "GET /api/v1/reports/revenue.csv",
+        "description": "Source: src/modules/reports/reports.routes.ts",
+        "operationId": "reports_get__api_v1_reports_revenue_csv",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/settings": {
+      "get": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "GET /api/v1/settings",
+        "description": "Source: src/modules/settings/settings.routes.ts",
+        "operationId": "settings_get__api_v1_settings",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/settings/email-status": {
+      "get": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "GET /api/v1/settings/email-status",
+        "description": "Source: src/modules/settings/settings.routes.ts",
+        "operationId": "settings_get__api_v1_settings_email_status",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/settings/test-email": {
+      "post": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "POST /api/v1/settings/test-email",
+        "description": "Source: src/modules/settings/settings.routes.ts",
+        "operationId": "settings_post__api_v1_settings_test_email",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/settings/{key}": {
+      "put": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "PUT /api/v1/settings/{key}",
+        "description": "Source: src/modules/settings/settings.routes.ts",
+        "operationId": "settings_put__api_v1_settings_key_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/settings/jobs": {
+      "get": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "GET /api/v1/settings/jobs",
+        "description": "Source: src/modules/settings/settings.routes.ts",
+        "operationId": "settings_get__api_v1_settings_jobs",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/students/me/profile": {
+      "get": {
+        "tags": [
+          "students"
+        ],
+        "summary": "GET /api/v1/students/me/profile",
+        "description": "Source: src/modules/students/students.routes.ts",
+        "operationId": "students_get__api_v1_students_me_profile",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "students"
+        ],
+        "summary": "PATCH /api/v1/students/me/profile",
+        "description": "Source: src/modules/students/students.routes.ts",
+        "operationId": "students_patch__api_v1_students_me_profile",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/students/me/id-card": {
+      "get": {
+        "tags": [
+          "students"
+        ],
+        "summary": "GET /api/v1/students/me/id-card",
+        "description": "Source: src/modules/students/students.routes.ts",
+        "operationId": "students_get__api_v1_students_me_id_card",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/students/me/id-card/rotate-qr": {
+      "post": {
+        "tags": [
+          "students"
+        ],
+        "summary": "POST /api/v1/students/me/id-card/rotate-qr",
+        "description": "Source: src/modules/students/students.routes.ts",
+        "operationId": "students_post__api_v1_students_me_id_card_rotate_qr",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/students/me/navigation": {
+      "get": {
+        "tags": [
+          "students"
+        ],
+        "summary": "GET /api/v1/students/me/navigation",
+        "description": "Source: src/modules/students/students.routes.ts",
+        "operationId": "students_get__api_v1_students_me_navigation",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/students/me/goals": {
+      "patch": {
+        "tags": [
+          "students"
+        ],
+        "summary": "PATCH /api/v1/students/me/goals",
+        "description": "Source: src/modules/students/students.routes.ts",
+        "operationId": "students_patch__api_v1_students_me_goals",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/students/me/dashboard-summary": {
+      "get": {
+        "tags": [
+          "students"
+        ],
+        "summary": "GET /api/v1/students/me/dashboard-summary",
+        "description": "Source: src/modules/students/students.routes.ts",
+        "operationId": "students_get__api_v1_students_me_dashboard_summary",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/students/me/shortlist": {
+      "patch": {
+        "tags": [
+          "students"
+        ],
+        "summary": "PATCH /api/v1/students/me/shortlist",
+        "description": "Source: src/modules/students/students.routes.ts",
+        "operationId": "students_patch__api_v1_students_me_shortlist",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/students/me/bookmarks": {
+      "get": {
+        "tags": [
+          "students"
+        ],
+        "summary": "GET /api/v1/students/me/bookmarks",
+        "description": "Source: src/modules/students/students.routes.ts",
+        "operationId": "students_get__api_v1_students_me_bookmarks",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "students"
+        ],
+        "summary": "POST /api/v1/students/me/bookmarks",
+        "description": "Source: src/modules/students/students.routes.ts",
+        "operationId": "students_post__api_v1_students_me_bookmarks",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/students/me/destination": {
+      "post": {
+        "tags": [
+          "students"
+        ],
+        "summary": "POST /api/v1/students/me/destination",
+        "description": "Source: src/modules/students/students.routes.ts",
+        "operationId": "students_post__api_v1_students_me_destination",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/students/{studentId}": {
+      "get": {
+        "tags": [
+          "students"
+        ],
+        "summary": "GET /api/v1/students/{studentId}",
+        "description": "Source: src/modules/students/students.routes.ts",
+        "operationId": "students_get__api_v1_students_studentId_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/students/{studentId}/documents": {
+      "get": {
+        "tags": [
+          "students"
+        ],
+        "summary": "GET /api/v1/students/{studentId}/documents",
+        "description": "Source: src/modules/students/students.routes.ts",
+        "operationId": "students_get__api_v1_students_studentId_documents",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/study-planner/me": {
+      "get": {
+        "tags": [
+          "study-planner"
+        ],
+        "summary": "GET /api/v1/study-planner/me",
+        "description": "Source: src/modules/study-planner/studyPlanner.routes.ts",
+        "operationId": "study-planner_get__api_v1_study_planner_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/study-planner/{planId}/tasks/{taskId}": {
+      "patch": {
+        "tags": [
+          "study-planner"
+        ],
+        "summary": "PATCH /api/v1/study-planner/{planId}/tasks/{taskId}",
+        "description": "Source: src/modules/study-planner/studyPlanner.routes.ts",
+        "operationId": "study-planner_patch__api_v1_study_planner_planId_tasks_taskId_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "planId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/study-planner/{planId}/tasks": {
+      "post": {
+        "tags": [
+          "study-planner"
+        ],
+        "summary": "POST /api/v1/study-planner/{planId}/tasks",
+        "description": "Source: src/modules/study-planner/studyPlanner.routes.ts",
+        "operationId": "study-planner_post__api_v1_study_planner_planId_tasks",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "planId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/support/tickets": {
+      "post": {
+        "tags": [
+          "support"
+        ],
+        "summary": "POST /api/v1/support/tickets",
+        "description": "Source: src/modules/support/support.routes.ts",
+        "operationId": "support_post__api_v1_support_tickets",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/support/tickets/me": {
+      "get": {
+        "tags": [
+          "support"
+        ],
+        "summary": "GET /api/v1/support/tickets/me",
+        "description": "Source: src/modules/support/support.routes.ts",
+        "operationId": "support_get__api_v1_support_tickets_me",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/support/tickets/{id}": {
+      "patch": {
+        "tags": [
+          "support"
+        ],
+        "summary": "PATCH /api/v1/support/tickets/{id}",
+        "description": "Source: src/modules/support/support.routes.ts",
+        "operationId": "support_patch__api_v1_support_tickets_id_",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/support/tickets/{id}/reply": {
+      "post": {
+        "tags": [
+          "support"
+        ],
+        "summary": "POST /api/v1/support/tickets/{id}/reply",
+        "description": "Source: src/modules/support/support.routes.ts",
+        "operationId": "support_post__api_v1_support_tickets_id_reply",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
