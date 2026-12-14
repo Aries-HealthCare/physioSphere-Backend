@@ -13,6 +13,7 @@ export type EmailTemplateKey =
   | "support_update"
   | "package_expiry"
   | "study_reminder"
+  | "lead_acknowledgement"
   | "general_transactional";
 
 export interface OutgoingEmail {
@@ -295,6 +296,63 @@ export function buildPasswordResetEmail(params: {
         <p style="margin:0 0 20px;">Use the secure link below to set a new password for your PhysioSphere account (expires in 30 minutes):</p>
         <p style="margin:0 0 20px;"><a href="${params.resetUrl}" style="display:inline-block;background:#38BDF8;color:#071426;font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;">Reset Password</a></p>
         <p style="font-size:12px;color:#E5E7EB;">If you did not request a password reset, no changes have been made.</p>
+      </div>
+    `,
+  };
+}
+
+export function buildLeadAcknowledgementEmail(params: {
+  to: string;
+  fullName: string;
+  targetLabel: string;
+  leadReference: string;
+  registrationUrl: string;
+}): OutgoingEmail {
+  const cleanName = params.fullName.replace(/[<>]/g, "").trim();
+  const firstName = cleanName.replace(/^Dr\.?\s+/i, "").split(/\s+/)[0] || cleanName || "Doctor";
+  const safeTarget = (params.targetLabel || "international physiotherapy career pathways").replace(/[<>]/g, "");
+  const safeRef = params.leadReference.replace(/[<>]/g, "");
+
+  return {
+    to: params.to,
+    subject: "Your PhysioSphere Enquiry Has Been Received",
+    template: "lead_acknowledgement",
+    metadata: {
+      leadReference: safeRef,
+      targetLabel: safeTarget,
+      registrationUrl: params.registrationUrl,
+    },
+    text: [
+      `Dear ${firstName},`,
+      "",
+      "Thank you for contacting PhysioSphere.",
+      "",
+      `We have received your enquiry regarding ${safeTarget}.`,
+      "",
+      `Your enquiry reference is ${safeRef}.`,
+      "",
+      "You can create your free PhysioSphere student account to explore available international career pathways, consultations, learning resources and examination preparation services.",
+      "",
+      `Register for Free: ${params.registrationUrl}`,
+      "",
+      "Regards,",
+      "Team PhysioSphere",
+    ].join("\n"),
+    html: `
+      <div style="font-family:Inter,Arial,sans-serif;background:#071426;color:#FAFAFC;padding:32px;border-radius:16px;max-width:600px;margin:0 auto;border:1px solid rgba(226,183,101,0.35);">
+        <h2 style="color:#E2B765;margin:0 0 14px;">PhysioSphere International Career Platform</h2>
+        <p style="margin:0 0 14px;">Dear <strong>${firstName}</strong>,</p>
+        <p style="margin:0 0 14px;">Thank you for contacting PhysioSphere.</p>
+        <p style="margin:0 0 14px;">We have received your enquiry regarding <strong style="color:#38BDF8;">${safeTarget}</strong>.</p>
+        <div style="background:#0A1D3A;border:1px solid rgba(226,183,101,0.45);border-radius:12px;padding:14px 18px;margin:0 0 18px;">
+          <p style="margin:0;font-size:12px;color:#FFE5A0;text-transform:uppercase;letter-spacing:0.08em;">Enquiry Reference</p>
+          <p style="margin:4px 0 0;font-size:18px;font-family:monospace;font-weight:700;color:#FFFFFF;">${safeRef}</p>
+        </div>
+        <p style="margin:0 0 20px;line-height:1.6;">You can create your free PhysioSphere student account to explore available international career pathways, consultations, learning resources and examination preparation services.</p>
+        <p style="margin:0 0 22px;">
+          <a href="${params.registrationUrl}" style="display:inline-block;background:#E2B765;color:#050D1A;font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;">Register for Free</a>
+        </p>
+        <p style="margin:0;font-size:13px;color:#CBD5E1;">Regards,<br/><strong>Team PhysioSphere</strong></p>
       </div>
     `,
   };

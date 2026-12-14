@@ -313,6 +313,8 @@ export async function getAdminOverviewKpis(
     followUpLeads,
     convertedLeads,
     leadsBySourceAgg,
+    leadEnquiryTotalsAgg,
+    leadConflictCount,
     attemptsByCategoryAgg,
     paidOrdersList,
     pendingOrdersList,
@@ -437,6 +439,38 @@ export async function getAdminOverviewKpis(
       { $group: { _id: "$leadSource", count: { $sum: 1 } } },
       { $sort: { count: -1 } },
     ]),
+    LeadModel.aggregate<{
+      totalEnquiries: number;
+      repeatEnquiries: number;
+      googleSearchLeads: number;
+      registeredLeads: number;
+    }>([
+      { $match: leadFilter },
+      {
+        $group: {
+          _id: null,
+          totalEnquiries: { $sum: { $ifNull: ["$enquiryCount", 1] } },
+          repeatEnquiries: {
+            $sum: { $max: [0, { $subtract: [{ $ifNull: ["$enquiryCount", 1] }, 1] }] },
+          },
+          googleSearchLeads: {
+            $sum: {
+              $cond: [{ $eq: ["$leadSource", "google_organic"] }, 1, 0],
+            },
+          },
+          registeredLeads: {
+            $sum: {
+              $cond: [{ $ne: [{ $ifNull: ["$linkedStudentUserId", null] }, null] }, 1, 0],
+            },
+          },
+        },
+      },
+    ]),
+    LeadModel.countDocuments({
+      ...leadFilter,
+      "duplicateFlags.hasConflict": true,
+      "duplicateFlags.resolution": "pending",
+    }),
     ExaminationAttemptModel.aggregate<{ _id: string; count: number }>([
       { $match: attemptFilter },
       { $group: { _id: "$examCategory", count: { $sum: 1 } } },
@@ -733,12 +767,21 @@ export async function getAdminOverviewKpis(
     },
     leads: {
       totalLeads,
+      totalEnquiries: leadEnquiryTotalsAgg[0]?.totalEnquiries ?? totalLeads,
+      repeatEnquiries: leadEnquiryTotalsAgg[0]?.repeatEnquiries ?? 0,
+      googleSearchLeads: leadEnquiryTotalsAgg[0]?.googleSearchLeads ?? 0,
+      registeredLeads: leadEnquiryTotalsAgg[0]?.registeredLeads ?? 0,
+      duplicateConflictsPending: leadConflictCount,
       newLeads,
       qualifiedLeads,
       followUpLeads,
       convertedLeads,
       leadConversionRatePercent:
         totalLeads > 0 ? Math.round((convertedLeads / totalLeads) * 1000) / 10 : 0,
+      leadToRegistrationRatePercent:
+        totalLeads > 0
+          ? Math.round(((leadEnquiryTotalsAgg[0]?.registeredLeads ?? 0) / totalLeads) * 1000) / 10
+          : 0,
       leadsBySource: leadsBySourceAgg.map((l) => ({ source: l._id || "other", count: l.count })),
     },
     students: {

@@ -1,6 +1,12 @@
 import crypto from "crypto";
 import mongoose from "mongoose";
-import { buildGenericTransactionalEmail, sendTransactionalEmail } from "../config/email";
+import {
+  buildGenericTransactionalEmail,
+  buildLeadAcknowledgementEmail,
+  sendTransactionalEmail,
+} from "../config/email";
+import { env } from "../config/env";
+import { LeadModel } from "../database/models/lead.model";
 import {
   BackgroundJobModel,
   type IBackgroundJob,
@@ -169,6 +175,67 @@ async function executeJobHandler(job: IBackgroundJob): Promise<void> {
         { _id: notification._id },
         { $set: { deliveryStatus: "sent", sentAt: new Date(), lastError: null } }
       );
+      return;
+    }
+
+    case "send_lead_acknowledgement_email": {
+      const leadId = String(job.payload?.leadId ?? "");
+      const targetLabel = String(job.payload?.targetLabel ?? "international physiotherapy career pathways");
+      const leadRef = String(job.payload?.leadReference ?? leadId);
+      const lead = await LeadModel.findOne({ leadId });
+      if (!lead || !lead.email) return;
+
+      if (env.NODE_ENV !== "test" && env.EMAIL_PROVIDER === "console") {
+        await LeadModel.updateOne(
+          { _id: lead._id },
+          {
+            $set: {
+              "acknowledgementEmail.status": "skipped_unconfigured",
+              "acknowledgementEmail.provider": "console",
+              "acknowledgementEmail.lastError":
+                "EMAIL_PROVIDER is configured as console; live email delivery skipped.",
+            },
+          }
+        );
+        return;
+      }
+
+      const registrationUrl = `${env.FRONTEND_URL.replace(/\/$/, "")}/register/`;
+      try {
+        const result = await sendTransactionalEmail(
+          buildLeadAcknowledgementEmail({
+            to: lead.email,
+            fullName: lead.fullName,
+            targetLabel,
+            leadReference: leadRef,
+            registrationUrl,
+          })
+        );
+        await LeadModel.updateOne(
+          { _id: lead._id },
+          {
+            $set: {
+              "acknowledgementEmail.status": "sent",
+              "acknowledgementEmail.provider": result.provider,
+              "acknowledgementEmail.messageId": result.messageId ?? null,
+              "acknowledgementEmail.sentAt": new Date(),
+              "acknowledgementEmail.lastError": null,
+            },
+          }
+        );
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        await LeadModel.updateOne(
+          { _id: lead._id },
+          {
+            $set: {
+              "acknowledgementEmail.status": "failed",
+              "acknowledgementEmail.lastError": msg.slice(0, 400),
+            },
+          }
+        );
+        throw err;
+      }
       return;
     }
 

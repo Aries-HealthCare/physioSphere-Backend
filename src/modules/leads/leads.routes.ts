@@ -4,12 +4,16 @@ import mongoose from "mongoose";
 import { z } from "zod";
 import { recordAuditLog } from "../../database/models/auditLog.model";
 import {
+  LEAD_PIPELINE_STATUSES,
   LEAD_SOURCES,
   LEAD_STAGES,
   LEAD_TASK_TYPES,
   LeadModel,
+  type LeadPipelineStatus,
   type LeadSource,
+  type LeadStage,
 } from "../../database/models/lead.model";
+import { ConsultationRequestModel } from "../../database/models/consultationRequest.model";
 import { OrderModel } from "../../database/models/order.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
 import { UserModel } from "../../database/models/user.model";
@@ -20,8 +24,7 @@ import { validate } from "../../middleware/validate";
 import { BadRequestError, ConflictError, NotFoundError } from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
 import { getStaffDisplayName } from "../../utils/studentAccess";
-
-const DUPLICATE_WINDOW_MS = 30 * 60 * 1000;
+import { capturePublicLead } from "./leadCapture.service";
 
 export function deriveLeadSource(input: {
   leadSource?: LeadSource;
@@ -111,11 +114,24 @@ const listLeadsQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
   status: z.enum(LEAD_STAGES).optional(),
+  pipelineStatus: z.enum(LEAD_PIPELINE_STATUSES).optional(),
   leadSource: z.enum(LEAD_SOURCES).optional(),
   priority: z.enum(["low", "medium", "high"]).optional(),
   assignedToUserId: z.string().trim().optional(),
   followUp: z.enum(["overdue", "due_today", "upcoming"]).optional(),
   futureProspectsOnly: z.coerce.boolean().optional(),
+  qualification: z.string().trim().max(100).optional(),
+  targetCountry: z.string().trim().max(120).optional(),
+  licensingPathway: z.string().trim().max(140).optional(),
+  interestedExamination: z.string().trim().max(120).optional(),
+  interestedService: z.string().trim().max(120).optional(),
+  originatingPage: z.string().trim().max(200).optional(),
+  registrationStatus: z
+    .enum(["not_registered", "registered_unverified", "registered_verified"])
+    .optional(),
+  hasDuplicateConflict: z.coerce.boolean().optional(),
+  from: z.string().trim().optional(),
+  to: z.string().trim().optional(),
   q: z.string().trim().max(120).optional(),
 });
 
@@ -128,11 +144,21 @@ const leadReportQuerySchema = z.object({
 
 const updateLeadSchema = z.object({
   status: z.enum(LEAD_STAGES).optional(),
+  pipelineStatus: z.enum(LEAD_PIPELINE_STATUSES).optional(),
   priority: z.enum(["low", "medium", "high"]).optional(),
   leadSource: z.enum(LEAD_SOURCES).optional(),
   assignedToUserId: z.string().trim().nullable().optional(),
+  assignedDepartment: z.string().trim().max(80).nullable().optional(),
+  nextAction: z.string().trim().max(240).nullable().optional(),
   nextFollowUpAt: z.string().trim().nullable().optional(),
   lastContactedAt: z.string().trim().nullable().optional(),
+  consultationStatus: z
+    .enum(["none", "interested", "scheduled", "completed", "cancelled"])
+    .optional(),
+  paymentStatus: z.enum(["unpaid", "pending", "paid", "refunded"]).optional(),
+  targetCareerCountry: z.string().trim().max(120).optional(),
+  licensingPathway: z.string().trim().max(140).optional(),
+  interestedExamination: z.string().trim().max(120).optional(),
   interestedServices: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
   recommendedPackageCode: z.string().trim().max(80).nullable().optional(),
   expectedPurchaseAmountInr: z.number().min(0).max(50_000_000).nullable().optional(),
@@ -232,6 +258,79 @@ const updateLeadTaskSchema = z.object({
   completionNote: z.string().trim().max(1000).nullable().optional(),
 });
 
+const addCommunicationSchema = z.object({
+  channel: z.enum(["call", "whatsapp", "email", "in_person", "system"]),
+  direction: z.enum(["inbound", "outbound"]).default("outbound"),
+  summary: z.string().trim().min(2).max(1000),
+  deliveryStatus: z.string().trim().max(60).default("logged"),
+});
+
+const duplicateReviewSchema = z.object({
+  resolution: z.enum(["kept_separate", "dismissed"]),
+  note: z.string().trim().max(400).optional(),
+});
+
+const linkStudentSchema = z.object({
+  studentId: z.string().trim().min(4).max(60),
+});
+
+function mapPipelineStatusToStage(pipeline: LeadPipelineStatus): LeadStage {
+  switch (pipeline) {
+    case "New Lead":
+    case "Contact Pending":
+      return "New";
+    case "Contacted":
+      return "Contacted";
+    case "Follow-up Required":
+    case "Counselling Required":
+    case "Country Selection Pending":
+    case "Consultation Interested":
+    case "Consultation Scheduled":
+    case "Student Registration Pending":
+      return "FollowUp";
+    case "Consultation Completed":
+    case "Student Registered":
+    case "Package Interested":
+    case "Payment Pending":
+      return "Qualified";
+    case "Converted":
+      return "Converted";
+    case "Not Interested":
+      return "Lost";
+    case "Closed":
+      return "Archived";
+    default:
+      return "New";
+  }
+}
+
+function mapStageToPipelineStatus(stage: LeadStage): LeadPipelineStatus {
+  switch (stage) {
+    case "New":
+      return "New Lead";
+    case "Contacted":
+      return "Contacted";
+    case "Qualified":
+      return "Package Interested";
+    case "FollowUp":
+      return "Follow-up Required";
+    case "FutureProspect":
+      return "Student Registration Pending";
+    case "Converted":
+      return "Converted";
+    case "Lost":
+      return "Not Interested";
+    case "Archived":
+      return "Closed";
+  }
+}
+
+function escapeCsvCell(value: unknown): string {
+  const s = String(value ?? "").replace(/\r?\n/g, " ");
+  const safe = /^[=+\-@]/.test(s) ? `'${s}` : s;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
 export const leadsRouter = Router();
 
 leadsRouter.post(
@@ -240,68 +339,24 @@ leadsRouter.post(
   validate({ body: createLeadSchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const payload = req.body as z.infer<typeof createLeadSchema>;
-      const fingerprint = crypto
-        .createHash("sha256")
-        .update(
-          `${payload.normalizedPhone}|${payload.email}|${payload.preferredPathway.toLowerCase()}`
-        )
-        .digest("hex");
-
-      const recentCutoff = new Date(Date.now() - DUPLICATE_WINDOW_MS);
-      const duplicate = await LeadModel.findOne({
-        fingerprint,
-        submittedAt: { $gte: recentCutoff },
-      }).lean();
-
-      if (duplicate) {
-        next(
-          ConflictError(
-            "DUPLICATE_LEAD",
-            "We already received your recent enquiry for this pathway. Our team will contact you shortly."
-          )
-        );
-        return;
-      }
-
-      const resolvedLeadSource = deriveLeadSource({
-        leadSource: payload.leadSource,
-        utmSource: payload.utmSource,
-        utmMedium: payload.utmMedium,
-        referrer: payload.referrer,
-      });
-
-      const submittedAt = new Date();
-      const leadId = `PS-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
-      const lead = await LeadModel.create({
-        ...payload,
-        leadSource: resolvedLeadSource,
-        leadId,
-        status: "New",
-        fingerprint,
-        submittedAt,
-        stageHistory: [
-          {
-            fromStage: null,
-            toStage: "New",
-            changedByUserId: null,
-            changedByName: "Public Website",
-            reason: `Captured via ${payload.formId} (${resolvedLeadSource})`,
-            changedAt: submittedAt,
-          },
-        ],
+      const headerKey =
+        typeof req.headers["x-idempotency-key"] === "string"
+          ? req.headers["x-idempotency-key"]
+          : null;
+      const result = await capturePublicLead((req.body ?? {}) as Record<string, unknown>, {
+        idempotencyKey: headerKey,
+        ipAddress: req.ip,
+        requestId: req.requestId,
+        legacyStrictDuplicateWindow: true,
+        requireExplicitConsent: false,
+        preserveLegacySourceEnum: true,
       });
 
       sendSuccess(
         req,
         res,
-        {
-          leadId: lead.leadId,
-          status: lead.status,
-          leadSource: lead.leadSource,
-          persisted: true,
-        },
-        201
+        result,
+        result.idempotentReplay ? 200 : 201
       );
     } catch (err) {
       next(err);
@@ -316,14 +371,84 @@ leadsRouter.get(
   validate({ query: listLeadsQuerySchema }),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { page, limit, status, leadSource, priority, assignedToUserId, followUp, futureProspectsOnly, q } =
-        req.query as unknown as z.infer<typeof listLeadsQuerySchema>;
+      const {
+        page,
+        limit,
+        status,
+        pipelineStatus,
+        leadSource,
+        priority,
+        assignedToUserId,
+        followUp,
+        futureProspectsOnly,
+        qualification,
+        targetCountry,
+        licensingPathway,
+        interestedExamination,
+        interestedService,
+        originatingPage,
+        registrationStatus,
+        hasDuplicateConflict,
+        from,
+        to,
+        q,
+      } = req.query as unknown as z.infer<typeof listLeadsQuerySchema>;
       const filter: Record<string, unknown> = {};
       if (status) filter.status = status;
+      if (pipelineStatus) filter.pipelineStatus = pipelineStatus;
       if (leadSource) filter.leadSource = leadSource;
       if (priority) filter.priority = priority;
+      if (qualification) filter.qualification = new RegExp(escapeRegex(qualification), "i");
+      if (targetCountry) filter.targetCareerCountry = new RegExp(escapeRegex(targetCountry), "i");
+      if (licensingPathway) {
+        const pwRx = new RegExp(escapeRegex(licensingPathway), "i");
+        filter.$and = [
+          ...((filter.$and as Record<string, unknown>[]) || []),
+          { $or: [{ licensingPathway: pwRx }, { preferredPathway: pwRx }] },
+        ];
+      }
+      if (interestedExamination) {
+        filter.interestedExamination = new RegExp(escapeRegex(interestedExamination), "i");
+      }
+      if (interestedService) {
+        const svcRx = new RegExp(escapeRegex(interestedService), "i");
+        filter.$and = [
+          ...((filter.$and as Record<string, unknown>[]) || []),
+          {
+            $or: [
+              { interestedServiceName: svcRx },
+              { interestedServices: svcRx },
+              { interestedPackageName: svcRx },
+            ],
+          },
+        ];
+      }
+      if (originatingPage) {
+        filter.originatingPage = new RegExp(escapeRegex(originatingPage), "i");
+      }
+      if (registrationStatus) {
+        filter.registrationStatus = registrationStatus;
+      }
+      if (hasDuplicateConflict) {
+        filter["duplicateFlags.hasConflict"] = true;
+      }
+      if (from || to) {
+        const range: Record<string, Date> = {};
+        if (from) {
+          const d = new Date(from);
+          if (!Number.isNaN(d.getTime())) range.$gte = d;
+        }
+        if (to) {
+          const d = new Date(to);
+          if (!Number.isNaN(d.getTime())) range.$lte = d;
+        }
+        if (Object.keys(range).length > 0) filter.createdAt = range;
+      }
       if (futureProspectsOnly) {
-        filter.$or = [{ isFutureProspect: true }, { status: "FutureProspect" }];
+        filter.$and = [
+          ...((filter.$and as Record<string, unknown>[]) || []),
+          { $or: [{ isFutureProspect: true }, { status: "FutureProspect" }] },
+        ];
       }
       if (assignedToUserId && mongoose.Types.ObjectId.isValid(assignedToUserId)) {
         filter.assignedToUserId = new mongoose.Types.ObjectId(assignedToUserId);
@@ -347,27 +472,46 @@ leadsRouter.get(
 
       if (q) {
         const rx = new RegExp(escapeRegex(q), "i");
-        filter.$or = [
-          { leadId: rx },
-          { fullName: rx },
-          { email: rx },
-          { normalizedPhone: rx },
-          { preferredPathway: rx },
+        filter.$and = [
+          ...((filter.$and as Record<string, unknown>[]) || []),
+          {
+            $or: [
+              { leadId: rx },
+              { fullName: rx },
+              { email: rx },
+              { normalizedPhone: rx },
+              { preferredPathway: rx },
+              { targetCareerCountry: rx },
+              { originatingPage: rx },
+              { qualification: rx },
+            ],
+          },
         ];
       }
 
       const skip = (page - 1) * limit;
 
-      const [leads, total, sourceRows, stageRows] = await Promise.all([
-        LeadModel.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
-        LeadModel.countDocuments(filter),
-        LeadModel.aggregate<{ _id: LeadSource; count: number }>([
-          { $group: { _id: "$leadSource", count: { $sum: 1 } } },
-        ]),
-        LeadModel.aggregate<{ _id: string; count: number }>([
-          { $group: { _id: "$status", count: { $sum: 1 } } },
-        ]),
-      ]);
+      const [leads, total, sourceRows, stageRows, pipelineRows, duplicateConflictsCount, enquiriesAgg] =
+        await Promise.all([
+          LeadModel.find(filter).sort({ lastEnquiryAt: -1, createdAt: -1 }).skip(skip).limit(limit).lean(),
+          LeadModel.countDocuments(filter),
+          LeadModel.aggregate<{ _id: LeadSource; count: number }>([
+            { $group: { _id: "$leadSource", count: { $sum: 1 } } },
+          ]),
+          LeadModel.aggregate<{ _id: string; count: number }>([
+            { $group: { _id: "$status", count: { $sum: 1 } } },
+          ]),
+          LeadModel.aggregate<{ _id: string; count: number }>([
+            { $group: { _id: "$pipelineStatus", count: { $sum: 1 } } },
+          ]),
+          LeadModel.countDocuments({
+            "duplicateFlags.hasConflict": true,
+            "duplicateFlags.resolution": "pending",
+          }),
+          LeadModel.aggregate<{ totalEnquiries: number }>([
+            { $group: { _id: null, totalEnquiries: { $sum: { $ifNull: ["$enquiryCount", 1] } } } },
+          ]),
+        ]);
 
       const sourceBreakdown: Record<string, number> = {};
       for (const row of sourceRows) {
@@ -380,13 +524,98 @@ leadsRouter.get(
       for (const row of stageRows) {
         stageBreakdown[row._id] = row.count;
       }
+      const pipelineBreakdown: Record<string, number> = {};
+      for (const row of pipelineRows) {
+        if (row._id) pipelineBreakdown[row._id] = row.count;
+      }
 
-      sendSuccess(req, res, { leads, sourceBreakdown, stageBreakdown }, 200, {
-        page,
-        limit,
-        total,
-        totalPages: Math.ceil(total / limit),
+      sendSuccess(
+        req,
+        res,
+        {
+          leads,
+          sourceBreakdown,
+          stageBreakdown,
+          pipelineBreakdown,
+          duplicateConflictsCount,
+          totalEnquiries: enquiriesAgg[0]?.totalEnquiries ?? total,
+        },
+        200,
+        {
+          page,
+          limit,
+          total,
+          totalPages: Math.ceil(total / limit),
+        }
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+leadsRouter.get(
+  "/export/csv",
+  requireAuth,
+  requirePermissions("leads:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const leads = await LeadModel.find({}).sort({ createdAt: -1 }).limit(1000).lean();
+      const headers = [
+        "Lead ID",
+        "Full Name",
+        "Calling Code",
+        "Mobile",
+        "Email",
+        "Qualification",
+        "Target Country",
+        "Licensing Pathway",
+        "Lead Source",
+        "Originating Page",
+        "Enquiry Count",
+        "Pipeline Status",
+        "Registration Status",
+        "Assigned Counsellor",
+        "Follow-up Date",
+        "Created At",
+      ];
+      const rows = leads.map((l) =>
+        [
+          l.leadId,
+          l.fullName,
+          l.countryCallingCode || "",
+          l.normalizedPhone,
+          l.email,
+          l.qualification,
+          l.targetCareerCountry || "",
+          l.licensingPathway || l.preferredPathway,
+          l.leadSource,
+          l.originatingPage || l.sourcePage,
+          l.enquiryCount ?? 1,
+          l.pipelineStatus || l.status,
+          l.registrationStatus || "not_registered",
+          l.assignedToName || "Unassigned",
+          l.nextFollowUpAt ? new Date(l.nextFollowUpAt).toISOString() : "",
+          l.createdAt ? new Date(l.createdAt).toISOString() : "",
+        ]
+          .map(escapeCsvCell)
+          .join(",")
+      );
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "LEADS_EXPORTED_CSV",
+        resourceType: "lead",
+        resourceId: "csv_export",
+        requestId: req.requestId,
+        ipAddress: req.ip,
+        metadata: { count: leads.length },
       });
+
+      res.setHeader("Content-Type", "text/csv; charset=utf-8");
+      res.setHeader("Content-Disposition", 'attachment; filename="physiosphere-leads.csv"');
+      res.status(200).send([headers.map(escapeCsvCell).join(","), ...rows].join("\n"));
     } catch (err) {
       next(err);
     }
@@ -439,14 +668,46 @@ leadsRouter.get(
       const stageCounts = new Map<string, number>();
       for (const s of LEAD_STAGES) stageCounts.set(s, 0);
 
+      const pipelineCounts = new Map<string, number>();
+      for (const p of LEAD_PIPELINE_STATUSES) pipelineCounts.set(p, 0);
+
       const sourceStats = new Map<string, { total: number; converted: number }>();
       const pathwayCounts = new Map<string, number>();
+      const qualificationCounts = new Map<string, number>();
+      const targetCountryCounts = new Map<string, number>();
+      const landingPageStats = new Map<
+        string,
+        { page: string; enquiries: number; uniqueLeads: number; registered: number; paid: number }
+      >();
+      const dailyTrendMap = new Map<string, { date: string; enquiries: number; uniqueLeads: number }>();
 
       let overdueCount = 0;
       let dueTodayCount = 0;
       let upcoming7DaysCount = 0;
       let openTasksCount = 0;
       let completedTasksCount = 0;
+      let totalEnquiries = 0;
+      let todayEnquiries = 0;
+      let repeatEnquiries = 0;
+      let organicWebsiteLeads = 0;
+      let googleSearchLeads = 0;
+      let undecidedStudents = 0;
+      let awaitingFollowUp = 0;
+      let freeRegistrations = 0;
+      let verifiedRegistrations = 0;
+      let consultationLeads = 0;
+      let duplicateConflictsPending = 0;
+
+      const byPageCategory = {
+        homepage: 0,
+        contactUs: 0,
+        countryPages: 0,
+        mockTestPages: 0,
+        consultationPages: 0,
+        coachingPages: 0,
+        otherPages: 0,
+      };
+
       const overdueLeads: {
         leadId: string;
         fullName: string;
@@ -459,8 +720,142 @@ leadsRouter.get(
         assignedToName: string | null;
       }[] = [];
 
+      const linkedUserIds = leads
+        .map((l) => l.linkedStudentUserId)
+        .filter((id): id is mongoose.Types.ObjectId => Boolean(id));
+      const paidOrdersForLeads =
+        linkedUserIds.length > 0
+          ? await OrderModel.find({
+              studentUserId: { $in: linkedUserIds },
+              status: { $in: ["paid", "partially_refunded"] },
+            })
+              .select("studentUserId currency totalMinorUnits")
+              .lean()
+          : [];
+      const paidUsersSet = new Set(paidOrdersForLeads.map((o) => String(o.studentUserId)));
+      let revenueFromConvertedLeadsInr = 0;
+      for (const ord of paidOrdersForLeads) {
+        if (ord.currency === "INR") {
+          revenueFromConvertedLeadsInr += Math.round((ord.totalMinorUnits || 0) / 100);
+        } else {
+          revenueFromConvertedLeadsInr += Math.round(((ord.totalMinorUnits || 0) / 100) * 84);
+        }
+      }
+
+      const consultationUsersCount =
+        linkedUserIds.length > 0
+          ? await ConsultationRequestModel.countDocuments({ studentUserId: { $in: linkedUserIds } })
+          : 0;
+
       for (const lead of leads) {
         stageCounts.set(lead.status, (stageCounts.get(lead.status) ?? 0) + 1);
+        const pStatus = lead.pipelineStatus || mapStageToPipelineStatus(lead.status);
+        pipelineCounts.set(pStatus, (pipelineCounts.get(pStatus) ?? 0) + 1);
+
+        const eqCount = Math.max(1, lead.enquiryCount || lead.enquiryActivities?.length || 1);
+        totalEnquiries += eqCount;
+        if (eqCount > 1) repeatEnquiries += eqCount - 1;
+
+        const activities =
+          lead.enquiryActivities && lead.enquiryActivities.length > 0
+            ? lead.enquiryActivities
+            : [
+                {
+                  originatingPage: lead.originatingPage || lead.sourcePage || "/",
+                  submittedAt: lead.submittedAt || lead.createdAt,
+                },
+              ];
+
+        for (const act of activities) {
+          const dt = new Date(act.submittedAt || lead.createdAt);
+          if (dt >= startOfToday && dt <= endOfToday) todayEnquiries += 1;
+          const dayKey = dt.toISOString().slice(0, 10);
+          const dayEntry = dailyTrendMap.get(dayKey) ?? { date: dayKey, enquiries: 0, uniqueLeads: 0 };
+          dayEntry.enquiries += 1;
+          dailyTrendMap.set(dayKey, dayEntry);
+
+          const pg = (act.originatingPage || "/").toLowerCase();
+          if (pg === "/" || pg === "") byPageCategory.homepage += 1;
+          else if (pg.includes("contact")) byPageCategory.contactUs += 1;
+          else if (pg.includes("mock-test")) byPageCategory.mockTestPages += 1;
+          else if (pg.includes("evaluation") || pg.includes("consultation"))
+            byPageCategory.consultationPages += 1;
+          else if (pg.includes("coaching")) byPageCategory.coachingPages += 1;
+          else if (
+            ["dha", "doh", "moh", "hcpc", "cpte", "npte", "apc", "coru", "germany"].some((k) =>
+              pg.includes(k)
+            )
+          ) {
+            byPageCategory.countryPages += 1;
+          } else {
+            byPageCategory.otherPages += 1;
+          }
+        }
+
+        const createdDay = new Date(lead.createdAt).toISOString().slice(0, 10);
+        const createdEntry =
+          dailyTrendMap.get(createdDay) ?? { date: createdDay, enquiries: 0, uniqueLeads: 0 };
+        createdEntry.uniqueLeads += 1;
+        dailyTrendMap.set(createdDay, createdEntry);
+
+        if (
+          lead.leadSource === "google_organic" ||
+          (lead.leadSource === "organic_search" &&
+            (lead.referrer || "").toLowerCase().includes("google."))
+        ) {
+          googleSearchLeads += 1;
+          organicWebsiteLeads += 1;
+        } else if (lead.leadSource === "bing_organic" || lead.leadSource === "organic_search") {
+          organicWebsiteLeads += 1;
+        }
+
+        const qual = lead.qualification || "Unspecified";
+        qualificationCounts.set(qual, (qualificationCounts.get(qual) ?? 0) + 1);
+
+        const targetCtry = lead.targetCareerCountry || lead.preferredPathway || "Unspecified";
+        targetCountryCounts.set(targetCtry, (targetCountryCounts.get(targetCtry) ?? 0) + 1);
+        if (targetCtry.toLowerCase().includes("not decided") || targetCtry.toLowerCase() === "undecided") {
+          undecidedStudents += 1;
+        }
+
+        const regStatus =
+          lead.registrationStatus || (lead.linkedStudentUserId ? "registered_unverified" : "not_registered");
+        if (regStatus === "registered_unverified" || regStatus === "registered_verified") {
+          freeRegistrations += 1;
+        }
+        if (regStatus === "registered_verified" || lead.emailVerifiedStatus === "verified") {
+          verifiedRegistrations += 1;
+        }
+        if (
+          lead.consultationInterest ||
+          (lead.consultationStatus && lead.consultationStatus !== "none")
+        ) {
+          consultationLeads += 1;
+        }
+        if (lead.duplicateFlags?.hasConflict && lead.duplicateFlags.resolution === "pending") {
+          duplicateConflictsPending += 1;
+        }
+
+        const firstPage =
+          lead.firstTouchAttribution?.originatingPage || lead.originatingPage || lead.sourcePage || "/";
+        const lpEntry = landingPageStats.get(firstPage) ?? {
+          page: firstPage,
+          enquiries: 0,
+          uniqueLeads: 0,
+          registered: 0,
+          paid: 0,
+        };
+        lpEntry.uniqueLeads += 1;
+        lpEntry.enquiries += eqCount;
+        if (regStatus !== "not_registered") lpEntry.registered += 1;
+        if (
+          lead.status === "Converted" ||
+          lead.paymentStatus === "paid" ||
+          (lead.linkedStudentUserId && paidUsersSet.has(String(lead.linkedStudentUserId)))
+        ) {
+          lpEntry.paid += 1;
+        }
+        landingPageStats.set(firstPage, lpEntry);
 
         const src = sourceStats.get(lead.leadSource) ?? { total: 0, converted: 0 };
         src.total += 1;
@@ -485,6 +880,14 @@ leadsRouter.get(
         }
 
         const isTerminal = ["Converted", "Lost", "Archived"].includes(lead.status);
+        if (
+          !isTerminal &&
+          ["New Lead", "Contact Pending", "Follow-up Required", "Counselling Required"].includes(
+            pStatus
+          )
+        ) {
+          awaitingFollowUp += 1;
+        }
         const followAt = lead.nextFollowUpAt ? new Date(lead.nextFollowUpAt) : null;
         if (!isTerminal && ((followAt && followAt < now) || hasOverdueTask)) {
           overdueCount += 1;
@@ -519,6 +922,11 @@ leadsRouter.get(
         };
       });
 
+      const byPipelineStage = LEAD_PIPELINE_STATUSES.map((pipelineStatus) => ({
+        pipelineStatus,
+        count: pipelineCounts.get(pipelineStatus) ?? 0,
+      }));
+
       const bySource = Array.from(sourceStats.entries())
         .map(([source, st]) => ({
           source,
@@ -534,6 +942,24 @@ leadsRouter.get(
         .sort((a, b) => b.count - a.count)
         .slice(0, 10);
 
+      const byQualification = Array.from(qualificationCounts.entries())
+        .map(([qualification, count]) => ({ qualification, count }))
+        .sort((a, b) => b.count - a.count);
+
+      const byTargetCountry = Array.from(targetCountryCounts.entries())
+        .map(([targetCountry, count]) => ({ targetCountry, count }))
+        .sort((a, b) => b.count - a.count);
+
+      const bestPerformingLandingPages = Array.from(landingPageStats.values())
+        .sort((a, b) => b.uniqueLeads - a.uniqueLeads || b.enquiries - a.enquiries)
+        .slice(0, 12);
+
+      const dailyTrends = Array.from(dailyTrendMap.values())
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .slice(-30);
+
+      const effectiveConsultCount = Math.max(consultationLeads, consultationUsersCount);
+
       sendSuccess(
         req,
         res,
@@ -541,7 +967,30 @@ leadsRouter.get(
           totalLeads,
           convertedCount,
           conversionRatePercent,
+          totalEnquiries,
+          todayEnquiries,
+          newUniqueLeads: totalLeads,
+          repeatEnquiries,
+          organicWebsiteLeads,
+          googleSearchLeads,
+          byPageCategory,
+          byQualification,
+          byTargetCountry,
+          undecidedStudents,
+          awaitingFollowUp,
+          freeRegistrations,
+          verifiedRegistrations,
+          leadToRegistrationRatePercent:
+            totalLeads > 0 ? Number(((freeRegistrations / totalLeads) * 100).toFixed(1)) : 0,
+          leadToConsultationRatePercent:
+            totalLeads > 0 ? Number(((effectiveConsultCount / totalLeads) * 100).toFixed(1)) : 0,
+          leadToPaidConversionRatePercent: conversionRatePercent,
+          revenueFromConvertedLeadsInr,
+          bestPerformingLandingPages,
+          dailyTrends,
+          duplicateConflictsPending,
           byStage,
+          byPipelineStage,
           bySource,
           byPathway,
           followUps: {
@@ -959,9 +1408,27 @@ leadsRouter.patch(
       const previousStage = lead.status;
       let stageChanged = false;
 
-      if (body.status && body.status !== lead.status) {
+      if (body.pipelineStatus && body.pipelineStatus !== lead.pipelineStatus) {
+        stageChanged = true;
+        const mappedStage = mapPipelineStatusToStage(body.pipelineStatus);
+        lead.pipelineStatus = body.pipelineStatus;
+        lead.status = mappedStage;
+        lead.stageHistory.push({
+          fromStage: previousStage,
+          toStage: body.pipelineStatus,
+          changedByUserId: new mongoose.Types.ObjectId(req.auth!.userId),
+          changedByName: actorName,
+          reason: body.reason ?? null,
+          changedAt: new Date(),
+        });
+        if (body.pipelineStatus === "Converted" && !lead.convertedAt) {
+          lead.convertedAt = new Date();
+          lead.paymentStatus = "paid";
+        }
+      } else if (body.status && body.status !== lead.status) {
         stageChanged = true;
         lead.status = body.status;
+        lead.pipelineStatus = mapStageToPipelineStatus(body.status);
         lead.stageHistory.push({
           fromStage: previousStage,
           toStage: body.status,
@@ -983,6 +1450,13 @@ leadsRouter.patch(
 
       if (body.priority) lead.priority = body.priority;
       if (body.leadSource) lead.leadSource = body.leadSource;
+      if (body.assignedDepartment !== undefined) lead.assignedDepartment = body.assignedDepartment;
+      if (body.nextAction !== undefined) lead.nextAction = body.nextAction;
+      if (body.consultationStatus !== undefined) lead.consultationStatus = body.consultationStatus;
+      if (body.paymentStatus !== undefined) lead.paymentStatus = body.paymentStatus;
+      if (body.targetCareerCountry !== undefined) lead.targetCareerCountry = body.targetCareerCountry;
+      if (body.licensingPathway !== undefined) lead.licensingPathway = body.licensingPathway;
+      if (body.interestedExamination !== undefined) lead.interestedExamination = body.interestedExamination;
       if (body.interestedServices !== undefined) lead.interestedServices = body.interestedServices;
       if (body.recommendedPackageCode !== undefined)
         lead.recommendedPackageCode = body.recommendedPackageCode;
@@ -1260,6 +1734,171 @@ leadsRouter.patch(
       });
 
       sendSuccess(req, res, { lead, task }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+leadsRouter.post(
+  "/:leadId/communications",
+  requireAuth,
+  requirePermissions("leads:write"),
+  validate({ body: addCommunicationSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof addCommunicationSchema>;
+      const lead = await LeadModel.findOne(buildLeadLookupQuery(String(req.params.leadId)));
+      if (!lead) {
+        next(NotFoundError("LEAD_NOT_FOUND", "Lead record not found."));
+        return;
+      }
+
+      const actorName = await getStaffDisplayName(req.auth!.userId);
+      const now = new Date();
+      lead.communicationHistory.push({
+        channel: body.channel,
+        direction: body.direction,
+        summary: body.summary,
+        deliveryStatus: body.deliveryStatus,
+        recordedByUserId: new mongoose.Types.ObjectId(req.auth!.userId),
+        recordedByName: actorName,
+        recordedAt: now,
+      });
+      lead.lastContactedAt = now;
+      if (lead.pipelineStatus === "New Lead" || lead.pipelineStatus === "Contact Pending") {
+        lead.pipelineStatus = "Contacted";
+        lead.status = "Contacted";
+      }
+      await lead.save();
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "LEAD_COMMUNICATION_LOGGED",
+        resourceType: "lead",
+        resourceId: lead.leadId,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+        metadata: { channel: body.channel, direction: body.direction },
+      });
+
+      sendSuccess(req, res, { lead }, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+leadsRouter.patch(
+  "/:leadId/duplicate-review",
+  requireAuth,
+  requirePermissions("leads:write"),
+  validate({ body: duplicateReviewSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof duplicateReviewSchema>;
+      const lead = await LeadModel.findOne(buildLeadLookupQuery(String(req.params.leadId)));
+      if (!lead) {
+        next(NotFoundError("LEAD_NOT_FOUND", "Lead record not found."));
+        return;
+      }
+
+      const actorName = await getStaffDisplayName(req.auth!.userId);
+      const now = new Date();
+      lead.duplicateFlags = {
+        hasConflict: body.resolution === "dismissed" ? false : Boolean(lead.duplicateFlags?.hasConflict),
+        conflictingLeadIds: lead.duplicateFlags?.conflictingLeadIds ?? [],
+        conflictReason: lead.duplicateFlags?.conflictReason ?? null,
+        resolution: body.resolution,
+        reviewedByUserId: new mongoose.Types.ObjectId(req.auth!.userId),
+        reviewedAt: now,
+      };
+      lead.stageHistory.push({
+        fromStage: lead.pipelineStatus || lead.status,
+        toStage: lead.pipelineStatus || lead.status,
+        changedByUserId: new mongoose.Types.ObjectId(req.auth!.userId),
+        changedByName: actorName,
+        reason: `Duplicate conflict reviewed (${body.resolution})${body.note ? `: ${body.note}` : ""}`,
+        changedAt: now,
+      });
+      await lead.save();
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "LEAD_DUPLICATE_REVIEWED",
+        resourceType: "lead",
+        resourceId: lead.leadId,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+        metadata: { resolution: body.resolution },
+      });
+
+      sendSuccess(req, res, { lead }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+leadsRouter.post(
+  "/:leadId/link-student",
+  requireAuth,
+  requirePermissions("leads:write"),
+  validate({ body: linkStudentSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { studentId } = req.body as z.infer<typeof linkStudentSchema>;
+      const lead = await LeadModel.findOne(buildLeadLookupQuery(String(req.params.leadId)));
+      if (!lead) {
+        next(NotFoundError("LEAD_NOT_FOUND", "Lead record not found."));
+        return;
+      }
+
+      const profile = await StudentProfileModel.findOne({ studentId: studentId.trim().toUpperCase() }).lean();
+      if (!profile) {
+        next(NotFoundError("STUDENT_NOT_FOUND", `Student ${studentId} not found.`));
+        return;
+      }
+      const user = await UserModel.findById(profile.userId).select("_id emailVerified createdAt").lean();
+      if (!user) {
+        next(NotFoundError("STUDENT_USER_NOT_FOUND", "Associated user record not found."));
+        return;
+      }
+
+      const actorName = await getStaffDisplayName(req.auth!.userId);
+      const now = new Date();
+      lead.linkedStudentUserId = user._id;
+      lead.linkedStudentId = profile.studentId;
+      lead.registrationStatus = user.emailVerified ? "registered_verified" : "registered_unverified";
+      lead.emailVerifiedStatus = user.emailVerified ? "verified" : "unverified";
+      lead.registeredAt = lead.registeredAt ?? user.createdAt ?? now;
+      if (lead.status !== "Converted") {
+        lead.pipelineStatus = "Student Registered";
+      }
+      lead.stageHistory.push({
+        fromStage: lead.pipelineStatus,
+        toStage: lead.pipelineStatus,
+        changedByUserId: new mongoose.Types.ObjectId(req.auth!.userId),
+        changedByName: actorName,
+        reason: `Manually linked to Student ${profile.studentId}`,
+        changedAt: now,
+      });
+      await lead.save();
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "LEAD_LINKED_TO_STUDENT",
+        resourceType: "lead",
+        resourceId: lead.leadId,
+        requestId: req.requestId,
+        ipAddress: req.ip,
+        metadata: { studentId: profile.studentId },
+      });
+
+      sendSuccess(req, res, { lead }, 200);
     } catch (err) {
       next(err);
     }

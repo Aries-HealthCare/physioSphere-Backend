@@ -6,10 +6,50 @@ import {
 } from "../../database/models/contentItem.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
 import { UserModel } from "../../database/models/user.model";
+import { apiRateLimiter } from "../../middleware/rateLimiter";
 import { NotFoundError } from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
+import { capturePublicLead, getPublicFormOptions } from "../leads/leadCapture.service";
 
 export const publicRouter = Router();
+
+publicRouter.get("/form-options", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const options = await getPublicFormOptions();
+    sendSuccess(req, res, options, 200);
+  } catch (err) {
+    next(err);
+  }
+});
+
+publicRouter.post(
+  "/leads",
+  apiRateLimiter,
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const headerKey =
+        typeof req.headers["x-idempotency-key"] === "string"
+          ? req.headers["x-idempotency-key"]
+          : typeof req.body?.idempotencyKey === "string"
+            ? req.body.idempotencyKey
+            : null;
+      const result = await capturePublicLead((req.body ?? {}) as Record<string, unknown>, {
+        idempotencyKey: headerKey,
+        ipAddress: req.ip,
+        requestId: req.requestId,
+        requireExplicitConsent: true,
+      });
+      sendSuccess(
+        req,
+        res,
+        result,
+        result.idempotentReplay || result.isRepeatEnquiry ? 200 : 201
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
 
 /**
  * Opaque Student ID verification endpoint.

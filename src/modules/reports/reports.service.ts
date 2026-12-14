@@ -58,9 +58,14 @@ export interface EnterpriseReport {
   };
   executive: {
     totalLeads: number;
+    totalEnquiries: number;
+    repeatEnquiries: number;
+    googleSearchLeads: number;
     websiteLeads: number;
     convertedLeads: number;
+    registeredLeads: number;
     leadConversionRatePercent: number;
+    leadToRegistrationRatePercent: number;
     studentRegistrations: number;
     emailVerifiedStudents: number;
     paidStudents: number;
@@ -325,8 +330,21 @@ export async function buildEnterpriseReport(params: {
 
   // Executive & Lead Sources
   const totalLeads = leads.length;
-  const websiteLeads = leads.filter(
-    (l) => l.leadSource === "direct_website" || l.leadSource === "organic_search"
+  const totalEnquiries = leads.reduce((sum, l) => sum + Math.max(1, l.enquiryCount ?? 1), 0);
+  const repeatEnquiries = Math.max(0, totalEnquiries - totalLeads);
+  const googleSearchLeads = leads.filter(
+    (l) =>
+      l.leadSource === "google_organic" ||
+      (l.leadSource === "organic_search" && (l.referrer || "").toLowerCase().includes("google."))
+  ).length;
+  const websiteLeads = leads.filter((l) =>
+    ["direct_website", "organic_search", "google_organic", "bing_organic"].includes(l.leadSource)
+  ).length;
+  const registeredLeads = leads.filter(
+    (l) =>
+      Boolean(l.linkedStudentUserId) ||
+      l.registrationStatus === "registered_unverified" ||
+      l.registrationStatus === "registered_verified"
   ).length;
   const convertedLeads = leads.filter((l) => l.status === "Converted").length;
 
@@ -642,9 +660,14 @@ export async function buildEnterpriseReport(params: {
     },
     executive: {
       totalLeads,
+      totalEnquiries,
+      repeatEnquiries,
+      googleSearchLeads,
       websiteLeads,
       convertedLeads,
+      registeredLeads,
       leadConversionRatePercent: pct(convertedLeads, totalLeads),
+      leadToRegistrationRatePercent: pct(registeredLeads, totalLeads),
       studentRegistrations: studentProfiles.length,
       emailVerifiedStudents: verifiedUserSet.size,
       paidStudents: paidOrders.length > 0 ? paidUserSet.size : 0,

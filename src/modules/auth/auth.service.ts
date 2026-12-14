@@ -314,26 +314,50 @@ export async function registerStudent(
 
   const verificationUrl = `${env.FRONTEND_URL.replace(/\/$/, "")}/verify-email/?token=${encodeURIComponent(rawVerificationToken)}`;
 
+  const normalizedPhoneDigits = `${input.phoneCountryCode || ""}${input.phoneNumber || ""}`.replace(
+    /[^\d+]/g,
+    ""
+  );
   try {
-    await LeadModel.updateMany(
-      { email: user.email.toLowerCase(), linkedStudentUserId: null },
+    const phoneOrEmailFilter = normalizedPhoneDigits
+      ? {
+          status: { $ne: "Archived" },
+          linkedStudentUserId: null,
+          $or: [{ email: user.email.toLowerCase() }, { normalizedPhone: normalizedPhoneDigits }],
+        }
+      : {
+          email: user.email.toLowerCase(),
+          linkedStudentUserId: null,
+        };
+
+    await LeadModel.updateMany(phoneOrEmailFilter, [
       {
         $set: {
           linkedStudentUserId: user._id,
           linkedStudentId: studentId,
-        },
-        $push: {
+          registrationStatus: "registered_unverified",
+          registeredAt: now,
+          pipelineStatus: {
+            $cond: [{ $eq: ["$status", "Converted"] }, "$pipelineStatus", "Student Registered"],
+          },
           stageHistory: {
-            fromStage: null,
-            toStage: "Registered",
-            changedByUserId: null,
-            changedByName: "Student Registration",
-            reason: `Auto-linked on free registration (${studentId})`,
-            changedAt: new Date(),
+            $concatArrays: [
+              { $ifNull: ["$stageHistory", []] },
+              [
+                {
+                  fromStage: "$pipelineStatus",
+                  toStage: "Student Registered",
+                  changedByUserId: null,
+                  changedByName: "Student Registration",
+                  reason: `Auto-linked on free registration (${studentId})`,
+                  changedAt: now,
+                },
+              ],
+            ],
           },
         },
-      }
-    );
+      },
+    ]);
   } catch {
     // Non-blocking: lead linkage never impedes free registration
   }
@@ -433,6 +457,24 @@ export async function verifyStudentEmail(rawToken: string, meta: RequestMeta) {
       session
     );
   });
+
+  try {
+    await LeadModel.updateMany(
+      {
+        $or: [{ linkedStudentUserId: user._id }, { email: user.email.toLowerCase() }],
+      },
+      {
+        $set: {
+          linkedStudentUserId: user._id,
+          ...(studentId ? { linkedStudentId: studentId } : {}),
+          registrationStatus: "registered_verified",
+          emailVerifiedStatus: "verified",
+        },
+      }
+    );
+  } catch {
+    // Non-blocking
+  }
 
   if (profile) {
     const loginUrl = `${env.FRONTEND_URL.replace(/\/$/, "")}/login/`;

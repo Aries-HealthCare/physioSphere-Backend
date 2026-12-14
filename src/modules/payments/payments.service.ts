@@ -11,12 +11,14 @@ import { CounterModel } from "../../database/models/counter.model";
 import { CustomPackageModel } from "../../database/models/customPackage.model";
 import { EntitlementModel } from "../../database/models/entitlement.model";
 import { InvoiceModel } from "../../database/models/invoice.model";
+import { LeadModel } from "../../database/models/lead.model";
 import { OrderModel, type IOrderLineSnapshot } from "../../database/models/order.model";
 import { PackageItemModel } from "../../database/models/packageItem.model";
 import { PaymentEventModel, PaymentModel } from "../../database/models/payment.model";
 import { RefundModel } from "../../database/models/refund.model";
 import { ServiceItemModel, type SupportedCurrency } from "../../database/models/serviceItem.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
+import { UserModel } from "../../database/models/user.model";
 import { SystemSettingModel } from "../../database/models/systemSetting.model";
 import { hasPermission } from "../../middleware/rbac";
 import {
@@ -1305,6 +1307,41 @@ export async function processRazorpayWebhook(params: {
       })),
     });
 
+    try {
+      const paidStudentUser = await UserModel.findById(order.studentUserId).select("email").lean();
+      await LeadModel.updateMany(
+        {
+          $or: [
+            { linkedStudentUserId: order.studentUserId },
+            ...(paidStudentUser?.email ? [{ email: paidStudentUser.email.toLowerCase() }] : []),
+          ],
+          status: { $ne: "Archived" },
+        },
+        {
+          $set: {
+            linkedStudentUserId: order.studentUserId,
+            linkedStudentId: order.studentId,
+            paymentStatus: "paid",
+            status: "Converted",
+            pipelineStatus: "Converted",
+            convertedAt: new Date(),
+          },
+          $push: {
+            stageHistory: {
+              fromStage: null,
+              toStage: "Converted",
+              changedByUserId: null,
+              changedByName: "Payment Webhook",
+              reason: `Paid order ${order.orderNumber}`,
+              changedAt: new Date(),
+            },
+          },
+        }
+      );
+    } catch {
+      // Non-blocking
+    }
+
     await recordAuditLog({
       actorUserId: order.studentUserId,
       actorAccountType: "system",
@@ -1375,6 +1412,31 @@ export async function reconcileOrderPayment(params: {
       serviceName: i.itemName,
     })),
   });
+
+  try {
+    const paidStudentUser = await UserModel.findById(order.studentUserId).select("email").lean();
+    await LeadModel.updateMany(
+      {
+        $or: [
+          { linkedStudentUserId: order.studentUserId },
+          ...(paidStudentUser?.email ? [{ email: paidStudentUser.email.toLowerCase() }] : []),
+        ],
+        status: { $ne: "Archived" },
+      },
+      {
+        $set: {
+          linkedStudentUserId: order.studentUserId,
+          linkedStudentId: order.studentId,
+          paymentStatus: "paid",
+          status: "Converted",
+          pipelineStatus: "Converted",
+          convertedAt: order.paidAt ?? new Date(),
+        },
+      }
+    );
+  } catch {
+    // Non-blocking
+  }
 
   await recordAuditLog({
     actorUserId: params.actorUserId,
