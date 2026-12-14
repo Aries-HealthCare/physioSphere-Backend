@@ -44,6 +44,9 @@ export interface IAppointment extends Document {
   currency: string;
   billingStatus: "credit_applied" | "paid" | "admin_booked" | "pending_payment";
   entitlementId: Types.ObjectId | null;
+  serviceCode?: string | null;
+  creditState?: "none" | "reserved" | "consumed" | "released";
+  creditConsumptionPolicy?: "on_booking" | "on_completion" | "on_completion_or_no_show";
   meetingUrl: string;
   googleCalendarEventId: string | null;
   googleMeetStatus: "not_configured" | "pending" | "created" | "failed";
@@ -90,6 +93,17 @@ const appointmentSchema = new Schema<IAppointment>(
       default: "admin_booked",
     },
     entitlementId: { type: Schema.Types.ObjectId, ref: "Entitlement", default: null },
+    serviceCode: { type: String, default: null, uppercase: true, trim: true },
+    creditState: {
+      type: String,
+      enum: ["none", "reserved", "consumed", "released"],
+      default: "none",
+    },
+    creditConsumptionPolicy: {
+      type: String,
+      enum: ["on_booking", "on_completion", "on_completion_or_no_show"],
+      default: "on_booking",
+    },
     meetingUrl: { type: String, default: "", trim: true },
     googleCalendarEventId: { type: String, default: null, trim: true },
     googleMeetStatus: {

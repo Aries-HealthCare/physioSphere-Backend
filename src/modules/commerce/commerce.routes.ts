@@ -16,12 +16,17 @@ import {
 } from "../../database/models/packageItem.model";
 import { ServiceItemModel } from "../../database/models/serviceItem.model";
 import {
+  evaluateServicePriceForStudent,
+  resolveStudentBillingContext,
+  syncServicePromotionCoupon,
+} from "./pricingEngine.service";
+import {
   getDiscountRules,
   getPromotions,
   saveDiscountRules,
   savePromotions,
 } from "./commerceConfig.service";
-import { requireAuth } from "../../middleware/auth";
+import { optionalAuth, requireAuth } from "../../middleware/auth";
 import { hasPermission, requirePermissions } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
 import { BadRequestError, ConflictError, NotFoundError } from "../../utils/appError";
@@ -31,6 +36,49 @@ const priceEntrySchema = z.object({
   currency: z.enum(["INR", "USD"]),
   amountMinorUnits: z.coerce.number().int().min(0),
   taxRateBps: z.coerce.number().int().min(0).max(5000).default(1800),
+  taxInclusive: z.boolean().default(false),
+  promoAmountMinorUnits: z.coerce.number().int().min(0).nullable().optional(),
+  discountType: z.enum(["fixed", "percentage"]).nullable().optional(),
+  discountValue: z.coerce.number().min(0).nullable().optional(),
+});
+
+const countryOverrideSchema = z.object({
+  countryCode: z.string().trim().min(2).max(6),
+  currency: z.enum(["INR", "USD"]),
+  amountMinorUnits: z.coerce.number().int().min(0),
+  promoAmountMinorUnits: z.coerce.number().int().min(0).nullable().optional(),
+  taxRateBps: z.coerce.number().int().min(0).max(5000).default(0),
+  taxInclusive: z.boolean().default(true),
+});
+
+const consultationConfigSchema = z.object({
+  sessionDurationMinutes: z.coerce.number().int().min(15).max(240).default(30),
+  sessionsCount: z.coerce.number().int().min(1).max(100).default(1),
+  platform: z.enum(["google_meet", "zoom", "in_person", "other"]).default("google_meet"),
+  creditConsumptionPolicy: z
+    .enum(["on_booking", "on_completion", "on_completion_or_no_show"])
+    .default("on_completion_or_no_show"),
+});
+
+const promotionalOfferSchema = z.object({
+  enabled: z.boolean().default(false),
+  linkedCouponCode: z.string().trim().max(40).nullable().optional(),
+  applicationMode: z.enum(["automatic", "manual"]).default("automatic"),
+  audience: z
+    .enum(["all", "new_registered", "existing_students", "segments"])
+    .default("all"),
+  segmentTags: z.array(z.string().trim().min(1)).default([]),
+  requireEmailVerified: z.boolean().default(true),
+  firstPurchaseOnly: z.boolean().default(false),
+  registrationWindowDays: z.coerce.number().int().min(1).max(365).nullable().optional(),
+  validFrom: z.string().datetime().nullable().optional(),
+  validUntil: z.string().datetime().nullable().optional(),
+  maxRedemptionsPerStudent: z.coerce.number().int().min(1).max(100).default(1),
+  applicableCurrencies: z.array(z.enum(["INR", "USD"])).min(1).default(["INR"]),
+  allowStacking: z.boolean().default(false),
+  restoreOnRefund: z.boolean().default(false),
+  badgeLabel: z.string().trim().max(80).optional(),
+  headline: z.string().trim().max(180).optional(),
 });
 
 const includedServiceSchema = z.object({
@@ -84,6 +132,9 @@ const createServiceSchema = z.object({
     .max(1000)
     .default("Service deliverables completed and signed off."),
   prices: z.array(priceEntrySchema).min(1),
+  countryOverrides: z.array(countryOverrideSchema).default([]),
+  consultationConfig: consultationConfigSchema.nullable().optional(),
+  promotionalOffer: promotionalOfferSchema.nullable().optional(),
 });
 
 const updateServiceSchema = createServiceSchema.omit({ code: true }).partial().extend({
@@ -132,8 +183,19 @@ const createCouponSchema = z.object({
   discountType: z.enum(["percentage", "flat_minor_units"]),
   discountValue: z.coerce.number().int().min(1),
   currency: z.enum(["INR", "USD", "ALL"]).default("ALL"),
+  serviceCodes: z.array(z.string().trim()).default([]),
+  applicationMode: z.enum(["manual", "automatic"]).default("manual"),
+  audience: z
+    .enum(["all", "new_registered", "existing_students", "segments"])
+    .default("all"),
+  requireEmailVerified: z.boolean().default(false),
+  firstPurchaseOnly: z.boolean().default(false),
+  registrationWindowDays: z.coerce.number().int().min(1).max(365).nullable().optional(),
   maxRedemptions: z.coerce.number().int().min(1).default(1000),
-  validUntil: z.string().datetime(),
+  maxRedemptionsPerStudent: z.coerce.number().int().min(1).max(100).default(1),
+  allowStacking: z.boolean().default(true),
+  restoreOnRefund: z.boolean().default(false),
+  validUntil: z.string().datetime().nullable().optional(),
 });
 
 export const packagesRouter = Router();
@@ -387,6 +449,99 @@ servicesRouter.get("/", async (req: Request, res: Response, next: NextFunction) 
 });
 
 servicesRouter.get(
+  "/welcome-offer",
+  optionalAuth,
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const overrideCountry =
+        typeof req.query.billingCountry === "string" && req.query.billingCountry.trim()
+          ? req.query.billingCountry.trim()
+          : undefined;
+      const studentUserId =
+        req.auth?.accountType === "student" ? req.auth.userId : null;
+
+      const globalDraftCheck = await ServiceItemModel.findOne({
+        code: "GLOBAL-1ON1-CONSULT",
+      })
+        .select("status")
+        .lean();
+
+      const svc =
+        (await ServiceItemModel.findOne({
+          code: "GLOBAL-1ON1-CONSULT",
+          status: "published",
+        }).lean()) ||
+        (globalDraftCheck
+          ? null
+          : await ServiceItemModel.findOne({
+              deliveryWorkflowType: "consultation",
+              status: "published",
+            })
+              .sort({ updatedAt: -1 })
+              .lean());
+
+      if (!svc) {
+        sendSuccess(
+          req,
+          res,
+          {
+            welcomeOffer: null,
+          },
+          200
+        );
+        return;
+      }
+
+      const billingCtx = await resolveStudentBillingContext(studentUserId, overrideCountry);
+      const quote = await evaluateServicePriceForStudent({
+        service: svc,
+        studentContext: billingCtx,
+        quantity: 1,
+      });
+
+      sendSuccess(
+        req,
+        res,
+        {
+          welcomeOffer: {
+            heading:
+              svc.promotionalOffer?.headline?.trim() || "Your Global Career Starts Here.",
+            serviceCode: svc.code,
+            serviceName: svc.name,
+            description: svc.description,
+            deliverables: svc.deliverables,
+            ctaLabel: "Book My Consultation",
+            sessionDurationMinutes: svc.consultationConfig?.sessionDurationMinutes ?? 30,
+            sessionsCount: svc.consultationConfig?.sessionsCount ?? 1,
+            platform: svc.consultationConfig?.platform ?? "google_meet",
+            validityDays: svc.validityDays,
+            billingCountryCode: quote.billingCountryCode,
+            currency: quote.currency,
+            originalAmountMinorUnits: quote.originalUnitMinorUnits,
+            finalAmountMinorUnits: quote.promoUnitMinorUnits,
+            savingsMinorUnits: quote.unitSavingsMinorUnits,
+            taxRateBps: quote.taxRateBps,
+            taxInclusive: quote.taxInclusive,
+            taxMinorUnits: quote.taxMinorUnits,
+            totalPayableMinorUnits: quote.totalMinorUnits,
+            promoApplied: quote.promoApplied,
+            promoCode: quote.promoCode,
+            promoBadgeLabel: quote.promoBadgeLabel,
+            promoExpiresAt: quote.promoExpiresAt,
+            promoIneligibleReason: quote.promoIneligibleReason,
+            paidConsultationDisclaimer:
+              "1-on-1 consultations are paid advisory sessions and are not included free with student registration.",
+          },
+        },
+        200
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+servicesRouter.get(
   "/admin/all",
   requireAuth,
   requirePermissions("pricing:read"),
@@ -396,6 +551,247 @@ servicesRouter.get(
         .sort({ countryCode: 1, category: 1, name: 1 })
         .lean();
       sendSuccess(req, res, { services }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+const previewPricingSchema = z.object({
+  prices: z.array(priceEntrySchema).min(1),
+  countryOverrides: z.array(countryOverrideSchema).default([]),
+  promotionalOffer: promotionalOfferSchema.nullable().optional(),
+  code: z.string().trim().default("PREVIEW-SVC"),
+  name: z.string().trim().default("Preview Service"),
+});
+
+servicesRouter.post(
+  "/preview-pricing",
+  requireAuth,
+  requirePermissions("pricing:read"),
+  validate({ body: previewPricingSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as z.infer<typeof previewPricingSchema>;
+      const fakeService = {
+        code: body.code.toUpperCase(),
+        name: body.name,
+        prices: body.prices,
+        countryOverrides: body.countryOverrides.map((o) => ({
+          ...o,
+          countryCode: o.countryCode.toUpperCase(),
+        })),
+        promotionalOffer: body.promotionalOffer
+          ? {
+              ...body.promotionalOffer,
+              linkedCouponCode:
+                body.promotionalOffer.linkedCouponCode || `PROMO-${body.code.toUpperCase()}`,
+              registrationWindowDays: body.promotionalOffer.registrationWindowDays ?? null,
+              validFrom: body.promotionalOffer.validFrom
+                ? new Date(body.promotionalOffer.validFrom)
+                : null,
+              validUntil: body.promotionalOffer.validUntil
+                ? new Date(body.promotionalOffer.validUntil)
+                : null,
+            }
+          : null,
+      };
+
+      const now = new Date();
+      const oldDate = new Date(now.getTime() - 45 * 86_400_000);
+      const personas = [
+        {
+          key: "new_verified_india",
+          label: "New Verified Indian Student",
+          ctx: {
+            studentUserId: null,
+            billingCountryCode: "IN",
+            currency: "INR" as const,
+            emailVerified: true,
+            registrationAnchorAt: now,
+            paidOrderCount: 0,
+            segmentTags: [],
+          },
+        },
+        {
+          key: "existing_india",
+          label: "Existing Indian Student",
+          ctx: {
+            studentUserId: null,
+            billingCountryCode: "IN",
+            currency: "INR" as const,
+            emailVerified: true,
+            registrationAnchorAt: oldDate,
+            paidOrderCount: 1,
+            segmentTags: [],
+          },
+        },
+        {
+          key: "international_usd",
+          label: "International Student (USD)",
+          ctx: {
+            studentUserId: null,
+            billingCountryCode: "US",
+            currency: "USD" as const,
+            emailVerified: true,
+            registrationAnchorAt: now,
+            paidOrderCount: 0,
+            segmentTags: [],
+          },
+        },
+      ];
+
+      const previews = await Promise.all(
+        personas.map(async (p) => {
+          try {
+            const quote = await evaluateServicePriceForStudent({
+              service: fakeService,
+              studentContext: p.ctx,
+              quantity: 1,
+              now,
+            });
+            return { key: p.key, label: p.label, available: true, quote };
+          } catch (e) {
+            return {
+              key: p.key,
+              label: p.label,
+              available: false,
+              error: e instanceof Error ? e.message : "Not configured",
+            };
+          }
+        })
+      );
+
+      sendSuccess(req, res, { previews }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+servicesRouter.get(
+  "/:code/quote",
+  optionalAuth,
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const code = String(req.params.code || "").trim().toUpperCase();
+      const svc = await ServiceItemModel.findOne({ code, status: "published" }).lean();
+      if (!svc) {
+        next(NotFoundError("SERVICE_NOT_FOUND", "Published service not found."));
+        return;
+      }
+      const overrideCountry =
+        typeof req.query.billingCountry === "string" && req.query.billingCountry.trim()
+          ? req.query.billingCountry.trim()
+          : undefined;
+      const couponCode =
+        typeof req.query.couponCode === "string" && req.query.couponCode.trim()
+          ? req.query.couponCode.trim()
+          : undefined;
+      const qty = Math.max(1, Number.parseInt(String(req.query.quantity || "1"), 10) || 1);
+
+      const billingCtx = await resolveStudentBillingContext(
+        req.auth?.accountType === "student" ? req.auth.userId : null,
+        overrideCountry
+      );
+      const quote = await evaluateServicePriceForStudent({
+        service: svc,
+        studentContext: billingCtx,
+        couponCode,
+        quantity: qty,
+      });
+
+      sendSuccess(req, res, { quote }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+servicesRouter.post(
+  "/:code/duplicate",
+  requireAuth,
+  requirePermissions("pricing:write"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const sourceCode = String(req.params.code || "").trim().toUpperCase();
+      const source = await ServiceItemModel.findOne({ code: sourceCode }).lean();
+      if (!source) {
+        next(NotFoundError("SERVICE_NOT_FOUND", "Source service not found."));
+        return;
+      }
+      const suffix = Date.now().toString(36).toUpperCase().slice(-4);
+      const newCode = `${source.code.slice(0, 48)}-COPY-${suffix}`;
+      const clonedPromo = source.promotionalOffer
+        ? {
+            ...source.promotionalOffer,
+            linkedCouponCode: `PROMO-${newCode}`.slice(0, 40),
+          }
+        : null;
+
+      const created = await ServiceItemModel.create({
+        code: newCode,
+        name: `${source.name} (Copy)`,
+        category: source.category,
+        countryCode: source.countryCode,
+        authorityCode: source.authorityCode,
+        examCategory: source.examCategory,
+        applicableGoals: source.applicableGoals,
+        description: source.description,
+        deliverables: source.deliverables,
+        exclusions: source.exclusions,
+        validityDays: source.validityDays,
+        validityModel: source.validityModel,
+        validityStartTrigger: source.validityStartTrigger,
+        serviceDeliveryDurationDays: source.serviceDeliveryDurationDays,
+        usageLimit: source.usageLimit,
+        minQuantity: source.minQuantity,
+        maxQuantity: source.maxQuantity,
+        allowRenewal: source.allowRenewal,
+        allowExtension: source.allowExtension,
+        eligibleForIndividualPurchase: source.eligibleForIndividualPurchase,
+        eligibleForCustomPackage: source.eligibleForCustomPackage,
+        eligibleForPredefinedPackage: source.eligibleForPredefinedPackage,
+        prerequisites: source.prerequisites,
+        incompatibleServiceCodes: source.incompatibleServiceCodes,
+        requiredDocuments: source.requiredDocuments,
+        portalFeatures: source.portalFeatures,
+        deliveryWorkflowType: source.deliveryWorkflowType,
+        refundPolicy: source.refundPolicy,
+        cancellationPolicy: source.cancellationPolicy,
+        assignedDepartment: source.assignedDepartment,
+        completionCriteria: source.completionCriteria,
+        prices: source.prices,
+        countryOverrides: source.countryOverrides || [],
+        consultationConfig: source.consultationConfig || null,
+        promotionalOffer: clonedPromo,
+        version: 1,
+        versionHistory: [
+          {
+            version: 1,
+            updatedAt: new Date(),
+            updatedBy: new mongoose.Types.ObjectId(req.auth!.userId),
+            summary: `Duplicated from ${source.code}`,
+            prices: source.prices,
+            validityDays: source.validityDays,
+          },
+        ],
+        status: "draft",
+      });
+
+      await syncServicePromotionCoupon(created.toObject());
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "SERVICE_DUPLICATED",
+        resourceType: "service",
+        resourceId: created.code,
+        requestId: req.requestId,
+        metadata: { sourceCode: source.code },
+      });
+
+      sendSuccess(req, res, { service: created.toObject() }, 201);
     } catch (err) {
       next(err);
     }
@@ -448,6 +844,8 @@ servicesRouter.post(
         ],
         status: "draft",
       });
+
+      await syncServicePromotionCoupon(created.toObject());
 
       await recordAuditLog({
         actorUserId: req.auth!.userId,
@@ -537,6 +935,8 @@ servicesRouter.patch(
       });
 
       await svc.save();
+
+      await syncServicePromotionCoupon(svc.toObject());
 
       await recordAuditLog({
         actorUserId: req.auth!.userId,
@@ -645,7 +1045,10 @@ couponsRouter.post(
       const created = await CouponModel.create({
         ...req.body,
         code: req.body.code.toUpperCase(),
-        validUntil: new Date(req.body.validUntil),
+        serviceCodes: (req.body.serviceCodes || []).map((s: string) => s.toUpperCase()),
+        applicableCurrencies:
+          req.body.currency === "ALL" ? ["INR", "USD"] : [req.body.currency],
+        validUntil: req.body.validUntil ? new Date(req.body.validUntil) : null,
       });
       sendSuccess(req, res, { coupon: created.toObject() }, 201);
     } catch (err) {

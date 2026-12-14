@@ -6,7 +6,11 @@ export interface IOrderLineSnapshot {
   itemName: string;
   quantity: number;
   unitAmountMinorUnits: number;
+  originalUnitAmountMinorUnits?: number;
+  discountMinorUnits?: number;
   taxRateBps: number;
+  taxInclusive?: boolean;
+  appliedPromotionCode?: string | null;
   examCategory: string | null;
   mockCredits: number;
   validityDays: number;
@@ -25,6 +29,7 @@ export interface IOrder extends Document {
   idempotencyKey: string | null;
   studentUserId: Types.ObjectId;
   studentId: string;
+  billingCountry?: string | null;
   currency: "INR" | "USD";
   purchaseModel: "individual_service" | "predefined_package" | "custom_package" | "mixed";
   customPackageId: Types.ObjectId | null;
@@ -32,8 +37,10 @@ export interface IOrder extends Document {
   subtotalMinorUnits: number;
   discountMinorUnits: number;
   taxMinorUnits: number;
+  taxInclusive?: boolean;
   totalMinorUnits: number;
   couponCode: string | null;
+  appliedPromotionCode?: string | null;
   gatewayProvider: "razorpay";
   gatewayOrderId: string | null;
   status:
@@ -56,7 +63,11 @@ const orderLineSchema = new Schema<IOrderLineSnapshot>(
     itemName: { type: String, required: true },
     quantity: { type: Number, required: true, default: 1, min: 1 },
     unitAmountMinorUnits: { type: Number, required: true, min: 0 },
+    originalUnitAmountMinorUnits: { type: Number, default: 0, min: 0 },
+    discountMinorUnits: { type: Number, default: 0, min: 0 },
     taxRateBps: { type: Number, required: true, default: 0 },
+    taxInclusive: { type: Boolean, default: false },
+    appliedPromotionCode: { type: String, default: null },
     examCategory: { type: String, default: null },
     mockCredits: { type: Number, default: 0 },
     validityDays: { type: Number, default: 30 },
@@ -78,6 +89,7 @@ const orderSchema = new Schema<IOrder>(
     idempotencyKey: { type: String, default: undefined },
     studentUserId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
     studentId: { type: String, required: true, trim: true, index: true },
+    billingCountry: { type: String, default: null, uppercase: true, trim: true },
     currency: { type: String, enum: ["INR", "USD"], required: true },
     purchaseModel: {
       type: String,
@@ -89,8 +101,10 @@ const orderSchema = new Schema<IOrder>(
     subtotalMinorUnits: { type: Number, required: true, min: 0 },
     discountMinorUnits: { type: Number, required: true, default: 0, min: 0 },
     taxMinorUnits: { type: Number, required: true, default: 0, min: 0 },
+    taxInclusive: { type: Boolean, default: false },
     totalMinorUnits: { type: Number, required: true, min: 0 },
     couponCode: { type: String, default: null },
+    appliedPromotionCode: { type: String, default: null },
     gatewayProvider: { type: String, enum: ["razorpay"], default: "razorpay" },
     gatewayOrderId: { type: String, default: undefined },
     status: {

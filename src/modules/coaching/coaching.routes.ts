@@ -10,6 +10,7 @@ import { EntitlementModel } from "../../database/models/entitlement.model";
 import { InternalNoteModel } from "../../database/models/internalNote.model";
 import { MentorAssignmentModel } from "../../database/models/mentorAssignment.model";
 import { EXAM_CATEGORIES } from "../../database/models/packageItem.model";
+import { ServiceItemModel } from "../../database/models/serviceItem.model";
 import { StudentGuidanceModel } from "../../database/models/studentGuidance.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
 import { StudyPlanModel } from "../../database/models/studyPlan.model";
@@ -84,9 +85,10 @@ const createAppointmentSchema = z.object({
     .default("clinical_mentorship"),
   topic: z.string().trim().min(3).max(240),
   scheduledFor: z.string().datetime(),
-  durationMinutes: z.coerce.number().int().min(15).max(180).default(45),
+  durationMinutes: z.coerce.number().int().min(15).max(180).optional(),
   timezone: z.string().trim().min(3).max(80).default("Asia/Kolkata"),
   useConsultationCredit: z.boolean().optional().default(false),
+  serviceCode: z.string().trim().max(60).optional(),
   studentNotes: z.string().trim().max(1000).default(""),
 });
 
@@ -386,6 +388,89 @@ coachingRouter.post(
   }
 );
 
+async function transitionAppointmentCreditState(
+  existing: InstanceType<typeof AppointmentModel>,
+  nextStatus: "scheduled" | "completed" | "cancelled" | "no_show",
+  actorUserId: string,
+  actorAccountType: "admin" | "student"
+): Promise<void> {
+  if (!existing.entitlementId || existing.creditState === "none") return;
+
+  const ent = await EntitlementModel.findById(existing.entitlementId);
+  if (!ent) return;
+
+  const policy = existing.creditConsumptionPolicy || "on_booking";
+
+  if (nextStatus === "completed" && existing.creditState === "reserved") {
+    ent.reservedQuantity = Math.max(0, (ent.reservedQuantity || 0) - 1);
+    ent.usedCredits = (ent.usedCredits || 0) + 1;
+    ent.remainingCredits = Math.max(0, (ent.remainingCredits || 0) - 1);
+    if (ent.remainingCredits <= 0) {
+      ent.status = "exhausted";
+      ent.deliveryStatus = "completed";
+    }
+    await ent.save();
+    existing.creditState = "consumed";
+    await recordAuditLog({
+      actorUserId,
+      actorAccountType,
+      action: "CONSULTATION_CREDIT_CONSUMED",
+      resourceType: "entitlement",
+      resourceId: String(ent._id),
+      metadata: { appointmentId: String(existing._id), policy },
+    });
+  } else if (nextStatus === "cancelled") {
+    if (existing.creditState === "reserved") {
+      ent.reservedQuantity = Math.max(0, (ent.reservedQuantity || 0) - 1);
+      await ent.save();
+      existing.creditState = "released";
+    } else if (existing.creditState === "consumed") {
+      ent.usedCredits = Math.max(0, (ent.usedCredits || 0) - 1);
+      ent.remainingCredits = (ent.remainingCredits || 0) + 1;
+      if (ent.status === "exhausted" && ent.validUntil > new Date()) {
+        ent.status = "active";
+        ent.deliveryStatus = "in_progress";
+      }
+      await ent.save();
+      existing.creditState = "released";
+    }
+    if (existing.creditState === "released") {
+      await recordAuditLog({
+        actorUserId,
+        actorAccountType,
+        action: "CONSULTATION_CREDIT_RELEASED",
+        resourceType: "entitlement",
+        resourceId: String(ent._id),
+        metadata: { appointmentId: String(existing._id), reason: existing.cancellationReason || "cancelled" },
+      });
+    }
+  } else if (nextStatus === "no_show" && existing.creditState === "reserved") {
+    if (policy === "on_completion_or_no_show") {
+      ent.reservedQuantity = Math.max(0, (ent.reservedQuantity || 0) - 1);
+      ent.usedCredits = (ent.usedCredits || 0) + 1;
+      ent.remainingCredits = Math.max(0, (ent.remainingCredits || 0) - 1);
+      if (ent.remainingCredits <= 0) {
+        ent.status = "exhausted";
+        ent.deliveryStatus = "completed";
+      }
+      await ent.save();
+      existing.creditState = "consumed";
+    } else {
+      ent.reservedQuantity = Math.max(0, (ent.reservedQuantity || 0) - 1);
+      await ent.save();
+      existing.creditState = "released";
+    }
+    await recordAuditLog({
+      actorUserId,
+      actorAccountType,
+      action: "APPOINTMENT_NO_SHOW_CREDIT_HANDLED",
+      resourceType: "entitlement",
+      resourceId: String(ent._id),
+      metadata: { appointmentId: String(existing._id), creditState: existing.creditState, policy },
+    });
+  }
+}
+
 export const appointmentsRouter = Router();
 appointmentsRouter.use(requireAuth);
 
@@ -515,9 +600,11 @@ appointmentsRouter.post(
       }
 
       const scheduledDate = new Date(body.scheduledFor);
+      let resolvedDurationMinutes = body.durationMinutes ?? 45;
+
       const overlap = await findOverlappingAppointment({
         scheduledFor: scheduledDate,
-        durationMinutes: body.durationMinutes,
+        durationMinutes: resolvedDurationMinutes,
         hostUserId: resolvedHostUserId,
         studentUserId: studentObjId,
       });
@@ -534,41 +621,116 @@ appointmentsRouter.post(
       let billingStatus: "credit_applied" | "paid" | "admin_booked" | "pending_payment" =
         req.auth!.accountType === "admin" ? "admin_booked" : "pending_payment";
       let entitlementId: mongoose.Types.ObjectId | null = null;
+      let linkedServiceCode: string | null = body.serviceCode?.trim().toUpperCase() || null;
+      let creditState: "none" | "reserved" | "consumed" | "released" = "none";
+      let creditPolicy: "on_booking" | "on_completion" | "on_completion_or_no_show" = "on_booking";
 
       if (req.auth!.accountType === "student" && body.useConsultationCredit) {
         const now = new Date();
-        const creditDoc = await EntitlementModel.findOneAndUpdate(
-          {
-            studentUserId: studentObjId,
-            status: "active",
-            validUntil: { $gte: now },
-            remainingCredits: { $gte: 1 },
-            $or: [
-              { deliveryWorkflowType: { $in: ["consultation", "mentorship_sessions"] } },
-              { portalFeatures: { $in: ["appointments", "country_consultation", "mentor_guidance"] } },
-              { sourceItemCode: /CONSULT|MENTOR/i },
-            ],
+        const candidateEnts = await EntitlementModel.find({
+          studentUserId: studentObjId,
+          status: "active",
+          validUntil: { $gte: now },
+          $expr: {
+            $gte: [{ $subtract: ["$remainingCredits", { $ifNull: ["$reservedQuantity", 0] }] }, 1],
           },
-          { $inc: { usedCredits: 1, remainingCredits: -1 } },
-          { new: true, sort: { validUntil: 1 } }
-        );
+          $and: [
+            {
+              $or: [
+                { deliveryWorkflowType: { $in: ["consultation", "mentorship_sessions"] } },
+                { portalFeatures: { $in: ["appointments", "country_consultation", "mentor_guidance"] } },
+                { sourceItemCode: /CONSULT|MENTOR/i },
+              ],
+            },
+            ...(linkedServiceCode
+              ? [{ $or: [{ serviceCode: linkedServiceCode }, { sourceItemCode: linkedServiceCode }] }]
+              : []),
+          ],
+        }).sort({ validUntil: 1 });
 
-        if (!creditDoc) {
+        const selectedEnt = candidateEnts[0] ?? null;
+        if (!selectedEnt) {
           next(
             new AppError(
               402,
               "CONSULTATION_CREDIT_REQUIRED",
-              "No active consultation or mentorship credits found on your account."
+              "No available consultation or mentorship credits found on your account."
             )
           );
           return;
         }
-        if (creditDoc.remainingCredits <= 0) {
-          creditDoc.status = "exhausted";
-          await creditDoc.save();
+
+        linkedServiceCode =
+          selectedEnt.serviceCode || linkedServiceCode || selectedEnt.sourceItemCode;
+        const linkedSvc = linkedServiceCode
+          ? await ServiceItemModel.findOne({ code: linkedServiceCode }).lean()
+          : null;
+
+        creditPolicy =
+          linkedSvc?.consultationConfig?.creditConsumptionPolicy ??
+          (linkedServiceCode === "GLOBAL-1ON1-CONSULT"
+            ? "on_completion_or_no_show"
+            : "on_booking");
+
+        if (!body.durationMinutes && linkedSvc?.consultationConfig?.sessionDurationMinutes) {
+          resolvedDurationMinutes = linkedSvc.consultationConfig.sessionDurationMinutes;
         }
+
+        if (creditPolicy === "on_booking") {
+          const updatedEnt = await EntitlementModel.findOneAndUpdate(
+            {
+              _id: selectedEnt._id,
+              status: "active",
+              $expr: {
+                $gte: [{ $subtract: ["$remainingCredits", { $ifNull: ["$reservedQuantity", 0] }] }, 1],
+              },
+            },
+            { $inc: { usedCredits: 1, remainingCredits: -1 } },
+            { new: true }
+          );
+          if (!updatedEnt) {
+            next(
+              new AppError(
+                402,
+                "CONSULTATION_CREDIT_REQUIRED",
+                "Consultation credit is no longer available."
+              )
+            );
+            return;
+          }
+          if (updatedEnt.remainingCredits <= 0) {
+            updatedEnt.status = "exhausted";
+            updatedEnt.deliveryStatus = "completed";
+            await updatedEnt.save();
+          }
+          creditState = "consumed";
+        } else {
+          const reservedEnt = await EntitlementModel.findOneAndUpdate(
+            {
+              _id: selectedEnt._id,
+              status: "active",
+              $expr: {
+                $gte: [{ $subtract: ["$remainingCredits", { $ifNull: ["$reservedQuantity", 0] }] }, 1],
+              },
+            },
+            { $inc: { reservedQuantity: 1 } },
+            { new: true }
+          );
+          if (!reservedEnt) {
+            next(
+              new AppError(
+                402,
+                "CONSULTATION_CREDIT_REQUIRED",
+                "Consultation credit is already reserved by another scheduled session."
+              )
+            );
+            return;
+          }
+          creditState = "reserved";
+        }
+
         billingStatus = "credit_applied";
-        entitlementId = creditDoc._id as mongoose.Types.ObjectId;
+        entitlementId = selectedEnt._id as mongoose.Types.ObjectId;
       }
 
       const [studentUser, hostUser] = await Promise.all([
@@ -582,7 +744,7 @@ appointmentsRouter.post(
         summary: `PhysioSphere Session: ${body.topic}`,
         description: `Consultation Type: ${body.consultationType}\nStudent: ${profile.fullName} (${profile.studentId})`,
         startIso: scheduledDate.toISOString(),
-        durationMinutes: body.durationMinutes,
+        durationMinutes: resolvedDurationMinutes,
         timezone: body.timezone,
         attendeeEmails: [studentUser?.email || "", hostUser?.email || ""].filter(Boolean),
         requestIdKey,
@@ -597,12 +759,15 @@ appointmentsRouter.post(
         consultationType: body.consultationType,
         topic: body.topic,
         scheduledFor: scheduledDate,
-        durationMinutes: body.durationMinutes,
+        durationMinutes: resolvedDurationMinutes,
         timezone: body.timezone,
         feeMinorUnits: resolvedFeeMinor,
         currency: "INR",
         billingStatus,
         entitlementId,
+        serviceCode: linkedServiceCode,
+        creditState,
+        creditConsumptionPolicy: creditPolicy,
         meetingUrl: gcal.meetingUrl,
         googleCalendarEventId: gcal.eventId,
         googleMeetStatus: gcal.status,
@@ -617,6 +782,25 @@ appointmentsRouter.post(
         },
       });
 
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: req.auth!.accountType,
+        action: "APPOINTMENT_BOOKED",
+        resourceType: "appointment",
+        resourceId: String(appointment._id),
+        requestId: req.requestId,
+        ipAddress: req.ip,
+        metadata: {
+          entitlementId: entitlementId ? String(entitlementId) : null,
+          serviceCode: linkedServiceCode,
+          creditState,
+          creditPolicy,
+          googleMeetStatus: gcal.status,
+        },
+      });
+
+      const formattedDuration = resolvedDurationMinutes;
+      void formattedDuration;
       if (gcal.status === "pending" && gcal.eventId) {
         await enqueueJob({
           jobType: "sync_google_meet_conference",
@@ -829,6 +1013,12 @@ appointmentsRouter.post(
       }
       if (body.markCompleted) {
         existing.status = "completed";
+        await transitionAppointmentCreditState(
+          existing,
+          "completed",
+          req.auth!.userId,
+          "admin"
+        );
       }
       await existing.save();
 
@@ -953,7 +1143,6 @@ appointmentsRouter.patch(
       }
 
       const body = req.body as z.infer<typeof updateAppointmentSchema>;
-      if (body.status) existing.status = body.status;
       if (typeof body.meetingUrl === "string") existing.meetingUrl = body.meetingUrl;
       if (typeof body.cancellationReason === "string") {
         existing.cancellationReason = body.cancellationReason;
@@ -961,20 +1150,27 @@ appointmentsRouter.patch(
       if (typeof body.summaryNotes === "string" && req.auth!.accountType === "admin") {
         existing.summaryNotes = body.summaryNotes;
       }
+      if (body.status && body.status !== existing.status) {
+        existing.status = body.status;
+        await transitionAppointmentCreditState(
+          existing,
+          body.status,
+          req.auth!.userId,
+          req.auth!.accountType
+        );
+      }
       await existing.save();
 
-      if (req.auth!.accountType === "admin") {
-        await recordAuditLog({
-          actorUserId: req.auth!.userId,
-          actorAccountType: "admin",
-          action: "APPOINTMENT_UPDATED",
-          resourceType: "appointment",
-          resourceId: String(existing._id),
-          requestId: req.requestId,
-          ipAddress: req.ip,
-          metadata: { status: existing.status },
-        });
-      }
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: req.auth!.accountType,
+        action: "APPOINTMENT_UPDATED",
+        resourceType: "appointment",
+        resourceId: String(existing._id),
+        requestId: req.requestId,
+        ipAddress: req.ip,
+        metadata: { status: existing.status, creditState: existing.creditState },
+      });
 
       const obj = existing.toObject();
       sendSuccess(

@@ -6,7 +6,7 @@ import { env } from "../../config/env";
 import { paymentConfig } from "../../config/payment";
 import { recordAuditLog } from "../../database/models/auditLog.model";
 import { CoachingProgrammeModel } from "../../database/models/coachingProgramme.model";
-import { CouponModel } from "../../database/models/coupon.model";
+import { CouponModel, PromotionRedemptionModel } from "../../database/models/coupon.model";
 import { CounterModel } from "../../database/models/counter.model";
 import { CustomPackageModel } from "../../database/models/customPackage.model";
 import { EntitlementModel } from "../../database/models/entitlement.model";
@@ -26,6 +26,10 @@ import {
   NotFoundError,
   UnauthorizedError,
 } from "../../utils/appError";
+import {
+  evaluateServicePriceForStudent,
+  resolveStudentBillingContext,
+} from "../commerce/pricingEngine.service";
 import { createNotification } from "../notifications/notification.service";
 
 export async function nextSequence(prefix: string): Promise<string> {
@@ -130,7 +134,8 @@ async function applyCouponIfProvided(
 
 export async function createOrderForStudent(params: {
   studentUserId: string;
-  currency: "INR" | "USD";
+  currency?: "INR" | "USD";
+  billingCountry?: string;
   items: { itemType: "package" | "service"; code: string; quantity: number }[];
   couponCode?: string;
   idempotencyKey?: string;
@@ -152,9 +157,55 @@ export async function createOrderForStudent(params: {
     throw NotFoundError("STUDENT_PROFILE_NOT_FOUND", "Student profile not found.");
   }
 
+  const billingCtx = await resolveStudentBillingContext(
+    params.studentUserId,
+    params.billingCountry
+  );
+
+  // Enforce billing-country currency integrity whenever omitted, explicit billingCountry given,
+  // international buyer tries INR, or a service carries regional/promotional rules.
+  let effectiveCurrency: "INR" | "USD" = params.currency ?? billingCtx.currency;
+  if (params.billingCountry) {
+    effectiveCurrency = billingCtx.currency;
+  }
+  if (effectiveCurrency === "INR" && billingCtx.billingCountryCode !== "IN") {
+    throw BadRequestError(
+      "BILLING_COUNTRY_CURRENCY_MISMATCH",
+      "INR pricing applies exclusively to students billed in India."
+    );
+  }
+
+  const requestedServiceCodes = params.items
+    .filter((i) => i.itemType === "service")
+    .map((i) => i.code.trim().toUpperCase());
+  const requestedServices =
+    requestedServiceCodes.length > 0
+      ? await ServiceItemModel.find({
+          code: { $in: requestedServiceCodes },
+          status: "published",
+        }).lean()
+      : [];
+  const requestedSvcMap = new Map(requestedServices.map((s) => [s.code, s]));
+
+  const hasRegionalPromoService = requestedServices.some(
+    (s) =>
+      s.code === "GLOBAL-1ON1-CONSULT" ||
+      Boolean(s.promotionalOffer?.enabled) ||
+      Boolean(s.countryOverrides && s.countryOverrides.length > 0)
+  );
+  if (hasRegionalPromoService) {
+    effectiveCurrency = billingCtx.currency;
+  }
+
   const lineSnapshots: IOrderLineSnapshot[] = [];
-  let subtotalMinorUnits = 0;
-  let weightedTaxSum = 0;
+  let originalSubtotalMinorUnits = 0;
+  let lineDiscountTotalMinorUnits = 0;
+  let netExclusiveSubtotal = 0;
+  let weightedExclusiveTaxSum = 0;
+  let inclusiveTaxSum = 0;
+  let anyTaxInclusive = false;
+  let appliedServicePromoCode: string | null = null;
+  let consumedManualCouponInService = false;
   let hasPackage = false;
   let hasService = false;
 
@@ -169,16 +220,17 @@ export async function createOrderForStudent(params: {
           `Package '${code}' is unavailable or not yet published.`
         );
       }
-      const price = pkg.prices.find((p) => p.currency === params.currency);
+      const price = pkg.prices.find((p) => p.currency === effectiveCurrency);
       if (!price) {
         throw BadRequestError(
           "CURRENCY_NOT_SUPPORTED",
-          `Package '${code}' has no price configured for ${params.currency}.`
+          `Package '${code}' has no price configured for ${effectiveCurrency}.`
         );
       }
       const lineTotal = price.amountMinorUnits * item.quantity;
-      subtotalMinorUnits += lineTotal;
-      weightedTaxSum += Math.round((lineTotal * price.taxRateBps) / 10000);
+      originalSubtotalMinorUnits += lineTotal;
+      netExclusiveSubtotal += lineTotal;
+      weightedExclusiveTaxSum += Math.round((lineTotal * price.taxRateBps) / 10000);
 
       lineSnapshots.push({
         itemType: "package",
@@ -186,7 +238,11 @@ export async function createOrderForStudent(params: {
         itemName: pkg.name,
         quantity: item.quantity,
         unitAmountMinorUnits: price.amountMinorUnits,
+        originalUnitAmountMinorUnits: price.amountMinorUnits,
+        discountMinorUnits: 0,
         taxRateBps: price.taxRateBps,
+        taxInclusive: false,
+        appliedPromotionCode: null,
         examCategory: pkg.examCategory ?? "MULTI",
         mockCredits: pkg.mockCredits * item.quantity,
         validityDays: pkg.validityDays,
@@ -200,7 +256,7 @@ export async function createOrderForStudent(params: {
       });
     } else {
       hasService = true;
-      const svc = await ServiceItemModel.findOne({ code, status: "published" }).lean();
+      const svc = requestedSvcMap.get(code);
       if (!svc) {
         throw BadRequestError(
           "SERVICE_UNAVAILABLE",
@@ -222,24 +278,49 @@ export async function createOrderForStudent(params: {
         );
       }
 
-      const price = svc.prices.find((p) => p.currency === params.currency);
-      if (!price) {
-        throw BadRequestError(
-          "CURRENCY_NOT_SUPPORTED",
-          `Service '${code}' has no price configured for ${params.currency}.`
-        );
+      const evaluated = await evaluateServicePriceForStudent({
+        service: svc,
+        studentContext: billingCtx,
+        forceCurrency: effectiveCurrency,
+        couponCode: params.couponCode,
+        quantity: item.quantity,
+      });
+
+      originalSubtotalMinorUnits += evaluated.lineOriginalMinorUnits;
+      lineDiscountTotalMinorUnits += evaluated.lineDiscountMinorUnits;
+      if (evaluated.appliedCouponCode) {
+        appliedServicePromoCode = evaluated.appliedCouponCode;
+        if (
+          params.couponCode &&
+          evaluated.appliedCouponCode === params.couponCode.trim().toUpperCase()
+        ) {
+          consumedManualCouponInService = true;
+        }
       }
-      const lineTotal = price.amountMinorUnits * item.quantity;
-      subtotalMinorUnits += lineTotal;
-      weightedTaxSum += Math.round((lineTotal * price.taxRateBps) / 10000);
+
+      if (evaluated.taxInclusive) {
+        anyTaxInclusive = true;
+        inclusiveTaxSum += evaluated.taxMinorUnits;
+      } else {
+        const exclusiveNet = Math.max(
+          0,
+          evaluated.lineOriginalMinorUnits - evaluated.lineDiscountMinorUnits
+        );
+        netExclusiveSubtotal += exclusiveNet;
+        weightedExclusiveTaxSum += Math.round((exclusiveNet * evaluated.taxRateBps) / 10000);
+      }
 
       lineSnapshots.push({
         itemType: "service",
         itemCode: svc.code,
         itemName: svc.name,
         quantity: item.quantity,
-        unitAmountMinorUnits: price.amountMinorUnits,
-        taxRateBps: price.taxRateBps,
+        unitAmountMinorUnits: evaluated.originalUnitMinorUnits,
+        originalUnitAmountMinorUnits: evaluated.originalUnitMinorUnits,
+        discountMinorUnits: evaluated.lineDiscountMinorUnits,
+        taxRateBps: evaluated.taxRateBps,
+        taxInclusive: evaluated.taxInclusive,
+        appliedPromotionCode: evaluated.appliedCouponCode,
         examCategory: svc.examCategory,
         mockCredits:
           svc.deliveryWorkflowType === "mock_exam"
@@ -257,16 +338,33 @@ export async function createOrderForStudent(params: {
     }
   }
 
-  const { discountMinorUnits, appliedCoupon } = await applyCouponIfProvided(
-    params.couponCode,
-    subtotalMinorUnits,
-    params.currency
+  let orderLevelCouponDiscount = 0;
+  let appliedOrderCoupon: string | null = null;
+  if (params.couponCode && !consumedManualCouponInService && netExclusiveSubtotal > 0) {
+    const couponEval = await applyCouponIfProvided(
+      params.couponCode,
+      netExclusiveSubtotal,
+      effectiveCurrency
+    );
+    orderLevelCouponDiscount = couponEval.discountMinorUnits;
+    appliedOrderCoupon = couponEval.appliedCoupon;
+  }
+
+  const totalDiscountMinorUnits = Math.min(
+    originalSubtotalMinorUnits,
+    lineDiscountTotalMinorUnits + orderLevelCouponDiscount
   );
 
-  const discountedBase = Math.max(0, subtotalMinorUnits - discountMinorUnits);
-  const taxRatio = subtotalMinorUnits > 0 ? discountedBase / subtotalMinorUnits : 0;
-  const taxMinorUnits = Math.round(weightedTaxSum * taxRatio);
-  const totalMinorUnits = discountedBase + taxMinorUnits;
+  const discountedExclusive = Math.max(0, netExclusiveSubtotal - orderLevelCouponDiscount);
+  const exclTaxRatio =
+    netExclusiveSubtotal > 0 ? discountedExclusive / netExclusiveSubtotal : 0;
+  const exclusiveTaxMinorUnits = Math.round(weightedExclusiveTaxSum * exclTaxRatio);
+  const taxMinorUnits = inclusiveTaxSum + exclusiveTaxMinorUnits;
+
+  const netPayableMinorUnits = Math.max(0, originalSubtotalMinorUnits - totalDiscountMinorUnits);
+  // For tax-inclusive lines, tax is already included inside netPayableMinorUnits;
+  // only exclusive tax is added on top.
+  const totalMinorUnits = netPayableMinorUnits + exclusiveTaxMinorUnits;
 
   const purchaseModel =
     hasPackage && hasService
@@ -280,7 +378,7 @@ export async function createOrderForStudent(params: {
     totalMinorUnits > 0
       ? await createGatewayOrder({
           amountMinorUnits: totalMinorUnits,
-          currency: params.currency,
+          currency: effectiveCurrency,
           receipt: orderNumber,
         })
       : null;
@@ -290,15 +388,18 @@ export async function createOrderForStudent(params: {
     ...(params.idempotencyKey ? { idempotencyKey: params.idempotencyKey } : {}),
     studentUserId: params.studentUserId,
     studentId: profile.studentId,
-    currency: params.currency,
+    billingCountry: billingCtx.billingCountryCode,
+    currency: effectiveCurrency,
     purchaseModel,
     customPackageId: null,
     items: lineSnapshots,
-    subtotalMinorUnits,
-    discountMinorUnits,
+    subtotalMinorUnits: originalSubtotalMinorUnits,
+    discountMinorUnits: totalDiscountMinorUnits,
     taxMinorUnits,
+    taxInclusive: anyTaxInclusive,
     totalMinorUnits,
-    couponCode: appliedCoupon,
+    couponCode: appliedOrderCoupon,
+    appliedPromotionCode: appliedServicePromoCode || appliedOrderCoupon,
     gatewayProvider: "razorpay",
     ...(gatewayOrderId ? { gatewayOrderId } : {}),
     status: totalMinorUnits === 0 ? "paid" : "payment_pending",
@@ -317,7 +418,7 @@ export async function createOrderForStudent(params: {
       keyId: paymentConfig.keyId || null,
       gatewayOrderId,
       amountMinorUnits: totalMinorUnits,
-      currency: params.currency,
+      currency: effectiveCurrency,
     },
   };
 }
@@ -715,12 +816,66 @@ async function fulfillPaidOrder(
     );
   }
 
-  if (order.couponCode) {
-    await CouponModel.updateOne(
-      { code: order.couponCode },
-      { $inc: { redemptionCount: 1 } },
-      session ? { session } : undefined
-    );
+  const promoEntriesToRecord = new Map<
+    string,
+    { serviceCode: string | null; discountMinorUnits: number }
+  >();
+  for (const item of order.items) {
+    if (item.appliedPromotionCode && (item.discountMinorUnits ?? 0) > 0) {
+      const code = item.appliedPromotionCode.toUpperCase();
+      const prev = promoEntriesToRecord.get(code);
+      promoEntriesToRecord.set(code, {
+        serviceCode: item.itemCode,
+        discountMinorUnits: (prev?.discountMinorUnits ?? 0) + (item.discountMinorUnits ?? 0),
+      });
+    }
+  }
+  if (order.couponCode && !promoEntriesToRecord.has(order.couponCode.toUpperCase())) {
+    promoEntriesToRecord.set(order.couponCode.toUpperCase(), {
+      serviceCode: null,
+      discountMinorUnits: order.discountMinorUnits || 0,
+    });
+  }
+  if (
+    order.appliedPromotionCode &&
+    !promoEntriesToRecord.has(order.appliedPromotionCode.toUpperCase())
+  ) {
+    promoEntriesToRecord.set(order.appliedPromotionCode.toUpperCase(), {
+      serviceCode: null,
+      discountMinorUnits: order.discountMinorUnits || 0,
+    });
+  }
+
+  for (const [promoCode, info] of promoEntriesToRecord.entries()) {
+    const existingRedemp = await PromotionRedemptionModel.findOne({
+      couponCode: promoCode,
+      orderId: order._id,
+    })
+      .session(session ?? null)
+      .lean();
+    if (!existingRedemp) {
+      await PromotionRedemptionModel.create(
+        [
+          {
+            couponCode: promoCode,
+            serviceCode: info.serviceCode,
+            studentUserId: order.studentUserId,
+            orderId: order._id,
+            orderNumber: order.orderNumber,
+            currency: order.currency,
+            discountMinorUnits: info.discountMinorUnits,
+            status: "redeemed",
+            redeemedAt: new Date(),
+          },
+        ],
+        session ? { session } : undefined
+      );
+      await CouponModel.updateOne(
+        { code: promoCode },
+        { $inc: { redemptionCount: 1 } },
+        session ? { session } : undefined
+      );
+    }
   }
 
   if (createdSummaries.length > 0 && !session) {
@@ -1065,6 +1220,40 @@ export async function issueRefundForOrder(params: {
         { $set: { status: "revoked", remainingCredits: 0, deliveryStatus: "cancelled" } },
         session ? { session } : undefined
       );
+
+      const redemptions = await PromotionRedemptionModel.find({
+        orderId: order._id,
+        status: "redeemed",
+      }).session(session ?? null);
+
+      for (const red of redemptions) {
+        const couponDoc = await CouponModel.findOne({ code: red.couponCode })
+          .session(session ?? null)
+          .lean();
+        if (couponDoc?.restoreOnRefund) {
+          red.status = "restored";
+          red.restoredAt = new Date();
+          red.refundId = created._id as mongoose.Types.ObjectId;
+          await red.save(session ? { session } : undefined);
+          await recordAuditLog({
+            actorUserId: params.actorUserId,
+            actorAccountType: "admin",
+            action: "PROMOTION_ELIGIBILITY_RESTORED",
+            resourceType: "coupon",
+            resourceId: red.couponCode,
+            metadata: { orderNumber: order.orderNumber, studentUserId: String(order.studentUserId) },
+          });
+        } else {
+          await recordAuditLog({
+            actorUserId: params.actorUserId,
+            actorAccountType: "admin",
+            action: "PROMOTION_ELIGIBILITY_RETAINED_ON_REFUND",
+            resourceType: "coupon",
+            resourceId: red.couponCode,
+            metadata: { orderNumber: order.orderNumber, studentUserId: String(order.studentUserId) },
+          });
+        }
+      }
     }
 
     return created;

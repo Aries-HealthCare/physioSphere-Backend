@@ -32,6 +32,7 @@ export interface IStudentProfile extends Document {
   gender: GenderOption;
   residentialAddress: string;
   residentialCountry: string;
+  billingCountry?: string | null;
   phoneCountryCode: string;
   phoneNumber: string;
   avatarDataUrl: string | null;
@@ -103,6 +104,12 @@ const studentProfileSchema = new Schema<IStudentProfile>(
     residentialCountry: {
       type: String,
       required: true,
+      trim: true,
+      maxlength: 80,
+    },
+    billingCountry: {
+      type: String,
+      default: null,
       trim: true,
       maxlength: 80,
     },

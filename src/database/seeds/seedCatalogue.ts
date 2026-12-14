@@ -1,5 +1,6 @@
 import { PackageItemModel } from "../models/packageItem.model";
 import { ServiceItemModel } from "../models/serviceItem.model";
+import { syncServicePromotionCoupon } from "../../modules/commerce/pricingEngine.service";
 
 const MASTER_SERVICES_SEED = [
   {
@@ -318,6 +319,151 @@ const MASTER_SERVICES_SEED = [
   },
 ];
 
+export async function seedGlobalConsultationServiceDraft(): Promise<void> {
+  const existing = await ServiceItemModel.findOne({
+    $or: [
+      { code: "GLOBAL-1ON1-CONSULT" },
+      { name: "1-on-1 International Career Consultation" },
+    ],
+  }).lean();
+
+  if (existing) {
+    await syncServicePromotionCoupon(existing);
+    return;
+  }
+
+  const consultServiceData = {
+    code: "GLOBAL-1ON1-CONSULT",
+    name: "1-on-1 International Career Consultation",
+    category: "Consultation",
+    countryCode: null,
+    authorityCode: null,
+    examCategory: null,
+    applicableGoals: ["country_guidance", "complete_licensing", "custom_package"] as (
+      | "country_guidance"
+      | "complete_licensing"
+      | "custom_package"
+    )[],
+    description:
+      "Private 30-minute Google Meet consultation with an international physiotherapy advisor covering country eligibility, regulatory requirements, exam pathways, timelines, and budget.",
+    deliverables: [
+      "30-minute live 1-on-1 Google Meet video consultation",
+      "Personalised country & regulatory authority suitability assessment",
+      "Written action summary and recommended licensing roadmap",
+    ],
+    exclusions: [
+      "Does not include free follow-up sessions beyond the purchased 1 session",
+      "Does not guarantee official regulatory approval or visa issuance",
+    ],
+    validityDays: 30,
+    validityModel: "consultation_credits" as const,
+    validityStartTrigger: "confirmed_payment" as const,
+    serviceDeliveryDurationDays: 30,
+    usageLimit: 1,
+    minQuantity: 1,
+    maxQuantity: 5,
+    allowRenewal: true,
+    allowExtension: true,
+    eligibleForIndividualPurchase: true,
+    eligibleForCustomPackage: true,
+    eligibleForPredefinedPackage: true,
+    prerequisites: [],
+    incompatibleServiceCodes: [],
+    requiredDocuments: ["degree_certificate", "academic_transcripts"],
+    portalFeatures: [
+      "country_consultation",
+      "appointments",
+      "country_discovery",
+    ] as ("country_consultation" | "appointments" | "country_discovery")[],
+    deliveryWorkflowType: "consultation" as const,
+    refundPolicy:
+      "Full refund prior to session booking or when cancelled within cancellation window; promotional welcome offer is single-use per student.",
+    cancellationPolicy:
+      "Reschedule or cancel prior to scheduled session time to release your consultation credit.",
+    assignedDepartment: "Admissions & Counselling",
+    completionCriteria: "1-on-1 Google Meet consultation session completed.",
+    prices: [
+      {
+        currency: "INR" as const,
+        amountMinorUnits: 159900,
+        promoAmountMinorUnits: 99900,
+        discountType: "fixed" as const,
+        discountValue: 60000,
+        taxRateBps: 1800,
+        taxInclusive: true,
+      },
+      {
+        currency: "USD" as const,
+        amountMinorUnits: 5900,
+        promoAmountMinorUnits: null,
+        discountType: null,
+        discountValue: null,
+        taxRateBps: 0,
+        taxInclusive: true,
+      },
+    ],
+    countryOverrides: [],
+    consultationConfig: {
+      sessionDurationMinutes: 30,
+      sessionsCount: 1,
+      platform: "google_meet" as const,
+      creditConsumptionPolicy: "on_completion_or_no_show" as const,
+    },
+    promotionalOffer: {
+      enabled: true,
+      linkedCouponCode: "WELCOME-CONSULT-999",
+      applicationMode: "automatic" as const,
+      audience: "new_registered" as const,
+      segmentTags: [],
+      requireEmailVerified: true,
+      firstPurchaseOnly: false,
+      registrationWindowDays: 30,
+      validFrom: null,
+      validUntil: null,
+      maxRedemptionsPerStudent: 1,
+      applicableCurrencies: ["INR"] as ("INR" | "USD")[],
+      allowStacking: false,
+      restoreOnRefund: false,
+      badgeLabel: "Special Welcome Offer — Save ₹600",
+      headline: "Your Global Career Starts Here.",
+    },
+    version: 1,
+    versionHistory: [
+      {
+        version: 1,
+        updatedAt: new Date(),
+        updatedBy: null,
+        summary: "Initial draft created per enterprise commerce specification",
+        prices: [
+          {
+            currency: "INR" as const,
+            amountMinorUnits: 159900,
+            promoAmountMinorUnits: 99900,
+            discountType: "fixed" as const,
+            discountValue: 60000,
+            taxRateBps: 1800,
+            taxInclusive: true,
+          },
+          {
+            currency: "USD" as const,
+            amountMinorUnits: 5900,
+            promoAmountMinorUnits: null,
+            discountType: null,
+            discountValue: null,
+            taxRateBps: 0,
+            taxInclusive: true,
+          },
+        ],
+        validityDays: 30,
+      },
+    ],
+    status: "draft" as const,
+  };
+
+  await ServiceItemModel.create(consultServiceData);
+  await syncServicePromotionCoupon(consultServiceData);
+}
+
 export async function seedMasterCatalogue(): Promise<void> {
   for (const svc of MASTER_SERVICES_SEED) {
     await ServiceItemModel.updateOne(
@@ -326,6 +472,8 @@ export async function seedMasterCatalogue(): Promise<void> {
       { upsert: true }
     );
   }
+
+  await seedGlobalConsultationServiceDraft();
 
   // Predefined multi-service UK HCPC bundle
   await PackageItemModel.updateOne(

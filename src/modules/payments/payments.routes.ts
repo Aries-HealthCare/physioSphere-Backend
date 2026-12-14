@@ -12,7 +12,8 @@ import { sendSuccess } from "../../utils/response";
 import * as paymentsService from "./payments.service";
 
 const createOrderSchema = z.object({
-  currency: z.enum(["INR", "USD"]),
+  currency: z.enum(["INR", "USD"]).optional(),
+  billingCountry: z.string().trim().max(80).optional(),
   items: z
     .array(
       z.object({

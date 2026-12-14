@@ -16,6 +16,45 @@ export interface IRegionalPrice {
   currency: "INR" | "USD";
   amountMinorUnits: number;
   taxRateBps: number;
+  taxInclusive?: boolean;
+  promoAmountMinorUnits?: number | null;
+  discountType?: "fixed" | "percentage" | null;
+  discountValue?: number | null;
+}
+
+export interface ICountryPriceOverride {
+  countryCode: string;
+  currency: "INR" | "USD";
+  amountMinorUnits: number;
+  promoAmountMinorUnits?: number | null;
+  taxRateBps: number;
+  taxInclusive: boolean;
+}
+
+export interface IServiceConsultationConfig {
+  sessionDurationMinutes: number;
+  sessionsCount: number;
+  platform: "google_meet" | "zoom" | "in_person" | "other";
+  creditConsumptionPolicy: "on_booking" | "on_completion" | "on_completion_or_no_show";
+}
+
+export interface IServicePromotionConfig {
+  enabled: boolean;
+  linkedCouponCode: string | null;
+  applicationMode: "automatic" | "manual";
+  audience: "all" | "new_registered" | "existing_students" | "segments";
+  segmentTags: string[];
+  requireEmailVerified: boolean;
+  firstPurchaseOnly: boolean;
+  registrationWindowDays: number | null;
+  validFrom: Date | null;
+  validUntil: Date | null;
+  maxRedemptionsPerStudent: number;
+  applicableCurrencies: ("INR" | "USD")[];
+  allowStacking: boolean;
+  restoreOnRefund: boolean;
+  badgeLabel?: string;
+  headline?: string;
 }
 
 export interface IServiceVersionSnapshot {
@@ -60,6 +99,9 @@ export interface IServiceItem extends Document {
   assignedDepartment: string;
   completionCriteria: string;
   prices: IRegionalPrice[];
+  countryOverrides?: ICountryPriceOverride[];
+  consultationConfig?: IServiceConsultationConfig | null;
+  promotionalOffer?: IServicePromotionConfig | null;
   version: number;
   versionHistory: IServiceVersionSnapshot[];
   status: "draft" | "published" | "inactive" | "archived";
@@ -72,6 +114,66 @@ export const regionalPriceSchema = new Schema<IRegionalPrice>(
     currency: { type: String, enum: ["INR", "USD"], required: true },
     amountMinorUnits: { type: Number, required: true, min: 0 },
     taxRateBps: { type: Number, required: true, default: 1800, min: 0 },
+    taxInclusive: { type: Boolean, default: false },
+    promoAmountMinorUnits: { type: Number, default: null, min: 0 },
+    discountType: { type: String, enum: ["fixed", "percentage", null], default: null },
+    discountValue: { type: Number, default: null, min: 0 },
+  },
+  { _id: false }
+);
+
+const countryPriceOverrideSchema = new Schema<ICountryPriceOverride>(
+  {
+    countryCode: { type: String, required: true, uppercase: true, trim: true },
+    currency: { type: String, enum: ["INR", "USD"], required: true },
+    amountMinorUnits: { type: Number, required: true, min: 0 },
+    promoAmountMinorUnits: { type: Number, default: null, min: 0 },
+    taxRateBps: { type: Number, required: true, default: 0, min: 0 },
+    taxInclusive: { type: Boolean, default: true },
+  },
+  { _id: false }
+);
+
+const serviceConsultationConfigSchema = new Schema<IServiceConsultationConfig>(
+  {
+    sessionDurationMinutes: { type: Number, default: 30, min: 15, max: 240 },
+    sessionsCount: { type: Number, default: 1, min: 1, max: 100 },
+    platform: {
+      type: String,
+      enum: ["google_meet", "zoom", "in_person", "other"],
+      default: "google_meet",
+    },
+    creditConsumptionPolicy: {
+      type: String,
+      enum: ["on_booking", "on_completion", "on_completion_or_no_show"],
+      default: "on_completion_or_no_show",
+    },
+  },
+  { _id: false }
+);
+
+const servicePromotionConfigSchema = new Schema<IServicePromotionConfig>(
+  {
+    enabled: { type: Boolean, default: false },
+    linkedCouponCode: { type: String, default: null, uppercase: true, trim: true },
+    applicationMode: { type: String, enum: ["automatic", "manual"], default: "automatic" },
+    audience: {
+      type: String,
+      enum: ["all", "new_registered", "existing_students", "segments"],
+      default: "all",
+    },
+    segmentTags: { type: [String], default: [] },
+    requireEmailVerified: { type: Boolean, default: true },
+    firstPurchaseOnly: { type: Boolean, default: false },
+    registrationWindowDays: { type: Number, default: null, min: 1 },
+    validFrom: { type: Date, default: null },
+    validUntil: { type: Date, default: null },
+    maxRedemptionsPerStudent: { type: Number, default: 1, min: 1 },
+    applicableCurrencies: { type: [String], enum: ["INR", "USD"], default: ["INR"] },
+    allowStacking: { type: Boolean, default: false },
+    restoreOnRefund: { type: Boolean, default: false },
+    badgeLabel: { type: String, default: "Special Offer", trim: true },
+    headline: { type: String, default: "", trim: true },
   },
   { _id: false }
 );
@@ -143,6 +245,9 @@ const serviceItemSchema = new Schema<IServiceItem>(
       default: "Service deliverables completed and signed off.",
     },
     prices: { type: [regionalPriceSchema], default: [] },
+    countryOverrides: { type: [countryPriceOverrideSchema], default: [] },
+    consultationConfig: { type: serviceConsultationConfigSchema, default: null },
+    promotionalOffer: { type: servicePromotionConfigSchema, default: null },
     version: { type: Number, required: true, default: 1, min: 1 },
     versionHistory: { type: [serviceVersionSnapshotSchema], default: [] },
     status: {

@@ -21,6 +21,11 @@ import {
   nextSequence,
 } from "../payments/payments.service";
 import { evaluateBestAutomaticDiscount } from "./commerceConfig.service";
+import {
+  calculateTaxSplit,
+  evaluateServicePriceForStudent,
+  resolveStudentBillingContext,
+} from "./pricingEngine.service";
 
 export interface CustomPackageLineInput {
   serviceCode: string;
@@ -57,10 +62,15 @@ export async function calculateCustomPackagePricing(params: {
 
   const normCountry = params.countryCode ? params.countryCode.trim().toUpperCase() : null;
   const normAuth = params.authorityCode ? params.authorityCode.trim().toUpperCase() : null;
+  const billingCtx = await resolveStudentBillingContext(params.studentUserId);
 
   const lineSnapshots: ICustomPackageItemSnapshot[] = [];
   let subtotalMinorUnits = 0;
-  let weightedTaxSum = 0;
+  let lineTaxDetails: {
+    netMinorUnits: number;
+    taxRateBps: number;
+    taxInclusive: boolean;
+  }[] = [];
 
   for (const code of requestedCodes) {
     const svc = svcMap.get(code);
@@ -99,17 +109,20 @@ export async function calculateCustomPackagePricing(params: {
       );
     }
 
-    const price = svc.prices.find((p) => p.currency === params.currency);
-    if (!price) {
-      throw BadRequestError(
-        "CURRENCY_NOT_SUPPORTED",
-        `Service '${svc.name}' does not have pricing configured for ${params.currency}.`
-      );
-    }
+    const evaluated = await evaluateServicePriceForStudent({
+      service: svc,
+      studentContext: billingCtx,
+      forceCurrency: params.currency,
+      quantity: qty,
+    });
 
-    const lineTotal = price.amountMinorUnits * qty;
-    subtotalMinorUnits += lineTotal;
-    weightedTaxSum += Math.round((lineTotal * price.taxRateBps) / 10000);
+    const netLineMinor = Math.max(0, evaluated.lineOriginalMinorUnits - evaluated.lineDiscountMinorUnits);
+    subtotalMinorUnits += netLineMinor;
+    lineTaxDetails.push({
+      netMinorUnits: netLineMinor,
+      taxRateBps: evaluated.taxRateBps,
+      taxInclusive: evaluated.taxInclusive,
+    });
 
     lineSnapshots.push({
       serviceCode: svc.code,
@@ -118,8 +131,9 @@ export async function calculateCustomPackagePricing(params: {
       category: svc.category,
       examCategory: svc.examCategory ?? null,
       quantity: qty,
-      unitAmountMinorUnits: price.amountMinorUnits,
-      taxRateBps: price.taxRateBps,
+      unitAmountMinorUnits:
+        qty > 0 ? Math.round(netLineMinor / qty) : evaluated.promoUnitMinorUnits,
+      taxRateBps: evaluated.taxRateBps,
       validityDays: svc.validityDays,
       deliveryDurationDays: svc.serviceDeliveryDurationDays || 30,
       validityModel: svc.validityModel || "fixed_period",
@@ -198,8 +212,16 @@ export async function calculateCustomPackagePricing(params: {
   const bundleDiscountMinorUnits = discountEval.discountMinorUnits;
   const discountedBase = Math.max(0, subtotalMinorUnits - bundleDiscountMinorUnits);
   const taxRatio = subtotalMinorUnits > 0 ? discountedBase / subtotalMinorUnits : 0;
-  const taxMinorUnits = Math.round(weightedTaxSum * taxRatio);
-  const totalMinorUnits = discountedBase + taxMinorUnits;
+  let taxMinorUnits = 0;
+  let payableTotalMinorUnits = 0;
+  for (const lt of lineTaxDetails) {
+    const scaled = Math.round(lt.netMinorUnits * taxRatio);
+    const split = calculateTaxSplit(scaled, lt.taxRateBps, lt.taxInclusive);
+    taxMinorUnits += split.taxMinorUnits;
+    payableTotalMinorUnits += split.totalMinorUnits;
+  }
+  const totalMinorUnits =
+    lineTaxDetails.length > 0 ? payableTotalMinorUnits : discountedBase + taxMinorUnits;
 
   const COUNTRY_ALLOWED_EXAMS: Record<string, string[]> = {
     CA: ["CPTE_WRITTEN", "CPTE", "MULTI"],
