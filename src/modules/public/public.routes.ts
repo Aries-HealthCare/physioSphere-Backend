@@ -6,10 +6,16 @@ import {
 } from "../../database/models/contentItem.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
 import { UserModel } from "../../database/models/user.model";
+import { z } from "zod";
+import { REGISTRATION_FUNNEL_EVENTS } from "../../database/models/registrationFunnelEvent.model";
 import { apiRateLimiter } from "../../middleware/rateLimiter";
-import { NotFoundError } from "../../utils/appError";
+import { BadRequestError, NotFoundError } from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
 import { capturePublicLead, getPublicFormOptions } from "../leads/leadCapture.service";
+import {
+  getRegistrationUniverseData,
+  recordRegistrationFunnelEvent,
+} from "./registrationUniverse.service";
 
 export const publicRouter = Router();
 
@@ -21,6 +27,67 @@ publicRouter.get("/form-options", async (req: Request, res: Response, next: Next
     next(err);
   }
 });
+
+publicRouter.get(
+  "/registration-universe-data",
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const data = await getRegistrationUniverseData();
+      sendSuccess(req, res, data, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+const registrationEventSchema = z.object({
+  eventName: z.enum(REGISTRATION_FUNNEL_EVENTS),
+  sphereKey: z.string().trim().max(64).optional().nullable(),
+  originatingPage: z.string().trim().max(200).optional(),
+  deviceType: z.enum(["desktop", "tablet", "mobile"]).optional(),
+  campaign: z.string().trim().max(120).optional(),
+  trafficSource: z.string().trim().max(80).optional(),
+  countryContext: z.string().trim().max(40).optional().nullable(),
+});
+
+publicRouter.post(
+  "/registration-events",
+  apiRateLimiter,
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const rawBody = (req.body ?? {}) as Record<string, unknown>;
+      for (const forbidden of [
+        "email",
+        "normalizedEmail",
+        "phone",
+        "mobile",
+        "mobileNumber",
+        "fullName",
+        "name",
+        "password",
+        "address",
+      ]) {
+        if (forbidden in rawBody) {
+          throw BadRequestError(
+            "PII_NOT_ALLOWED_IN_ANALYTICS",
+            `Telemetry field '${forbidden}' is prohibited.`
+          );
+        }
+      }
+      const parsed = registrationEventSchema.safeParse(rawBody);
+      if (!parsed.success) {
+        throw BadRequestError("INVALID_ANALYTICS_EVENT", "Invalid registration funnel event.");
+      }
+      const result = await recordRegistrationFunnelEvent({
+        rawBody,
+        ...parsed.data,
+      });
+      sendSuccess(req, res, result, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
 
 publicRouter.post(
   "/leads",

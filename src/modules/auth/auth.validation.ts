@@ -57,6 +57,22 @@ export const registerStudentBodySchema = z
       errorMap: () => ({ message: "You must accept the Privacy Policy." }),
     }),
     marketingConsent: z.boolean().optional().default(false),
+    registrationAttribution: z
+      .object({
+        source: z.string().trim().max(80).optional().nullable(),
+        campaign: z.string().trim().max(120).optional().nullable(),
+        component: z.string().trim().max(120).optional().nullable(),
+        originatingPage: z.string().trim().max(200).optional().nullable(),
+        careerInterest: z.string().trim().max(120).optional().nullable(),
+        utmSource: z.string().trim().max(80).optional().nullable(),
+        utmMedium: z.string().trim().max(80).optional().nullable(),
+        utmCampaign: z.string().trim().max(120).optional().nullable(),
+        referrer: z.string().trim().max(250).optional().nullable(),
+        deviceType: z.string().trim().max(32).optional().nullable(),
+      })
+      .strict()
+      .optional()
+      .nullable(),
   })
   .superRefine((data, ctx) => {
     if (data.password !== data.confirmPassword) {

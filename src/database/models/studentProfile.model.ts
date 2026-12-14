@@ -24,6 +24,19 @@ export interface IStudentAcademicProfile {
   englishScore: string | null;
 }
 
+export interface IStudentRegistrationAttribution {
+  source: string | null;
+  campaign: string | null;
+  component: string | null;
+  originatingPage: string | null;
+  careerInterest: string | null;
+  utmSource: string | null;
+  utmMedium: string | null;
+  utmCampaign: string | null;
+  referrer: string | null;
+  deviceType: string | null;
+}
+
 export interface IStudentProfile extends Document {
   userId: Types.ObjectId;
   studentId: string;
@@ -45,6 +58,7 @@ export interface IStudentProfile extends Document {
   termsAcceptedAt: Date;
   privacyAcceptedAt: Date;
   marketingConsent: boolean;
+  registrationAttribution?: IStudentRegistrationAttribution | null;
   firstLoginCompleted: boolean;
   assignedMentorId: Types.ObjectId | null;
   assignedCounsellorId: Types.ObjectId | null;
@@ -264,6 +278,21 @@ const studentProfileSchema = new Schema<IStudentProfile>(
       type: [String],
       default: [],
     },
+    registrationAttribution: {
+      type: {
+        source: { type: String, default: null },
+        campaign: { type: String, default: null },
+        component: { type: String, default: null },
+        originatingPage: { type: String, default: null },
+        careerInterest: { type: String, default: null },
+        utmSource: { type: String, default: null },
+        utmMedium: { type: String, default: null },
+        utmCampaign: { type: String, default: null },
+        referrer: { type: String, default: null },
+        deviceType: { type: String, default: null },
+      },
+      default: null,
+    },
   },
   {
     collection: "student_profiles",
@@ -272,6 +301,10 @@ const studentProfileSchema = new Schema<IStudentProfile>(
 );
 
 studentProfileSchema.index({ destinationDecision: 1, targetCountryCode: 1, targetAuthorityCode: 1 });
+studentProfileSchema.index({
+  "registrationAttribution.component": 1,
+  "registrationAttribution.originatingPage": 1,
+});
 
 export const StudentProfileModel =
   (mongoose.models.StudentProfile as mongoose.Model<IStudentProfile>) ||

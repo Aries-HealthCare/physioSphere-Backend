@@ -280,6 +280,21 @@ export async function registerStudent(
           termsAcceptedAt: now,
           privacyAcceptedAt: now,
           marketingConsent: Boolean(input.marketingConsent),
+          registrationAttribution: input.registrationAttribution
+            ? {
+                source: input.registrationAttribution.source ?? "Website",
+                campaign:
+                  input.registrationAttribution.campaign ?? "Free Student Registration",
+                component: input.registrationAttribution.component ?? null,
+                originatingPage: input.registrationAttribution.originatingPage ?? null,
+                careerInterest: input.registrationAttribution.careerInterest ?? null,
+                utmSource: input.registrationAttribution.utmSource ?? null,
+                utmMedium: input.registrationAttribution.utmMedium ?? null,
+                utmCampaign: input.registrationAttribution.utmCampaign ?? null,
+                referrer: input.registrationAttribution.referrer ?? null,
+                deviceType: input.registrationAttribution.deviceType ?? null,
+              }
+            : null,
           firstLoginCompleted: false,
         },
       ],

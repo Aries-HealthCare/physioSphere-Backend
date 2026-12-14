@@ -13,6 +13,10 @@ import { SystemSettingModel } from "../../database/models/systemSetting.model";
 import { UserModel } from "../../database/models/user.model";
 import { BadRequestError } from "../../utils/appError";
 import { getBusinessTargetsConfig } from "../dashboard/dashboard.service";
+import {
+  computeMarketingRegistrationKpis,
+  type MarketingRegistrationKpis,
+} from "../public/registrationUniverse.service";
 
 export const REPORT_PERIODS = [
   "daily",
@@ -156,6 +160,7 @@ export interface EnterpriseReport {
     };
   };
   financeRestricted: boolean;
+  marketingRegistrationKpis: MarketingRegistrationKpis;
   finance: {
     currency: "INR";
     usdToInrRate: number;
@@ -729,6 +734,16 @@ export async function buildEnterpriseReport(params: {
       },
     },
     financeRestricted: !params.includeFinance,
+    marketingRegistrationKpis: await computeMarketingRegistrationKpis({
+      windowStart: window.start,
+      windowEnd: window.end,
+      dailyTargets: {
+        initial: targetsConfig.dailyRegistrationTargetInitial ?? 50,
+        growth: targetsConfig.dailyRegistrationTargetGrowth ?? 100,
+        advanced: targetsConfig.dailyRegistrationTargetAdvanced ?? 300,
+        activeTarget: targetsConfig.activeDailyRegistrationTarget ?? 50,
+      },
+    }),
     finance,
     metricDefinitions: [
       {

@@ -24,6 +24,7 @@ import { SystemSettingModel } from "../../database/models/systemSetting.model";
 import { UserModel } from "../../database/models/user.model";
 import { hasPermission } from "../../middleware/rbac";
 import { NotFoundError } from "../../utils/appError";
+import { computeMarketingRegistrationKpis } from "../public/registrationUniverse.service";
 
 const DEFAULT_MONTHLY_TARGET_INR_MINOR = 100_000_000; // ₹10,00,000 in paise
 const DEFAULT_USD_TO_INR_RATE = 84;
@@ -166,6 +167,10 @@ export interface BusinessTargetsConfig {
   monthlyRevenueTargetInr: number;
   weeklyLeadTarget: number;
   monthlyRegistrationTarget: number;
+  dailyRegistrationTargetInitial?: number;
+  dailyRegistrationTargetGrowth?: number;
+  dailyRegistrationTargetAdvanced?: number;
+  activeDailyRegistrationTarget?: number;
   monthlyConsultationTarget: number;
   monthlyMockExamSalesTarget: number;
   monthlyPackageSalesTarget: number;
@@ -176,6 +181,10 @@ export const DEFAULT_BUSINESS_TARGETS: BusinessTargetsConfig = {
   monthlyRevenueTargetInr: 1_000_000, // ₹10,00,000 initial configurable target
   weeklyLeadTarget: 50,
   monthlyRegistrationTarget: 100,
+  dailyRegistrationTargetInitial: 50,
+  dailyRegistrationTargetGrowth: 100,
+  dailyRegistrationTargetAdvanced: 300,
+  activeDailyRegistrationTarget: 50,
   monthlyConsultationTarget: 30,
   monthlyMockExamSalesTarget: 40,
   monthlyPackageSalesTarget: 20,
@@ -852,6 +861,16 @@ export async function getAdminOverviewKpis(
     financial: financialSummary,
     businessTargets,
     businessTargetsConfig,
+    marketingRegistrationKpis: await computeMarketingRegistrationKpis({
+      windowStart: fromDate,
+      windowEnd: toDate,
+      dailyTargets: {
+        initial: businessTargetsConfig.dailyRegistrationTargetInitial ?? 50,
+        growth: businessTargetsConfig.dailyRegistrationTargetGrowth ?? 100,
+        advanced: businessTargetsConfig.dailyRegistrationTargetAdvanced ?? 300,
+        activeTarget: businessTargetsConfig.activeDailyRegistrationTarget ?? 50,
+      },
+    }),
     recentPayments,
     charts: {
       registrationTrend: registrationTrendAgg.map((r) => ({ date: r._id, count: r.count })),
@@ -1140,6 +1159,26 @@ export async function getBusinessTargetsConfig(): Promise<BusinessTargetsConfig>
       typeof raw.monthlyRegistrationTarget === "number" && raw.monthlyRegistrationTarget > 0
         ? raw.monthlyRegistrationTarget
         : DEFAULT_BUSINESS_TARGETS.monthlyRegistrationTarget,
+    dailyRegistrationTargetInitial:
+      typeof raw.dailyRegistrationTargetInitial === "number" &&
+      raw.dailyRegistrationTargetInitial > 0
+        ? raw.dailyRegistrationTargetInitial
+        : DEFAULT_BUSINESS_TARGETS.dailyRegistrationTargetInitial,
+    dailyRegistrationTargetGrowth:
+      typeof raw.dailyRegistrationTargetGrowth === "number" &&
+      raw.dailyRegistrationTargetGrowth > 0
+        ? raw.dailyRegistrationTargetGrowth
+        : DEFAULT_BUSINESS_TARGETS.dailyRegistrationTargetGrowth,
+    dailyRegistrationTargetAdvanced:
+      typeof raw.dailyRegistrationTargetAdvanced === "number" &&
+      raw.dailyRegistrationTargetAdvanced > 0
+        ? raw.dailyRegistrationTargetAdvanced
+        : DEFAULT_BUSINESS_TARGETS.dailyRegistrationTargetAdvanced,
+    activeDailyRegistrationTarget:
+      typeof raw.activeDailyRegistrationTarget === "number" &&
+      raw.activeDailyRegistrationTarget > 0
+        ? raw.activeDailyRegistrationTarget
+        : DEFAULT_BUSINESS_TARGETS.activeDailyRegistrationTarget,
     monthlyConsultationTarget:
       typeof raw.monthlyConsultationTarget === "number" && raw.monthlyConsultationTarget > 0
         ? raw.monthlyConsultationTarget
