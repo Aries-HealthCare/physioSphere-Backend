@@ -1,7 +1,11 @@
 import mongoose from "mongoose";
 import { CouponModel, PromotionRedemptionModel } from "../../database/models/coupon.model";
 import { OrderModel } from "../../database/models/order.model";
-import type { IRegionalPrice, IServiceItem } from "../../database/models/serviceItem.model";
+import type {
+  IRegionalPrice,
+  IServiceItem,
+  SupportedCurrency,
+} from "../../database/models/serviceItem.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
 import { UserModel } from "../../database/models/user.model";
 import { BadRequestError } from "../../utils/appError";
@@ -88,7 +92,7 @@ export function calculateTaxSplit(
 export interface StudentBillingContext {
   studentUserId: string | null;
   billingCountryCode: string;
-  currency: "INR" | "USD";
+  currency: SupportedCurrency;
   emailVerified: boolean;
   registrationAnchorAt: Date;
   paidOrderCount: number;
@@ -149,7 +153,8 @@ export interface EvaluatedServicePrice {
   serviceCode: string;
   serviceName: string;
   billingCountryCode: string;
-  currency: "INR" | "USD";
+  currency: SupportedCurrency;
+  pricingSource: "country_override" | "india_inr" | "international_usd";
   quantity: number;
   originalUnitMinorUnits: number;
   promoUnitMinorUnits: number;
@@ -168,6 +173,132 @@ export interface EvaluatedServicePrice {
   promoExpiresAt: string | null;
   promoIneligibleReason: string | null;
   appliedCouponCode: string | null;
+}
+
+export function allocateProportionalDiscounts(
+  lineAmountsMinor: number[],
+  totalDiscountMinor: number
+): number[] {
+  const safeTotalDiscount = Math.max(0, Math.round(totalDiscountMinor));
+  const sum = lineAmountsMinor.reduce((acc, v) => acc + Math.max(0, Math.round(v)), 0);
+  if (safeTotalDiscount === 0 || sum === 0 || lineAmountsMinor.length === 0) {
+    return lineAmountsMinor.map(() => 0);
+  }
+  const cappedTotal = Math.min(safeTotalDiscount, sum);
+  const rawShares = lineAmountsMinor.map(
+    (amt) => (Math.max(0, Math.round(amt)) * cappedTotal) / sum
+  );
+  const floored = rawShares.map((s) => Math.floor(s));
+  let remainder = cappedTotal - floored.reduce((a, b) => a + b, 0);
+
+  const remainders = rawShares
+    .map((s, idx) => ({ idx, frac: s - floored[idx], amt: lineAmountsMinor[idx] }))
+    .sort((a, b) => b.frac - a.frac || b.amt - a.amt);
+
+  for (let i = 0; i < remainders.length && remainder > 0; i += 1) {
+    floored[remainders[i].idx] += 1;
+    remainder -= 1;
+  }
+  return floored;
+}
+
+export function findActiveCountryOverride(
+  countryOverrides: IServiceItem["countryOverrides"] | undefined,
+  billingCountryCode: string,
+  now: Date = new Date()
+) {
+  if (!countryOverrides?.length) return null;
+  const norm = normalizeBillingCountryCode(billingCountryCode);
+  return (
+    countryOverrides.find((ov) => {
+      if (ov.isActive === false) return false;
+      if (normalizeBillingCountryCode(ov.countryCode) !== norm) return false;
+      if (ov.effectiveFrom && new Date(ov.effectiveFrom).getTime() > now.getTime()) return false;
+      if (ov.effectiveUntil && new Date(ov.effectiveUntil).getTime() < now.getTime()) return false;
+      return true;
+    }) || null
+  );
+}
+
+export function resolveAuthoritativeCurrency(params: {
+  billingCountryCode: string;
+  requestedCurrency?: SupportedCurrency | null;
+  countryOverrides?: IServiceItem["countryOverrides"];
+  now?: Date;
+}): { currency: SupportedCurrency; pricingSource: "country_override" | "india_inr" | "international_usd" } {
+  const normCountry = normalizeBillingCountryCode(params.billingCountryCode);
+  const activeOverride = findActiveCountryOverride(
+    params.countryOverrides,
+    normCountry,
+    params.now ?? new Date()
+  );
+
+  const expectedCurrency: SupportedCurrency = activeOverride
+    ? activeOverride.currency
+    : normCountry === "IN"
+      ? "INR"
+      : "USD";
+
+  const pricingSource: "country_override" | "india_inr" | "international_usd" = activeOverride
+    ? "country_override"
+    : normCountry === "IN"
+      ? "india_inr"
+      : "international_usd";
+
+  if (params.requestedCurrency && params.requestedCurrency !== expectedCurrency) {
+    throw BadRequestError(
+      "CURRENCY_BILLING_COUNTRY_MISMATCH",
+      `Currency '${params.requestedCurrency}' is not authorised for billing country '${normCountry}'. Expected '${expectedCurrency}'.`
+    );
+  }
+
+  return { currency: expectedCurrency, pricingSource };
+}
+
+export function calculatePredefinedPackagePricing(params: {
+  individualServiceValueMinorUnits: number;
+  pricingModel: "fixed_price" | "percentage_discount" | "fixed_discount";
+  sellingPriceMinorUnits?: number;
+  discountPercent?: number;
+  discountAmountMinorUnits?: number;
+}): {
+  individualServiceValueMinorUnits: number;
+  sellingPriceMinorUnits: number;
+  savingsMinorUnits: number;
+  discountPercent: number;
+} {
+  const baseValue = Math.max(0, Math.round(params.individualServiceValueMinorUnits));
+  let sellingPrice = baseValue;
+
+  if (params.pricingModel === "percentage_discount") {
+    const pct = Math.min(80, Math.max(0, Number(params.discountPercent ?? 0)));
+    sellingPrice = Math.max(0, baseValue - Math.round((baseValue * pct) / 100));
+  } else if (params.pricingModel === "fixed_discount") {
+    const disc = Math.max(0, Math.round(params.discountAmountMinorUnits ?? 0));
+    if (disc > baseValue) {
+      throw BadRequestError(
+        "INVALID_PACKAGE_DISCOUNT",
+        "Package discount cannot exceed combined individual service value."
+      );
+    }
+    sellingPrice = baseValue - disc;
+  } else {
+    sellingPrice = Math.max(0, Math.round(params.sellingPriceMinorUnits ?? baseValue));
+    if (sellingPrice < 0) {
+      throw BadRequestError("INVALID_PACKAGE_PRICE", "Package selling price cannot be negative.");
+    }
+  }
+
+  const savings = Math.max(0, baseValue - sellingPrice);
+  const effectivePct =
+    baseValue > 0 ? Math.round((savings / baseValue) * 1000) / 10 : 0;
+
+  return {
+    individualServiceValueMinorUnits: baseValue,
+    sellingPriceMinorUnits: sellingPrice,
+    savingsMinorUnits: savings,
+    discountPercent: Math.min(80, effectivePct),
+  };
 }
 
 export async function syncServicePromotionCoupon(service: {
@@ -214,7 +345,7 @@ export async function syncServicePromotionCoupon(service: {
     discountValue = 1;
   }
 
-  const currField: "INR" | "USD" | "ALL" =
+  const currField: SupportedCurrency | "ALL" =
     promo.applicableCurrencies?.length === 1 ? promo.applicableCurrencies[0] : "ALL";
 
   await CouponModel.findOneAndUpdate(
@@ -254,7 +385,8 @@ export async function evaluateServicePriceForStudent(params: {
     "code" | "name" | "prices" | "countryOverrides" | "promotionalOffer"
   >;
   studentContext: StudentBillingContext;
-  forceCurrency?: "INR" | "USD";
+  forceCurrency?: SupportedCurrency;
+  allowExplicitCurrencyOverride?: boolean;
   couponCode?: string;
   quantity?: number;
   now?: Date;
@@ -262,16 +394,42 @@ export async function evaluateServicePriceForStudent(params: {
   const now = params.now ?? new Date();
   const qty = Math.max(1, params.quantity ?? 1);
   const billingCountryCode = params.studentContext.billingCountryCode;
-  const currency = params.forceCurrency ?? params.studentContext.currency;
 
-  const override = (params.service.countryOverrides || []).find(
-    (ov) =>
-      ov.countryCode.toUpperCase() === billingCountryCode &&
-      ov.currency === currency
+  const activeOverride = findActiveCountryOverride(
+    params.service.countryOverrides,
+    billingCountryCode,
+    now
   );
-  const regional = params.service.prices.find((p) => p.currency === currency);
 
-  const selectedPrice = override || regional;
+  let currency: SupportedCurrency;
+  let pricingSource: "country_override" | "india_inr" | "international_usd";
+
+  if (params.forceCurrency && params.allowExplicitCurrencyOverride) {
+    currency = params.forceCurrency;
+    pricingSource =
+      activeOverride && activeOverride.currency === currency
+        ? "country_override"
+        : currency === "INR"
+          ? "india_inr"
+          : "international_usd";
+  } else {
+    const resolved = resolveAuthoritativeCurrency({
+      billingCountryCode,
+      requestedCurrency: params.forceCurrency ?? null,
+      countryOverrides: params.service.countryOverrides,
+      now,
+    });
+    currency = resolved.currency;
+    pricingSource = resolved.pricingSource;
+  }
+
+  const regional = params.service.prices.find((p) => p.currency === currency);
+  const fallbackUsd = params.service.prices.find((p) => p.currency === "USD");
+  const selectedPrice =
+    activeOverride && activeOverride.currency === currency
+      ? activeOverride
+      : regional || (pricingSource === "international_usd" ? fallbackUsd : undefined);
+
   if (!selectedPrice) {
     throw BadRequestError(
       "CURRENCY_NOT_SUPPORTED",
@@ -403,11 +561,13 @@ export async function evaluateServicePriceForStudent(params: {
         selectedPrice.promoAmountMinorUnits < originalUnitMinorUnits
       ) {
         candidatePromoUnit = selectedPrice.promoAmountMinorUnits;
-      } else if (!override && regional?.discountType === "percentage" && regional.discountValue) {
+      } else if (!activeOverride && regional?.discountType === "percentage" && regional.discountValue) {
         candidatePromoUnit = Math.max(
           0,
           originalUnitMinorUnits - Math.round((originalUnitMinorUnits * regional.discountValue) / 100)
         );
+      } else if (!activeOverride && regional?.discountType === "fixed" && regional.discountValue) {
+        candidatePromoUnit = Math.max(0, originalUnitMinorUnits - regional.discountValue);
       } else if (couponDoc) {
         if (couponDoc.discountType === "percentage") {
           candidatePromoUnit = Math.max(
@@ -503,6 +663,7 @@ export async function evaluateServicePriceForStudent(params: {
     serviceName: params.service.name,
     billingCountryCode,
     currency,
+    pricingSource,
     quantity: qty,
     originalUnitMinorUnits,
     promoUnitMinorUnits,

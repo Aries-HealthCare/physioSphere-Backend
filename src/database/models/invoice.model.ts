@@ -1,4 +1,5 @@
 import mongoose, { Schema, type Document, type Types } from "mongoose";
+import { SUPPORTED_CURRENCIES, type SupportedCurrency } from "./serviceItem.model";
 
 export interface IInvoice extends Document {
   invoiceNumber: string;
@@ -6,11 +7,17 @@ export interface IInvoice extends Document {
   studentUserId: Types.ObjectId;
   studentId: string;
   studentName: string;
-  currency: "INR" | "USD";
+  currency: SupportedCurrency;
   lineItems: {
     description: string;
+    serviceCode?: string | null;
     quantity: number;
     unitAmountMinorUnits: number;
+    originalUnitAmountMinorUnits?: number;
+    individualDiscountMinorUnits?: number;
+    allocatedPackageDiscountMinorUnits?: number;
+    allocatedCouponDiscountMinorUnits?: number;
+    netAmountMinorUnits?: number;
     taxRateBps: number;
   }[];
   subtotalMinorUnits: number;
@@ -28,13 +35,19 @@ const invoiceSchema = new Schema<IInvoice>(
     studentUserId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
     studentId: { type: String, required: true },
     studentName: { type: String, required: true },
-    currency: { type: String, enum: ["INR", "USD"], required: true },
+    currency: { type: String, enum: SUPPORTED_CURRENCIES, required: true },
     lineItems: {
       type: [
         {
           description: String,
+          serviceCode: { type: String, default: null },
           quantity: Number,
           unitAmountMinorUnits: Number,
+          originalUnitAmountMinorUnits: { type: Number, default: 0 },
+          individualDiscountMinorUnits: { type: Number, default: 0 },
+          allocatedPackageDiscountMinorUnits: { type: Number, default: 0 },
+          allocatedCouponDiscountMinorUnits: { type: Number, default: 0 },
+          netAmountMinorUnits: { type: Number, default: 0 },
           taxRateBps: Number,
         },
       ],

@@ -1,5 +1,6 @@
 import mongoose, { Schema, type Document, type Types } from "mongoose";
 import { PORTAL_FEATURE_KEYS, type PortalFeatureKey } from "../../constants/personalisation";
+import { SUPPORTED_CURRENCIES, type SupportedCurrency } from "./serviceItem.model";
 
 export interface ICustomPackageItemSnapshot {
   serviceCode: string;
@@ -9,12 +10,15 @@ export interface ICustomPackageItemSnapshot {
   examCategory: string | null;
   quantity: number;
   unitAmountMinorUnits: number;
+  originalUnitAmountMinorUnits?: number;
+  allocatedPackageDiscountMinorUnits?: number;
   taxRateBps: number;
   validityDays: number;
   deliveryDurationDays: number;
   validityModel: string;
   validityStartTrigger: string;
   usageLimit: number;
+  mockAccessSummary?: string;
   portalFeatures: PortalFeatureKey[];
   deliveryWorkflowType: string;
 }
@@ -33,15 +37,21 @@ export interface ICustomPackage extends Document {
   name: string;
   countryCode: string | null;
   authorityCode: string | null;
-  currency: "INR" | "USD";
+  billingCountry?: string | null;
+  currency: SupportedCurrency;
   items: ICustomPackageItemSnapshot[];
   subtotalMinorUnits: number;
   bundleDiscountPercent: number;
   bundleDiscountMinorUnits: number;
+  appliedDiscountRuleId?: string | null;
+  appliedDiscountRuleName?: string | null;
+  promotionCompatibilityNote?: string | null;
   taxMinorUnits: number;
   totalMinorUnits: number;
   dependencyPrompts: IDependencyPrompt[];
-  status: "draft" | "checkout_pending" | "purchased" | "cancelled";
+  status: "draft" | "quoted" | "checkout_pending" | "purchased" | "cancelled";
+  createdByAdminUserId?: Types.ObjectId | null;
+  quoteExpiresAt?: Date | null;
   orderId: Types.ObjectId | null;
   orderNumber: string | null;
   assignedEmployeeId: Types.ObjectId | null;
@@ -59,12 +69,15 @@ const customPackageItemSchema = new Schema<ICustomPackageItemSnapshot>(
     examCategory: { type: String, default: null },
     quantity: { type: Number, required: true, min: 1 },
     unitAmountMinorUnits: { type: Number, required: true, min: 0 },
+    originalUnitAmountMinorUnits: { type: Number, default: 0, min: 0 },
+    allocatedPackageDiscountMinorUnits: { type: Number, default: 0, min: 0 },
     taxRateBps: { type: Number, required: true, default: 1800, min: 0 },
     validityDays: { type: Number, required: true, min: 1 },
     deliveryDurationDays: { type: Number, required: true, min: 1 },
     validityModel: { type: String, default: "fixed_period" },
     validityStartTrigger: { type: String, default: "confirmed_payment" },
     usageLimit: { type: Number, default: 1 },
+    mockAccessSummary: { type: String, default: "" },
     portalFeatures: { type: [String], enum: PORTAL_FEATURE_KEYS, default: [] },
     deliveryWorkflowType: { type: String, default: "general" },
   },
@@ -89,21 +102,27 @@ const customPackageSchema = new Schema<ICustomPackage>(
     name: { type: String, required: true, trim: true, maxlength: 160 },
     countryCode: { type: String, default: null, uppercase: true, trim: true },
     authorityCode: { type: String, default: null, uppercase: true, trim: true },
-    currency: { type: String, enum: ["INR", "USD"], required: true },
+    billingCountry: { type: String, default: null, uppercase: true, trim: true },
+    currency: { type: String, enum: SUPPORTED_CURRENCIES, required: true },
     items: { type: [customPackageItemSchema], default: [] },
     subtotalMinorUnits: { type: Number, required: true, min: 0 },
     bundleDiscountPercent: { type: Number, required: true, default: 0, min: 0 },
     bundleDiscountMinorUnits: { type: Number, required: true, default: 0, min: 0 },
+    appliedDiscountRuleId: { type: String, default: null },
+    appliedDiscountRuleName: { type: String, default: null },
+    promotionCompatibilityNote: { type: String, default: null },
     taxMinorUnits: { type: Number, required: true, default: 0, min: 0 },
     totalMinorUnits: { type: Number, required: true, min: 0 },
     dependencyPrompts: { type: [dependencyPromptSchema], default: [] },
     status: {
       type: String,
-      enum: ["draft", "checkout_pending", "purchased", "cancelled"],
+      enum: ["draft", "quoted", "checkout_pending", "purchased", "cancelled"],
       required: true,
       default: "draft",
       index: true,
     },
+    createdByAdminUserId: { type: Schema.Types.ObjectId, ref: "User", default: null },
+    quoteExpiresAt: { type: Date, default: null },
     orderId: { type: Schema.Types.ObjectId, ref: "Order", default: null },
     orderNumber: { type: String, default: null },
     assignedEmployeeId: { type: Schema.Types.ObjectId, ref: "User", default: null },

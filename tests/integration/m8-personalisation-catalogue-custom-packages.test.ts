@@ -449,7 +449,7 @@ describe("M8 Personalisation Engine, Master Catalogue, Custom & Predefined Packa
       "UK-HCPC-CIF-ASSIST"
     );
 
-    // Student creates 2-service Custom Package Draft (gets server 5% bundle discount)
+    // Student creates 2-service Custom Package Draft (below ₹30,000 threshold -> 0% discount + milestone prompt)
     const draftRes = await request(app)
       .post("/api/v1/custom-packages")
       .set("Authorization", `Bearer ${studentA.accessToken}`)
@@ -465,7 +465,7 @@ describe("M8 Personalisation Engine, Master Catalogue, Custom & Predefined Packa
       });
     expect(draftRes.status).toBe(201);
     const pkgCode = draftRes.body.data.customPackage.packageCode as string;
-    expect(draftRes.body.data.customPackage.bundleDiscountPercent).toBe(5);
+    expect(draftRes.body.data.customPackage.bundleDiscountPercent).toBe(0);
     expect(draftRes.body.data.customPackage.status).toBe("draft");
 
     // Student B cannot edit Student A's custom package draft!
@@ -479,7 +479,7 @@ describe("M8 Personalisation Engine, Master Catalogue, Custom & Predefined Packa
       });
     expect(crossEdit.status).toBe(403);
 
-    // Student A updates draft (adding UK-HCPC-SOP-MAPPING -> 3 items => 10% server bundle discount)
+    // Student A updates draft (adding UK-HCPC-SOP-MAPPING; still below ₹30,000 threshold)
     const editRes = await request(app)
       .patch(`/api/v1/custom-packages/${pkgCode}`)
       .set("Authorization", `Bearer ${studentA.accessToken}`)
@@ -495,7 +495,7 @@ describe("M8 Personalisation Engine, Master Catalogue, Custom & Predefined Packa
         ],
       });
     expect(editRes.status).toBe(200);
-    expect(editRes.body.data.customPackage.bundleDiscountPercent).toBe(10);
+    expect(editRes.body.data.customPackage.bundleDiscountPercent).toBe(0);
 
     // Checkout fails cleanly unless dependency prompt acknowledged when CIF missing
     const blockedCheckout = await request(app)

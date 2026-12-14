@@ -8,14 +8,30 @@ import {
   VALIDITY_MODELS,
   VALIDITY_START_TRIGGERS,
 } from "../../constants/personalisation";
+import { AdminProfileModel } from "../../database/models/adminProfile.model";
 import { recordAuditLog } from "../../database/models/auditLog.model";
+import { CoachingProgrammeModel } from "../../database/models/coachingProgramme.model";
+import { ContentItemModel } from "../../database/models/contentItem.model";
 import { CouponModel } from "../../database/models/coupon.model";
+import { CustomPackageModel } from "../../database/models/customPackage.model";
+import { EntitlementModel } from "../../database/models/entitlement.model";
+import { ExaminationModel } from "../../database/models/examination.model";
+import { ExaminationAttemptModel } from "../../database/models/examinationAttempt.model";
+import { OrderModel } from "../../database/models/order.model";
 import {
   EXAM_CATEGORIES,
   PackageItemModel,
 } from "../../database/models/packageItem.model";
-import { ServiceItemModel } from "../../database/models/serviceItem.model";
+import { QuestionModel } from "../../database/models/question.model";
 import {
+  MOCK_ACCESS_MODELS,
+  PROMOTION_COMPATIBILITIES,
+  SUPPORTED_CURRENCIES,
+  ServiceItemModel,
+  type SupportedCurrency,
+} from "../../database/models/serviceItem.model";
+import {
+  calculatePredefinedPackagePricing,
   evaluateServicePriceForStudent,
   resolveStudentBillingContext,
   syncServicePromotionCoupon,
@@ -33,7 +49,7 @@ import { BadRequestError, ConflictError, NotFoundError } from "../../utils/appEr
 import { sendSuccess } from "../../utils/response";
 
 const priceEntrySchema = z.object({
-  currency: z.enum(["INR", "USD"]),
+  currency: z.enum(SUPPORTED_CURRENCIES),
   amountMinorUnits: z.coerce.number().int().min(0),
   taxRateBps: z.coerce.number().int().min(0).max(5000).default(1800),
   taxInclusive: z.boolean().default(false),
@@ -44,11 +60,14 @@ const priceEntrySchema = z.object({
 
 const countryOverrideSchema = z.object({
   countryCode: z.string().trim().min(2).max(6),
-  currency: z.enum(["INR", "USD"]),
+  currency: z.enum(SUPPORTED_CURRENCIES),
   amountMinorUnits: z.coerce.number().int().min(0),
   promoAmountMinorUnits: z.coerce.number().int().min(0).nullable().optional(),
   taxRateBps: z.coerce.number().int().min(0).max(5000).default(0),
   taxInclusive: z.boolean().default(true),
+  effectiveFrom: z.string().datetime().nullable().optional(),
+  effectiveUntil: z.string().datetime().nullable().optional(),
+  isActive: z.boolean().default(true),
 });
 
 const consultationConfigSchema = z.object({
@@ -74,11 +93,42 @@ const promotionalOfferSchema = z.object({
   validFrom: z.string().datetime().nullable().optional(),
   validUntil: z.string().datetime().nullable().optional(),
   maxRedemptionsPerStudent: z.coerce.number().int().min(1).max(100).default(1),
-  applicableCurrencies: z.array(z.enum(["INR", "USD"])).min(1).default(["INR"]),
+  applicableCurrencies: z.array(z.enum(SUPPORTED_CURRENCIES)).min(1).default(["INR"]),
   allowStacking: z.boolean().default(false),
   restoreOnRefund: z.boolean().default(false),
   badgeLabel: z.string().trim().max(80).optional(),
   headline: z.string().trim().max(180).optional(),
+});
+
+const mockTestConfigSchema = z.object({
+  accessModel: z.enum(MOCK_ACCESS_MODELS).default("none"),
+  mappedExamIds: z.array(z.string().trim()).default([]),
+  mappedExamCodes: z.array(z.string().trim()).default([]),
+  includeFuturePublishedExams: z.boolean().default(false),
+  attemptsPerExam: z.coerce.number().int().min(1).max(100).default(1),
+  pooledCredits: z.coerce.number().int().min(0).max(500).default(0),
+  unlimitedAttempts: z.boolean().default(false),
+  allowReview: z.boolean().default(true),
+  allowExplanations: z.boolean().default(true),
+  allowPerformanceAnalytics: z.boolean().default(true),
+  allowTopicAnalysis: z.boolean().default(true),
+  allowWeaknessIdentification: z.boolean().default(true),
+  allowExamHistory: z.boolean().default(true),
+  allowRecommendedResources: z.boolean().default(true),
+  allowCoachingRecommendations: z.boolean().default(true),
+  allowReset: z.boolean().default(false),
+  retakePolicy: z.enum(["immediate", "cooldown_24h", "admin_reset_only"]).default("immediate"),
+});
+
+const contentMappingSchema = z.object({
+  studyMaterialIds: z.array(z.string().trim()).default([]),
+  questionBankCategories: z.array(z.string().trim()).default([]),
+  questionBankTopics: z.array(z.string().trim()).default([]),
+  questionPracticeLimit: z.coerce.number().int().min(1).max(5000).nullable().optional(),
+  coachingProgrammeCodes: z.array(z.string().trim()).default([]),
+  assignedProfessorIds: z.array(z.string().trim()).default([]),
+  documentWorkflowTemplate: z.string().trim().max(120).nullable().optional(),
+  combinedServiceCodes: z.array(z.string().trim()).default([]),
 });
 
 const includedServiceSchema = z.object({
@@ -92,6 +142,7 @@ const createServiceSchema = z.object({
   name: z.string().trim().min(2).max(160),
   category: z.string().trim().min(2).max(80),
   countryCode: z.string().trim().max(5).optional().nullable(),
+  applicableCountries: z.array(z.string().trim().max(6)).default([]),
   authorityCode: z.string().trim().max(20).optional().nullable(),
   examCategory: z.string().trim().max(30).optional().nullable(),
   applicableGoals: z.array(z.enum(STUDENT_GOALS)).default([]),
@@ -135,6 +186,10 @@ const createServiceSchema = z.object({
   countryOverrides: z.array(countryOverrideSchema).default([]),
   consultationConfig: consultationConfigSchema.nullable().optional(),
   promotionalOffer: promotionalOfferSchema.nullable().optional(),
+  allowUpgrade: z.boolean().default(true),
+  promotionCompatibility: z.enum(PROMOTION_COMPATIBILITIES).default("best_discount"),
+  mockTestConfig: mockTestConfigSchema.optional(),
+  contentMapping: contentMappingSchema.optional(),
 });
 
 const updateServiceSchema = createServiceSchema.omit({ code: true }).partial().extend({
@@ -148,14 +203,25 @@ const updateServiceStatusSchema = z.object({
 const createPackageSchema = z.object({
   code: z.string().trim().min(2).max(60),
   name: z.string().trim().min(2).max(160),
+  description: z.string().trim().max(2000).default(""),
+  packageCategory: z.string().trim().max(100).default("Licensing & Exam Prep"),
   tier: z.enum(["Diagnostic", "Essential", "Advanced", "Professional", "Elite", "Custom"]),
   examCategory: z.enum([...EXAM_CATEGORIES, "MULTI"]).nullable().optional(),
   countryCode: z.string().trim().max(5).optional().nullable(),
+  applicableCountries: z.array(z.string().trim().max(6)).default([]),
   authorityCode: z.string().trim().max(20).optional().nullable(),
   targetGoals: z.array(z.enum(STUDENT_GOALS)).default([]),
+  displayImageUrl: z.string().trim().max(400).nullable().optional(),
+  highlightBadge: z.string().trim().max(60).nullable().optional(),
+  isRecommended: z.boolean().default(false),
   mockCredits: z.coerce.number().int().min(0).default(0),
   validityDays: z.coerce.number().int().min(1).max(730),
+  overallValidityAppliesToServices: z.boolean().default(false),
+  activationGraceDays: z.coerce.number().int().min(0).max(90).default(0),
+  pricingModel: z.enum(["fixed_price", "percentage_discount", "fixed_discount"]).default("fixed_price"),
+  discountAmountMinorUnits: z.coerce.number().int().min(0).default(0),
   prices: z.array(priceEntrySchema).min(1),
+  countryOverrides: z.array(countryOverrideSchema).default([]),
   includedServiceCodes: z.array(z.string()).default([]),
   includedServices: z.array(includedServiceSchema).default([]),
   deliverables: z.array(z.string()).default([]),
@@ -175,14 +241,15 @@ const updatePackageSchema = createPackageSchema
   .partial()
   .extend({
     clinicallyVerified: z.boolean().optional(),
-    status: z.enum(["draft", "published", "archived"]).optional(),
+    status: z.enum(["draft", "published", "inactive", "archived"]).optional(),
+    versionNote: z.string().trim().max(240).optional(),
   });
 
 const createCouponSchema = z.object({
   code: z.string().trim().min(3).max(40),
   discountType: z.enum(["percentage", "flat_minor_units"]),
   discountValue: z.coerce.number().int().min(1),
-  currency: z.enum(["INR", "USD", "ALL"]).default("ALL"),
+  currency: z.enum([...SUPPORTED_CURRENCIES, "ALL"]).default("ALL"),
   serviceCodes: z.array(z.string().trim()).default([]),
   applicationMode: z.enum(["manual", "automatic"]).default("manual"),
   audience: z
@@ -254,7 +321,8 @@ packagesRouter.get("/", async (req: Request, res: Response, next: NextFunction) 
       filter.examCategory = req.query.examCategory.toUpperCase();
     }
     if (typeof req.query.countryCode === "string" && req.query.countryCode) {
-      filter.$or = [{ countryCode: req.query.countryCode.toUpperCase() }, { countryCode: null }];
+      const cc = req.query.countryCode.toUpperCase();
+      filter.$or = [{ countryCode: cc }, { applicableCountries: cc }, { countryCode: null }];
     }
     if (typeof req.query.authorityCode === "string" && req.query.authorityCode) {
       filter.authorityCode = { $in: [req.query.authorityCode.toUpperCase(), null] };
@@ -317,6 +385,7 @@ packagesRouter.post(
         ...body,
         code,
         countryCode: body.countryCode ? body.countryCode.toUpperCase() : null,
+        applicableCountries: body.applicableCountries.map((c) => c.toUpperCase()),
         authorityCode: body.authorityCode ? body.authorityCode.toUpperCase() : null,
         examCategory: body.examCategory ?? "MULTI",
         includedServiceCodes: derivedServiceCodes,
@@ -325,7 +394,23 @@ packagesRouter.post(
           quantity: s.quantity,
           validityDaysOverride: s.validityDaysOverride ?? null,
         })),
+        countryOverrides: (body.countryOverrides || []).map((o) => ({
+          ...o,
+          countryCode: o.countryCode.toUpperCase(),
+          effectiveFrom: o.effectiveFrom ? new Date(o.effectiveFrom) : null,
+          effectiveUntil: o.effectiveUntil ? new Date(o.effectiveUntil) : null,
+        })),
         portalFeatures: derivedFeatures,
+        version: 1,
+        versionHistory: [
+          {
+            version: 1,
+            updatedAt: new Date(),
+            summary: "Initial predefined package draft",
+            prices: body.prices,
+            validityDays: body.validityDays,
+          },
+        ],
         status: "draft",
         clinicallyVerified: false,
       });
@@ -363,19 +448,20 @@ packagesRouter.patch(
       }
 
       const body = req.body as z.infer<typeof updatePackageSchema>;
-      if (body.includedServices && body.includedServices.length > 0) {
-        const resolved = await validatePackageIncludedServices(body.includedServices);
-        pkg.includedServiceCodes = body.includedServices.map((s) => s.serviceCode.toUpperCase());
-        if (!body.portalFeatures || body.portalFeatures.length === 0) {
+      const { versionNote, ...updates } = body;
+      if (updates.includedServices && updates.includedServices.length > 0) {
+        const resolved = await validatePackageIncludedServices(updates.includedServices);
+        pkg.includedServiceCodes = updates.includedServices.map((s) => s.serviceCode.toUpperCase());
+        if (!updates.portalFeatures || updates.portalFeatures.length === 0) {
           pkg.portalFeatures = Array.from(new Set(resolved.flatMap((s) => s.portalFeatures || [])));
         }
       }
 
       const nextVerified =
-        body.clinicallyVerified !== undefined ? body.clinicallyVerified : pkg.clinicallyVerified;
-      const nextMockCredits = body.mockCredits !== undefined ? body.mockCredits : pkg.mockCredits;
+        updates.clinicallyVerified !== undefined ? updates.clinicallyVerified : pkg.clinicallyVerified;
+      const nextMockCredits = updates.mockCredits !== undefined ? updates.mockCredits : pkg.mockCredits;
 
-      if (body.status === "published" && nextMockCredits > 0 && !nextVerified && !pkg.isFreeDiagnostic) {
+      if (updates.status === "published" && nextMockCredits > 0 && !nextVerified && !pkg.isFreeDiagnostic) {
         next(
           BadRequestError(
             "CLINICAL_VERIFICATION_REQUIRED",
@@ -385,7 +471,48 @@ packagesRouter.patch(
         return;
       }
 
-      Object.assign(pkg, body);
+      const previousVersion = pkg.version || 1;
+      const previousPrices = (pkg.prices || []).map((p) => ({
+        currency: p.currency,
+        amountMinorUnits: p.amountMinorUnits,
+        taxRateBps: p.taxRateBps,
+        taxInclusive: p.taxInclusive,
+      }));
+      const previousValidity = pkg.validityDays;
+
+      Object.assign(pkg, {
+        ...updates,
+        ...(updates.countryCode !== undefined
+          ? { countryCode: updates.countryCode ? updates.countryCode.toUpperCase() : null }
+          : {}),
+        ...(updates.authorityCode !== undefined
+          ? { authorityCode: updates.authorityCode ? updates.authorityCode.toUpperCase() : null }
+          : {}),
+        ...(updates.applicableCountries
+          ? { applicableCountries: updates.applicableCountries.map((c) => c.toUpperCase()) }
+          : {}),
+        ...(updates.countryOverrides
+          ? {
+              countryOverrides: updates.countryOverrides.map((o) => ({
+                ...o,
+                countryCode: o.countryCode.toUpperCase(),
+                effectiveFrom: o.effectiveFrom ? new Date(o.effectiveFrom) : null,
+                effectiveUntil: o.effectiveUntil ? new Date(o.effectiveUntil) : null,
+              })),
+            }
+          : {}),
+      });
+      pkg.version = previousVersion + 1;
+      pkg.versionHistory = [
+        ...(pkg.versionHistory || []),
+        {
+          version: previousVersion,
+          updatedAt: new Date(),
+          summary: versionNote || `Snapshot before bumping to v${pkg.version}`,
+          prices: previousPrices,
+          validityDays: previousValidity,
+        },
+      ];
       await pkg.save();
 
       await recordAuditLog({
@@ -405,6 +532,240 @@ packagesRouter.patch(
   }
 );
 
+packagesRouter.post(
+  "/calculate-value",
+  requireAuth,
+  requirePermissions("pricing:read"),
+  validate({
+    body: z.object({
+      includedServices: z.array(includedServiceSchema).min(1),
+      pricingModel: z.enum(["fixed_price", "percentage_discount", "fixed_discount"]).default("fixed_price"),
+      sellingPriceByCurrency: z.record(z.enum(SUPPORTED_CURRENCIES), z.coerce.number().int().min(0)).default({}),
+      discountPercent: z.coerce.number().min(0).max(80).default(0),
+      discountAmountByCurrency: z.record(z.enum(SUPPORTED_CURRENCIES), z.coerce.number().int().min(0)).default({}),
+    }),
+  }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const {
+        includedServices,
+        pricingModel,
+        sellingPriceByCurrency,
+        discountPercent,
+        discountAmountByCurrency,
+      } = req.body as {
+        includedServices: { serviceCode: string; quantity: number; validityDaysOverride?: number | null }[];
+        pricingModel: "fixed_price" | "percentage_discount" | "fixed_discount";
+        sellingPriceByCurrency: Partial<Record<SupportedCurrency, number>>;
+        discountPercent: number;
+        discountAmountByCurrency: Partial<Record<SupportedCurrency, number>>;
+      };
+      const resolved = await validatePackageIncludedServices(includedServices);
+      const svcMap = new Map(resolved.map((s) => [s.code, s]));
+
+      const targetCurrencies: SupportedCurrency[] = ["INR", "USD"];
+      const breakdown: {
+        serviceCode: string;
+        serviceName: string;
+        quantity: number;
+        validityDays: number;
+        mappedExamCount: number;
+        consultationSessions: number;
+        unitPrices: Partial<Record<SupportedCurrency, number>>;
+      }[] = [];
+
+      const individualTotals: Record<string, number> = { INR: 0, USD: 0 };
+
+      for (const item of includedServices) {
+        const svc = svcMap.get(item.serviceCode.toUpperCase())!;
+        const unitPrices: Partial<Record<SupportedCurrency, number>> = {};
+        for (const cur of targetCurrencies) {
+          const p = svc.prices.find((pr) => pr.currency === cur);
+          const unit = p ? p.amountMinorUnits : 0;
+          unitPrices[cur] = unit;
+          individualTotals[cur] = (individualTotals[cur] || 0) + unit * item.quantity;
+        }
+        breakdown.push({
+          serviceCode: svc.code,
+          serviceName: svc.name,
+          quantity: item.quantity,
+          validityDays: item.validityDaysOverride ?? svc.validityDays,
+          mappedExamCount: svc.mockTestConfig?.mappedExamCodes?.length ?? 0,
+          consultationSessions: svc.consultationConfig?.sessionsCount ?? 0,
+          unitPrices,
+        });
+      }
+
+      const markets = targetCurrencies.map((cur) => {
+        const calc = calculatePredefinedPackagePricing({
+          individualServiceValueMinorUnits: individualTotals[cur] || 0,
+          pricingModel,
+          sellingPriceMinorUnits: sellingPriceByCurrency[cur],
+          discountPercent,
+          discountAmountMinorUnits: discountAmountByCurrency[cur],
+        });
+        return { currency: cur, ...calc };
+      });
+
+      sendSuccess(req, res, { markets, breakdown }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+packagesRouter.post(
+  "/:code/duplicate",
+  requireAuth,
+  requirePermissions("pricing:write"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const source = await PackageItemModel.findOne({
+        code: String(req.params.code || "").trim().toUpperCase(),
+      }).lean();
+      if (!source) {
+        next(NotFoundError("PACKAGE_NOT_FOUND", "Source package not found."));
+        return;
+      }
+      const suffix = Date.now().toString(36).toUpperCase().slice(-4);
+      const newCode = `${source.code.slice(0, 48)}-COPY-${suffix}`;
+      const created = await PackageItemModel.create({
+        code: newCode,
+        name: `${source.name} (Copy)`,
+        description: source.description || "",
+        packageCategory: source.packageCategory || "Licensing & Exam Prep",
+        tier: source.tier,
+        examCategory: source.examCategory,
+        countryCode: source.countryCode,
+        applicableCountries: source.applicableCountries || [],
+        authorityCode: source.authorityCode,
+        targetGoals: source.targetGoals || [],
+        displayImageUrl: source.displayImageUrl || null,
+        highlightBadge: source.highlightBadge || null,
+        isRecommended: false,
+        mockCredits: source.mockCredits,
+        validityDays: source.validityDays,
+        overallValidityAppliesToServices: source.overallValidityAppliesToServices,
+        activationGraceDays: source.activationGraceDays,
+        pricingModel: source.pricingModel || "fixed_price",
+        discountAmountMinorUnits: source.discountAmountMinorUnits || 0,
+        prices: source.prices || [],
+        countryOverrides: source.countryOverrides || [],
+        includedServiceCodes: source.includedServiceCodes || [],
+        includedServices: source.includedServices || [],
+        deliverables: source.deliverables || [],
+        exclusions: source.exclusions || [],
+        discountPercent: source.discountPercent || 0,
+        allowInstallments: source.allowInstallments,
+        upgradeEligible: source.upgradeEligible,
+        renewalEligible: source.renewalEligible,
+        refundPolicy: source.refundPolicy,
+        displayPriority: (source.displayPriority || 100) + 1,
+        portalFeatures: source.portalFeatures || [],
+        isFreeDiagnostic: false,
+        clinicallyVerified: false,
+        version: 1,
+        versionHistory: [
+          {
+            version: 1,
+            updatedAt: new Date(),
+            summary: `Duplicated from ${source.code}`,
+            prices: source.prices || [],
+            validityDays: source.validityDays,
+          },
+        ],
+        status: "draft",
+      });
+
+      await recordAuditLog({
+        actorUserId: req.auth!.userId,
+        actorAccountType: "admin",
+        action: "PACKAGE_DUPLICATED",
+        resourceType: "package",
+        resourceId: created.code,
+        requestId: req.requestId,
+        metadata: { sourceCode: source.code },
+      });
+
+      sendSuccess(req, res, { package: created.toObject() }, 201);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+packagesRouter.get(
+  "/admin/analytics",
+  requireAuth,
+  requirePermissions("pricing:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const [orderStats, customStats, topPredefinedOrders] = await Promise.all([
+        OrderModel.aggregate([
+          { $match: { status: { $in: ["paid", "partially_refunded"] } } },
+          {
+            $group: {
+              _id: { purchaseModel: "$purchaseModel", currency: "$currency" },
+              orders: { $sum: 1 },
+              grossMinorUnits: { $sum: "$totalMinorUnits" },
+              discountMinorUnits: { $sum: "$discountMinorUnits" },
+            },
+          },
+        ]),
+        CustomPackageModel.aggregate([
+          { $group: { _id: "$status", count: { $sum: 1 } } },
+        ]),
+        OrderModel.aggregate([
+          {
+            $match: {
+              status: { $in: ["paid", "partially_refunded"] },
+              purchaseModel: "predefined_package",
+            },
+          },
+          { $unwind: "$items" },
+          {
+            $group: {
+              _id: { code: "$items.sourcePackageCode", currency: "$currency" },
+              name: { $first: "$items.itemName" },
+              purchases: { $sum: 1 },
+              revenueMinorUnits: { $sum: "$items.netPaidMinorUnits" },
+            },
+          },
+          { $sort: { purchases: -1 } },
+          { $limit: 10 },
+        ]),
+      ]);
+
+      sendSuccess(
+        req,
+        res,
+        {
+          analytics: {
+            revenueByModelAndCurrency: orderStats.map((r) => ({
+              purchaseModel: r._id.purchaseModel,
+              currency: r._id.currency,
+              orders: r.orders,
+              grossMinorUnits: r.grossMinorUnits,
+              discountMinorUnits: r.discountMinorUnits,
+            })),
+            customPackageFunnel: customStats.map((s) => ({ status: s._id, count: s.count })),
+            topPredefinedPackages: topPredefinedOrders.map((p) => ({
+              packageCode: p._id.code || "PACKAGE",
+              currency: p._id.currency,
+              name: p.name,
+              purchases: p.purchases,
+              revenueMinorUnits: p.revenueMinorUnits,
+            })),
+          },
+        },
+        200
+      );
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 /* ==============================
  * MASTER SERVICE CATALOGUE ROUTES
  * ============================== */
@@ -418,7 +779,8 @@ servicesRouter.get("/", async (req: Request, res: Response, next: NextFunction) 
     const filter: Record<string, unknown> = includeDrafts ? {} : { status: "published" };
 
     if (typeof req.query.countryCode === "string" && req.query.countryCode.trim()) {
-      filter.$or = [{ countryCode: req.query.countryCode.trim().toUpperCase() }, { countryCode: null }];
+      const cc = req.query.countryCode.trim().toUpperCase();
+      filter.$or = [{ countryCode: cc }, { applicableCountries: cc }, { countryCode: null }];
     }
     if (typeof req.query.authorityCode === "string" && req.query.authorityCode.trim()) {
       filter.authorityCode = { $in: [req.query.authorityCode.trim().toUpperCase(), null] };
@@ -547,10 +909,174 @@ servicesRouter.get(
   requirePermissions("pricing:read"),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const services = await ServiceItemModel.find()
-        .sort({ countryCode: 1, category: 1, name: 1 })
-        .lean();
-      sendSuccess(req, res, { services }, 200);
+      const now = new Date();
+      const [services, activeEntitlementCounts] = await Promise.all([
+        ServiceItemModel.find().sort({ countryCode: 1, category: 1, name: 1 }).lean(),
+        EntitlementModel.aggregate([
+          {
+            $match: {
+              status: "active",
+              validUntil: { $gt: now },
+              serviceCode: { $ne: null },
+            },
+          },
+          {
+            $group: {
+              _id: "$serviceCode",
+              students: { $addToSet: "$studentUserId" },
+            },
+          },
+          {
+            $project: {
+              activeStudentCount: { $size: "$students" },
+            },
+          },
+        ]),
+      ]);
+
+      const countByCode = new Map<string, number>(
+        activeEntitlementCounts.map((row) => [String(row._id).toUpperCase(), row.activeStudentCount])
+      );
+
+      const enriched = services.map((s) => ({
+        ...s,
+        activeStudentCount: countByCode.get(s.code.toUpperCase()) || 0,
+        mappedExamCount: s.mockTestConfig?.mappedExamCodes?.length || 0,
+      }));
+
+      sendSuccess(req, res, { services: enriched }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+servicesRouter.get(
+  "/admin/content-catalog",
+  requireAuth,
+  requirePermissions("pricing:read"),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const [exams, attemptCounts, services, coachingProgrammes, studyMaterials, questionTopics, mentors] =
+        await Promise.all([
+          ExaminationModel.find({ status: { $ne: "archived" } })
+            .select(
+              "examCode title examCategory countryCode bucket difficultyTier totalDurationSeconds isFreeDiagnostic mode version status sections"
+            )
+            .sort({ countryCode: 1, examCategory: 1, examCode: 1 })
+            .lean(),
+          ExaminationAttemptModel.aggregate([
+            { $group: { _id: "$examCode", attemptCount: { $sum: 1 } } },
+          ]),
+          ServiceItemModel.find({ status: { $ne: "archived" } })
+            .select("code name mockTestConfig")
+            .lean(),
+          CoachingProgrammeModel.find({ status: { $ne: "archived" } })
+            .select("code title examCategory status scheduleSummary")
+            .sort({ title: 1 })
+            .lean(),
+          ContentItemModel.find({ status: { $ne: "unpublished" } })
+            .select("_id title slug contentType category targetCountries status")
+            .sort({ title: 1 })
+            .limit(200)
+            .lean(),
+          QuestionModel.aggregate([
+            { $match: { approvalStatus: { $in: ["approved", "in_review", "draft"] } } },
+            {
+              $group: {
+                _id: { subject: "$subject", topic: "$topic", countryCode: "$countryCode" },
+                questionCount: { $sum: 1 },
+              },
+            },
+            { $sort: { "_id.countryCode": 1, "_id.subject": 1, "_id.topic": 1 } },
+            { $limit: 250 },
+          ]),
+          AdminProfileModel.find({ isActive: true })
+            .select("userId fullName designation department assignedCountryCodes subjects")
+            .sort({ fullName: 1 })
+            .limit(100)
+            .lean(),
+        ]);
+
+      const attemptByExamCode = new Map<string, number>(
+        attemptCounts.map((a) => [String(a._id).toUpperCase(), a.attemptCount])
+      );
+      const servicesByExamCode = new Map<string, string[]>();
+      for (const svc of services) {
+        for (const examCode of svc.mockTestConfig?.mappedExamCodes || []) {
+          const list = servicesByExamCode.get(examCode.toUpperCase()) || [];
+          list.push(svc.code);
+          servicesByExamCode.set(examCode.toUpperCase(), list);
+        }
+      }
+
+      const mockTests = exams.map((exam) => {
+        const questionCount = (exam.sections || []).reduce(
+          (acc, s) => acc + (s.questionIds?.length || 0),
+          0
+        );
+        const associatedServiceCodes = servicesByExamCode.get(exam.examCode.toUpperCase()) || [];
+        return {
+          _id: String(exam._id),
+          examCode: exam.examCode,
+          title: exam.title,
+          examCategory: exam.examCategory,
+          countryCode: exam.countryCode,
+          bucket: exam.bucket,
+          difficultyTier: exam.difficultyTier,
+          durationMinutes: Math.max(1, Math.round((exam.totalDurationSeconds || 3600) / 60)),
+          questionCount,
+          version: exam.version || 1,
+          status: exam.status,
+          mode: exam.mode,
+          isFreeDiagnostic: exam.isFreeDiagnostic,
+          attemptCount: attemptByExamCode.get(exam.examCode.toUpperCase()) || 0,
+          associatedServiceCodes,
+          sectionCount: (exam.sections || []).length,
+        };
+      });
+
+      sendSuccess(
+        req,
+        res,
+        {
+          catalog: {
+            mockTests,
+            coachingProgrammes: coachingProgrammes.map((c) => ({
+              _id: String(c._id),
+              code: c.code,
+              title: c.title,
+              examCategory: c.examCategory,
+              status: c.status,
+              scheduleSummary: c.scheduleSummary || "",
+            })),
+            studyMaterials: studyMaterials.map((m) => ({
+              _id: String(m._id),
+              title: m.title,
+              slug: m.slug,
+              contentType: m.contentType,
+              category: m.category,
+              targetCountries: m.targetCountries || [],
+              status: m.status,
+            })),
+            questionTopics: questionTopics.map((qt) => ({
+              subject: qt._id.subject,
+              topic: qt._id.topic,
+              countryCode: qt._id.countryCode,
+              questionCount: qt.questionCount,
+            })),
+            counsellors: mentors.map((m) => ({
+              userId: String(m.userId),
+              fullName: m.fullName,
+              designation: m.designation,
+              department: m.department,
+              assignedCountryCodes: m.assignedCountryCodes || [],
+              subjects: m.subjects || [],
+            })),
+          },
+        },
+        200
+      );
     } catch (err) {
       next(err);
     }
@@ -580,6 +1106,8 @@ servicesRouter.post(
         countryOverrides: body.countryOverrides.map((o) => ({
           ...o,
           countryCode: o.countryCode.toUpperCase(),
+          effectiveFrom: o.effectiveFrom ? new Date(o.effectiveFrom) : null,
+          effectiveUntil: o.effectiveUntil ? new Date(o.effectiveUntil) : null,
         })),
         promotionalOffer: body.promotionalOffer
           ? {
@@ -734,6 +1262,7 @@ servicesRouter.post(
         name: `${source.name} (Copy)`,
         category: source.category,
         countryCode: source.countryCode,
+        applicableCountries: source.applicableCountries || [],
         authorityCode: source.authorityCode,
         examCategory: source.examCategory,
         applicableGoals: source.applicableGoals,
@@ -765,6 +1294,10 @@ servicesRouter.post(
         countryOverrides: source.countryOverrides || [],
         consultationConfig: source.consultationConfig || null,
         promotionalOffer: clonedPromo,
+        allowUpgrade: source.allowUpgrade ?? true,
+        promotionCompatibility: source.promotionCompatibility || "best_discount",
+        mockTestConfig: source.mockTestConfig || undefined,
+        contentMapping: source.contentMapping || undefined,
         version: 1,
         versionHistory: [
           {
@@ -823,14 +1356,32 @@ servicesRouter.post(
         return;
       }
 
+      const normalizedMockConfig = body.mockTestConfig
+        ? {
+            ...body.mockTestConfig,
+            mappedExamCodes: body.mockTestConfig.mappedExamCodes.map((c) => c.toUpperCase()),
+            mappedExamIds: body.mockTestConfig.mappedExamIds
+              .filter((id) => mongoose.Types.ObjectId.isValid(id))
+              .map((id) => new mongoose.Types.ObjectId(id)),
+          }
+        : undefined;
+
       const created = await ServiceItemModel.create({
         ...body,
         code,
         countryCode: body.countryCode ? body.countryCode.toUpperCase() : null,
+        applicableCountries: (body.applicableCountries || []).map((c) => c.toUpperCase()),
         authorityCode: body.authorityCode ? body.authorityCode.toUpperCase() : null,
         examCategory: body.examCategory ? body.examCategory.toUpperCase() : null,
         prerequisites: body.prerequisites.map((c) => c.toUpperCase()),
         incompatibleServiceCodes: body.incompatibleServiceCodes.map((c) => c.toUpperCase()),
+        countryOverrides: (body.countryOverrides || []).map((o) => ({
+          ...o,
+          countryCode: o.countryCode.toUpperCase(),
+          effectiveFrom: o.effectiveFrom ? new Date(o.effectiveFrom) : null,
+          effectiveUntil: o.effectiveUntil ? new Date(o.effectiveUntil) : null,
+        })),
+        ...(normalizedMockConfig ? { mockTestConfig: normalizedMockConfig } : {}),
         version: 1,
         versionHistory: [
           {
@@ -906,6 +1457,9 @@ servicesRouter.patch(
         ...(updates.countryCode !== undefined
           ? { countryCode: updates.countryCode ? updates.countryCode.toUpperCase() : null }
           : {}),
+        ...(updates.applicableCountries
+          ? { applicableCountries: updates.applicableCountries.map((c) => c.toUpperCase()) }
+          : {}),
         ...(updates.authorityCode !== undefined
           ? { authorityCode: updates.authorityCode ? updates.authorityCode.toUpperCase() : null }
           : {}),
@@ -920,6 +1474,27 @@ servicesRouter.patch(
               incompatibleServiceCodes: updates.incompatibleServiceCodes.map((c) =>
                 c.toUpperCase()
               ),
+            }
+          : {}),
+        ...(updates.countryOverrides
+          ? {
+              countryOverrides: updates.countryOverrides.map((o) => ({
+                ...o,
+                countryCode: o.countryCode.toUpperCase(),
+                effectiveFrom: o.effectiveFrom ? new Date(o.effectiveFrom) : null,
+                effectiveUntil: o.effectiveUntil ? new Date(o.effectiveUntil) : null,
+              })),
+            }
+          : {}),
+        ...(updates.mockTestConfig
+          ? {
+              mockTestConfig: {
+                ...updates.mockTestConfig,
+                mappedExamCodes: updates.mockTestConfig.mappedExamCodes.map((c) => c.toUpperCase()),
+                mappedExamIds: updates.mockTestConfig.mappedExamIds
+                  .filter((id) => mongoose.Types.ObjectId.isValid(id))
+                  .map((id) => new mongoose.Types.ObjectId(id)),
+              },
             }
           : {}),
       });
@@ -1062,16 +1637,26 @@ const discountRuleItemSchema = z.object({
   name: z.string().trim().min(2).max(160),
   isActive: z.boolean(),
   priority: z.coerce.number().int().min(1).max(100),
+  applicablePackageType: z
+    .enum(["custom_only", "predefined_only", "all_packages"])
+    .default("custom_only"),
   minSubtotalMinorUnits: z.coerce.number().int().min(0),
+  maxSubtotalMinorUnits: z.coerce.number().int().min(0).nullable().optional().default(null),
+  thresholdOperator: z.enum(["gt", "gte"]).default("gt"),
   minDistinctServices: z.coerce.number().int().min(1).max(20),
   discountType: z.enum(["percentage", "fixed_minor_units"]),
   discountValue: z.coerce.number().int().min(1),
+  calculationBasis: z.enum(["entire_subtotal", "excess_over_threshold"]).default("entire_subtotal"),
   maxDiscountCapMinorUnits: z.coerce.number().int().min(0).nullable().default(null),
-  applicableCurrencies: z.array(z.enum(["INR", "USD"])).default(["INR"]),
+  applicableCurrencies: z.array(z.enum(SUPPORTED_CURRENCIES)).default(["INR"]),
   applicableCountries: z.array(z.string()).default([]),
+  eligibleServiceCategories: z.array(z.string()).default([]),
   includedServiceCodes: z.array(z.string()).default([]),
   excludedServiceCodes: z.array(z.string()).default([]),
-  allowCouponStacking: z.boolean().default(true),
+  studentEligibility: z
+    .enum(["all", "new_registered", "existing_students"])
+    .default("all"),
+  allowCouponStacking: z.boolean().default(false),
   validFrom: z.string().nullable().default(null),
   validUntil: z.string().nullable().default(null),
 });
@@ -1083,7 +1668,7 @@ const promotionItemSchema = z.object({
   subtitle: z.string().trim().min(3).max(400),
   originalPriceMinorUnits: z.coerce.number().int().min(100),
   promoPriceMinorUnits: z.coerce.number().int().min(100),
-  currency: z.enum(["INR", "USD"]),
+  currency: z.enum(SUPPORTED_CURRENCIES),
   eligibility: z.enum(["all", "newly_registered", "undecided_destination"]),
   targetHref: z.string().trim().min(1).max(200),
   usageLimitPerStudent: z.coerce.number().int().min(1).max(20).default(1),

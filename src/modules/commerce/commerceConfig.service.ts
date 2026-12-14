@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { recordAuditLog } from "../../database/models/auditLog.model";
+import type { SupportedCurrency } from "../../database/models/serviceItem.model";
 import { SystemSettingModel } from "../../database/models/systemSetting.model";
 import { BadRequestError } from "../../utils/appError";
 
@@ -8,18 +9,39 @@ export interface AutomaticDiscountRule {
   name: string;
   isActive: boolean;
   priority: number;
+  applicablePackageType?: "custom_only" | "predefined_only" | "all";
   minSubtotalMinorUnits: number;
+  maxSubtotalMinorUnits?: number | null;
+  thresholdOperator?: "gt" | "gte";
+  calculationBasis?: "entire_subtotal" | "excess_over_threshold";
   minDistinctServices: number;
   discountType: "percentage" | "fixed_minor_units";
   discountValue: number;
   maxDiscountCapMinorUnits: number | null;
-  applicableCurrencies: ("INR" | "USD")[];
+  applicableCurrencies: SupportedCurrency[];
   applicableCountries: string[];
+  eligibleServiceCategories?: string[];
   includedServiceCodes: string[];
   excludedServiceCodes: string[];
+  studentEligibility?: "all" | "new_registered" | "existing_students";
   allowCouponStacking: boolean;
   validFrom: string | null;
   validUntil: string | null;
+}
+
+export interface DiscountMilestoneProgress {
+  ruleId: string;
+  ruleName: string;
+  discountPercent: number;
+  discountType: "percentage" | "fixed_minor_units";
+  discountValue: number;
+  thresholdMinorUnits: number;
+  thresholdOperator: "gt" | "gte";
+  currentEligibleSubtotalMinorUnits: number;
+  additionalAmountNeededMinorUnits: number;
+  progressPercent: number;
+  unlocked: boolean;
+  message: string;
 }
 
 export interface CommercePromotion {
@@ -43,56 +65,98 @@ export const PROMOTIONS_SETTING_KEY = "commerce.promotions";
 
 export const DEFAULT_DISCOUNT_RULES: AutomaticDiscountRule[] = [
   {
-    id: "custom_threshold_30k",
-    name: "₹30,000+ Custom Bundle Automatic 10% Savings",
+    id: "custom_package_5pct_gt_30k",
+    name: "Custom Package 5% Savings",
     isActive: true,
     priority: 1,
-    minSubtotalMinorUnits: 3_000_000,
+    applicablePackageType: "custom_only",
+    minSubtotalMinorUnits: 3_000_000, // ₹30,000 strict greater than -> unlocks at ₹30,001
+    maxSubtotalMinorUnits: null,
+    thresholdOperator: "gt",
+    calculationBasis: "entire_subtotal",
+    minDistinctServices: 1,
+    discountType: "percentage",
+    discountValue: 5,
+    maxDiscountCapMinorUnits: null,
+    applicableCurrencies: ["INR"],
+    applicableCountries: ["IN"],
+    eligibleServiceCategories: [],
+    includedServiceCodes: [],
+    excludedServiceCodes: [],
+    studentEligibility: "all",
+    allowCouponStacking: false,
+    validFrom: null,
+    validUntil: null,
+  },
+  {
+    id: "custom_package_10pct_gt_50k",
+    name: "Custom Package 10% Tier (> ₹50,000)",
+    isActive: false,
+    priority: 2,
+    applicablePackageType: "custom_only",
+    minSubtotalMinorUnits: 5_000_000,
+    maxSubtotalMinorUnits: null,
+    thresholdOperator: "gt",
+    calculationBasis: "entire_subtotal",
     minDistinctServices: 1,
     discountType: "percentage",
     discountValue: 10,
     maxDiscountCapMinorUnits: null,
     applicableCurrencies: ["INR"],
-    applicableCountries: [],
+    applicableCountries: ["IN"],
+    eligibleServiceCategories: [],
     includedServiceCodes: [],
     excludedServiceCodes: [],
-    allowCouponStacking: true,
+    studentEligibility: "all",
+    allowCouponStacking: false,
     validFrom: null,
     validUntil: null,
   },
   {
-    id: "multi_service_3",
-    name: "3+ Service Bundle Tier (10% Off)",
-    isActive: true,
-    priority: 2,
-    minSubtotalMinorUnits: 0,
-    minDistinctServices: 3,
-    discountType: "percentage",
-    discountValue: 10,
-    maxDiscountCapMinorUnits: null,
-    applicableCurrencies: ["INR", "USD"],
-    applicableCountries: [],
-    includedServiceCodes: [],
-    excludedServiceCodes: [],
-    allowCouponStacking: true,
-    validFrom: null,
-    validUntil: null,
-  },
-  {
-    id: "multi_service_2",
-    name: "2-Service Bundle Tier (5% Off)",
-    isActive: true,
+    id: "custom_package_15pct_gt_75k",
+    name: "Custom Package 15% Tier (> ₹75,000)",
+    isActive: false,
     priority: 3,
-    minSubtotalMinorUnits: 0,
-    minDistinctServices: 2,
+    applicablePackageType: "custom_only",
+    minSubtotalMinorUnits: 7_500_000,
+    maxSubtotalMinorUnits: null,
+    thresholdOperator: "gt",
+    calculationBasis: "entire_subtotal",
+    minDistinctServices: 1,
     discountType: "percentage",
-    discountValue: 5,
+    discountValue: 15,
     maxDiscountCapMinorUnits: null,
-    applicableCurrencies: ["INR", "USD"],
-    applicableCountries: [],
+    applicableCurrencies: ["INR"],
+    applicableCountries: ["IN"],
+    eligibleServiceCategories: [],
     includedServiceCodes: [],
     excludedServiceCodes: [],
-    allowCouponStacking: true,
+    studentEligibility: "all",
+    allowCouponStacking: false,
+    validFrom: null,
+    validUntil: null,
+  },
+  {
+    id: "custom_package_20pct_gt_100k",
+    name: "Custom Package 20% Tier (> ₹1,00,000)",
+    isActive: false,
+    priority: 4,
+    applicablePackageType: "custom_only",
+    minSubtotalMinorUnits: 10_000_000,
+    maxSubtotalMinorUnits: null,
+    thresholdOperator: "gt",
+    calculationBasis: "entire_subtotal",
+    minDistinctServices: 1,
+    discountType: "percentage",
+    discountValue: 20,
+    maxDiscountCapMinorUnits: null,
+    applicableCurrencies: ["INR"],
+    applicableCountries: ["IN"],
+    eligibleServiceCategories: [],
+    includedServiceCodes: [],
+    excludedServiceCodes: [],
+    studentEligibility: "all",
+    allowCouponStacking: false,
     validFrom: null,
     validUntil: null,
   },
@@ -243,10 +307,21 @@ export async function savePromotions(
   return normalized;
 }
 
+function formatThresholdAmount(currency: SupportedCurrency, minorUnits: number): string {
+  const major = Math.round(minorUnits) / 100;
+  if (currency === "INR") {
+    return `₹${major.toLocaleString("en-IN", { maximumFractionDigits: Number.isInteger(major) ? 0 : 2 })}`;
+  }
+  return `${currency} ${major.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
+}
+
 export async function evaluateBestAutomaticDiscount(params: {
-  currency: "INR" | "USD";
+  currency: SupportedCurrency;
+  packageType?: "custom_only" | "predefined_only";
+  billingCountryCode?: string | null;
   countryCode?: string | null;
   serviceCodes: string[];
+  serviceCategories?: string[];
   subtotalMinorUnits: number;
   now?: Date;
 }): Promise<{
@@ -259,20 +334,29 @@ export async function evaluateBestAutomaticDiscount(params: {
     discountValue: number;
     allowCouponStacking: boolean;
   } | null;
+  nextMilestone: DiscountMilestoneProgress | null;
 }> {
   const rules = await getDiscountRules();
   const nowMs = (params.now ?? new Date()).getTime();
-  const normCountry = params.countryCode ? params.countryCode.trim().toUpperCase() : null;
+  const billingCountry = (params.billingCountryCode || "").trim().toUpperCase();
+  const targetCountry = (params.countryCode || "").trim().toUpperCase();
   const upperCodes = params.serviceCodes.map((c) => c.trim().toUpperCase());
+  const lowerCategories = (params.serviceCategories || []).map((c) => c.trim().toLowerCase());
+  const targetPackageType = params.packageType || "custom_only";
 
   let bestDiscountMinor = 0;
   let bestPercent = 0;
   let bestRule: AutomaticDiscountRule | null = null;
+  const eligibleActiveRulesForMarket: AutomaticDiscountRule[] = [];
 
   for (const rule of rules) {
     if (!rule.isActive) continue;
     if (rule.validFrom && new Date(rule.validFrom).getTime() > nowMs) continue;
     if (rule.validUntil && new Date(rule.validUntil).getTime() < nowMs) continue;
+    const pkgType = String(rule.applicablePackageType || "custom_only");
+    if (pkgType !== "all" && pkgType !== "all_packages" && pkgType !== targetPackageType) {
+      continue;
+    }
     if (
       rule.applicableCurrencies.length > 0 &&
       !rule.applicableCurrencies.includes(params.currency)
@@ -281,12 +365,21 @@ export async function evaluateBestAutomaticDiscount(params: {
     }
     if (
       rule.applicableCountries.length > 0 &&
-      (!normCountry || !rule.applicableCountries.includes(normCountry))
+      !(billingCountry && rule.applicableCountries.includes(billingCountry)) &&
+      !(targetCountry && rule.applicableCountries.includes(targetCountry))
     ) {
       continue;
     }
-    if (params.subtotalMinorUnits < (rule.minSubtotalMinorUnits || 0)) continue;
-    if (upperCodes.length < (rule.minDistinctServices || 1)) continue;
+
+    if (
+      rule.eligibleServiceCategories &&
+      rule.eligibleServiceCategories.length > 0 &&
+      !lowerCategories.some((cat) =>
+        rule.eligibleServiceCategories!.some((req) => req.trim().toLowerCase() === cat)
+      )
+    ) {
+      continue;
+    }
 
     if (
       rule.includedServiceCodes.length > 0 &&
@@ -301,9 +394,36 @@ export async function evaluateBestAutomaticDiscount(params: {
       continue;
     }
 
+    eligibleActiveRulesForMarket.push(rule);
+
+    if (upperCodes.length < (rule.minDistinctServices || 1)) continue;
+
+    const minThresh = rule.minSubtotalMinorUnits || 0;
+    const op = rule.thresholdOperator || "gt";
+    const meetsMin =
+      minThresh === 0
+        ? params.subtotalMinorUnits > 0
+        : op === "gt"
+          ? params.subtotalMinorUnits > minThresh
+          : params.subtotalMinorUnits >= minThresh;
+    if (!meetsMin) continue;
+
+    if (
+      rule.maxSubtotalMinorUnits !== null &&
+      rule.maxSubtotalMinorUnits !== undefined &&
+      params.subtotalMinorUnits > rule.maxSubtotalMinorUnits
+    ) {
+      continue;
+    }
+
+    const basisAmount =
+      rule.calculationBasis === "excess_over_threshold"
+        ? Math.max(0, params.subtotalMinorUnits - minThresh)
+        : params.subtotalMinorUnits;
+
     let candidateMinor =
       rule.discountType === "percentage"
-        ? Math.round((params.subtotalMinorUnits * rule.discountValue) / 100)
+        ? Math.round((basisAmount * rule.discountValue) / 100)
         : Math.min(rule.discountValue, params.subtotalMinorUnits);
 
     if (
@@ -333,6 +453,94 @@ export async function evaluateBestAutomaticDiscount(params: {
     }
   }
 
+  // Compute progress indicator strictly from active rules for this billing market
+  const sortedMarketRules = [...eligibleActiveRulesForMarket]
+    .filter((r) => (r.minSubtotalMinorUnits || 0) > 0)
+    .sort((a, b) => (a.minSubtotalMinorUnits || 0) - (b.minSubtotalMinorUnits || 0));
+
+  let nextMilestone: DiscountMilestoneProgress | null = null;
+  if (bestRule) {
+    const nextHigher = sortedMarketRules.find(
+      (r) =>
+        r.id !== bestRule!.id &&
+        (r.minSubtotalMinorUnits || 0) > (bestRule!.minSubtotalMinorUnits || 0)
+    );
+    const activeTarget = nextHigher || bestRule;
+    const op = activeTarget.thresholdOperator || "gt";
+    const requiredToReach =
+      op === "gt"
+        ? activeTarget.minSubtotalMinorUnits + 100
+        : activeTarget.minSubtotalMinorUnits;
+    const neededMinor = nextHigher
+      ? Math.max(0, requiredToReach - params.subtotalMinorUnits)
+      : 0;
+    const pct =
+      activeTarget.discountType === "percentage" ? activeTarget.discountValue : bestPercent;
+
+    nextMilestone = {
+      ruleId: activeTarget.id,
+      ruleName: activeTarget.name,
+      discountPercent: pct,
+      discountType: activeTarget.discountType,
+      discountValue: activeTarget.discountValue,
+      thresholdMinorUnits: activeTarget.minSubtotalMinorUnits,
+      thresholdOperator: op,
+      currentEligibleSubtotalMinorUnits: params.subtotalMinorUnits,
+      additionalAmountNeededMinorUnits: neededMinor,
+      progressPercent: nextHigher
+        ? Math.min(
+            99,
+            Math.max(
+              5,
+              Math.round((params.subtotalMinorUnits / Math.max(1, requiredToReach)) * 100)
+            )
+          )
+        : 100,
+      unlocked: true,
+      message: nextHigher
+        ? `Congratulations! You have unlocked your exclusive ${bestPercent}% package discount. Add ${formatThresholdAmount(params.currency, neededMinor)} more for ${pct}% off.`
+        : `Congratulations! You have unlocked your exclusive ${bestPercent}% package discount.`,
+    };
+  } else if (sortedMarketRules.length > 0) {
+    const firstTier = sortedMarketRules[0];
+    const op = firstTier.thresholdOperator || "gt";
+    // Compute exact rupee gap cleanly; for strict > threshold e.g. ₹30,000, if subtotal == ₹25,000 user needs ₹5,000 to cross, display exact additional amount needed to qualify (> 30,000 => at least 30,001 or user-friendly delta when exactly equal)
+    const rawDiff = firstTier.minSubtotalMinorUnits - params.subtotalMinorUnits;
+    const additionalNeededMinor =
+      op === "gt"
+        ? params.subtotalMinorUnits === firstTier.minSubtotalMinorUnits
+          ? 100 // ₹1 more crosses strict greater than ₹30,000
+          : Math.max(0, rawDiff)
+        : Math.max(0, rawDiff);
+
+    const pct =
+      firstTier.discountType === "percentage" ? firstTier.discountValue : 0;
+
+    nextMilestone = {
+      ruleId: firstTier.id,
+      ruleName: firstTier.name,
+      discountPercent: pct,
+      discountType: firstTier.discountType,
+      discountValue: firstTier.discountValue,
+      thresholdMinorUnits: firstTier.minSubtotalMinorUnits,
+      thresholdOperator: op,
+      currentEligibleSubtotalMinorUnits: params.subtotalMinorUnits,
+      additionalAmountNeededMinorUnits: additionalNeededMinor,
+      progressPercent: Math.min(
+        99,
+        Math.max(
+          0,
+          Math.round((params.subtotalMinorUnits / Math.max(1, firstTier.minSubtotalMinorUnits)) * 100)
+        )
+      ),
+      unlocked: false,
+      message:
+        params.subtotalMinorUnits === firstTier.minSubtotalMinorUnits && op === "gt"
+          ? `Add ₹1 more in eligible services (above ${formatThresholdAmount(params.currency, firstTier.minSubtotalMinorUnits)}) to unlock your exclusive ${pct}% package discount.`
+          : `Add ${formatThresholdAmount(params.currency, additionalNeededMinor)} more in eligible services to unlock your exclusive ${pct}% package discount.`,
+    };
+  }
+
   return {
     discountPercent: bestPercent,
     discountMinorUnits: bestDiscountMinor,
@@ -345,5 +553,6 @@ export async function evaluateBestAutomaticDiscount(params: {
           allowCouponStacking: bestRule.allowCouponStacking,
         }
       : null,
+    nextMilestone,
   };
 }

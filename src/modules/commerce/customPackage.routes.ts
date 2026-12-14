@@ -6,11 +6,13 @@ import { CustomPackageModel } from "../../database/models/customPackage.model";
 import { requireAccountType, requireAuth } from "../../middleware/auth";
 import { hasPermission, requirePermissions } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
+import { SUPPORTED_CURRENCIES } from "../../database/models/serviceItem.model";
 import { ForbiddenError, NotFoundError } from "../../utils/appError";
 import { sendSuccess } from "../../utils/response";
 import {
   calculateCustomPackagePricing,
   checkoutCustomPackageDraft,
+  createAdminCustomQuoteForStudent,
   createOrUpdateCustomDraft,
 } from "./customPackage.service";
 
@@ -22,12 +24,23 @@ const lineItemSchema = z.object({
 const calculateSchema = z.object({
   countryCode: z.string().trim().max(5).optional().nullable(),
   authorityCode: z.string().trim().max(20).optional().nullable(),
-  currency: z.enum(["INR", "USD"]),
+  billingCountry: z.string().trim().max(80).optional().nullable(),
+  currency: z.enum(SUPPORTED_CURRENCIES).optional(),
   items: z.array(lineItemSchema).min(1).max(20),
 });
 
 const upsertDraftSchema = calculateSchema.extend({
   name: z.string().trim().min(2).max(160).default("My Custom Licensing & Prep Bundle"),
+});
+
+const adminQuoteSchema = z.object({
+  studentUserId: z.string().trim().min(10),
+  name: z.string().trim().min(2).max(160),
+  countryCode: z.string().trim().max(5).optional().nullable(),
+  authorityCode: z.string().trim().max(20).optional().nullable(),
+  items: z.array(lineItemSchema).min(1).max(20),
+  adminNotes: z.string().trim().max(2000).optional(),
+  expiresInDays: z.coerce.number().int().min(1).max(90).default(14),
 });
 
 const checkoutDraftSchema = z.object({
@@ -152,6 +165,37 @@ customPackagesRouter.get(
         .limit(200)
         .lean();
       sendSuccess(req, res, { customPackages }, 200);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+customPackagesRouter.post(
+  "/admin/quote",
+  validate({ body: adminQuoteSchema }),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (
+        req.auth!.accountType !== "admin" ||
+        (!hasPermission(req.auth!.permissions, "pricing:write") &&
+          !hasPermission(req.auth!.permissions, "students:write"))
+      ) {
+        next(
+          ForbiddenError(
+            "INSUFFICIENT_PERMISSIONS",
+            "Pricing or student write permission required to send a personalised quote."
+          )
+        );
+        return;
+      }
+
+      const result = await createAdminCustomQuoteForStudent({
+        actorUserId: req.auth!.userId,
+        requestId: req.requestId,
+        ...req.body,
+      });
+      sendSuccess(req, res, result, 201);
     } catch (err) {
       next(err);
     }

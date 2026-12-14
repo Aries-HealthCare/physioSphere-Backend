@@ -1,4 +1,5 @@
 import mongoose, { Schema, type Document, type Types } from "mongoose";
+import { SUPPORTED_CURRENCIES, type SupportedCurrency } from "./serviceItem.model";
 
 export interface IOrderLineSnapshot {
   itemType: "package" | "service";
@@ -8,6 +9,9 @@ export interface IOrderLineSnapshot {
   unitAmountMinorUnits: number;
   originalUnitAmountMinorUnits?: number;
   discountMinorUnits?: number;
+  allocatedPackageDiscountMinorUnits?: number;
+  allocatedCouponDiscountMinorUnits?: number;
+  netPaidMinorUnits?: number;
   taxRateBps: number;
   taxInclusive?: boolean;
   appliedPromotionCode?: string | null;
@@ -30,7 +34,7 @@ export interface IOrder extends Document {
   studentUserId: Types.ObjectId;
   studentId: string;
   billingCountry?: string | null;
-  currency: "INR" | "USD";
+  currency: SupportedCurrency;
   purchaseModel: "individual_service" | "predefined_package" | "custom_package" | "mixed";
   customPackageId: Types.ObjectId | null;
   items: IOrderLineSnapshot[];
@@ -65,6 +69,9 @@ const orderLineSchema = new Schema<IOrderLineSnapshot>(
     unitAmountMinorUnits: { type: Number, required: true, min: 0 },
     originalUnitAmountMinorUnits: { type: Number, default: 0, min: 0 },
     discountMinorUnits: { type: Number, default: 0, min: 0 },
+    allocatedPackageDiscountMinorUnits: { type: Number, default: 0, min: 0 },
+    allocatedCouponDiscountMinorUnits: { type: Number, default: 0, min: 0 },
+    netPaidMinorUnits: { type: Number, default: 0, min: 0 },
     taxRateBps: { type: Number, required: true, default: 0 },
     taxInclusive: { type: Boolean, default: false },
     appliedPromotionCode: { type: String, default: null },
@@ -90,7 +97,7 @@ const orderSchema = new Schema<IOrder>(
     studentUserId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
     studentId: { type: String, required: true, trim: true, index: true },
     billingCountry: { type: String, default: null, uppercase: true, trim: true },
-    currency: { type: String, enum: ["INR", "USD"], required: true },
+    currency: { type: String, enum: SUPPORTED_CURRENCIES, required: true },
     purchaseModel: {
       type: String,
       enum: ["individual_service", "predefined_package", "custom_package", "mixed"],

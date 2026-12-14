@@ -1,11 +1,12 @@
 import mongoose, { Schema, type Document, type Types } from "mongoose";
+import { SUPPORTED_CURRENCIES, type SupportedCurrency } from "./serviceItem.model";
 
 export interface ICoupon extends Document {
   code: string;
   discountType: "percentage" | "flat_minor_units";
   discountValue: number;
-  currency: "INR" | "USD" | "ALL";
-  applicableCurrencies: ("INR" | "USD")[];
+  currency: SupportedCurrency | "ALL";
+  applicableCurrencies: SupportedCurrency[];
   serviceCodes: string[];
   applicationMode: "manual" | "automatic";
   audience: "all" | "new_registered" | "existing_students" | "segments";
@@ -32,8 +33,8 @@ const couponSchema = new Schema<ICoupon>(
       required: true,
     },
     discountValue: { type: Number, required: true, min: 1 },
-    currency: { type: String, enum: ["INR", "USD", "ALL"], default: "ALL" },
-    applicableCurrencies: { type: [String], enum: ["INR", "USD"], default: [] },
+    currency: { type: String, enum: [...SUPPORTED_CURRENCIES, "ALL"], default: "ALL" },
+    applicableCurrencies: { type: [String], enum: SUPPORTED_CURRENCIES, default: [] },
     serviceCodes: { type: [String], default: [], index: true },
     applicationMode: { type: String, enum: ["manual", "automatic"], default: "manual" },
     audience: {
@@ -70,7 +71,7 @@ export interface IPromotionRedemption extends Document {
   studentUserId: Types.ObjectId;
   orderId: Types.ObjectId;
   orderNumber: string;
-  currency: "INR" | "USD";
+  currency: SupportedCurrency;
   discountMinorUnits: number;
   status: "redeemed" | "restored";
   redeemedAt: Date;
@@ -85,7 +86,7 @@ const promotionRedemptionSchema = new Schema<IPromotionRedemption>(
     studentUserId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
     orderId: { type: Schema.Types.ObjectId, ref: "Order", required: true, index: true },
     orderNumber: { type: String, required: true, trim: true },
-    currency: { type: String, enum: ["INR", "USD"], required: true },
+    currency: { type: String, enum: SUPPORTED_CURRENCIES, required: true },
     discountMinorUnits: { type: Number, required: true, min: 0 },
     status: { type: String, enum: ["redeemed", "restored"], default: "redeemed", index: true },
     redeemedAt: { type: Date, required: true, default: () => new Date() },

@@ -163,7 +163,7 @@ describe("Module 08 — Configurable Threshold Discount Engine, Promotions & Ser
     expect(calcUnder.body.data.calculation.bundleDiscountPercent).toBe(0);
     expect(calcUnder.body.data.calculation.bundleDiscountMinorUnits).toBe(0);
 
-    // Qty 2 = ₹36,000 (>= ₹30,000 default threshold) -> 10% automatic discount!
+    // Qty 2 = ₹36,000 (> ₹30,000 default threshold) -> 5% automatic discount!
     const calcOver = await request(app)
       .post("/api/v1/custom-packages/calculate")
       .set("Authorization", `Bearer ${studentToken}`)
@@ -175,9 +175,9 @@ describe("Module 08 — Configurable Threshold Discount Engine, Promotions & Ser
       });
     expect(calcOver.status).toBe(200);
     expect(calcOver.body.data.calculation.subtotalMinorUnits).toBe(3_600_000);
-    expect(calcOver.body.data.calculation.bundleDiscountPercent).toBe(10);
-    expect(calcOver.body.data.calculation.bundleDiscountMinorUnits).toBe(360_000);
-    expect(calcOver.body.data.calculation.appliedDiscountRule.id).toBe("custom_threshold_30k");
+    expect(calcOver.body.data.calculation.bundleDiscountPercent).toBe(5);
+    expect(calcOver.body.data.calculation.bundleDiscountMinorUnits).toBe(180_000);
+    expect(calcOver.body.data.calculation.appliedDiscountRule.id).toBe("custom_package_5pct_gt_30k");
 
     // Admin modifies threshold to ₹15,000 and percentage to 15%
     const updateRules = await request(app)

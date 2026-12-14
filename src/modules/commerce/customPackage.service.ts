@@ -8,7 +8,7 @@ import {
 } from "../../database/models/customPackage.model";
 import { EntitlementModel } from "../../database/models/entitlement.model";
 import { PackageItemModel } from "../../database/models/packageItem.model";
-import { ServiceItemModel } from "../../database/models/serviceItem.model";
+import { ServiceItemModel, type SupportedCurrency } from "../../database/models/serviceItem.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
 import {
   BadRequestError,
@@ -22,8 +22,10 @@ import {
 } from "../payments/payments.service";
 import { evaluateBestAutomaticDiscount } from "./commerceConfig.service";
 import {
+  allocateProportionalDiscounts,
   calculateTaxSplit,
   evaluateServicePriceForStudent,
+  findActiveCountryOverride,
   resolveStudentBillingContext,
 } from "./pricingEngine.service";
 
@@ -36,7 +38,8 @@ export async function calculateCustomPackagePricing(params: {
   studentUserId: string;
   countryCode?: string | null;
   authorityCode?: string | null;
-  currency: "INR" | "USD";
+  billingCountry?: string | null;
+  currency?: SupportedCurrency;
   items: CustomPackageLineInput[];
 }) {
   if (!params.items || params.items.length === 0) {
@@ -62,15 +65,62 @@ export async function calculateCustomPackagePricing(params: {
 
   const normCountry = params.countryCode ? params.countryCode.trim().toUpperCase() : null;
   const normAuth = params.authorityCode ? params.authorityCode.trim().toUpperCase() : null;
-  const billingCtx = await resolveStudentBillingContext(params.studentUserId);
+  const billingCtx = await resolveStudentBillingContext(
+    params.studentUserId,
+    params.billingCountry
+  );
+
+  // Determine authoritative billing currency: country override > INR (IN) > USD (default intl)
+  let resolvedCurrency: SupportedCurrency = billingCtx.currency;
+  for (const svc of services) {
+    const ov = findActiveCountryOverride(svc.countryOverrides, billingCtx.billingCountryCode);
+    if (ov) {
+      resolvedCurrency = ov.currency;
+      break;
+    }
+  }
+  if (params.currency === "INR" && billingCtx.billingCountryCode !== "IN") {
+    throw BadRequestError(
+      "BILLING_COUNTRY_CURRENCY_MISMATCH",
+      "Indian INR pricing applies strictly to students billed in India."
+    );
+  }
+  if (params.currency && params.currency !== resolvedCurrency) {
+    const allSupportRequested = services.every(
+      (svc) =>
+        Boolean(findActiveCountryOverride(svc.countryOverrides, billingCtx.billingCountryCode)) ||
+        svc.prices.some((p) => p.currency === params.currency)
+    );
+    if (!allSupportRequested || (params.currency === "INR" && billingCtx.billingCountryCode !== "IN")) {
+      throw BadRequestError(
+        "CURRENCY_NOT_AUTHORISED",
+        `Currency '${params.currency}' is not valid for billing country '${billingCtx.billingCountryCode}'.`
+      );
+    }
+    // Enforce INR for IN unless override, USD for non-IN unless override
+    if (billingCtx.billingCountryCode === "IN" && params.currency !== "INR") {
+      throw BadRequestError(
+        "CURRENCY_BILLING_COUNTRY_MISMATCH",
+        "India-billed accounts use INR pricing unless a regional override is active."
+      );
+    }
+    resolvedCurrency = params.currency;
+  }
 
   const lineSnapshots: ICustomPackageItemSnapshot[] = [];
   let subtotalMinorUnits = 0;
-  let lineTaxDetails: {
-    netMinorUnits: number;
+  let standardSubtotalMinorUnits = 0;
+  let totalIndividualPromoSavings = 0;
+
+  interface TempLineEval {
+    code: string;
+    standardLineMinor: number;
+    promoLineMinor: number;
+    compatibility: string;
     taxRateBps: number;
     taxInclusive: boolean;
-  }[] = [];
+  }
+  const lineEvals: TempLineEval[] = [];
 
   for (const code of requestedCodes) {
     const svc = svcMap.get(code);
@@ -86,10 +136,16 @@ export async function calculateCustomPackagePricing(params: {
         `Service '${svc.name}' cannot be added to custom packages.`
       );
     }
-    if (normCountry && svc.countryCode && svc.countryCode !== normCountry) {
+    const allowedCountries = new Set(
+      [
+        ...(svc.applicableCountries || []),
+        ...(svc.countryCode ? [svc.countryCode] : []),
+      ].map((c) => c.trim().toUpperCase())
+    );
+    if (normCountry && allowedCountries.size > 0 && !allowedCountries.has(normCountry)) {
       throw BadRequestError(
         "COUNTRY_INCOMPATIBLE_SERVICE",
-        `Service '${svc.name}' applies to ${svc.countryCode}, not selected country ${normCountry}.`
+        `Service '${svc.name}' applies to ${Array.from(allowedCountries).join(", ")}, not selected country ${normCountry}.`
       );
     }
     if (normAuth && svc.authorityCode && svc.authorityCode !== normAuth) {
@@ -112,17 +168,47 @@ export async function calculateCustomPackagePricing(params: {
     const evaluated = await evaluateServicePriceForStudent({
       service: svc,
       studentContext: billingCtx,
-      forceCurrency: params.currency,
+      forceCurrency: resolvedCurrency,
+      allowExplicitCurrencyOverride: true,
       quantity: qty,
     });
 
     const netLineMinor = Math.max(0, evaluated.lineOriginalMinorUnits - evaluated.lineDiscountMinorUnits);
     subtotalMinorUnits += netLineMinor;
-    lineTaxDetails.push({
-      netMinorUnits: netLineMinor,
+    standardSubtotalMinorUnits += evaluated.lineOriginalMinorUnits;
+    totalIndividualPromoSavings += evaluated.lineDiscountMinorUnits;
+
+    lineEvals.push({
+      code: svc.code,
+      standardLineMinor: evaluated.lineOriginalMinorUnits,
+      promoLineMinor: netLineMinor,
+      compatibility: svc.promotionCompatibility || "best_discount",
       taxRateBps: evaluated.taxRateBps,
       taxInclusive: evaluated.taxInclusive,
     });
+
+    let mockAccessSummary = "";
+    const mt = svc.mockTestConfig;
+    if (mt && mt.accessModel !== "none") {
+      if (mt.accessModel === "specific_exams") {
+        const count = mt.mappedExamCodes?.length || 0;
+        const att = mt.attemptsPerExam || 1;
+        mockAccessSummary = `${count} selected mock${count === 1 ? "" : "s"} × ${att} attempt${att === 1 ? "" : "s"} = ${count * att * qty} attempts`;
+      } else if (mt.accessModel === "single_exam") {
+        const att = mt.attemptsPerExam || 1;
+        mockAccessSummary = `1 mock test × ${att} attempt${att === 1 ? "" : "s"}`;
+      } else if (mt.accessModel === "flexible_credits") {
+        mockAccessSummary = `${(mt.pooledCredits || svc.usageLimit || 1) * qty} flexible mock credits`;
+      } else if (mt.accessModel === "full_library") {
+        mockAccessSummary = mt.includeFuturePublishedExams
+          ? "Complete exam library (auto-includes new releases)"
+          : "Complete exam library snapshot";
+      } else if (mt.accessModel === "subscription") {
+        mockAccessSummary = mt.unlimitedAttempts
+          ? `Unlimited attempts (${svc.validityDays}d)`
+          : `${mt.pooledCredits || svc.usageLimit || 1} attempts (${svc.validityDays}d)`;
+      }
+    }
 
     lineSnapshots.push({
       serviceCode: svc.code,
@@ -133,12 +219,15 @@ export async function calculateCustomPackagePricing(params: {
       quantity: qty,
       unitAmountMinorUnits:
         qty > 0 ? Math.round(netLineMinor / qty) : evaluated.promoUnitMinorUnits,
+      originalUnitAmountMinorUnits: evaluated.originalUnitMinorUnits,
+      allocatedPackageDiscountMinorUnits: 0,
       taxRateBps: evaluated.taxRateBps,
       validityDays: svc.validityDays,
       deliveryDurationDays: svc.serviceDeliveryDurationDays || 30,
       validityModel: svc.validityModel || "fixed_period",
       validityStartTrigger: svc.validityStartTrigger || "confirmed_payment",
       usageLimit: svc.usageLimit ?? 1,
+      mockAccessSummary,
       portalFeatures: (svc.portalFeatures || []) as PortalFeatureKey[],
       deliveryWorkflowType: svc.deliveryWorkflowType || "general",
     });
@@ -202,26 +291,112 @@ export async function calculateCustomPackagePricing(params: {
   }
 
   // Administrator-configurable automatic threshold & bundle discount engine
+  const eligibleCategories = Array.from(new Set(services.map((s) => s.category)));
+  const nonExcludedSubtotal = lineEvals.reduce(
+    (sum, le) => (le.compatibility === "exclusive" ? sum : sum + le.promoLineMinor),
+    0
+  );
+
   const discountEval = await evaluateBestAutomaticDiscount({
-    currency: params.currency,
+    currency: resolvedCurrency,
+    packageType: "custom_only",
+    billingCountryCode: billingCtx.billingCountryCode,
     countryCode: normCountry,
     serviceCodes: requestedCodes,
-    subtotalMinorUnits,
+    serviceCategories: eligibleCategories,
+    subtotalMinorUnits: nonExcludedSubtotal,
   });
-  const bundleDiscountPercent = discountEval.discountPercent;
-  const bundleDiscountMinorUnits = discountEval.discountMinorUnits;
-  const discountedBase = Math.max(0, subtotalMinorUnits - bundleDiscountMinorUnits);
-  const taxRatio = subtotalMinorUnits > 0 ? discountedBase / subtotalMinorUnits : 0;
+
+  // Prevent unintended double discounts unless stacking is explicitly permitted
+  let bundleDiscountPercent = discountEval.discountPercent;
+  let bundleDiscountMinorUnits = discountEval.discountMinorUnits;
+  let effectiveLineSubtotals = lineEvals.map((le) => le.promoLineMinor);
+  let effectiveSubtotalMinor = subtotalMinorUnits;
+  let promotionCompatibilityNote: string | null = null;
+
+  if (totalIndividualPromoSavings > 0 && bundleDiscountMinorUnits > 0) {
+    const anyStackable =
+      Boolean(discountEval.appliedRule?.allowCouponStacking) ||
+      lineEvals.some((le) => le.compatibility === "stack_if_allowed");
+
+    if (!anyStackable) {
+      // Compare best overall outcome: keeping individual promos on promo lines (+ package discount only on non-promo lines)
+      // vs applying package discount on standard subtotal
+      const nonPromoStandardTotal = lineEvals.reduce(
+        (s, le) => (le.promoLineMinor === le.standardLineMinor && le.compatibility !== "exclusive" ? s + le.standardLineMinor : s),
+        0
+      );
+      const promoLineSavingsPlusPartialPkg = totalIndividualPromoSavings + Math.round((nonPromoStandardTotal * bundleDiscountPercent) / 100);
+      const fullStandardPkgEval = await evaluateBestAutomaticDiscount({
+        currency: resolvedCurrency,
+        packageType: "custom_only",
+        billingCountryCode: billingCtx.billingCountryCode,
+        countryCode: normCountry,
+        serviceCodes: requestedCodes,
+        serviceCategories: eligibleCategories,
+        subtotalMinorUnits: standardSubtotalMinorUnits,
+      });
+
+      if (fullStandardPkgEval.discountMinorUnits > promoLineSavingsPlusPartialPkg) {
+        // Switch promo lines back to standard price so full package tier applies cleanly without double-discounting
+        effectiveSubtotalMinor = standardSubtotalMinorUnits;
+        effectiveLineSubtotals = lineEvals.map((le) => le.standardLineMinor);
+        bundleDiscountPercent = fullStandardPkgEval.discountPercent;
+        bundleDiscountMinorUnits = fullStandardPkgEval.discountMinorUnits;
+        lineSnapshots.forEach((snap, idx) => {
+          snap.unitAmountMinorUnits = lineEvals[idx].standardLineMinor / Math.max(1, snap.quantity);
+        });
+        promotionCompatibilityNote =
+          "Best-discount policy applied the automatic package tier on standard prices rather than stacking individual promos.";
+      } else {
+        // Keep individual promo; exclude promo lines from package discount allocation
+        effectiveLineSubtotals = lineEvals.map((le) =>
+          le.promoLineMinor < le.standardLineMinor ? 0 : le.promoLineMinor
+        );
+        const nonPromoSum = effectiveLineSubtotals.reduce((a, b) => a + b, 0);
+        const nonPromoEval = await evaluateBestAutomaticDiscount({
+          currency: resolvedCurrency,
+          packageType: "custom_only",
+          billingCountryCode: billingCtx.billingCountryCode,
+          countryCode: normCountry,
+          serviceCodes: requestedCodes,
+          serviceCategories: eligibleCategories,
+          subtotalMinorUnits: nonPromoSum,
+        });
+        bundleDiscountPercent = nonPromoEval.discountPercent;
+        bundleDiscountMinorUnits = nonPromoEval.discountMinorUnits;
+        promotionCompatibilityNote =
+          "Individual promotional offer preserved; package threshold discounts apply non-combinably to non-promotional items.";
+      }
+    }
+  }
+
+  const lineAllocations = allocateProportionalDiscounts(
+    effectiveLineSubtotals.map((amt, idx) =>
+      lineEvals[idx].compatibility === "exclusive" ? 0 : amt
+    ),
+    bundleDiscountMinorUnits
+  );
+  lineSnapshots.forEach((snap, idx) => {
+    snap.allocatedPackageDiscountMinorUnits = lineAllocations[idx] ?? 0;
+  });
+
   let taxMinorUnits = 0;
   let payableTotalMinorUnits = 0;
-  for (const lt of lineTaxDetails) {
-    const scaled = Math.round(lt.netMinorUnits * taxRatio);
-    const split = calculateTaxSplit(scaled, lt.taxRateBps, lt.taxInclusive);
+  for (let i = 0; i < lineEvals.length; i += 1) {
+    const le = lineEvals[i];
+    const lineBaseBeforeDiscount =
+      effectiveSubtotalMinor === standardSubtotalMinorUnits
+        ? le.standardLineMinor
+        : le.promoLineMinor;
+    const netAfterPkg = Math.max(0, lineBaseBeforeDiscount - (lineAllocations[i] ?? 0));
+    const split = calculateTaxSplit(netAfterPkg, le.taxRateBps, le.taxInclusive);
     taxMinorUnits += split.taxMinorUnits;
     payableTotalMinorUnits += split.totalMinorUnits;
   }
+  const discountedBase = Math.max(0, effectiveSubtotalMinor - bundleDiscountMinorUnits);
   const totalMinorUnits =
-    lineTaxDetails.length > 0 ? payableTotalMinorUnits : discountedBase + taxMinorUnits;
+    lineEvals.length > 0 ? payableTotalMinorUnits : discountedBase + taxMinorUnits;
 
   const COUNTRY_ALLOWED_EXAMS: Record<string, string[]> = {
     CA: ["CPTE_WRITTEN", "CPTE", "MULTI"],
@@ -254,14 +429,18 @@ export async function calculateCustomPackagePricing(params: {
     .lean();
 
   return {
-    currency: params.currency,
+    billingCountry: billingCtx.billingCountryCode,
+    currency: resolvedCurrency,
     countryCode: normCountry,
     authorityCode: normAuth,
     items: lineSnapshots,
-    subtotalMinorUnits,
+    subtotalMinorUnits: effectiveSubtotalMinor,
     bundleDiscountPercent,
     bundleDiscountMinorUnits,
     appliedDiscountRule: discountEval.appliedRule,
+    nextMilestone: discountEval.nextMilestone,
+    promotionCompatibilityNote,
+    alreadyOwnedServiceCodes: Array.from(ownedCodes),
     taxMinorUnits,
     totalMinorUnits,
     dependencyPrompts,
@@ -275,7 +454,8 @@ export async function createOrUpdateCustomDraft(params: {
   name: string;
   countryCode?: string | null;
   authorityCode?: string | null;
-  currency: "INR" | "USD";
+  billingCountry?: string | null;
+  currency?: SupportedCurrency;
   items: CustomPackageLineInput[];
 }) {
   const profile = await StudentProfileModel.findOne({
@@ -315,11 +495,15 @@ export async function createOrUpdateCustomDraft(params: {
     existing.name = params.name.trim();
     existing.countryCode = calc.countryCode;
     existing.authorityCode = calc.authorityCode;
+    existing.billingCountry = calc.billingCountry;
     existing.currency = calc.currency;
     existing.items = calc.items;
     existing.subtotalMinorUnits = calc.subtotalMinorUnits;
     existing.bundleDiscountPercent = calc.bundleDiscountPercent;
     existing.bundleDiscountMinorUnits = calc.bundleDiscountMinorUnits;
+    existing.appliedDiscountRuleId = calc.appliedDiscountRule?.id ?? null;
+    existing.appliedDiscountRuleName = calc.appliedDiscountRule?.name ?? null;
+    existing.promotionCompatibilityNote = calc.promotionCompatibilityNote;
     existing.taxMinorUnits = calc.taxMinorUnits;
     existing.totalMinorUnits = calc.totalMinorUnits;
     existing.dependencyPrompts = calc.dependencyPrompts;
@@ -328,6 +512,7 @@ export async function createOrUpdateCustomDraft(params: {
     return {
       customPackage: existing.toObject(),
       predefinedComparison: calc.predefinedComparison,
+      nextMilestone: calc.nextMilestone,
     };
   }
 
@@ -339,11 +524,15 @@ export async function createOrUpdateCustomDraft(params: {
     name: params.name.trim(),
     countryCode: calc.countryCode,
     authorityCode: calc.authorityCode,
+    billingCountry: calc.billingCountry,
     currency: calc.currency,
     items: calc.items,
     subtotalMinorUnits: calc.subtotalMinorUnits,
     bundleDiscountPercent: calc.bundleDiscountPercent,
     bundleDiscountMinorUnits: calc.bundleDiscountMinorUnits,
+    appliedDiscountRuleId: calc.appliedDiscountRule?.id ?? null,
+    appliedDiscountRuleName: calc.appliedDiscountRule?.name ?? null,
+    promotionCompatibilityNote: calc.promotionCompatibilityNote,
     taxMinorUnits: calc.taxMinorUnits,
     totalMinorUnits: calc.totalMinorUnits,
     dependencyPrompts: calc.dependencyPrompts,
@@ -353,6 +542,83 @@ export async function createOrUpdateCustomDraft(params: {
   return {
     customPackage: created.toObject(),
     predefinedComparison: calc.predefinedComparison,
+    nextMilestone: calc.nextMilestone,
+  };
+}
+
+export async function createAdminCustomQuoteForStudent(params: {
+  actorUserId: string;
+  studentUserId: string;
+  name: string;
+  countryCode?: string | null;
+  authorityCode?: string | null;
+  items: CustomPackageLineInput[];
+  adminNotes?: string;
+  expiresInDays?: number;
+  requestId?: string;
+}) {
+  const profile = await StudentProfileModel.findOne({
+    userId: params.studentUserId,
+  })
+    .select("studentId billingCountry residentialCountry targetCountryCode targetAuthorityCode")
+    .lean();
+  if (!profile) {
+    throw NotFoundError("STUDENT_PROFILE_NOT_FOUND", "Student profile not found.");
+  }
+
+  const calc = await calculateCustomPackagePricing({
+    studentUserId: params.studentUserId,
+    countryCode: params.countryCode ?? profile.targetCountryCode,
+    authorityCode: params.authorityCode ?? profile.targetAuthorityCode,
+    items: params.items,
+  });
+
+  const packageCode = await nextSequence("QUOT");
+  const quoteExpiresAt = new Date(Date.now() + (params.expiresInDays || 14) * 86_400_000);
+
+  const created = await CustomPackageModel.create({
+    packageCode,
+    studentUserId: params.studentUserId,
+    studentId: profile.studentId,
+    name: params.name.trim(),
+    countryCode: calc.countryCode,
+    authorityCode: calc.authorityCode,
+    billingCountry: calc.billingCountry,
+    currency: calc.currency,
+    items: calc.items,
+    subtotalMinorUnits: calc.subtotalMinorUnits,
+    bundleDiscountPercent: calc.bundleDiscountPercent,
+    bundleDiscountMinorUnits: calc.bundleDiscountMinorUnits,
+    appliedDiscountRuleId: calc.appliedDiscountRule?.id ?? null,
+    appliedDiscountRuleName: calc.appliedDiscountRule?.name ?? null,
+    promotionCompatibilityNote: calc.promotionCompatibilityNote,
+    taxMinorUnits: calc.taxMinorUnits,
+    totalMinorUnits: calc.totalMinorUnits,
+    dependencyPrompts: calc.dependencyPrompts,
+    status: "quoted",
+    createdByAdminUserId: new mongoose.Types.ObjectId(params.actorUserId),
+    assignedEmployeeId: new mongoose.Types.ObjectId(params.actorUserId),
+    quoteExpiresAt,
+    adminNotes: params.adminNotes || "Admin personalised quotation awaiting student review.",
+  });
+
+  await recordAuditLog({
+    actorUserId: params.actorUserId,
+    actorAccountType: "admin",
+    action: "CUSTOM_PACKAGE_QUOTED_FOR_STUDENT",
+    resourceType: "custom_package",
+    resourceId: packageCode,
+    requestId: params.requestId,
+    metadata: {
+      studentId: profile.studentId,
+      totalMinorUnits: calc.totalMinorUnits,
+      currency: calc.currency,
+    },
+  });
+
+  return {
+    customPackage: created.toObject(),
+    nextMilestone: calc.nextMilestone,
   };
 }
 
@@ -376,12 +642,16 @@ export async function checkoutCustomPackageDraft(params: {
   if (pkg.status === "purchased") {
     throw ConflictError("CUSTOM_PACKAGE_ALREADY_PURCHASED", "This custom package is already purchased.");
   }
+  if (pkg.status === "quoted" && pkg.quoteExpiresAt && pkg.quoteExpiresAt.getTime() < Date.now()) {
+    throw BadRequestError("QUOTE_EXPIRED", "This personalised quotation has expired.");
+  }
 
   // Re-validate live server prices & prerequisites before checkout
   const calc = await calculateCustomPackagePricing({
     studentUserId: params.studentUserId,
     countryCode: pkg.countryCode,
     authorityCode: pkg.authorityCode,
+    billingCountry: pkg.billingCountry,
     currency: pkg.currency,
     items: pkg.items.map((i) => ({ serviceCode: i.serviceCode, quantity: i.quantity })),
   });

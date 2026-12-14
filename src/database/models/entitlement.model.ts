@@ -7,6 +7,14 @@ import {
   type ValidityModel,
   type ValidityStartTrigger,
 } from "../../constants/personalisation";
+import {
+  MOCK_ACCESS_MODELS,
+  SUPPORTED_CURRENCIES,
+  type IServiceContentMapping,
+  type MockAccessModel,
+  type MockRetakePolicy,
+  type SupportedCurrency,
+} from "./serviceItem.model";
 
 export interface IEntitlement extends Document {
   studentUserId: Types.ObjectId;
@@ -19,9 +27,29 @@ export interface IEntitlement extends Document {
   sourcePackageCode: string | null;
   sourceCustomPackageId: Types.ObjectId | null;
   purchasePriceMinorUnits: number;
-  purchaseCurrency: "INR" | "USD" | null;
+  allocatedPaidMinorUnits?: number;
+  purchaseCurrency: SupportedCurrency | null;
   entitlementType: "mock_exam" | "service" | "diagnostic";
   examCategory: string | null;
+  mockAccessModel?: MockAccessModel;
+  allowedExamCodes?: string[];
+  includeFuturePublishedExams?: boolean;
+  attemptsPerExam?: number | null;
+  perExamUsage?: Record<string, number>;
+  unlimitedAttempts?: boolean;
+  examPermissions?: {
+    allowReview: boolean;
+    allowExplanations: boolean;
+    allowPerformanceAnalytics: boolean;
+    allowTopicAnalysis: boolean;
+    allowWeaknessIdentification: boolean;
+    allowExamHistory: boolean;
+    allowRecommendedResources: boolean;
+    allowCoachingRecommendations: boolean;
+    allowReset: boolean;
+    retakePolicy: MockRetakePolicy;
+  } | null;
+  mappedContentSnapshot?: IServiceContentMapping | null;
   totalCredits: number;
   usedCredits: number;
   remainingCredits: number;
@@ -65,13 +93,22 @@ const entitlementSchema = new Schema<IEntitlement>(
       default: null,
     },
     purchasePriceMinorUnits: { type: Number, default: 0, min: 0 },
-    purchaseCurrency: { type: String, enum: ["INR", "USD", null], default: null },
+    allocatedPaidMinorUnits: { type: Number, default: 0, min: 0 },
+    purchaseCurrency: { type: String, enum: [...SUPPORTED_CURRENCIES, null], default: null },
     entitlementType: {
       type: String,
       enum: ["mock_exam", "service", "diagnostic"],
       required: true,
     },
     examCategory: { type: String, default: null, uppercase: true, index: true },
+    mockAccessModel: { type: String, enum: MOCK_ACCESS_MODELS, default: "none" },
+    allowedExamCodes: { type: [String], default: [] },
+    includeFuturePublishedExams: { type: Boolean, default: false },
+    attemptsPerExam: { type: Number, default: null },
+    perExamUsage: { type: Schema.Types.Mixed, default: {} },
+    unlimitedAttempts: { type: Boolean, default: false },
+    examPermissions: { type: Schema.Types.Mixed, default: null },
+    mappedContentSnapshot: { type: Schema.Types.Mixed, default: null },
     totalCredits: { type: Number, required: true, default: 1, min: 0 },
     usedCredits: { type: Number, required: true, default: 0, min: 0 },
     remainingCredits: { type: Number, required: true, default: 1, min: 0 },

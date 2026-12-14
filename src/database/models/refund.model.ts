@@ -1,11 +1,12 @@
 import mongoose, { Schema, type Document, type Types } from "mongoose";
+import { SUPPORTED_CURRENCIES, type SupportedCurrency } from "./serviceItem.model";
 
 export interface IRefund extends Document {
   refundNumber: string;
   orderId: Types.ObjectId;
   paymentId: Types.ObjectId;
   amountMinorUnits: number;
-  currency: "INR" | "USD";
+  currency: SupportedCurrency;
   type: "full" | "partial";
   reason: string;
   status: "processed" | "failed";
@@ -19,7 +20,7 @@ const refundSchema = new Schema<IRefund>(
     orderId: { type: Schema.Types.ObjectId, ref: "Order", required: true, index: true },
     paymentId: { type: Schema.Types.ObjectId, ref: "Payment", required: true, index: true },
     amountMinorUnits: { type: Number, required: true, min: 1 },
-    currency: { type: String, enum: ["INR", "USD"], required: true },
+    currency: { type: String, enum: SUPPORTED_CURRENCIES, required: true },
     type: { type: String, enum: ["full", "partial"], required: true },
     reason: { type: String, required: true, trim: true, maxlength: 500 },
     status: { type: String, enum: ["processed", "failed"], default: "processed" },

@@ -15,7 +15,7 @@ import { OrderModel, type IOrderLineSnapshot } from "../../database/models/order
 import { PackageItemModel } from "../../database/models/packageItem.model";
 import { PaymentEventModel, PaymentModel } from "../../database/models/payment.model";
 import { RefundModel } from "../../database/models/refund.model";
-import { ServiceItemModel } from "../../database/models/serviceItem.model";
+import { ServiceItemModel, type SupportedCurrency } from "../../database/models/serviceItem.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
 import { SystemSettingModel } from "../../database/models/systemSetting.model";
 import { hasPermission } from "../../middleware/rbac";
@@ -27,7 +27,10 @@ import {
   UnauthorizedError,
 } from "../../utils/appError";
 import {
+  allocateProportionalDiscounts,
+  calculateTaxSplit,
   evaluateServicePriceForStudent,
+  findActiveCountryOverride,
   resolveStudentBillingContext,
 } from "../commerce/pricingEngine.service";
 import { createNotification } from "../notifications/notification.service";
@@ -57,7 +60,7 @@ export async function nextSequence(prefix: string): Promise<string> {
 
 async function createGatewayOrder(params: {
   amountMinorUnits: number;
-  currency: "INR" | "USD";
+  currency: SupportedCurrency;
   receipt: string;
 }): Promise<string> {
   if (paymentConfig.isConfigured && process.env.NODE_ENV !== "test") {
@@ -99,7 +102,7 @@ function inferPortalFeaturesFromOrderLine(item: IOrderLineSnapshot): PortalFeatu
 async function applyCouponIfProvided(
   couponCode: string | undefined,
   subtotalMinorUnits: number,
-  currency: "INR" | "USD"
+  currency: SupportedCurrency
 ) {
   if (!couponCode) {
     return { discountMinorUnits: 0, appliedCoupon: null as string | null };
@@ -109,7 +112,7 @@ async function applyCouponIfProvided(
     code: cleanCode,
     isActive: true,
     validFrom: { $lte: new Date() },
-    validUntil: { $gte: new Date() },
+    $or: [{ validUntil: null }, { validUntil: { $gte: new Date() } }],
   });
   if (!coupon) {
     throw BadRequestError("COUPON_INVALID", "Coupon code is invalid or expired.");
@@ -134,7 +137,7 @@ async function applyCouponIfProvided(
 
 export async function createOrderForStudent(params: {
   studentUserId: string;
-  currency?: "INR" | "USD";
+  currency?: SupportedCurrency;
   billingCountry?: string;
   items: { itemType: "package" | "service"; code: string; quantity: number }[];
   couponCode?: string;
@@ -162,19 +165,6 @@ export async function createOrderForStudent(params: {
     params.billingCountry
   );
 
-  // Enforce billing-country currency integrity whenever omitted, explicit billingCountry given,
-  // international buyer tries INR, or a service carries regional/promotional rules.
-  let effectiveCurrency: "INR" | "USD" = params.currency ?? billingCtx.currency;
-  if (params.billingCountry) {
-    effectiveCurrency = billingCtx.currency;
-  }
-  if (effectiveCurrency === "INR" && billingCtx.billingCountryCode !== "IN") {
-    throw BadRequestError(
-      "BILLING_COUNTRY_CURRENCY_MISMATCH",
-      "INR pricing applies exclusively to students billed in India."
-    );
-  }
-
   const requestedServiceCodes = params.items
     .filter((i) => i.itemType === "service")
     .map((i) => i.code.trim().toUpperCase());
@@ -187,14 +177,71 @@ export async function createOrderForStudent(params: {
       : [];
   const requestedSvcMap = new Map(requestedServices.map((s) => [s.code, s]));
 
+  const requestedPackageCodes = params.items
+    .filter((i) => i.itemType === "package")
+    .map((i) => i.code.trim().toUpperCase());
+  const requestedPackages =
+    requestedPackageCodes.length > 0
+      ? await PackageItemModel.find({
+          code: { $in: requestedPackageCodes },
+          status: "published",
+        }).lean()
+      : [];
+  const requestedPkgMap = new Map(requestedPackages.map((p) => [p.code, p]));
+
+  if (
+    params.currency === "INR" &&
+    !params.billingCountry &&
+    billingCtx.billingCountryCode !== "IN"
+  ) {
+    throw BadRequestError(
+      "BILLING_COUNTRY_CURRENCY_MISMATCH",
+      "INR pricing applies exclusively to students billed in India."
+    );
+  }
+
+  // Resolve country override currency if active on requested services or packages
+  let effectiveCurrency: SupportedCurrency = params.currency ?? billingCtx.currency;
+  if (params.billingCountry) {
+    effectiveCurrency = billingCtx.currency;
+  }
+
+  let activeOverrideCurrency: SupportedCurrency | null = null;
+  for (const svc of requestedServices) {
+    const ov = findActiveCountryOverride(svc.countryOverrides, billingCtx.billingCountryCode);
+    if (ov) {
+      activeOverrideCurrency = ov.currency;
+      break;
+    }
+  }
+  if (!activeOverrideCurrency) {
+    for (const pkg of requestedPackages) {
+      const ov = findActiveCountryOverride(pkg.countryOverrides, billingCtx.billingCountryCode);
+      if (ov) {
+        activeOverrideCurrency = ov.currency;
+        break;
+      }
+    }
+  }
+
   const hasRegionalPromoService = requestedServices.some(
     (s) =>
       s.code === "GLOBAL-1ON1-CONSULT" ||
       Boolean(s.promotionalOffer?.enabled) ||
       Boolean(s.countryOverrides && s.countryOverrides.length > 0)
   );
-  if (hasRegionalPromoService) {
+
+  if (activeOverrideCurrency) {
+    effectiveCurrency = activeOverrideCurrency;
+  } else if (hasRegionalPromoService) {
     effectiveCurrency = billingCtx.currency;
+  }
+
+  if (effectiveCurrency === "INR" && billingCtx.billingCountryCode !== "IN") {
+    throw BadRequestError(
+      "BILLING_COUNTRY_CURRENCY_MISMATCH",
+      "INR pricing applies exclusively to students billed in India."
+    );
   }
 
   const lineSnapshots: IOrderLineSnapshot[] = [];
@@ -213,35 +260,53 @@ export async function createOrderForStudent(params: {
     const code = item.code.trim().toUpperCase();
     if (item.itemType === "package") {
       hasPackage = true;
-      const pkg = await PackageItemModel.findOne({ code, status: "published" }).lean();
+      const pkg = requestedPkgMap.get(code) || (await PackageItemModel.findOne({ code, status: "published" }).lean());
       if (!pkg) {
         throw BadRequestError(
           "PACKAGE_UNAVAILABLE",
           `Package '${code}' is unavailable or not yet published.`
         );
       }
-      const price = pkg.prices.find((p) => p.currency === effectiveCurrency);
+      const pkgOv = findActiveCountryOverride(pkg.countryOverrides, billingCtx.billingCountryCode);
+      const regionalPkgPrice = pkg.prices.find((p) => p.currency === effectiveCurrency);
+      const price =
+        pkgOv && pkgOv.currency === effectiveCurrency ? pkgOv : regionalPkgPrice;
       if (!price) {
         throw BadRequestError(
           "CURRENCY_NOT_SUPPORTED",
           `Package '${code}' has no price configured for ${effectiveCurrency}.`
         );
       }
-      const lineTotal = price.amountMinorUnits * item.quantity;
+      const unitAmt =
+        typeof price.promoAmountMinorUnits === "number" &&
+        price.promoAmountMinorUnits >= 0 &&
+        price.promoAmountMinorUnits < price.amountMinorUnits
+          ? price.promoAmountMinorUnits
+          : price.amountMinorUnits;
+      const taxInc = Boolean(price.taxInclusive);
+      const lineTotal = unitAmt * item.quantity;
       originalSubtotalMinorUnits += lineTotal;
-      netExclusiveSubtotal += lineTotal;
-      weightedExclusiveTaxSum += Math.round((lineTotal * price.taxRateBps) / 10000);
+      if (taxInc) {
+        anyTaxInclusive = true;
+        inclusiveTaxSum += calculateTaxSplit(lineTotal, price.taxRateBps ?? 0, true).taxMinorUnits;
+      } else {
+        netExclusiveSubtotal += lineTotal;
+        weightedExclusiveTaxSum += Math.round((lineTotal * (price.taxRateBps ?? 0)) / 10000);
+      }
 
       lineSnapshots.push({
         itemType: "package",
         itemCode: pkg.code,
         itemName: pkg.name,
         quantity: item.quantity,
-        unitAmountMinorUnits: price.amountMinorUnits,
+        unitAmountMinorUnits: unitAmt,
         originalUnitAmountMinorUnits: price.amountMinorUnits,
-        discountMinorUnits: 0,
-        taxRateBps: price.taxRateBps,
-        taxInclusive: false,
+        discountMinorUnits: Math.max(0, (price.amountMinorUnits - unitAmt) * item.quantity),
+        allocatedPackageDiscountMinorUnits: 0,
+        allocatedCouponDiscountMinorUnits: 0,
+        netPaidMinorUnits: lineTotal,
+        taxRateBps: price.taxRateBps ?? 0,
+        taxInclusive: taxInc,
         appliedPromotionCode: null,
         examCategory: pkg.examCategory ?? "MULTI",
         mockCredits: pkg.mockCredits * item.quantity,
@@ -282,6 +347,7 @@ export async function createOrderForStudent(params: {
         service: svc,
         studentContext: billingCtx,
         forceCurrency: effectiveCurrency,
+        allowExplicitCurrencyOverride: true,
         couponCode: params.couponCode,
         quantity: item.quantity,
       });
@@ -310,6 +376,18 @@ export async function createOrderForStudent(params: {
         weightedExclusiveTaxSum += Math.round((exclusiveNet * evaluated.taxRateBps) / 10000);
       }
 
+      const mt = svc.mockTestConfig;
+      const computedMockCredits =
+        svc.deliveryWorkflowType === "mock_exam" || (mt && mt.accessModel !== "none")
+          ? mt?.accessModel === "specific_exams"
+            ? (mt.mappedExamCodes?.length || 1) * (mt.attemptsPerExam || 1) * item.quantity
+            : mt?.accessModel === "single_exam"
+              ? (mt.attemptsPerExam || 1) * item.quantity
+              : mt?.accessModel === "flexible_credits"
+                ? (mt.pooledCredits || svc.usageLimit || 1) * item.quantity
+                : (svc.usageLimit || 1) * item.quantity
+          : 0;
+
       lineSnapshots.push({
         itemType: "service",
         itemCode: svc.code,
@@ -318,20 +396,23 @@ export async function createOrderForStudent(params: {
         unitAmountMinorUnits: evaluated.originalUnitMinorUnits,
         originalUnitAmountMinorUnits: evaluated.originalUnitMinorUnits,
         discountMinorUnits: evaluated.lineDiscountMinorUnits,
+        allocatedPackageDiscountMinorUnits: 0,
+        allocatedCouponDiscountMinorUnits: 0,
+        netPaidMinorUnits: Math.max(
+          0,
+          evaluated.lineOriginalMinorUnits - evaluated.lineDiscountMinorUnits
+        ),
         taxRateBps: evaluated.taxRateBps,
         taxInclusive: evaluated.taxInclusive,
         appliedPromotionCode: evaluated.appliedCouponCode,
         examCategory: svc.examCategory,
-        mockCredits:
-          svc.deliveryWorkflowType === "mock_exam"
-            ? (svc.usageLimit || 1) * item.quantity
-            : 0,
+        mockCredits: computedMockCredits,
         validityDays: svc.validityDays,
         serviceVersion: svc.version || 1,
         deliveryDurationDays: svc.serviceDeliveryDurationDays || 30,
         validityModel: svc.validityModel || "fixed_period",
         validityStartTrigger: svc.validityStartTrigger || "confirmed_payment",
-        usageLimit: (svc.usageLimit ?? 1) * item.quantity,
+        usageLimit: Math.max(svc.usageLimit ?? 1, computedMockCredits) * (computedMockCredits > 0 ? 1 : item.quantity),
         portalFeatures: svc.portalFeatures || [],
         deliveryWorkflowType: svc.deliveryWorkflowType || "general",
       });
@@ -348,6 +429,15 @@ export async function createOrderForStudent(params: {
     );
     orderLevelCouponDiscount = couponEval.discountMinorUnits;
     appliedOrderCoupon = couponEval.appliedCoupon;
+
+    const lineBases = lineSnapshots.map((l) =>
+      Math.max(0, (l.originalUnitAmountMinorUnits ?? l.unitAmountMinorUnits) * l.quantity - (l.discountMinorUnits ?? 0))
+    );
+    const allocCoupon = allocateProportionalDiscounts(lineBases, orderLevelCouponDiscount);
+    lineSnapshots.forEach((l, idx) => {
+      l.allocatedCouponDiscountMinorUnits = allocCoupon[idx] ?? 0;
+      l.netPaidMinorUnits = Math.max(0, lineBases[idx] - (allocCoupon[idx] ?? 0));
+    });
   }
 
   const totalDiscountMinorUnits = Math.min(
@@ -454,39 +544,59 @@ export async function createOrderForCustomPackage(params: {
     throw ConflictError("CUSTOM_PACKAGE_ALREADY_PURCHASED", "This custom package is already paid.");
   }
 
-  const lineSnapshots: IOrderLineSnapshot[] = customPkg.items.map((item) => ({
-    itemType: "service",
-    itemCode: item.serviceCode,
-    itemName: item.serviceName,
-    quantity: item.quantity,
-    unitAmountMinorUnits: item.unitAmountMinorUnits,
-    taxRateBps: item.taxRateBps,
-    examCategory: item.examCategory,
-    mockCredits:
-      item.deliveryWorkflowType === "mock_exam"
-        ? (item.usageLimit || 1) * item.quantity
-        : 0,
-    validityDays: item.validityDays,
-    serviceVersion: item.serviceVersion,
-    sourcePackageCode: customPkg.packageCode,
-    deliveryDurationDays: item.deliveryDurationDays,
-    validityModel: item.validityModel,
-    validityStartTrigger: item.validityStartTrigger,
-    usageLimit: (item.usageLimit || 1) * item.quantity,
-    portalFeatures: item.portalFeatures || [],
-    deliveryWorkflowType: item.deliveryWorkflowType || "general",
-  }));
+  const { discountMinorUnits: couponDiscount, appliedCoupon } = await applyCouponIfProvided(
+    params.couponCode,
+    customPkg.subtotalMinorUnits,
+    customPkg.currency
+  );
+
+  const lineBases = customPkg.items.map((item) =>
+    Math.max(
+      0,
+      item.unitAmountMinorUnits * item.quantity - (item.allocatedPackageDiscountMinorUnits ?? 0)
+    )
+  );
+  const couponAlloc = allocateProportionalDiscounts(lineBases, couponDiscount);
+
+  const customLineSnapshots: IOrderLineSnapshot[] = customPkg.items.map((item, idx) => {
+    const pkgDisc = item.allocatedPackageDiscountMinorUnits ?? 0;
+    const cpnDisc = couponAlloc[idx] ?? 0;
+    const netPaid = Math.max(0, lineBases[idx] - cpnDisc);
+    return {
+      itemType: "service",
+      itemCode: item.serviceCode,
+      itemName: item.serviceName,
+      quantity: item.quantity,
+      unitAmountMinorUnits: item.unitAmountMinorUnits,
+      originalUnitAmountMinorUnits:
+        item.originalUnitAmountMinorUnits || item.unitAmountMinorUnits,
+      discountMinorUnits: pkgDisc + cpnDisc,
+      allocatedPackageDiscountMinorUnits: pkgDisc,
+      allocatedCouponDiscountMinorUnits: cpnDisc,
+      netPaidMinorUnits: netPaid,
+      taxRateBps: item.taxRateBps,
+      taxInclusive: false,
+      examCategory: item.examCategory,
+      mockCredits:
+        item.deliveryWorkflowType === "mock_exam"
+          ? (item.usageLimit || 1) * item.quantity
+          : 0,
+      validityDays: item.validityDays,
+      serviceVersion: item.serviceVersion,
+      sourcePackageCode: customPkg.packageCode,
+      deliveryDurationDays: item.deliveryDurationDays,
+      validityModel: item.validityModel,
+      validityStartTrigger: item.validityStartTrigger,
+      usageLimit: (item.usageLimit || 1) * item.quantity,
+      portalFeatures: item.portalFeatures || [],
+      deliveryWorkflowType: item.deliveryWorkflowType || "general",
+    };
+  });
 
   const weightedTaxSum = customPkg.items.reduce(
     (sum, item) =>
       sum + Math.round((item.unitAmountMinorUnits * item.quantity * item.taxRateBps) / 10000),
     0
-  );
-
-  const { discountMinorUnits: couponDiscount, appliedCoupon } = await applyCouponIfProvided(
-    params.couponCode,
-    customPkg.subtotalMinorUnits,
-    customPkg.currency
   );
 
   const totalDiscountMinorUnits = Math.min(
@@ -514,15 +624,17 @@ export async function createOrderForCustomPackage(params: {
     ...(params.idempotencyKey ? { idempotencyKey: params.idempotencyKey } : {}),
     studentUserId: params.studentUserId,
     studentId: profile.studentId,
+    billingCountry: customPkg.billingCountry ?? null,
     currency: customPkg.currency,
     purchaseModel: "custom_package",
     customPackageId: customPkg._id,
-    items: lineSnapshots,
+    items: customLineSnapshots,
     subtotalMinorUnits: customPkg.subtotalMinorUnits,
     discountMinorUnits: totalDiscountMinorUnits,
     taxMinorUnits,
     totalMinorUnits,
     couponCode: appliedCoupon,
+    appliedPromotionCode: customPkg.appliedDiscountRuleName || appliedCoupon || null,
     gatewayProvider: "razorpay",
     ...(gatewayOrderId ? { gatewayOrderId } : {}),
     status: totalMinorUnits === 0 ? "paid" : "payment_pending",
@@ -621,9 +733,26 @@ async function fulfillPaidOrder(
           .lean();
         const svcMap = new Map(svcs.map((s) => [s.code, s]));
 
-        for (const inc of pkg.includedServices) {
+        // Proportional paid allocation across expanded services inside this predefined package
+        const linePaidTotal =
+          item.netPaidMinorUnits && item.netPaidMinorUnits > 0
+            ? item.netPaidMinorUnits
+            : Math.max(0, item.unitAmountMinorUnits * item.quantity - (item.discountMinorUnits ?? 0));
+        const svcBaseValues = pkg.includedServices.map((inc) => {
           const svc = svcMap.get(inc.serviceCode.toUpperCase());
-          const validityDays = inc.validityDaysOverride ?? svc?.validityDays ?? item.validityDays;
+          const pRow = svc?.prices.find((p) => p.currency === order.currency) || svc?.prices[0];
+          return Math.max(100, (pRow?.amountMinorUnits ?? 1000) * (inc.quantity || 1));
+        });
+        const allocatedPerService = allocateProportionalDiscounts(svcBaseValues, linePaidTotal);
+
+        for (let incIdx = 0; incIdx < pkg.includedServices.length; incIdx += 1) {
+          const inc = pkg.includedServices[incIdx];
+          const svc = svcMap.get(inc.serviceCode.toUpperCase());
+          const validityDays =
+            inc.validityDaysOverride ??
+            (pkg.overallValidityAppliesToServices ? pkg.validityDays : null) ??
+            svc?.validityDays ??
+            item.validityDays;
           const validUntil = new Date(now.getTime() + validityDays * 86400000);
           const deliveryDays = svc?.serviceDeliveryDurationDays ?? 30;
           const deliveryDeadlineAt = new Date(now.getTime() + deliveryDays * 86400000);
@@ -631,8 +760,24 @@ async function fulfillPaidOrder(
           const isPendingActivation =
             trigger === "admin_activation" || trigger === "scheduled_start";
           const qty = (inc.quantity || 1) * item.quantity;
-          const totalCredits = Math.max(1, (svc?.usageLimit || 1) * qty);
+
+          const mt = svc?.mockTestConfig;
+          const hasMockConfig = Boolean(mt && mt.accessModel !== "none");
+          let totalCredits = Math.max(1, (svc?.usageLimit || 1) * qty);
+          if (hasMockConfig && mt) {
+            if (mt.accessModel === "specific_exams") {
+              totalCredits = Math.max(1, (mt.mappedExamCodes?.length || 1) * (mt.attemptsPerExam || 1) * qty);
+            } else if (mt.accessModel === "single_exam") {
+              totalCredits = Math.max(1, (mt.attemptsPerExam || 1) * qty);
+            } else if (mt.accessModel === "flexible_credits") {
+              totalCredits = Math.max(1, (mt.pooledCredits || svc?.usageLimit || 1) * qty);
+            } else if (mt.unlimitedAttempts) {
+              totalCredits = 999999;
+            }
+          }
+
           const entSourceItemCode = `${pkg.code}::${inc.serviceCode.toUpperCase()}`;
+          const allocPaid = allocatedPerService[incIdx] ?? 0;
 
           await EntitlementModel.updateOne(
             { sourceOrderId: order._id, sourceItemCode: entSourceItemCode },
@@ -647,12 +792,36 @@ async function fulfillPaidOrder(
                 serviceVersion: svc?.version ?? 1,
                 sourcePackageCode: pkg.code,
                 sourceCustomPackageId: order.customPackageId ?? null,
-                purchasePriceMinorUnits: Math.round(
-                  (item.unitAmountMinorUnits * item.quantity) / pkg.includedServices.length
-                ),
+                purchasePriceMinorUnits: allocPaid,
+                allocatedPaidMinorUnits: allocPaid,
                 purchaseCurrency: order.currency,
-                entitlementType: svc?.deliveryWorkflowType === "mock_exam" ? "mock_exam" : "service",
-                examCategory: svc?.examCategory ?? (pkg.examCategory === "MULTI" ? null : pkg.examCategory),
+                entitlementType:
+                  svc?.deliveryWorkflowType === "mock_exam" || hasMockConfig
+                    ? "mock_exam"
+                    : "service",
+                examCategory:
+                  svc?.examCategory ?? (pkg.examCategory === "MULTI" ? null : pkg.examCategory),
+                mockAccessModel: mt?.accessModel ?? (svc?.deliveryWorkflowType === "mock_exam" ? "flexible_credits" : "none"),
+                allowedExamCodes: mt?.mappedExamCodes ?? [],
+                includeFuturePublishedExams: Boolean(mt?.includeFuturePublishedExams),
+                attemptsPerExam: mt?.attemptsPerExam ?? null,
+                perExamUsage: {},
+                unlimitedAttempts: Boolean(mt?.unlimitedAttempts),
+                examPermissions: mt
+                  ? {
+                      allowReview: mt.allowReview,
+                      allowExplanations: mt.allowExplanations,
+                      allowPerformanceAnalytics: mt.allowPerformanceAnalytics,
+                      allowTopicAnalysis: mt.allowTopicAnalysis,
+                      allowWeaknessIdentification: mt.allowWeaknessIdentification,
+                      allowExamHistory: mt.allowExamHistory,
+                      allowRecommendedResources: mt.allowRecommendedResources,
+                      allowCoachingRecommendations: mt.allowCoachingRecommendations,
+                      allowReset: mt.allowReset,
+                      retakePolicy: mt.retakePolicy,
+                    }
+                  : null,
+                mappedContentSnapshot: svc?.contentMapping ?? null,
                 totalCredits,
                 usedCredits: 0,
                 remainingCredits: totalCredits,
@@ -723,6 +892,15 @@ async function fulfillPaidOrder(
     }
 
     if (!expandedPackage) {
+      const svcDoc =
+        item.itemType === "service"
+          ? await ServiceItemModel.findOne({ code: item.itemCode.toUpperCase() })
+              .session(session ?? null)
+              .lean()
+          : null;
+      const mt = svcDoc?.mockTestConfig;
+      const hasMockConfig = Boolean(mt && mt.accessModel !== "none");
+
       const validUntil = new Date(now.getTime() + item.validityDays * 86400000);
       const deliveryDeadlineAt = new Date(
         now.getTime() + (item.deliveryDurationDays || 30) * 86400000
@@ -732,11 +910,29 @@ async function fulfillPaidOrder(
         "confirmed_payment";
       const isPendingActivation =
         trigger === "admin_activation" || trigger === "scheduled_start";
-      const credits =
+
+      let credits =
         item.itemType === "package"
           ? Math.max(1, item.mockCredits || 1)
           : Math.max(1, item.usageLimit || item.mockCredits || item.quantity || 1);
+
+      if (hasMockConfig && mt) {
+        if (mt.accessModel === "specific_exams") {
+          credits = Math.max(1, (mt.mappedExamCodes?.length || 1) * (mt.attemptsPerExam || 1) * item.quantity);
+        } else if (mt.accessModel === "single_exam") {
+          credits = Math.max(1, (mt.attemptsPerExam || 1) * item.quantity);
+        } else if (mt.accessModel === "flexible_credits") {
+          credits = Math.max(1, (mt.pooledCredits || item.usageLimit || 1) * item.quantity);
+        } else if (mt.unlimitedAttempts) {
+          credits = 999999;
+        }
+      }
+
       const features = inferPortalFeaturesFromOrderLine(item);
+      const lineNetPaid =
+        typeof item.netPaidMinorUnits === "number" && item.netPaidMinorUnits >= 0
+          ? item.netPaidMinorUnits
+          : Math.max(0, item.unitAmountMinorUnits * item.quantity - (item.discountMinorUnits ?? 0));
 
       await EntitlementModel.updateOne(
         { sourceOrderId: order._id, sourceItemCode: item.itemCode },
@@ -752,9 +948,34 @@ async function fulfillPaidOrder(
             sourcePackageCode: item.sourcePackageCode ?? null,
             sourceCustomPackageId: order.customPackageId ?? null,
             purchasePriceMinorUnits: item.unitAmountMinorUnits * item.quantity,
+            allocatedPaidMinorUnits: lineNetPaid,
             purchaseCurrency: order.currency,
-            entitlementType: item.itemType === "package" ? "mock_exam" : "service",
+            entitlementType:
+              item.itemType === "package" || item.deliveryWorkflowType === "mock_exam" || hasMockConfig
+                ? "mock_exam"
+                : "service",
             examCategory: item.examCategory,
+            mockAccessModel: mt?.accessModel ?? (item.itemType === "package" || item.deliveryWorkflowType === "mock_exam" ? "flexible_credits" : "none"),
+            allowedExamCodes: mt?.mappedExamCodes ?? [],
+            includeFuturePublishedExams: Boolean(mt?.includeFuturePublishedExams),
+            attemptsPerExam: mt?.attemptsPerExam ?? null,
+            perExamUsage: {},
+            unlimitedAttempts: Boolean(mt?.unlimitedAttempts),
+            examPermissions: mt
+              ? {
+                  allowReview: mt.allowReview,
+                  allowExplanations: mt.allowExplanations,
+                  allowPerformanceAnalytics: mt.allowPerformanceAnalytics,
+                  allowTopicAnalysis: mt.allowTopicAnalysis,
+                  allowWeaknessIdentification: mt.allowWeaknessIdentification,
+                  allowExamHistory: mt.allowExamHistory,
+                  allowRecommendedResources: mt.allowRecommendedResources,
+                  allowCoachingRecommendations: mt.allowCoachingRecommendations,
+                  allowReset: mt.allowReset,
+                  retakePolicy: mt.retakePolicy,
+                }
+              : null,
+            mappedContentSnapshot: svcDoc?.contentMapping ?? null,
             totalCredits: credits,
             usedCredits: 0,
             remainingCredits: credits,
@@ -801,8 +1022,22 @@ async function fulfillPaidOrder(
           currency: order.currency,
           lineItems: order.items.map((i) => ({
             description: i.itemName,
+            serviceCode: i.itemCode,
             quantity: i.quantity,
             unitAmountMinorUnits: i.unitAmountMinorUnits,
+            originalUnitAmountMinorUnits: i.originalUnitAmountMinorUnits ?? i.unitAmountMinorUnits,
+            individualDiscountMinorUnits: Math.max(
+              0,
+              (i.discountMinorUnits ?? 0) -
+                (i.allocatedPackageDiscountMinorUnits ?? 0) -
+                (i.allocatedCouponDiscountMinorUnits ?? 0)
+            ),
+            allocatedPackageDiscountMinorUnits: i.allocatedPackageDiscountMinorUnits ?? 0,
+            allocatedCouponDiscountMinorUnits: i.allocatedCouponDiscountMinorUnits ?? 0,
+            netAmountMinorUnits:
+              typeof i.netPaidMinorUnits === "number"
+                ? i.netPaidMinorUnits
+                : Math.max(0, i.unitAmountMinorUnits * i.quantity - (i.discountMinorUnits ?? 0)),
             taxRateBps: i.taxRateBps,
           })),
           subtotalMinorUnits: order.subtotalMinorUnits,
@@ -1158,6 +1393,8 @@ export async function issueRefundForOrder(params: {
   amountMinorUnits: number;
   reason: string;
   actorUserId: string;
+  entitlementIds?: string[];
+  serviceCodes?: string[];
 }) {
   const order = await OrderModel.findOne({ orderNumber: params.orderNumber });
   if (!order) {
@@ -1183,6 +1420,56 @@ export async function issueRefundForOrder(params: {
   }
 
   const isFull = alreadyRefunded + params.amountMinorUnits === order.totalMinorUnits;
+
+  let targetedEntitlementIds: mongoose.Types.ObjectId[] = [];
+  if (!isFull && ((params.entitlementIds && params.entitlementIds.length > 0) || (params.serviceCodes && params.serviceCodes.length > 0))) {
+    const matchFilter: Record<string, unknown> = {
+      sourceOrderId: order._id,
+      status: { $in: ["active", "pending_activation"] },
+    };
+    if (params.entitlementIds?.length) {
+      matchFilter._id = {
+        $in: params.entitlementIds
+          .filter((id) => mongoose.Types.ObjectId.isValid(id))
+          .map((id) => new mongoose.Types.ObjectId(id)),
+      };
+    } else if (params.serviceCodes?.length) {
+      matchFilter.serviceCode = {
+        $in: params.serviceCodes.map((c) => c.trim().toUpperCase()),
+      };
+    }
+
+    const targeted = await EntitlementModel.find(matchFilter).lean();
+    if (targeted.length === 0) {
+      throw NotFoundError(
+        "TARGET_ENTITLEMENTS_NOT_FOUND",
+        "No active entitlements matched the specified partial refund target."
+      );
+    }
+
+    const allocatedCap = targeted.reduce((sum, ent) => {
+      const baseNet =
+        typeof ent.allocatedPaidMinorUnits === "number" && ent.allocatedPaidMinorUnits > 0
+          ? ent.allocatedPaidMinorUnits
+          : ent.purchasePriceMinorUnits || 0;
+      const lineSnap = order.items.find(
+        (i) => i.itemCode === ent.serviceCode || i.itemCode === ent.sourceItemCode
+      );
+      const exclusiveTax =
+        lineSnap && !lineSnap.taxInclusive && (lineSnap.taxRateBps || 0) > 0
+          ? Math.round((baseNet * lineSnap.taxRateBps) / 10000)
+          : 0;
+      return sum + baseNet + exclusiveTax;
+    }, 0);
+    if (allocatedCap > 0 && params.amountMinorUnits > allocatedCap) {
+      throw BadRequestError(
+        "REFUND_EXCEEDS_LINE_PAID_AMOUNT",
+        `Refund amount (${params.amountMinorUnits}) exceeds paid allocation (${allocatedCap}) for the selected service(s).`
+      );
+    }
+    targetedEntitlementIds = targeted.map((e) => e._id as mongoose.Types.ObjectId);
+  }
+
   const refundNumber = await nextSequence("REF");
 
   const refund = await withTransaction(async (session) => {
@@ -1254,6 +1541,12 @@ export async function issueRefundForOrder(params: {
           });
         }
       }
+    } else if (targetedEntitlementIds.length > 0) {
+      await EntitlementModel.updateMany(
+        { _id: { $in: targetedEntitlementIds } },
+        { $set: { status: "revoked", remainingCredits: 0, deliveryStatus: "cancelled" } },
+        session ? { session } : undefined
+      );
     }
 
     return created;
@@ -1278,7 +1571,7 @@ export async function issueRefundForOrder(params: {
 export async function renewEntitlementForStudent(params: {
   studentUserId: string;
   entitlementId: string;
-  currency?: "INR" | "USD";
+  currency?: SupportedCurrency;
 }) {
   const ent = await EntitlementModel.findById(params.entitlementId).lean();
   if (!ent) {

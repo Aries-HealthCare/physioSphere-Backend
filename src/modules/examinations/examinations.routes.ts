@@ -14,9 +14,11 @@ import {
   LAYOUT_PROFILES,
 } from "../../database/models/examinationProfile.model";
 import { EXAM_CATEGORIES } from "../../database/models/packageItem.model";
+import { EntitlementModel } from "../../database/models/entitlement.model";
 import { QuestionModel } from "../../database/models/question.model";
 import { ServiceItemModel } from "../../database/models/serviceItem.model";
 import { StudentProfileModel } from "../../database/models/studentProfile.model";
+import { checkEntitlementCoversExam } from "../exam-engine/examEngine.service";
 import { optionalAuth, requireAuth } from "../../middleware/auth";
 import { hasPermission, requirePermissions } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
@@ -439,14 +441,98 @@ examinationsRouter.get("/", optionalAuth, async (req: Request, res: Response, ne
       .sort({ examCategory: 1, createdAt: -1 })
       .lean();
 
+    const examIds = exams.map((e) => e._id);
+    const [attemptCounts, mappingServices, studentEntitlements] = await Promise.all([
+      includeAll && examIds.length > 0
+        ? ExaminationAttemptModel.aggregate<{ _id: mongoose.Types.ObjectId; count: number }>([
+            { $match: { examinationId: { $in: examIds } } },
+            { $group: { _id: "$examinationId", count: { $sum: 1 } } },
+          ])
+        : Promise.resolve([]),
+      includeAll
+        ? ServiceItemModel.find({
+            "mockTestConfig.accessModel": { $exists: true, $ne: "none" },
+          })
+            .select("code name examCategory mockTestConfig")
+            .lean()
+        : Promise.resolve([]),
+      req.auth?.accountType === "student"
+        ? EntitlementModel.find({
+            studentUserId: req.auth.userId,
+            status: "active",
+            validUntil: { $gt: new Date() },
+          }).lean()
+        : Promise.resolve([]),
+    ]);
+
+    const attemptCountMap = new Map(attemptCounts.map((a) => [String(a._id), a.count]));
+
+    const enrichedExams = await Promise.all(
+      exams.map(async (e) => {
+        const totalQuestions = e.sections.reduce((acc, s) => acc + s.questionIds.length, 0);
+        const associatedServiceCodes = includeAll
+          ? mappingServices
+              .filter((s) => {
+                const mt = s.mockTestConfig;
+                if (!mt || mt.accessModel === "none") return false;
+                if ((mt.mappedExamCodes || []).includes(e.examCode)) return true;
+                if (
+                  (mt.accessModel === "full_library" ||
+                    mt.accessModel === "flexible_credits" ||
+                    mt.accessModel === "subscription") &&
+                  (!s.examCategory || s.examCategory === e.examCategory)
+                ) {
+                  return true;
+                }
+                return false;
+              })
+              .map((s) => s.code)
+          : [];
+
+        let isEntitled: boolean | undefined = undefined;
+        let remainingAttemptsForExam: number | null | undefined = undefined;
+        let lockedReason: string | null | undefined = undefined;
+
+        if (req.auth?.accountType === "student") {
+          isEntitled = false;
+          for (const ent of studentEntitlements) {
+            const check = await checkEntitlementCoversExam({
+              entitlement: ent,
+              exam: e,
+            });
+            if (check.eligible) {
+              isEntitled = true;
+              remainingAttemptsForExam = check.remainingForExam;
+              lockedReason = null;
+              break;
+            }
+            if (!lockedReason && check.reason) lockedReason = check.reason;
+          }
+          if (!isEntitled && !lockedReason) {
+            lockedReason = "Purchase a compatible mock test or package to unlock this examination.";
+          }
+        }
+
+        return {
+          ...e,
+          totalQuestions,
+          questionCount: totalQuestions,
+          durationMinutes: Math.round((e.totalDurationSeconds || 0) / 60),
+          attemptCount: attemptCountMap.get(String(e._id)) || 0,
+          associatedServiceCodes,
+          serviceAssociationCount: associatedServiceCodes.length,
+          ...(isEntitled !== undefined
+            ? { isEntitled, remainingAttemptsForExam, lockedReason }
+            : {}),
+        };
+      })
+    );
+
     sendSuccess(
       req,
       res,
       {
-        examinations: exams.map((e) => ({
-          ...e,
-          totalQuestions: e.sections.reduce((acc, s) => acc + s.questionIds.length, 0),
-        })),
+        examinations: enrichedExams,
       },
       200
     );

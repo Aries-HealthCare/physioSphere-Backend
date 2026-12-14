@@ -4,6 +4,7 @@ import { EntitlementModel } from "../../database/models/entitlement.model";
 import { InvoiceModel } from "../../database/models/invoice.model";
 import { OrderModel } from "../../database/models/order.model";
 import { RefundModel } from "../../database/models/refund.model";
+import { SUPPORTED_CURRENCIES } from "../../database/models/serviceItem.model";
 import { requireAccountType, requireAuth } from "../../middleware/auth";
 import { hasPermission, requirePermissions } from "../../middleware/rbac";
 import { validate } from "../../middleware/validate";
@@ -12,7 +13,7 @@ import { sendSuccess } from "../../utils/response";
 import * as paymentsService from "./payments.service";
 
 const createOrderSchema = z.object({
-  currency: z.enum(["INR", "USD"]).optional(),
+  currency: z.enum(SUPPORTED_CURRENCIES).optional(),
   billingCountry: z.string().trim().max(80).optional(),
   items: z
     .array(
@@ -37,6 +38,8 @@ const createRefundSchema = z.object({
   orderNumber: z.string().trim().min(4),
   amountMinorUnits: z.coerce.number().int().min(1),
   reason: z.string().trim().min(3).max(500),
+  entitlementIds: z.array(z.string().trim().min(10)).optional(),
+  serviceCodes: z.array(z.string().trim().min(2)).optional(),
 });
 
 const claimDiagnosticSchema = z.object({
@@ -44,7 +47,7 @@ const claimDiagnosticSchema = z.object({
 });
 
 const renewEntitlementSchema = z.object({
-  currency: z.enum(["INR", "USD"]).optional(),
+  currency: z.enum(SUPPORTED_CURRENCIES).optional(),
 });
 
 const extendEntitlementSchema = z.object({

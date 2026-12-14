@@ -1,4 +1,5 @@
 import mongoose, { Schema, type Document, type Types } from "mongoose";
+import { SUPPORTED_CURRENCIES, type SupportedCurrency } from "./serviceItem.model";
 
 export interface IPayment extends Document {
   gatewayPaymentId: string;
@@ -6,7 +7,7 @@ export interface IPayment extends Document {
   orderNumber: string;
   studentUserId: Types.ObjectId;
   amountMinorUnits: number;
-  currency: "INR" | "USD";
+  currency: SupportedCurrency;
   method: string;
   status: "captured" | "failed" | "refunded";
   gatewayFeeMinorUnits: number;
@@ -30,7 +31,7 @@ const paymentSchema = new Schema<IPayment>(
     orderNumber: { type: String, required: true, trim: true },
     studentUserId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
     amountMinorUnits: { type: Number, required: true, min: 0 },
-    currency: { type: String, enum: ["INR", "USD"], required: true },
+    currency: { type: String, enum: SUPPORTED_CURRENCIES, required: true },
     method: { type: String, default: "unknown" },
     status: { type: String, enum: ["captured", "failed", "refunded"], required: true },
     gatewayFeeMinorUnits: { type: Number, default: 0, min: 0 },

@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { recordAuditLog } from "../../database/models/auditLog.model";
-import { EntitlementModel } from "../../database/models/entitlement.model";
+import { EntitlementModel, type IEntitlement } from "../../database/models/entitlement.model";
 import {
   EXAM_CATEGORY_TO_COUNTRY,
   ExaminationModel,
@@ -345,41 +345,119 @@ export async function startExaminationAttempt(params: {
   }
 
   const creditCheckNow = new Date();
-  const entitlement = await EntitlementModel.findOneAndUpdate(
-    {
-      studentUserId: params.studentUserId,
-      examCategory: exam.examCategory,
-      status: "active",
-      remainingCredits: { $gte: 1 },
-      validUntil: { $gt: creditCheckNow },
-    },
-    {
-      $inc: { remainingCredits: -1, usedCredits: 1 },
-    },
-    { sort: { validUntil: 1 }, new: true }
-  );
+  const candidates = await EntitlementModel.find({
+    studentUserId: params.studentUserId,
+    status: "active",
+    validUntil: { $gt: creditCheckNow },
+    $or: [
+      { examCategory: exam.examCategory },
+      { allowedExamCodes: exam.examCode },
+      {
+        examCategory: null,
+        mockAccessModel: { $in: ["full_library", "subscription", "flexible_credits"] },
+      },
+    ],
+  }).sort({ validUntil: 1 });
 
-  if (entitlement && entitlement.activatedAt === null) {
+  let matchedEntitlement: IEntitlement | null = null;
+  let denialReason: string | null = null;
+  let hasSameCategoryNonMatching = false;
+
+  for (const cand of candidates) {
+    const check = await checkEntitlementCoversExam({
+      entitlement: cand,
+      exam,
+      now: creditCheckNow,
+    });
+    if (!check.eligible) {
+      if (check.reason) denialReason = check.reason;
+      if (cand.examCategory === exam.examCategory || (cand.allowedExamCodes?.length ?? 0) > 0) {
+        hasSameCategoryNonMatching = true;
+      }
+      continue;
+    }
+
+    // Enforce retake policy if configured
+    const retakePolicy = cand.examPermissions?.retakePolicy || "immediate";
+    if (retakePolicy !== "immediate") {
+      const lastCompleted = await ExaminationAttemptModel.findOne({
+        studentUserId: params.studentUserId,
+        examinationId: exam._id,
+        status: { $in: ["submitted", "timed_out"] },
+      })
+        .sort({ submittedAt: -1 })
+        .lean();
+
+      if (lastCompleted) {
+        if (retakePolicy === "admin_reset_only") {
+          denialReason = "Retakes require Administrator reset for this examination.";
+          hasSameCategoryNonMatching = true;
+          continue;
+        }
+        if (retakePolicy === "cooldown_24h" && lastCompleted.submittedAt) {
+          const hrsSince = (creditCheckNow.getTime() - new Date(lastCompleted.submittedAt).getTime()) / 3_600_000;
+          if (hrsSince < 24) {
+            denialReason = "24-hour retake cooldown applies before starting another attempt.";
+            hasSameCategoryNonMatching = true;
+            continue;
+          }
+        }
+      }
+    }
+
+    const isUnlimited = cand.unlimitedAttempts && (cand.mockAccessModel === "subscription" || cand.mockAccessModel === "full_library");
+    const atomicFilter: Record<string, unknown> = {
+      _id: cand._id,
+      status: "active",
+      validUntil: { $gt: creditCheckNow },
+      ...(isUnlimited ? {} : { remainingCredits: { $gte: 1 } }),
+    };
+    const atomicInc: Record<string, number> = {
+      usedCredits: 1,
+      [`perExamUsage.${exam.examCode}`]: 1,
+      ...(isUnlimited ? {} : { remainingCredits: -1 }),
+    };
+
+    const claimed = await EntitlementModel.findOneAndUpdate(
+      atomicFilter,
+      { $inc: atomicInc },
+      { new: true }
+    );
+    if (claimed) {
+      matchedEntitlement = claimed;
+      break;
+    }
+  }
+
+  if (matchedEntitlement && matchedEntitlement.activatedAt === null) {
     await EntitlementModel.updateOne(
-      { _id: entitlement._id, activatedAt: null },
+      { _id: matchedEntitlement._id, activatedAt: null },
       { $set: { activatedAt: creditCheckNow } }
     );
   }
 
-  if (!entitlement) {
+  if (!matchedEntitlement) {
+    if (hasSameCategoryNonMatching && denialReason) {
+      throw ForbiddenError("EXAM_NOT_INCLUDED_IN_ENTITLEMENT", denialReason);
+    }
     throw ForbiddenError(
       "ENTITLEMENT_REQUIRED",
       `Active paid examination credit required for ${exam.examCategory}. Purchase a mock package in Services & Packages first.`
     );
   }
 
-  if (entitlement.remainingCredits <= 0) {
+  const isUnlimitedMatched =
+    matchedEntitlement.unlimitedAttempts &&
+    (matchedEntitlement.mockAccessModel === "subscription" ||
+      matchedEntitlement.mockAccessModel === "full_library");
+
+  if (!isUnlimitedMatched && matchedEntitlement.remainingCredits <= 0) {
     await EntitlementModel.updateOne(
-      { _id: entitlement._id },
+      { _id: matchedEntitlement._id },
       { $set: { status: "exhausted" } }
     );
   }
-  consumedEntitlementId = entitlement._id;
+  consumedEntitlementId = matchedEntitlement._id;
 
   const now = new Date();
   const totalDeadline = new Date(now.getTime() + exam.totalDurationSeconds * 1000);
@@ -439,6 +517,109 @@ export async function startExaminationAttempt(params: {
     resumed: false,
     attempt: buildClientAttemptPayload(created, []),
   };
+}
+
+export async function checkEntitlementCoversExam(params: {
+  entitlement: {
+    status: string;
+    validFrom: Date | string;
+    validUntil: Date | string;
+    mockAccessModel?: string | null;
+    examCategory?: string | null;
+    allowedExamCodes?: string[];
+    includeFuturePublishedExams?: boolean;
+    attemptsPerExam?: number | null;
+    perExamUsage?: Record<string, number> | null;
+    unlimitedAttempts?: boolean | null;
+    remainingCredits: number;
+  };
+  exam: {
+    examCode: string;
+    examCategory: string;
+    publishedSnapshotAt?: Date | null;
+    createdAt?: Date;
+  };
+  now?: Date;
+}): Promise<{
+  eligible: boolean;
+  reason?: string;
+  remainingForExam: number | null;
+}> {
+  const { entitlement, exam } = params;
+  const now = params.now ?? new Date();
+  if (entitlement.status !== "active" || new Date(entitlement.validUntil).getTime() <= now.getTime()) {
+    return { eligible: false, reason: "Entitlement expired or inactive.", remainingForExam: 0 };
+  }
+
+  const accessModel = entitlement.mockAccessModel || "flexible_credits";
+  const categoryMatches =
+    !entitlement.examCategory || entitlement.examCategory === exam.examCategory;
+  const codeIncluded = (entitlement.allowedExamCodes || []).includes(exam.examCode);
+
+  if (accessModel === "specific_exams" || accessModel === "single_exam") {
+    if (!codeIncluded) {
+      return {
+        eligible: false,
+        reason: `Mock examination '${exam.examCode}' is not included in your purchased mock selection.`,
+        remainingForExam: 0,
+      };
+    }
+    const usedForThisExam = Number(entitlement.perExamUsage?.[exam.examCode] || 0);
+    const maxForThisExam = entitlement.attemptsPerExam ?? 1;
+    const leftForExam = Math.max(0, maxForThisExam - usedForThisExam);
+    if (leftForExam <= 0 || entitlement.remainingCredits < 1) {
+      return {
+        eligible: false,
+        reason: `Attempt limit (${maxForThisExam}) reached for '${exam.examCode}'.`,
+        remainingForExam: 0,
+      };
+    }
+    return { eligible: true, remainingForExam: leftForExam };
+  }
+
+  if (!categoryMatches && !codeIncluded) {
+    return {
+      eligible: false,
+      reason: `Entitlement covers '${entitlement.examCategory}', not '${exam.examCategory}'.`,
+      remainingForExam: 0,
+    };
+  }
+
+  if (accessModel === "full_library") {
+    if (!entitlement.includeFuturePublishedExams) {
+      const pubTime = new Date(exam.publishedSnapshotAt || exam.createdAt || now).getTime();
+      const buyTime = new Date(entitlement.validFrom).getTime();
+      if (pubTime > buyTime && !codeIncluded) {
+        return {
+          eligible: false,
+          reason: `Exam '${exam.examCode}' was published after your snapshot library purchase.`,
+          remainingForExam: 0,
+        };
+      }
+    }
+    if (!entitlement.unlimitedAttempts && entitlement.remainingCredits < 1) {
+      return { eligible: false, reason: "Library attempt credits exhausted.", remainingForExam: 0 };
+    }
+    return {
+      eligible: true,
+      remainingForExam: entitlement.unlimitedAttempts ? null : entitlement.remainingCredits,
+    };
+  }
+
+  if (accessModel === "subscription") {
+    if (entitlement.unlimitedAttempts) {
+      return { eligible: true, remainingForExam: null };
+    }
+    if (entitlement.remainingCredits < 1) {
+      return { eligible: false, reason: "Subscription attempt limit reached.", remainingForExam: 0 };
+    }
+    return { eligible: true, remainingForExam: entitlement.remainingCredits };
+  }
+
+  if (entitlement.remainingCredits < 1) {
+    return { eligible: false, reason: "Credits exhausted.", remainingForExam: 0 };
+  }
+  return { eligible: true, remainingForExam: entitlement.remainingCredits };
 }
 
 function buildClientAttemptPayload(
