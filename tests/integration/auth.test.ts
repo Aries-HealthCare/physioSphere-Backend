@@ -461,4 +461,71 @@ describe("Authentication, Registration, Verification, Sessions & Admin MFA", () 
       });
     expect(canadaReg.status).toBe(201);
   });
+
+  it("allows Admin to resend verification links for unverified students and rejects already-verified students", async () => {
+    const adminUser = await UserModel.create({
+      email: "admin.resend@physiosphere.in",
+      passwordHash: await hashPassword("AdminSecret#2026"),
+      accountType: "admin",
+      roleKeys: ["super_admin"],
+      emailVerified: true,
+      status: "active",
+      mfaRequired: true,
+      mfaEnabled: true,
+    });
+    const loginRes = await request(app).post("/api/v1/auth/login").send({
+      email: "admin.resend@physiosphere.in",
+      password: "AdminSecret#2026",
+    });
+    expect(loginRes.status).toBe(200);
+
+    // Wait: admin has mfaEnabled true with no secret -> set secret & get token via signAccessToken or createAdminSession helper
+    const studentReg = await request(app)
+      .post("/api/v1/auth/register")
+      .send(buildRegistrationPayload({ email: "pending.student@example.com" }));
+    expect(studentReg.status).toBe(201);
+    const oldToken = getSentEmails()[0].metadata!.token as string;
+    const studentUser = await UserModel.findOne({ email: "pending.student@example.com" }).lean();
+    expect(studentUser).toBeTruthy();
+
+    // Sign an access token for the seeded super_admin
+    const { signAccessToken } = await import("../../src/utils/tokens");
+    const adminToken = signAccessToken({
+      sub: String(adminUser._id),
+      email: adminUser.email,
+      accountType: "admin",
+      roleKeys: ["super_admin"],
+    });
+
+    const resendRes = await request(app)
+      .post(`/api/v1/admin/students/${String(studentUser!._id)}/resend-verification`)
+      .set("Authorization", `Bearer ${adminToken}`);
+    expect(resendRes.status).toBe(200);
+    expect(resendRes.body.data.sent).toBe(true);
+    expect(resendRes.body.data.email).toBe("pending.student@example.com");
+
+    const sent = getSentEmails();
+    expect(sent).toHaveLength(2);
+    const freshToken = sent[1].metadata!.token as string;
+    expect(freshToken).not.toBe(oldToken);
+
+    // Old token is invalidated
+    const oldVerify = await request(app)
+      .post("/api/v1/auth/verify-email")
+      .send({ token: oldToken });
+    expect(oldVerify.status).toBe(400);
+
+    // Fresh token verifies student cleanly
+    const freshVerify = await request(app)
+      .post("/api/v1/auth/verify-email")
+      .send({ token: freshToken });
+    expect(freshVerify.status).toBe(200);
+
+    // Resending again after student is verified returns 400 EMAIL_ALREADY_VERIFIED
+    const repeatResend = await request(app)
+      .post(`/api/v1/admin/students/${String(studentUser!._id)}/resend-verification`)
+      .set("Authorization", `Bearer ${adminToken}`);
+    expect(repeatResend.status).toBe(400);
+    expect(repeatResend.body.error.code).toBe("EMAIL_ALREADY_VERIFIED");
+  });
 });

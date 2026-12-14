@@ -62,6 +62,7 @@ import {
   ConflictError,
   ForbiddenError,
   NotFoundError,
+  ServiceUnavailableError,
 } from "../../utils/appError";
 import { hashPassword } from "../../utils/password";
 import { generateOpaqueToken, sha256Hex } from "../../utils/tokens";
@@ -1724,4 +1725,87 @@ export async function listInterventions(params: {
   }
 
   return InterventionTaskModel.find(filter).sort({ createdAt: -1 }).limit(100).lean();
+}
+
+export async function resendStudentVerificationByAdmin(params: {
+  actorUserId: string;
+  studentUserId: string;
+  requestId?: string;
+  ipAddress?: string;
+}) {
+  if (!mongoose.Types.ObjectId.isValid(params.studentUserId)) {
+    throw NotFoundError("STUDENT_NOT_FOUND", "Student account not found.");
+  }
+
+  const targetId = new mongoose.Types.ObjectId(params.studentUserId);
+  const [user, profile] = await Promise.all([
+    UserModel.findOne({ _id: targetId, accountType: "student" }),
+    StudentProfileModel.findOne({ userId: targetId }).lean(),
+  ]);
+
+  if (!user || !profile) {
+    throw NotFoundError("STUDENT_NOT_FOUND", "Student account not found.");
+  }
+
+  if (user.emailVerified) {
+    throw BadRequestError(
+      "EMAIL_ALREADY_VERIFIED",
+      "This student's email address is already verified."
+    );
+  }
+
+  await VerificationTokenModel.updateMany(
+    { userId: user._id, usedAt: null },
+    { $set: { usedAt: new Date() } }
+  );
+
+  const rawToken = generateOpaqueToken(32);
+  const tokenHash = sha256Hex(rawToken);
+  const expiresAt = new Date(Date.now() + env.EMAIL_VERIFICATION_TOKEN_EXPIRY * 1000);
+
+  await VerificationTokenModel.create({
+    userId: user._id,
+    tokenHash,
+    expiresAt,
+  });
+
+  const verificationUrl = `${env.FRONTEND_URL.replace(/\/$/, "")}/verify-email/?token=${encodeURIComponent(rawToken)}`;
+
+  try {
+    await sendTransactionalEmail(
+      buildVerificationEmail({
+        to: user.email,
+        fullName: profile.fullName,
+        studentId: profile.studentId,
+        verificationUrl,
+        token: rawToken,
+      })
+    );
+  } catch {
+    throw ServiceUnavailableError(
+      "EMAIL_DELIVERY_FAILED",
+      "Could not deliver the verification email right now. Please check email settings or try again."
+    );
+  }
+
+  await recordAuditLog({
+    actorUserId: params.actorUserId,
+    actorAccountType: "admin",
+    action: "ADMIN_RESENT_VERIFICATION_EMAIL",
+    resourceType: "student",
+    resourceId: profile.studentId,
+    requestId: params.requestId,
+    ipAddress: params.ipAddress,
+    metadata: {
+      studentUserId: String(user._id),
+      email: user.email,
+    },
+  });
+
+  return {
+    sent: true,
+    studentId: profile.studentId,
+    email: user.email,
+    message: `Verification link sent to ${user.email}.`,
+  };
 }
