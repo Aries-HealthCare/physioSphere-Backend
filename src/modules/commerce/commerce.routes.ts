@@ -30,6 +30,7 @@ import {
   ServiceItemModel,
   type SupportedCurrency,
 } from "../../database/models/serviceItem.model";
+import { StudentProfileModel } from "../../database/models/studentProfile.model";
 import {
   calculatePredefinedPackagePricing,
   evaluateServicePriceForStudent,
@@ -310,7 +311,54 @@ async function validatePackageIncludedServices(
  * PREDEFINED PACKAGES ROUTES
  * =========================== */
 
-packagesRouter.get("/", async (req: Request, res: Response, next: NextFunction) => {
+const STRICT_COUNTRY_EXAMS: Record<string, string[]> = {
+  CA: ["CPTE_WRITTEN", "CPTE"],
+  AU: ["APC_WRITTEN", "APC"],
+  US: ["NPTE"],
+  AE: ["DHA", "DOH", "MOHAP"],
+  UK: ["HCPC"],
+  IE: ["CORU"],
+};
+
+async function resolveStrictCountryFilter(
+  req: Request
+): Promise<{ empty: true } | { empty: false; conditions: Record<string, unknown>[] }> {
+  let cc = "";
+  let auth: string | null = null;
+
+  if (req.auth?.accountType === "student") {
+    const profile = await StudentProfileModel.findOne({ userId: req.auth.userId })
+      .select("destinationDecision targetCountryCode targetAuthorityCode")
+      .lean();
+    if (!profile || profile.destinationDecision === "not_decided" || !profile.targetCountryCode) {
+      return { empty: true };
+    }
+    cc = profile.targetCountryCode.toUpperCase();
+    auth = profile.targetAuthorityCode ? profile.targetAuthorityCode.toUpperCase() : null;
+  } else {
+    cc = typeof req.query.countryCode === "string" ? req.query.countryCode.trim().toUpperCase() : "";
+    auth =
+      typeof req.query.authorityCode === "string" && req.query.authorityCode.trim()
+        ? req.query.authorityCode.trim().toUpperCase()
+        : null;
+    if (!cc) return { empty: true };
+  }
+
+  const allowedExams = STRICT_COUNTRY_EXAMS[cc] ?? [];
+  const countryOr: Record<string, unknown>[] = [{ countryCode: cc }, { applicableCountries: cc }];
+  if (allowedExams.length > 0) {
+    countryOr.push({ countryCode: null, examCategory: { $in: allowedExams } });
+  }
+
+  const conditions: Record<string, unknown>[] = [{ $or: countryOr }];
+  if (cc === "AE" && auth) {
+    conditions.push({ authorityCode: { $in: [auth, null] } });
+    conditions.push({ examCategory: { $in: [auth, null] } });
+  }
+  return { empty: false, conditions };
+}
+
+packagesRouter.get("/", optionalAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const includeDrafts =
       req.query.includeDrafts === "true" &&
@@ -320,12 +368,21 @@ packagesRouter.get("/", async (req: Request, res: Response, next: NextFunction) 
     if (typeof req.query.examCategory === "string" && req.query.examCategory) {
       filter.examCategory = req.query.examCategory.toUpperCase();
     }
-    if (typeof req.query.countryCode === "string" && req.query.countryCode) {
-      const cc = req.query.countryCode.toUpperCase();
-      filter.$or = [{ countryCode: cc }, { applicableCountries: cc }, { countryCode: null }];
-    }
-    if (typeof req.query.authorityCode === "string" && req.query.authorityCode) {
-      filter.authorityCode = { $in: [req.query.authorityCode.toUpperCase(), null] };
+    if (req.query.strictCountry === "true") {
+      const strict = await resolveStrictCountryFilter(req);
+      if (strict.empty) {
+        sendSuccess(req, res, { packages: [] }, 200);
+        return;
+      }
+      filter.$and = strict.conditions;
+    } else {
+      if (typeof req.query.countryCode === "string" && req.query.countryCode) {
+        const cc = req.query.countryCode.toUpperCase();
+        filter.$or = [{ countryCode: cc }, { applicableCountries: cc }, { countryCode: null }];
+      }
+      if (typeof req.query.authorityCode === "string" && req.query.authorityCode) {
+        filter.authorityCode = { $in: [req.query.authorityCode.toUpperCase(), null] };
+      }
     }
     if (typeof req.query.goal === "string" && req.query.goal) {
       filter.targetGoals = req.query.goal;
@@ -770,7 +827,7 @@ packagesRouter.get(
  * MASTER SERVICE CATALOGUE ROUTES
  * ============================== */
 
-servicesRouter.get("/", async (req: Request, res: Response, next: NextFunction) => {
+servicesRouter.get("/", optionalAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const includeDrafts =
       req.query.includeDrafts === "true" &&
@@ -778,12 +835,21 @@ servicesRouter.get("/", async (req: Request, res: Response, next: NextFunction) 
 
     const filter: Record<string, unknown> = includeDrafts ? {} : { status: "published" };
 
-    if (typeof req.query.countryCode === "string" && req.query.countryCode.trim()) {
-      const cc = req.query.countryCode.trim().toUpperCase();
-      filter.$or = [{ countryCode: cc }, { applicableCountries: cc }, { countryCode: null }];
-    }
-    if (typeof req.query.authorityCode === "string" && req.query.authorityCode.trim()) {
-      filter.authorityCode = { $in: [req.query.authorityCode.trim().toUpperCase(), null] };
+    if (req.query.strictCountry === "true") {
+      const strict = await resolveStrictCountryFilter(req);
+      if (strict.empty) {
+        sendSuccess(req, res, { services: [] }, 200);
+        return;
+      }
+      filter.$and = strict.conditions;
+    } else {
+      if (typeof req.query.countryCode === "string" && req.query.countryCode.trim()) {
+        const cc = req.query.countryCode.trim().toUpperCase();
+        filter.$or = [{ countryCode: cc }, { applicableCountries: cc }, { countryCode: null }];
+      }
+      if (typeof req.query.authorityCode === "string" && req.query.authorityCode.trim()) {
+        filter.authorityCode = { $in: [req.query.authorityCode.trim().toUpperCase(), null] };
+      }
     }
     if (typeof req.query.goal === "string" && req.query.goal.trim()) {
       filter.applicableGoals = req.query.goal.trim();
